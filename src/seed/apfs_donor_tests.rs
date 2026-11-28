@@ -62,6 +62,13 @@ impl Pair {
         .unwrap();
     }
     fn prepare(&self, hook: impl Fn(&File)) -> Result<Staged> {
+        self.prepare_with(hook, &provenance)
+    }
+    fn prepare_with(
+        &self,
+        hook: impl Fn(&File),
+        reader: &impl Fn(&File) -> Result<Provenance>,
+    ) -> Result<Staged> {
         let src = root(&self.repo)?;
         let tree = root(&self.tree)?;
         let dir = root(&self.probe)?;
@@ -75,6 +82,7 @@ impl Pair {
             &mut budget,
             Instant::now() + Duration::from_secs(5),
             &hook,
+            reader,
         )
     }
 }
@@ -96,7 +104,7 @@ fn xattr(file: &Path, name: &CStr) {
         unsafe { libc::fsetxattr(fd.as_raw_fd(), name.as_ptr(), b"x".as_ptr().cast(), 1, 0, 0) },
         0
     );
-    assert!(!no_xattrs(fd.as_raw_fd()));
+    assert!(provenance(&fd).is_err());
 }
 fn acl(file: &Path) {
     assert!(Command::new("/bin/chmod")
@@ -352,6 +360,7 @@ fn wrong_owner_and_budget_cannot_qualify() {
         &mut rem,
         Instant::now() + TIME,
         &|_| panic!("unexpected clone"),
+        &provenance,
     );
     assert!(r.is_err());
     assert_eq!(rem, 4096);
@@ -379,7 +388,7 @@ fn post_clone_byte_mismatch_and_post_swap_failure_keep_git_inode() {
     }
     let mut staged = f.prepare(|_| {}).unwrap();
     staged.mode ^= 1; // Force post-swap verification to fail.
-    assert!(!install(staged, &root(&f.probe).unwrap(), c"file").unwrap());
+    assert!(!install(staged, &root(&f.probe).unwrap(), c"file", &provenance).unwrap());
     let got = facts(&File::open(f.dest()).unwrap());
     assert_eq!((got.0, got.1, got.4), (want.0, want.1, want.4));
     assert_eq!(attrs(&guard, TIMES).unwrap(), dir_times);
@@ -434,10 +443,71 @@ fn hidden_compression_and_resource_fork_are_rejected_even_on_the_private_clone()
                 } > 0
             );
         }
-        assert!(!no_xattrs(fd));
+        assert!(provenance(file).is_err());
     }
     let ino = fs::metadata(f.dest()).unwrap().ino();
     f.run();
     assert_eq!(fs::metadata(f.dest()).unwrap().ino(), ino);
     assert_eq!(fs::read(f.dest()).unwrap(), bytes);
+}
+
+#[test]
+fn matching_provenance_can_publish_and_a_post_swap_read_failure_rolls_back() {
+    for fail_after_swap in [false, true] {
+        let pair = Pair::new();
+        let oracle = File::open(pair.dest()).unwrap().metadata().unwrap().ino();
+        let scratch = root(&pair.probe).unwrap();
+        let matching = |_: &File| Ok(Some(vec![3, 1, 4]));
+        let staged = pair.prepare_with(|_| {}, &matching).unwrap();
+        let candidate = staged.clone.metadata().unwrap().ino();
+        let installed_reader = |file: &File| {
+            if fail_after_swap && file.metadata()?.ino() == candidate {
+                anyhow::bail!("simulated unreadable installed provenance");
+            }
+            matching(file)
+        };
+        assert_eq!(
+            install(staged, &scratch, c"file", &installed_reader).unwrap(),
+            !fail_after_swap
+        );
+        let expected = if fail_after_swap { oracle } else { candidate };
+        assert_eq!(fs::metadata(pair.dest()).unwrap().ino(), expected);
+        assert_eq!(fs::read(pair.dest()).unwrap(), pair.data);
+    }
+}
+
+#[test]
+fn unequal_asymmetric_mutated_and_unreadable_provenance_never_replaces_git() {
+    for outcome in [
+        "different",
+        "absent",
+        "changed",
+        "unreadable",
+        "clone mismatch",
+    ] {
+        let pair = Pair::new();
+        let inode = |path| fs::metadata(path).unwrap().ino();
+        let oracle = inode(pair.dest());
+        let source = inode(pair.source());
+        let cloned = AtomicBool::new(false);
+        let result = pair.prepare_with(|_| cloned.store(true, Ordering::Relaxed), &|file| {
+            let current = file.metadata()?.ino();
+            if current == source {
+                return match outcome {
+                    "different" => Ok(Some(vec![8])),
+                    "absent" => Ok(None),
+                    "unreadable" => anyhow::bail!("simulated unreadable donor"),
+                    "changed" if cloned.load(Ordering::Relaxed) => Ok(Some(vec![8])),
+                    _ => Ok(Some(vec![7])),
+                };
+            }
+            if outcome == "clone mismatch" && current != oracle {
+                return Ok(Some(vec![8]));
+            }
+            Ok(Some(vec![7]))
+        });
+        assert!(result.is_err(), "{outcome}");
+        assert_eq!(inode(pair.dest()), oracle);
+        assert_eq!(fs::read(pair.dest()).unwrap(), pair.data);
+    }
 }
