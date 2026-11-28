@@ -97,7 +97,7 @@ esac
         report = json.loads(lines[0])
         partial = report["partial"]
         assert partial["ioctl_calls"] <= 128
-        assert partial["index_rows_examined"] <= 2048
+        assert partial["index_rows_examined"] <= 8192
         assert partial["bytes_submitted"] + partial["comparison_read_bytes"] <= 16 * 1024 * 1024
         assert partial["files_checked"] + report["files_checked"] <= 2048
         assert partial["bytes_submitted"] + report["bytes_submitted"] + report["bytes_skipped_mapped_shared"] <= 128 * 1024 * 1024

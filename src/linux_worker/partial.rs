@@ -9,7 +9,7 @@ use std::{
     os::unix::fs::{FileExt, MetadataExt},
 };
 
-const INDEX_ROWS: usize = 2048;
+const INDEX_ROWS: usize = 8192;
 const MAX_IOCTLS: usize = 128;
 const MAX_BYTES: u64 = 16 << 20;
 const MAX_RANGE: u64 = 1 << 20;
@@ -280,9 +280,24 @@ pub(super) fn scan(
         )
         .optional()?
         .unwrap_or_default();
-    let entries = db
-        .prepare_cached("SELECT id,root,path,mode,blob FROM files WHERE id>? ORDER BY id LIMIT ?")?
-        .query_map(params![cursor, INDEX_ROWS + 1], |row| {
+    // Bound SQL work even on sparse row IDs left by index rewrites. Skip rows
+    // without another tracked revision inside SQLite's covering donor index.
+    let (end, count): (Option<i64>, usize) = db.query_row(
+        "SELECT max(id),count(*) FROM (SELECT id FROM files WHERE id>? ORDER BY id LIMIT ?)",
+        params![cursor, INDEX_ROWS],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )?;
+    let Some(end) = end else {
+        return Ok(Report::default());
+    };
+    let entries = db.prepare_cached(
+        "SELECT f.id,f.root,f.path,f.mode,f.blob FROM files AS f
+         WHERE f.id>?1 AND f.id<=?2 AND (
+             EXISTS(SELECT 1 FROM files d WHERE d.path=f.path AND d.mode=f.mode AND d.blob<f.blob AND d.id<f.id)
+             OR EXISTS(SELECT 1 FROM files d WHERE d.path=f.path AND d.mode=f.mode AND d.blob>f.blob AND d.id<f.id)
+         ) ORDER BY f.id",
+    )?
+        .query_map(params![cursor, end], |row| {
             Ok(Entry {
                 id: row.get(0)?,
                 root: row.get(1)?,
@@ -292,10 +307,10 @@ pub(super) fn scan(
             })
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
-    let mut report = Report::default();
-    if entries.is_empty() {
-        return Ok(report);
-    }
+    let mut report = Report {
+        index_rows_examined: count,
+        ..Report::default()
+    };
     let mut active = saved
         .as_deref()
         .and_then(|json| serde_json::from_str::<Progress>(json).ok());
@@ -303,9 +318,7 @@ pub(super) fn scan(
         block,
         bytes: byte_budget.min(MAX_BYTES),
     };
-    report.limited = entries.len() > INDEX_ROWS;
-    for entry in entries.into_iter().take(INDEX_ROWS) {
-        report.index_rows_examined += 1;
+    for entry in entries {
         let donors = donor_candidates(db, &entry)?;
         if donors.is_empty() {
             cursor = entry.id;
@@ -334,6 +347,16 @@ pub(super) fn scan(
             break;
         }
         cursor = entry.id;
+    }
+    if !report.limited {
+        cursor = end;
+        active = None;
+        report.limited = count == INDEX_ROWS
+            && db.query_row(
+                "SELECT EXISTS(SELECT 1 FROM files WHERE id>?)",
+                [cursor],
+                |r| r.get(0),
+            )?;
     }
     let active = active
         .map(|progress| serde_json::to_string(&progress))
