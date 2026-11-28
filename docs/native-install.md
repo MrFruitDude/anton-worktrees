@@ -1,0 +1,45 @@
+# Install Anton Worktrees
+
+Anton Worktrees installs one Rust executable under both `anton-worktrees` and the original `strata-worktrees` name. It uses your existing Git. On Linux, installation requires a running systemd user manager. On macOS, install from a logged-in GUI session.
+
+## Install or upgrade
+
+From the source checkout, run these commands as your own user.
+
+```sh
+cargo build --release --locked
+./target/release/strata-worktrees install
+"$HOME/.local/bin/anton-worktrees" --version
+```
+
+For a binary release, run the extracted `./strata-worktrees install`. Both routes install the user command at `~/.local/bin/anton-worktrees`. Maintenance starts on install and runs every 15 minutes.
+
+The default state directory is `~/.local/share/strata-worktrees`. To use another directory, set `STRATA_HOME` for installation and subsequent commands. An existing state directory must be private and owned by you.
+
+To upgrade a Python installation, run the native installer with the same home and state. It stages a complete release in `versions/`, then atomically switches `current`. Existing command and Git links keep working. The previous release, repository registrations and cached seeds stay in place. The installer checks service and link ownership before switching.
+
+## Select repositories
+
+```sh
+"$HOME/.local/bin/anton-worktrees" watch "$HOME/Projects"
+"$HOME/.local/bin/anton-worktrees" register /path/to/repository
+```
+
+On Btrfs, the timer can find existing Git worktrees under watched directories and share identical tracked data. On APFS, enable the Git adapter and warm a registered repository to share blocks during new checkouts. Standard Git handles unsupported cases.
+
+## Enable Git on PATH
+
+```sh
+"$HOME/.local/bin/anton-worktrees" enable-shell
+"$HOME/.local/bin/anton-worktrees" warm
+```
+
+Open a new shell and run `command -v git`. It should point to `bin/git` inside the state directory. Bash uses its first login profile (`.bash_profile`, `.bash_login` or `.profile`) and `.bashrc`. Zsh uses `.zprofile` and `.zshrc` under `ZDOTDIR` or your home. Other shells can prepend the state directory’s `bin` to PATH manually.
+
+## Remove
+
+```sh
+"$HOME/.local/bin/anton-worktrees" uninstall
+```
+
+Uninstall removes the owned service, command links and the active shell’s managed PATH block. If you enabled multiple shells, run `disable-shell` in each before uninstalling. Registrations, private caches and versioned releases are retained. A modified PATH block or a conflicting service or symlink stops the operation and identifies the conflict.

@@ -1,0 +1,81 @@
+name: Rust binaries
+on:
+  push:
+    paths:
+      - 'Cargo.*'
+      - 'src/**'
+      - 'tests/*.rs'
+      - '.github/workflows/native-package.yml'
+    tags: ['v[0-9]*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+          - os: macos-15
+            target: aarch64-apple-darwin
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Create Btrfs test volume
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y btrfs-progs
+          truncate -s 1G "$RUNNER_TEMP/test.img"
+          sudo mkfs.btrfs -q "$RUNNER_TEMP/test.img"
+          mkdir "$RUNNER_TEMP/worktrees"
+          sudo mount -o loop,user_subvol_rm_allowed "$RUNNER_TEMP/test.img" "$RUNNER_TEMP/worktrees"
+          sudo chown "$(id -u):$(id -g)" "$RUNNER_TEMP/worktrees"
+          echo "READY_TEST_TMP=$RUNNER_TEMP/worktrees" >> "$GITHUB_ENV"
+      - name: Require filesystem acceleration in qualification tests
+        run: STRATA_REQUIRE_NATIVE=1 cargo test --locked
+      - run: cargo build --release --locked
+      - name: Package native binary
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          mkdir -p dist
+          ln -s strata-worktrees target/release/anton-worktrees
+          tar -czf "dist/anton-worktrees-$TARGET.tar.gz" -C target/release strata-worktrees anton-worktrees -C "$GITHUB_WORKSPACE" LICENSE
+          cd dist
+          shasum -a 256 "anton-worktrees-$TARGET.tar.gz" > "anton-worktrees-$TARGET.tar.gz.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: native
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish verified archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist
+          for checksum in *.sha256; do shasum -a 256 -c "$checksum"; done
+          flags=()
+          case "$TAG" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$TAG" "${flags[@]}" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --generate-notes ./*.tar.gz ./*.sha256

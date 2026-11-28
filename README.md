@@ -4,7 +4,22 @@ Anton Worktrees lets ordinary Git worktrees share disk blocks on Btrfs and APFS.
 
 **40 linked worktrees on APFS used 376 MB with Strata and 5.09 GB with stock Git.** That is 13.5× less physical storage in one paired run, including the original repository, indexes and private cache. All 40 branches started at the same commit. Cold creation took 7.77 seconds with Strata and 7.69 seconds with Git. Savings depend on how much tracked content is repeated. [Benchmark and raw measurements](bench/README.md)
 
-## Install
+## Install the Rust edition
+
+```sh
+git clone https://github.com/MrFruitDude/anton-worktrees.git
+cd anton-worktrees
+cargo build --release --locked
+./target/release/strata-worktrees install
+"$HOME/.local/bin/anton-worktrees" watch "$HOME/Projects"
+```
+
+The Linux timer can share blocks in existing Btrfs worktrees. On macOS, enable the Git adapter to share new APFS worktrees. The qualification ledger includes measured storage, disk traffic and T3 latency. [Native install guide](docs/native-install.md) · [Working ledger](WORKING-LEDGER.md)
+
+## Reference implementation
+
+The following commands and the 40-worktree benchmark describe the earlier Python and C implementation.
+
 
 Requires Python 3.9+, a C compiler, recent Git, and a user session with systemd or launchd. For checkout sharing, keep the private cache and new worktrees on the same Btrfs filesystem or APFS volume. The Linux background worker supports Btrfs on x86-64 and ARM64.
 

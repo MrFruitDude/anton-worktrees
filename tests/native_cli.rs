@@ -1,0 +1,271 @@
+use std::ffi::{OsStr, OsString};
+use std::fs;
+use std::os::unix::ffi::OsStringExt;
+use std::os::unix::fs::{symlink, PermissionsExt};
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+const BINARY: &str = env!("CARGO_BIN_EXE_strata-worktrees");
+
+struct Fixture {
+    temp: tempfile::TempDir,
+    home: PathBuf,
+    shim: PathBuf,
+    path: OsString,
+}
+
+impl Fixture {
+    fn new() -> Self {
+        let parent = std::env::var_os("READY_TEST_TMP")
+            .or_else(|| std::env::var_os("HOME"))
+            .unwrap();
+        let temp = tempfile::tempdir_in(parent).unwrap();
+        let home = temp.path().join("home");
+        fs::create_dir(&home).unwrap();
+        let bin = temp.path().join("with spaces");
+        fs::create_dir(&bin).unwrap();
+        let shim = bin.join("git");
+        symlink(BINARY, &shim).unwrap();
+        let native_path = ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin"];
+        let path =
+            std::env::join_paths(std::iter::once(bin.as_path()).chain(native_path.map(Path::new)))
+                .unwrap();
+        Self {
+            temp,
+            home,
+            shim,
+            path,
+        }
+    }
+
+    fn cmd(&self, program: impl AsRef<OsStr>) -> Command {
+        let mut cmd = Command::new(program);
+        cmd.env_clear()
+            .env("HOME", &self.home)
+            .env("PATH", &self.path)
+            .env("LANG", "C")
+            .env("GIT_CONFIG_GLOBAL", "/dev/null")
+            .env("GIT_CONFIG_NOSYSTEM", "1")
+            .env("STRATA_TRACE", self.home.join("hits"))
+            .current_dir(self.temp.path());
+        cmd
+    }
+}
+
+fn ok(cmd: &mut Command) -> Output {
+    let result = cmd.output().unwrap();
+    assert!(
+        result.status.success(),
+        "{cmd:?}: {}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    result
+}
+
+#[test]
+fn plain_git_forwards_bytes_status_and_environment_without_touching_home() {
+    let f = Fixture::new();
+    let stub = f.temp.path().join("native");
+    fs::create_dir(&stub).unwrap();
+    let real = stub.join("git");
+    fs::write(
+        &real,
+        b"#!/bin/sh\nprintf '%s\\0' \"$@\"\nprintf '%s' \"$EXAMPLE\" >&2\nexit 23\n",
+    )
+    .unwrap();
+    fs::set_permissions(real, fs::Permissions::from_mode(0o755)).unwrap();
+    let path = std::env::join_paths([f.shim.parent().unwrap(), &stub]).unwrap();
+    let invalid = OsString::from_vec(vec![b'x', 0xfe]);
+    let output = f
+        .cmd(&f.shim)
+        .args([OsStr::new("diff"), &invalid])
+        .env_remove("HOME")
+        .env("PATH", path)
+        .env("EXAMPLE", "forwarded")
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(23));
+    assert_eq!(output.stdout, b"diff\0x\xfe\0");
+    assert_eq!(output.stderr, b"forwarded");
+    assert!(!f.temp.path().join(".local").exists());
+}
+
+#[test]
+fn registered_checkouts_work_with_native_git_and_keep_independent_bytes() {
+    let f = Fixture::new();
+    let repo = f.temp.path().join("main");
+    let target = f.temp.path().join("linked");
+    let git = |dir: &Path| {
+        let mut command = f.cmd(&f.shim);
+        command.arg("-C").arg(dir);
+        command
+    };
+    ok(f.cmd(&f.shim).args(["init", "-q", "-b", "main"]).arg(&repo));
+    let mut bytes = vec![42u8; 256 * 1024];
+    fs::write(repo.join("file"), &bytes).unwrap();
+    fs::set_permissions(repo.join("file"), fs::Permissions::from_mode(0o755)).unwrap();
+    symlink("file", repo.join("link")).unwrap();
+    // Exercise the count that formerly selected a separate Btrfs subvolume.
+    for i in 0..385 {
+        fs::write(repo.join(format!("extra-{i}")), b"text").unwrap();
+    }
+    ok(git(&repo).args(["add", "."]));
+    ok(git(&repo).args([
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=a@example.invalid",
+        "commit",
+        "-qm",
+        "fixture",
+    ]));
+    ok(f.cmd(BINARY).arg("register").arg(&repo));
+    let warm = ok(f.cmd(BINARY).arg("warm"));
+    let ready = String::from_utf8(warm.stdout).unwrap().contains("true");
+    if std::env::var_os("STRATA_REQUIRE_NATIVE").is_some() {
+        assert!(ready, "expected filesystem acceleration");
+    }
+    fs::write(repo.join("file"), b"dirty main checkout").unwrap();
+    ok(git(&repo)
+        .args([
+            "worktree", "add", "--lock", "--reason", "busy", "--detach", "--",
+        ])
+        .arg(&target)
+        .arg("HEAD"));
+    assert_eq!(f.home.join("hits").exists(), ready);
+    assert_eq!(fs::read(target.join("file")).unwrap(), bytes);
+    assert_eq!(
+        fs::read_link(target.join("link")).unwrap(),
+        Path::new("file")
+    );
+    assert_eq!(
+        fs::metadata(target.join("file"))
+            .unwrap()
+            .permissions()
+            .mode()
+            & 0o111,
+        0o111
+    );
+    assert!(ok(git(&target).args(["status", "--porcelain"]))
+        .stdout
+        .is_empty());
+    let link = repo.join("external-hard-link");
+    fs::hard_link(target.join("extra-0"), &link).unwrap();
+    fs::remove_file(link).unwrap();
+    bytes[7] = 12;
+    fs::write(target.join("file"), &bytes).unwrap();
+    ok(git(&target).args(["add", "file"]));
+    assert_eq!(
+        ok(git(&target).args(["diff", "--cached", "--name-only"])).stdout,
+        b"file\n"
+    );
+    assert_eq!(fs::read(repo.join("file")).unwrap(), b"dirty main checkout");
+    ok(git(&repo).args(["worktree", "unlock"]).arg(&target));
+    let moved = f.temp.path().join("moved");
+    ok(git(&repo)
+        .args(["worktree", "move"])
+        .arg(&target)
+        .arg(&moved));
+    assert_eq!(fs::read(moved.join("file")).unwrap(), bytes);
+    ok(f.cmd(BINARY).arg("clear-seeds"));
+    // Deleting a cached seed must leave every clone usable.
+    assert_eq!(fs::read(moved.join("file")).unwrap(), bytes);
+    ok(git(&repo)
+        .args(["worktree", "remove", "--force"])
+        .arg(&moved));
+    ok(git(&repo).args(["worktree", "prune"]));
+    assert!(!moved.exists());
+}
+
+#[test]
+fn post_checkout_hooks_and_unsupported_options_run_once_in_native_git() {
+    let f = Fixture::new();
+    let repo = f.temp.path().join("repo");
+    let first = f.temp.path().join("first");
+    let second = f.temp.path().join("second");
+    ok(f.cmd(&f.shim).args(["init", "-q", "-b", "main"]).arg(&repo));
+    fs::write(repo.join("f"), b"versioned").unwrap();
+    ok(f.cmd(&f.shim).arg("-C").arg(&repo).args(["add", "."]));
+    ok(f.cmd(&f.shim).arg("-C").arg(&repo).args([
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=a@example.invalid",
+        "commit",
+        "-qm",
+        "fixture",
+    ]));
+    ok(f.cmd(BINARY).arg("register").arg(&repo));
+    ok(f.cmd(BINARY).arg("warm"));
+    let hook = repo.join(".git/hooks/post-checkout");
+    fs::write(
+        &hook,
+        "#!/bin/sh\nprintf '%s\\n' \"$3\" >> \"$HOME/events\"\nexit 18\n",
+    )
+    .unwrap();
+    fs::set_permissions(&hook, fs::Permissions::from_mode(0o755)).unwrap();
+    for (target, options) in [
+        (&first, vec!["--detach"]),
+        (&second, vec!["-b", "ordinary-branch"]),
+    ] {
+        let result = f
+            .cmd(&f.shim)
+            .arg("-C")
+            .arg(&repo)
+            .args(["worktree", "add"])
+            .args(options)
+            .arg(target)
+            .arg("HEAD")
+            .output()
+            .unwrap();
+        assert_eq!(
+            result.status.code(),
+            Some(18),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        assert_eq!(fs::read(target.join("f")).unwrap(), b"versioned");
+    }
+    assert!(!f.home.join("hits").exists());
+    assert_eq!(fs::read(f.home.join("events")).unwrap(), b"1\n1\n");
+    ok(f.cmd(BINARY).arg("clear-seeds"));
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn periodic_maintenance_discovers_an_existing_worktree_without_the_git_shim() {
+    let f = Fixture::new();
+    let root = f.temp.path().join("watched");
+    fs::create_dir(&root).unwrap();
+    let repo = root.join("source");
+    let group = root.join("clients");
+    let linked = group.join("a");
+    fs::create_dir(&group).unwrap();
+    ok(f.cmd("/usr/bin/git").args(["init", "-q"]).arg(&repo));
+    ok(f.cmd("/usr/bin/git").arg("-C").arg(&repo).args([
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=a@example.invalid",
+        "commit",
+        "--allow-empty",
+        "-qm",
+        "initial",
+    ]));
+    ok(f.cmd("/usr/bin/git")
+        .arg("-C")
+        .arg(&repo)
+        .args(["worktree", "add", "--detach"])
+        .arg(&linked));
+    ok(f.cmd(BINARY).arg("watch").arg(&root));
+    ok(f.cmd(BINARY).arg("maintain"));
+    let list: serde_json::Value =
+        serde_json::from_slice(&ok(f.cmd(BINARY).arg("status")).stdout).unwrap();
+    if std::env::var_os("STRATA_REQUIRE_NATIVE").is_some() {
+        assert_eq!(
+            list["registered"][repo.join(".git").to_str().unwrap()],
+            repo.to_str().unwrap(),
+            "{list}"
+        );
+    }
+}

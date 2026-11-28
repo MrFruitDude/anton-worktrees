@@ -1,0 +1,31 @@
+[package]
+name = "anton-worktrees"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/MrFruitDude/anton-worktrees"
+description = "Lossless, native copy-on-write storage for Git worktrees"
+include = ["src/**", "Cargo.toml", "Cargo.lock", "LICENSE", "README.md"]
+
+[lib]
+name = "strata_worktrees"
+
+[[bin]]
+name = "strata-worktrees"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+fs2 = "0.4"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+sha2 = "0.10"
+tempfile = "3"
+[target.'cfg(target_os = "linux")'.dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[profile.release]
+strip = true
+lto = "thin"

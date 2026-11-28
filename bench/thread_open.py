@@ -1,4 +1,4 @@
-"""Measure existing T3 thread navigation in isolated Linux Chromium."""
+"""Measure synthetic thread navigation in an isolated packaged T3 web UI."""
 import argparse
 from contextlib import contextmanager
 import hashlib
@@ -57,7 +57,11 @@ def service(command, log_path, cwd, env):
         finally:
             if process.poll() is None:
                 os.killpg(process.pid, signal.SIGTERM)
-                process.wait(timeout=10)
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    os.killpg(process.pid, signal.SIGKILL)
+                    process.wait()
 
 
 def prepare(root, arm, env):
@@ -88,7 +92,7 @@ def browser(args, root, env, url, token, rounds):
         wait(driver + "/status", process)
         session = http(driver + "/session", {"capabilities": {"alwaysMatch": {
             "goog:chromeOptions": {"binary": args.chromium, "args": [
-                "--headless", "--no-sandbox", "--no-first-run", "--disable-background-networking",
+                "--headless", "--window-size=1440,1000", "--no-sandbox", "--no-first-run", "--disable-background-networking",
                 "--disable-sync", "--no-proxy-server",
                 "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
                 "--user-data-dir=" + str(root / "chromium")]}}}})["value"]["sessionId"]
@@ -139,9 +143,9 @@ def trial(args, root, arm):
             shim.mkdir()
             (shim / "git").symlink_to(args.rust)
             env["PATH"] = str(shim) + os.pathsep + env["PATH"]
-            subprocess.run([args.rust, "register", repo], env=env, check=True,
-                           stdout=subprocess.DEVNULL)
             if os.uname().sysname == "Darwin":
+                subprocess.run([args.rust, "register", repo], env=env, check=True,
+                               stdout=subprocess.DEVNULL)
                 warm = subprocess.check_output([args.rust, "warm"], env=env, text=True)
                 assert json.loads(warm)["warm"], warm
         (home / ".zprofile").write_text("export PATH=" + shlex.quote(env["PATH"]) + "\n")
@@ -179,11 +183,21 @@ def trial(args, root, arm):
                 assert profile.resolve() in tree.parents
                 trees.append(tree)
             if arm == "rust":
-                for phase in ("first", "repeat"):
+                if os.uname().sysname == "Linux":
+                    # The Linux treatment exercises background dedup on normal T3 creates.
+                    subprocess.run([args.rust, "register", repo], env=env, check=True,
+                                   stdout=subprocess.DEVNULL)
+                for pass_number in range(8):
                     started = time.perf_counter()
                     lines = subprocess.check_output([args.rust, "maintain"], env=env, text=True)
-                    maintenance.append(dict(phase=phase, ms=1000 * (time.perf_counter() - started),
-                                            output=[json.loads(line) for line in lines.splitlines()]))
+                    output = [json.loads(line) for line in lines.splitlines()]
+                    elapsed = 1000 * (time.perf_counter() - started)
+                    active = any(row.get("files_checked", 0) or row.get("requested_warm")
+                                 or row.get("reindexed_worktrees", 0) for row in output)
+                    maintenance.append(dict(pass_number=pass_number + 1, ms=elapsed,
+                                            active=active, output=output))
+                    if pass_number and not active:
+                        break
             for index, tree in enumerate(trees):
                 def git(*params):
                     return subprocess.check_output(["git", "-C", tree, *params], env=env)
@@ -251,10 +265,16 @@ def trial(args, root, arm):
         assert row["href"].split("?", 1)[0].endswith(f"/fixture-{row['thread']}"), row
     durations = sorted(row["ms"] for row in samples)
     seed_hits = trace.read_text().splitlines().count("seed-hit") if trace.exists() else 0
+    accepted = sum(row.get("bytes_accepted", 0) for entry in maintenance
+                   for row in entry["output"])
     shared_extents = sum(",shared," in line for line in (evidence or "").splitlines())
     return dict(arm=arm, version=version, extent_evidence=evidence, warmup=warmup,
                 startup_ms=startup_ms, create_ms=creates, maintenance=maintenance,
                 seed_hits=seed_hits, shared_extent_rows=shared_extents,
+                accepted_dedup_bytes=accepted,
+                product_path_verified=(seed_hits == 4 if os.uname().sysname == "Darwin"
+                                       else accepted > 0 and shared_extents >= 2)
+                if arm == "rust" else None,
                 checkout_parity=bool(args.rust),
                 samples=samples, median_ms=statistics.median(durations),
                 p95_ms=durations[math.ceil(len(durations) * .95) - 1])
@@ -276,6 +296,7 @@ def main():
     if args.rounds < 4 or args.rounds % 4 or not 1 <= args.messages <= 3600:
         parser.error("rounds must be a positive multiple of four and messages must be 1–3600")
     result = dict(rounds=args.rounds, messages_per_thread=args.messages,
+                  platform=os.uname().sysname, machine=os.uname().machine,
                   kernel=os.uname().release, chromium=subprocess.check_output(
                       [args.chromium, "--version"], text=True).strip(), trials=[])
     if args.rust:
@@ -293,10 +314,24 @@ def main():
     managed = "rust" if args.rust else "shared"
     with tempfile.TemporaryDirectory(prefix=".thread-open-", dir=args.scratch) as directory:
         for number, arm in enumerate(("stock", managed, managed, "stock")):
-            measured = trial(args, Path(directory) / f"{number}-{arm}", arm)
+            try:
+                measured = trial(args, Path(directory).resolve() / f"{number}-{arm}", arm)
+            except Exception as error:
+                measured = dict(arm=arm, error=type(error).__name__)
+                result["trials"].append(measured)
+                args.output.write_text(json.dumps(result, indent=2) + "\n")
+                raise
+            finally:
+                state = Path(directory).resolve() / f"{number}-{arm}" / "strata"
+                if args.rust and state.is_dir():
+                    subprocess.run([args.rust, "clear-seeds"], check=True,
+                                   env={"STRATA_HOME": str(state), "PATH": args.path,
+                                        "HOME": str(state.parent / "home")})
             result["trials"].append(measured)
             args.output.write_text(json.dumps(result, indent=2) + "\n")
             print(arm, measured["median_ms"], measured["p95_ms"], flush=True)
+    if any(row.get("product_path_verified") is False for row in result["trials"]):
+        raise RuntimeError("Rust product path unverified in at least one arm")
 
 
 if __name__ == "__main__":
