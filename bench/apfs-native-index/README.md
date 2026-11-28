@@ -21,3 +21,9 @@ The [public fixture builder and packaged test setup](../results/checkout-macos-r
 | --- | --- | --- |
 | Per-file | [Git helper](per-file/git-2.55.0.patch), [Anton](per-file/anton-rc2.patch) | [CLI](per-file/cli.json), [packaged RPC](per-file/rpc.json), [timestamp probes](per-file/timestamp-boundary.json) |
 | Bulk | [Git helper](bulk/git-2.55.0.patch), [Anton](bulk/anton-rc2.patch) | [CLI](bulk/cli.json), [packaged RPC](bulk/rpc.json), [timestamp probes](bulk/timestamp-boundary.json) |
+
+## Optimizing T3's existing cache
+
+A separate TypeScript experiment overlapped two independent repository queries and limited concurrent top-level APFS copies to four. On the small workload, median warm request-to-reply fell from 157 to 143 ms (four of four blocks faster). On public T3 source it fell from 221 to 207 ms (three of four faster). Both timed arms ran the extracted server JavaScript with the same Node runtime and instrumentation. A separate build from the TypeScript patch served six verified warm hits across eight requests. This change reuses the existing cache layout. The timing study did not qualify additional storage savings or resolve Git index compatibility.
+
+The patch targets T3 commit 4c72563d949f4aa022c7b10e5c2fea3464e17a9d. All 15 upstream cache tests passed on Linux. On APFS, three injected copy failures waited for the other in-flight copy before falling back. [TypeScript patch](t3-cache/t3-cache-prototype.patch) · [Paired timings](t3-cache/in-process-summary.json) · [Small trials](t3-cache/small.json.gz) · [Source trials](t3-cache/source.json.gz) · [Source-build smoke](t3-cache/source-built-prototype.json) · [Failure samples](t3-cache/fault.json)
