@@ -25,6 +25,8 @@ All 24 checkouts passed branch, HEAD, clean-status and full tracked manifest che
 
 One MacBook ran macOS 27.2.1, Git 2.55.0 and Node 25.2.1. The one-minute host load samples ranged from 7.6 to 16.8 on 14 logical CPUs. Each arm had two cold samples and six repeats nested in two profiles. The figures describe this fixture on this machine. Cold timings varied substantially, and the sample is too small for a stable tail-latency estimate.
 
+A separate capacity run retained 40 worktrees per route. It measured all allocated space after remount, including Git and filesystem metadata. [Whole-volume comparison](forty/README.md)
+
 ## Exact inputs
 
 | Input | Commit or SHA-256 |
