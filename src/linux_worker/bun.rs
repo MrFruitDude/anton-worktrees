@@ -1,15 +1,43 @@
-//! Opt-in traversal of independently materialized Bun packages in Git peers.
+//! Bounded scans of opt-in generated files in registered Git worktrees.
 
 use super::*;
 use serde::Deserialize;
 use std::{ffi::CStr, os::fd::IntoRawFd, ptr::NonNull};
 
-const BASE: &str = "node_modules/.bun";
+#[derive(Clone, Copy)]
+pub(super) enum Layout {
+    Bun,
+    CargoDebug,
+    CargoRelease,
+}
+
+impl Layout {
+    fn root(self) -> &'static str {
+        match self {
+            Self::Bun => "node_modules/.bun",
+            Self::CargoDebug => "target/debug/deps",
+            Self::CargoRelease => "target/release/deps",
+        }
+    }
+
+    fn accepts(self, name: &[u8]) -> bool {
+        matches!(self, Self::Bun) || name.ends_with(b".rlib") || name.ends_with(b".rmeta")
+    }
+
+    fn cursor(self) -> (&'static str, i32) {
+        match self {
+            Self::Bun => ("bun_cursor", 1),
+            Self::CargoDebug => ("cargo_artifact_cursor", 1),
+            Self::CargoRelease => ("cargo_artifact_cursor", 2),
+        }
+    }
+}
+
 const MIN_FILE: u64 = 64 << 10;
 const MAX_BYTES: u64 = 16 << 20;
 const MAX_FILE: u64 = MAX_BYTES / MAX_DONORS as u64;
 const MAX_FILES: usize = 64;
-const MAX_DIR_OPS: usize = 512;
+pub(super) const MAX_DIR_OPS: usize = 512;
 const MAX_DEPTH: usize = 24;
 const MAX_DONORS: usize = 4;
 const RESCAN_SECONDS: u64 = 3600;
@@ -58,7 +86,7 @@ CREATE TABLE IF NOT EXISTS bun_verified_pairs (
 pub(super) struct Report {
     pub(super) files_checked: usize,
     pub(super) limited: bool,
-    directory_operations: usize,
+    pub(super) directory_operations: usize,
     donor_checks: usize,
     hint_matches: usize,
     hints_added: usize,
@@ -114,8 +142,8 @@ impl Cursor {
             && self.frames.iter().skip(1).all(|f| valid_name(&f.name))
     }
 
-    fn relative(&self) -> PathBuf {
-        let mut pathbuf = PathBuf::from(BASE);
+    fn relative(&self, layout: Layout) -> PathBuf {
+        let mut pathbuf = PathBuf::from(layout.root());
         for frame in &self.frames[1..] {
             pathbuf.push(path(&frame.name));
         }
@@ -489,17 +517,27 @@ pub(super) fn scan(
     files: usize,
     bytes: u64,
     block: u64,
+    layout: Layout,
+    directory_budget: usize,
 ) -> Result<Report> {
     let mut report = Report::default();
     if files == 0 || bytes < MIN_FILE {
         return Ok(report);
     }
     db.execute_batch(SCHEMA)?;
+    if !matches!(layout, Layout::Bun) {
+        db.execute_batch(
+            "CREATE TABLE IF NOT EXISTS cargo_artifact_cursor (
+            id INTEGER PRIMARY KEY, state BLOB, next_scan INTEGER NOT NULL
+        )",
+        )?;
+    }
+    let (table, cursor_id) = layout.cursor();
     let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
     let (saved, next_scan): (Option<Vec<u8>>, u64) = db
         .query_row(
-            "SELECT CASE WHEN length(state)<=? THEN state END, next_scan FROM bun_cursor WHERE id=1",
-            [MAX_STATE],
+            &format!("SELECT CASE WHEN length(state)<=? THEN state END, next_scan FROM {table} WHERE id=?"),
+            params![MAX_STATE, cursor_id],
             |row| Ok((row.get(0)?, row.get(1)?)),
         )
         .optional()?
@@ -513,13 +551,15 @@ pub(super) fn scan(
     let boot_id = boot.as_deref().and_then(boot_id);
     let saved: Option<Cursor> = saved.and_then(|data| serde_json::from_slice(&data).ok());
     let mut cursor = saved
-        .filter(Cursor::valid)
+        .filter(|cursor| {
+            cursor.valid() && (matches!(layout, Layout::Bun) || cursor.frames.len() == 1)
+        })
         .or_else(|| next_root(roots, None));
     let mut stream = None;
     let mut pinned_destination = None;
     let budget = bytes.min(MAX_BYTES);
     while let Some(current) = &mut cursor {
-        if report.directory_operations >= MAX_DIR_OPS
+        if report.directory_operations >= directory_budget
             || report.files_checked >= files.min(MAX_FILES)
         {
             break;
@@ -539,7 +579,7 @@ pub(super) fn scan(
             }
             continue;
         }
-        let relative = current.relative();
+        let relative = current.relative(layout);
         let frame = current.frames.last_mut().expect("active frame");
         report.directory_operations += 1;
         let Some(directory) = stream.as_mut() else {
@@ -563,6 +603,7 @@ pub(super) fn scan(
             continue;
         }
         if matches!(kind, libc::DT_REG | libc::DT_UNKNOWN)
+            && layout.accepts(&name)
             && !check_file(
                 (
                     destination,
@@ -584,7 +625,10 @@ pub(super) fn scan(
             break;
         }
         frame.cookie = cookie;
-        if matches!(kind, libc::DT_DIR | libc::DT_UNKNOWN) && current.frames.len() < MAX_DEPTH {
+        if matches!(layout, Layout::Bun)
+            && matches!(kind, libc::DT_DIR | libc::DT_UNKNOWN)
+            && current.frames.len() < MAX_DEPTH
+        {
             current.frames.push(Frame::new(name));
             stream = None;
         }
@@ -599,14 +643,17 @@ pub(super) fn scan(
     if let Some(cursor) = cursor {
         let data = serde_json::to_vec(&cursor)?;
         if data.len() <= MAX_STATE {
-            db.execute("INSERT OR REPLACE INTO bun_cursor VALUES (1, ?, 0)", [data])?;
+            db.execute(
+                &format!("INSERT OR REPLACE INTO {table} VALUES (?, ?, 0)"),
+                params![cursor_id, data],
+            )?;
             return Ok(report);
         }
     }
     report.limited = false;
     db.execute(
-        "INSERT OR REPLACE INTO bun_cursor VALUES (1, NULL, ?)",
-        [now + RESCAN_SECONDS],
+        &format!("INSERT OR REPLACE INTO {table} VALUES (?, NULL, ?)"),
+        params![cursor_id, now + RESCAN_SECONDS],
     )?;
     Ok(report)
 }

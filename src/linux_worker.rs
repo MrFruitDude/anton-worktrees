@@ -70,6 +70,8 @@ struct Report {
     partial: partial::Report,
     #[serde(skip_serializing_if = "Option::is_none")]
     bun_outputs: Option<bun::Report>,
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    cargo_outputs: BTreeMap<&'static str, bun::Report>,
     limited: bool,
     status: &'static str,
 }
@@ -990,6 +992,7 @@ pub(crate) fn scan_with_location(
         bytes_skipped_mapped_shared: 0,
         partial: partial::Report::default(),
         bun_outputs: None,
+        cargo_outputs: BTreeMap::new(),
         limited: false,
         status: "idle",
     };
@@ -1244,17 +1247,42 @@ pub(crate) fn scan_with_location(
     let exact_bytes = report.bytes_submitted + report.bytes_skipped_mapped_shared;
     let mut remaining_bytes = max_bytes.saturating_sub(exact_bytes);
     let mut remaining_files = max_files.saturating_sub(report.files_checked);
+    let mut directory_budget = bun::MAX_DIR_OPS;
+    let mut scan_outputs = |layout| -> Result<bun::Report> {
+        let result = bun::scan(
+            &tx,
+            &roots,
+            remaining_files,
+            remaining_bytes,
+            block,
+            layout,
+            directory_budget,
+        )?;
+        remaining_files -= result.files_checked;
+        remaining_bytes -= result.bytes_used();
+        directory_budget -= result.directory_operations;
+        Ok(result)
+    };
     if std::env::var_os("STRATA_BUN_OUTPUTS").as_deref() == Some(OsStr::new("1")) {
-        let bun = bun::scan(&tx, &roots, remaining_files, remaining_bytes, block)?;
-        remaining_bytes -= bun.bytes_used();
-        remaining_files -= bun.files_checked;
-        report.bun_outputs = Some(bun);
+        report.bun_outputs = Some(scan_outputs(bun::Layout::Bun)?);
+    }
+    if std::env::var_os("STRATA_CARGO_OUTPUTS").as_deref() == Some(OsStr::new("1")) {
+        for (name, layout) in [
+            ("debug", bun::Layout::CargoDebug),
+            ("release", bun::Layout::CargoRelease),
+        ] {
+            report.cargo_outputs.insert(name, scan_outputs(layout)?);
+        }
     }
     if !report.limited {
         report.partial = partial::scan(&tx, &roots, remaining_files, remaining_bytes, block)?;
         report.limited |= report.partial.limited;
     }
-    report.limited |= report.bun_outputs.as_ref().is_some_and(|bun| bun.limited);
+    report.limited |= report
+        .bun_outputs
+        .iter()
+        .chain(report.cargo_outputs.values())
+        .any(|scan| scan.limited);
     tx.commit()?;
     let status = if report.limited {
         "limited"
@@ -1262,8 +1290,9 @@ pub(crate) fn scan_with_location(
         && report.partial.files_checked == 0
         && report
             .bun_outputs
-            .as_ref()
-            .is_none_or(|bun| bun.files_checked == 0)
+            .iter()
+            .chain(report.cargo_outputs.values())
+            .all(|scan| scan.files_checked == 0)
     {
         "idle"
     } else {
