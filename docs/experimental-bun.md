@@ -22,9 +22,12 @@ The next timer invocation picks up the change. Removing that environment line di
 
 Each pass visits up to 512 directory entries and considers up to 64 files, within a 16 MiB submission budget. Candidates are 64 KiB to 4 MiB. At most four donors are tried per file. An 8,192-entry database remembers possible matching worktrees for a relative path and file size. The worker reopens both files, checks their identities and asks Btrfs to compare their bytes before sharing. Symlink paths and multiply linked files are excluded. Other package layouts and differently named copies fall outside this scan.
 
-For a reproducible native check, run both installation probes on Btrfs:
+For up to two hours, the worker can skip repeating a full comparison of a compressed pair already verified this boot. Both reopened identities and complete shared extent layouts must match. These skips appear in `bytes_skipped_verified_pair` and contribute zero accepted bytes. The worker keeps at most 8,192 verified pairs.
+
+For reproducible native checks, run these probes on Btrfs:
 
 ```sh
 python3 tests/bun_maintain.py --binary target/release/strata-worktrees
 python3 tests/bun_hint_maintain.py --binary target/release/strata-worktrees
+python3 tests/bun_verified_maintain.py --binary target/release/strata-worktrees --defrag
 ```

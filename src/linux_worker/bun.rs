@@ -15,7 +15,24 @@ const MAX_DONORS: usize = 4;
 const RESCAN_SECONDS: u64 = 3600;
 const MAX_STATE: usize = 64 << 10;
 const MAX_HINTS: i64 = 8192;
+const MAX_VERIFIED_PAIRS: i64 = 8192;
+const VERIFIED_PAIR_SECONDS: u64 = 2 * RESCAN_SECONDS;
 const MAX_DONOR_KEY_BYTES: usize = 512;
+
+fn boot_id(value: &str) -> Option<&str> {
+    let id = value.strip_suffix('\n')?;
+    let valid = id.len() == 36
+        && id.as_bytes()[14] == b'4'
+        && matches!(id.as_bytes()[19], b'8' | b'9' | b'a' | b'b')
+        && id.bytes().enumerate().all(|(index, byte)| {
+            if matches!(index, 8 | 13 | 18 | 23) {
+                byte == b'-'
+            } else {
+                byte.is_ascii_hexdigit()
+            }
+        });
+    valid.then_some(id)
+}
 
 const SCHEMA: &str = "
 CREATE TABLE IF NOT EXISTS bun_cursor (
@@ -29,6 +46,12 @@ CREATE TABLE IF NOT EXISTS bun_hints (
     UNIQUE(path_hash, size, donor)
 );
 CREATE INDEX IF NOT EXISTS bun_hint_lookup ON bun_hints(path_hash, size, id DESC);
+CREATE TABLE IF NOT EXISTS bun_verified_pairs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slot BLOB NOT NULL UNIQUE CHECK (length(slot)=32),
+    pair BLOB NOT NULL CHECK (length(pair)=32),
+    verified_at INTEGER NOT NULL
+);
 ";
 
 #[derive(Default, Serialize)]
@@ -42,11 +65,13 @@ pub(super) struct Report {
     bytes_submitted: u64,
     bytes_accepted: u64,
     bytes_skipped_mapped_shared: u64,
+    bytes_skipped_verified_pair: u64,
+    ioctl_calls: usize,
 }
 
 impl Report {
     pub(super) fn bytes_used(&self) -> u64 {
-        self.bytes_submitted + self.bytes_skipped_mapped_shared
+        self.bytes_submitted + self.bytes_skipped_mapped_shared + self.bytes_skipped_verified_pair
     }
 }
 
@@ -172,6 +197,74 @@ impl Directory {
     }
 }
 
+struct PairMemo<'a> {
+    db: &'a Connection,
+    path_hash: &'a [u8],
+    destination_key: &'a [u8],
+    now: u64,
+    boot_id: Option<&'a str>,
+}
+
+impl PairMemo<'_> {
+    fn slot(&self) -> [u8; 32] {
+        let mut hash = Sha256::new();
+        hash.update(self.path_hash);
+        hash.update(self.destination_key);
+        hash.finalize().into()
+    }
+
+    fn contains(&self, slot: &[u8], pair: &[u8]) -> Result<bool> {
+        Ok(self
+            .db
+            .prepare_cached(
+                "SELECT EXISTS (SELECT 1 FROM bun_verified_pairs WHERE slot=?1 AND pair=?2
+               AND verified_at BETWEEN ?3 AND ?4)",
+            )?
+            .query_row(
+                params![
+                    slot,
+                    pair,
+                    self.now.saturating_sub(VERIFIED_PAIR_SECONDS),
+                    self.now
+                ],
+                |row| row.get(0),
+            )?)
+    }
+
+    fn remember(&self, slot: &[u8], pair: &[u8]) -> Result<()> {
+        self.db.prepare_cached(
+            "INSERT OR REPLACE INTO bun_verified_pairs(slot,pair,verified_at) VALUES (?1,?2,?3)",
+        )?.execute(params![slot, pair, self.now])?;
+        self.db
+            .prepare_cached("DELETE FROM bun_verified_pairs WHERE id<=?")?
+            .execute([self
+                .db
+                .last_insert_rowid()
+                .saturating_sub(MAX_VERIFIED_PAIRS)])?;
+        Ok(())
+    }
+}
+
+fn pair_digest(
+    boot_id: &str,
+    source: &Stamp,
+    destination: &Stamp,
+    src_identity: &str,
+    dst_identity: &str,
+) -> [u8; 32] {
+    let mut hash = Sha256::new();
+    hash.update(boot_id.as_bytes());
+    for root in [source, destination] {
+        hash.update(root.mount.to_le_bytes());
+        hash.update(root.dev.to_le_bytes());
+        hash.update(root.ino.to_le_bytes());
+    }
+    hash.update(src_identity.as_bytes());
+    hash.update([0]);
+    hash.update(dst_identity.as_bytes());
+    hash.finalize().into()
+}
+
 fn compare(
     source: (&Root, &File),
     destination: (&Root, &File),
@@ -179,6 +272,7 @@ fn compare(
     size: u64,
     report: &mut Report,
     block: u64,
+    memo: &PairMemo<'_>,
 ) -> Result<bool> {
     let ((source, src), (destination, dst)) = (source, destination);
     let src_info = src.metadata()?;
@@ -186,7 +280,17 @@ fn compare(
     if dst_info.size() != size || src_info.size() != size || src_info.ino() == dst_info.ino() {
         return Ok(false);
     }
-    let shared = shared_ranges(src, dst, size, block);
+    let mut shared = Vec::new();
+    let mut encoded_pair = false;
+    let mut encoded_shared = false;
+    if let (Some(src_map), Some(dst_map)) = (mappings(src, size, true), mappings(dst, size, true)) {
+        encoded_pair = src_map.iter().all(|m| m.encoded()) && dst_map.iter().all(|m| m.encoded());
+        if encoded_pair {
+            encoded_shared = src_map == dst_map && src_map.iter().all(|m| m.shared());
+        } else if !src_map.iter().chain(&dst_map).any(|m| m.encoded()) {
+            shared = linear_shared_ranges(&src_map, &dst_map, size, block);
+        }
+    }
     // Check the names again after FIEMAP. The fresh file descriptors must
     // still identify the observed files before asking the kernel to compare.
     let Some(fresh_source) = open_workfile(&source.directory, &source.stamp, relative)? else {
@@ -197,17 +301,40 @@ fn compare(
     else {
         return Ok(false);
     };
-    if identity(&fresh_source.metadata()?) != identity(&src_info)
-        || identity(&fresh_destination.metadata()?) != identity(&dst_info)
+    let src_identity = identity(&src_info);
+    let dst_identity = identity(&dst_info);
+    if identity(&fresh_source.metadata()?) != src_identity
+        || identity(&fresh_destination.metadata()?) != dst_identity
     {
         return Ok(false);
     }
 
+    let key = memo.boot_id.filter(|_| encoded_pair).map(|boot_id| {
+        (
+            memo.slot(),
+            pair_digest(
+                boot_id,
+                &source.stamp,
+                &destination.stamp,
+                &src_identity,
+                &dst_identity,
+            ),
+        )
+    });
+    if let Some((slot, pair)) = key.as_ref() {
+        // Compressed FIEMAP omits decoded offsets. Layout equality is usable
+        // here only alongside the earlier kernel check for this exact pair.
+        if encoded_shared && memo.contains(slot, pair)? {
+            report.bytes_skipped_verified_pair += size;
+            return Ok(true);
+        }
+    }
     let mut offset = 0;
     for (start, length) in shared.into_iter().chain([(size, 0)]) {
         if start > offset {
             let span = start - offset;
             report.bytes_submitted += span;
+            report.ioctl_calls += 1;
             let accepted = dedupe(&fresh_source, &fresh_destination, offset, span)?;
             report.bytes_accepted += accepted;
             if accepted != span {
@@ -217,6 +344,15 @@ fn compare(
         report.bytes_skipped_mapped_shared += length;
         offset = start + length;
     }
+    // A complete encoded pair reaches here only after one full comparison.
+    // Preserve the pre-comparison identity only if both fds still match.
+    if let Some((slot, pair)) = key {
+        if identity(&fresh_source.metadata()?) == src_identity
+            && identity(&fresh_destination.metadata()?) == dst_identity
+        {
+            memo.remember(&slot, &pair)?;
+        }
+    }
     Ok(true)
 }
 
@@ -224,6 +360,8 @@ struct DonorLookup<'a> {
     db: &'a Connection,
     roots: &'a Roots,
     destination_key: &'a Vec<u8>,
+    now: u64,
+    boot_id: Option<&'a str>,
 }
 
 impl DonorLookup<'_> {
@@ -316,6 +454,13 @@ fn check_file(
         return Ok(false);
     }
     report.files_checked += 1;
+    let memo = PairMemo {
+        db: lookup.db,
+        path_hash: &hash,
+        destination_key: lookup.destination_key,
+        now: lookup.now,
+        boot_id: lookup.boot_id,
+    };
     for (source, is_hint) in candidates {
         report.donor_checks += 1;
         let Some(src) = open_workfile(&source.directory, &source.stamp, relative)? else {
@@ -328,6 +473,7 @@ fn check_file(
             size,
             report,
             block,
+            &memo,
         )? {
             report.hint_matches += usize::from(is_hint);
             return Ok(true);
@@ -361,6 +507,10 @@ pub(super) fn scan(
     if now < next_scan && next_scan - now <= RESCAN_SECONDS {
         return Ok(report);
     }
+    // Revalidate copied state or a restarted host. The memo needs a verified
+    // identity from this kernel boot even if mount IDs and inodes are reused.
+    let boot = fs::read_to_string("/proc/sys/kernel/random/boot_id").ok();
+    let boot_id = boot.as_deref().and_then(boot_id);
     let saved: Option<Cursor> = saved.and_then(|data| serde_json::from_slice(&data).ok());
     let mut cursor = saved
         .filter(Cursor::valid)
@@ -422,6 +572,8 @@ pub(super) fn scan(
                     db,
                     roots,
                     destination_key: &current.destination,
+                    now,
+                    boot_id,
                 },
                 &relative.join(path(&name)),
                 &mut report,
@@ -457,4 +609,41 @@ pub(super) fn scan(
         [now + RESCAN_SECONDS],
     )?;
     Ok(report)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn prior_boot_cannot_match_a_verified_pair() -> Result<()> {
+        let previous = boot_id("00000000-0000-4000-8000-000000000001\n").unwrap();
+        let current = boot_id("00000000-0000-4000-8000-000000000002\n").unwrap();
+        assert!(boot_id("00000000-0000-0000-0000-000000000000\n").is_none());
+        assert!(boot_id("").is_none());
+
+        let stamp = Stamp {
+            mount: 1,
+            dev: 2,
+            ino: 3,
+            uid: 4,
+        };
+        let digest = |boot| pair_digest(boot, &stamp, &stamp, "source", "destination");
+        let db = Connection::open_in_memory()?;
+        db.execute_batch(SCHEMA)?;
+        let memo = PairMemo {
+            db: &db,
+            path_hash: &[0; 32],
+            destination_key: b"worktree",
+            now: 1,
+            boot_id: Some(current),
+        };
+        let slot = memo.slot();
+        memo.remember(&slot, &digest(previous))?;
+        assert!(!memo.contains(&slot, &digest(current))?);
+        memo.remember(&slot, &digest(current))?;
+        assert!(memo.contains(&slot, &digest(current))?);
+        assert!(!memo.contains(&slot, &digest(previous))?);
+        Ok(())
+    }
 }

@@ -579,6 +579,7 @@ fn dedupe_outcome(
 
 const FIEMAP_IOCTL: u32 = 0xc020_660b;
 const FIEMAP_EXTENT_LAST: u32 = 0x0000_0001;
+const FIEMAP_EXTENT_ENCODED: u32 = 0x0000_0008;
 const FIEMAP_EXTENT_SHARED: u32 = 0x0000_2000;
 const FIEMAP_SAFE_FLAGS: u32 = FIEMAP_EXTENT_LAST | FIEMAP_EXTENT_SHARED;
 const FIEMAP_MAX_EXTENTS: usize = 256;
@@ -605,20 +606,29 @@ struct FiemapBuffer {
     extents: [FiemapExtent; FIEMAP_MAX_EXTENTS],
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 struct Mapping {
     logical: u64,
     physical: u64,
     length: u64,
-    shared: bool,
+    raw_length: u64,
+    flags: u32,
 }
 
-/// Return a complete, simple FIEMAP map. Unknown, compressed, inline,
-/// unwritten, delayed, sparse, or truncated maps deliberately disable the
-/// shortcut and leave comparison to FIDEDUPERANGE.
-/// Btrfs reports the backing address for compressed extents without the
-/// offset into the decoded data. Different slices can have identical maps.
-fn mappings(file: &File, size: u64) -> Option<Vec<Mapping>> {
+impl Mapping {
+    fn encoded(self) -> bool {
+        self.flags & FIEMAP_EXTENT_ENCODED != 0
+    }
+
+    fn shared(self) -> bool {
+        self.flags & FIEMAP_EXTENT_SHARED != 0
+    }
+}
+
+/// Return a complete, dense map of known extents. The caller must explicitly
+/// opt in to encoded extents and cannot use linear address arithmetic on them.
+/// Btrfs reports the backing address without the decoded slice offset.
+fn mappings(file: &File, size: u64, allow_encoded: bool) -> Option<Vec<Mapping>> {
     if size == 0 {
         return Some(Vec::new());
     }
@@ -634,19 +644,27 @@ fn mappings(file: &File, size: u64) -> Option<Vec<Mapping>> {
     }
     let mut result = Vec::with_capacity(count);
     let mut cursor = 0_u64;
+    let safe_flags = FIEMAP_SAFE_FLAGS
+        | if allow_encoded {
+            FIEMAP_EXTENT_ENCODED
+        } else {
+            0
+        };
     for (index, extent) in request.extents[..count].iter().enumerate() {
         let end = extent.logical.checked_add(extent.length)?;
-        extent.physical.checked_add(extent.length)?;
         let is_last = extent.flags & FIEMAP_EXTENT_LAST != 0;
         if extent.length == 0
             || extent.physical == 0
             || extent.logical != cursor
             || extent.logical >= size
             || (end > size && !is_last)
-            || extent.flags & !FIEMAP_SAFE_FLAGS != 0
+            || extent.flags & !safe_flags != 0
             || is_last != (index + 1 == count)
         {
             return None;
+        }
+        if extent.flags & FIEMAP_EXTENT_ENCODED == 0 {
+            extent.physical.checked_add(extent.length)?;
         }
         result.push(Mapping {
             logical: extent.logical,
@@ -654,7 +672,8 @@ fn mappings(file: &File, size: u64) -> Option<Vec<Mapping>> {
             // FIEMAP describes allocated blocks. A final block may extend
             // beyond EOF even when the entire file has a simple dense map.
             length: end.min(size) - extent.logical,
-            shared: extent.flags & FIEMAP_EXTENT_SHARED != 0,
+            raw_length: extent.length,
+            flags: extent.flags,
         });
         cursor = end.min(size);
     }
@@ -666,9 +685,19 @@ fn mappings(file: &File, size: u64) -> Option<Vec<Mapping>> {
 /// write. Skipped bytes are never counted as accepted/reclaimed, and every
 /// other range still goes through the kernel's atomic equality check.
 fn shared_ranges(source: &File, dest: &File, size: u64, block: u64) -> Vec<(u64, u64)> {
-    let (Some(source), Some(dest)) = (mappings(source, size), mappings(dest, size)) else {
+    let (Some(source), Some(dest)) = (mappings(source, size, false), mappings(dest, size, false))
+    else {
         return Vec::new();
     };
+    linear_shared_ranges(&source, &dest, size, block)
+}
+
+fn linear_shared_ranges(
+    source: &[Mapping],
+    dest: &[Mapping],
+    size: u64,
+    block: u64,
+) -> Vec<(u64, u64)> {
     let mut ranges: Vec<(u64, u64)> = Vec::new();
     let (mut left, mut right) = (0, 0);
     while left < source.len() && right < dest.len() {
@@ -678,7 +707,7 @@ fn shared_ranges(source: &File, dest: &File, size: u64, block: u64) -> Vec<(u64,
         let end = (a.logical + a.length).min(b.logical + b.length);
         let a_physical = a.physical.checked_add(start.saturating_sub(a.logical));
         let b_physical = b.physical.checked_add(start.saturating_sub(b.logical));
-        if a.shared && b.shared && a_physical.is_some() && a_physical == b_physical {
+        if a.shared() && b.shared() && a_physical.is_some() && a_physical == b_physical {
             // FIDEDUPERANGE uses filesystem block granularity. Skip only its
             // aligned interior when FIEMAP reports unusual boundaries.
             let Some(aligned_start) = start
