@@ -1,0 +1,30 @@
+# Sharing Bun files on Btrfs
+
+The experimental Linux worker looks for independent copies under `node_modules/.bun` in registered Git worktrees. Bun often shares installed files already. This option helps when builds or installers produce separate equal files. Files retain their paths, modes and contents. Reads and writes use the normal filesystem.
+
+Build this branch with `cargo build --release --locked`. Register a disposable repository on Btrfs and run one pass:
+
+```sh
+target/release/strata-worktrees register "$REPO"
+STRATA_BUN_OUTPUTS=1 target/release/strata-worktrees maintain
+```
+
+The JSON field `bun_outputs` reports directory operations, files checked and bytes accepted by the kernel. A limited pass saves its place. Once the scan finishes, the next scan starts after an hour. Accepted bytes can include data already shared. Use physical allocation to measure storage savings.
+
+To use the installed worker, install the binary from this branch using the [native install guide](native-install.md). Set `STRATA_BUN_OUTPUTS=1` in the worker environment. For a systemd user installation, run `systemctl --user edit strata-worktrees.service` and add:
+
+```ini
+[Service]
+Environment=STRATA_BUN_OUTPUTS=1
+```
+
+The next timer invocation picks up the change. Removing that environment line disables the scan. Already shared files continue to work independently.
+
+Each pass visits up to 512 directory entries and considers up to 64 files, within a 16 MiB submission budget. Candidates are 64 KiB to 4 MiB. At most four donors are tried per file. An 8,192-entry database remembers possible matching worktrees for a relative path and file size. The worker reopens both files, checks their identities and asks Btrfs to compare their bytes before sharing. Symlink paths and multiply linked files are excluded. Other package layouts and differently named copies fall outside this scan.
+
+For a reproducible native check, run both installation probes on Btrfs:
+
+```sh
+python3 tests/bun_maintain.py --binary target/release/strata-worktrees
+python3 tests/bun_hint_maintain.py --binary target/release/strata-worktrees
+```
