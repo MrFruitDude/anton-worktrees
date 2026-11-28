@@ -163,13 +163,14 @@ fn accelerated(git: &Path, add: Add<'_>) -> Result<Option<i32>> {
         return Ok(None);
     }
 
-    let result = seed::try_add(
+    let result = seed::try_add_enrolled(
         git,
         &add.cwd,
         &add.cwd.join(add.target),
         add.reference,
         &registry::cache(&state, &common),
         add.options,
+        Some(&common),
     )?;
     if result.is_some() {
         if let Some(path) = env::var_os("STRATA_TRACE") {

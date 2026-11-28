@@ -331,3 +331,97 @@ fn native_publication_keeps_blank_stats_for_later_git_overrides() {
     }
     ok(f.cmd(BINARY).arg("clear-seeds"));
 }
+
+#[cfg(target_os = "macos")]
+#[test]
+fn failed_apfs_preparation_falls_back_once_without_leaking_a_registration() {
+    let f = Fixture::new();
+    let repo = f.temp.path().join("repo");
+    let target = f.temp.path().join("checkout");
+    let git = |directory: &Path| {
+        let mut cmd = f.cmd(&f.shim);
+        cmd.arg("-C").arg(directory);
+        cmd
+    };
+    ok(f.cmd(&f.shim).args(["init", "-qb", "main"]).arg(&repo));
+    for i in 0..8 {
+        let directory = repo.join(format!("group{i}"));
+        fs::create_dir(&directory).unwrap();
+        fs::write(directory.join("file"), format!("tracked {i}")).unwrap();
+    }
+    ok(git(&repo).args(["add", "."]));
+    ok(git(&repo).args([
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=t@example.invalid",
+        "commit",
+        "-qm",
+        "fixture",
+    ]));
+    ok(f.cmd(BINARY).arg("register").arg(&repo));
+    let warm = ok(f.cmd(BINARY).arg("warm"));
+    if !String::from_utf8(warm.stdout).unwrap().contains("true") {
+        assert!(std::env::var_os("STRATA_REQUIRE_NATIVE").is_none());
+        return;
+    }
+
+    let lib = f.temp.path().join("fail-apfs.dylib");
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/fail_apfs.c");
+    ok(Command::new("/usr/bin/cc")
+        .args(["-O2", "-dynamiclib"])
+        .arg(source)
+        .arg("-o")
+        .arg(&lib));
+    let native = [
+        "/opt/homebrew/bin/git",
+        "/usr/local/bin/git",
+        "/usr/bin/git",
+    ]
+    .into_iter()
+    .map(Path::new)
+    .find(|p| p.is_file())
+    .unwrap();
+    for syscall in ["getattrlistbulk", "setattrlist"] {
+        let mark = f.temp.path().join(syscall);
+        ok(f.cmd(BINARY)
+            .arg("dispatch")
+            .arg(native)
+            .arg("-C")
+            .arg(&repo)
+            .args(["worktree", "add", "--detach"])
+            .arg(&target)
+            .arg("HEAD")
+            .env("DYLD_INSERT_LIBRARIES", &lib)
+            .env("ANTON_FAULT_BINARY", "strata-worktrees")
+            .env("ANTON_FAULT_SYSCALL", syscall)
+            .env("ANTON_FAULT_MARK", &mark));
+        assert_eq!(fs::read_to_string(mark).unwrap(), syscall);
+        assert!(!f.home.join("hits").exists());
+        for i in 0..8 {
+            assert_eq!(
+                fs::read_to_string(target.join(format!("group{i}/file"))).unwrap(),
+                format!("tracked {i}")
+            );
+        }
+        assert!(ok(git(&target).args(["status", "--porcelain"]))
+            .stdout
+            .is_empty());
+        ok(git(&repo).args(["worktree", "remove"]).arg(&target));
+        let listed = ok(git(&repo).args(["worktree", "list", "--porcelain"]));
+        assert_eq!(
+            String::from_utf8(listed.stdout)
+                .unwrap()
+                .lines()
+                .filter(|l| l.starts_with("worktree "))
+                .count(),
+            1
+        );
+        assert!(!fs::read_dir(f.temp.path()).unwrap().any(|e| e
+            .unwrap()
+            .file_name()
+            .to_string_lossy()
+            .starts_with(".strata-worktree-")));
+    }
+    ok(f.cmd(BINARY).arg("clear-seeds"));
+}

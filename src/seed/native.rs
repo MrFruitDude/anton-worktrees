@@ -1,3 +1,6 @@
+#[cfg(target_os = "macos")]
+#[path = "native_mac.rs"]
+mod native_mac;
 use anyhow::{bail, ensure, Result};
 #[cfg(target_os = "linux")]
 use std::os::unix::fs::MetadataExt;
@@ -107,30 +110,39 @@ fn visit(
 }
 
 #[cfg(target_os = "macos")]
-fn stamp(path: &Path) -> Result<()> {
-    let path = c(path)?;
-    let mut now = libc::timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
-    };
-    check(unsafe { libc::clock_gettime(libc::CLOCK_REALTIME, &mut now) })?;
-    // setattrlist takes timespecs in attribute-bit order: birth, modification, access.
-    let mut times = [now; 3];
-    let mut attrs = libc::attrlist {
+fn unseal_and_stamp(path: &Path, flags: u32, now: libc::timespec) -> Result<()> {
+    // Darwin attribute buffers use four-byte alignment and bitmap order.
+    #[repr(C, packed(4))]
+    struct Attributes {
+        created: libc::timespec,
+        modified: libc::timespec,
+        accessed: libc::timespec,
+        flags: u32,
+    }
+    let mut list = libc::attrlist {
         bitmapcount: libc::ATTR_BIT_MAP_COUNT,
         reserved: 0,
-        commonattr: libc::ATTR_CMN_CRTIME | libc::ATTR_CMN_MODTIME | libc::ATTR_CMN_ACCTIME,
+        commonattr: libc::ATTR_CMN_CRTIME
+            | libc::ATTR_CMN_MODTIME
+            | libc::ATTR_CMN_ACCTIME
+            | libc::ATTR_CMN_FLAGS,
         volattr: 0,
         dirattr: 0,
         fileattr: 0,
         forkattr: 0,
     };
+    let mut data = Attributes {
+        created: now,
+        modified: now,
+        accessed: now,
+        flags,
+    };
     check(unsafe {
         libc::setattrlist(
-            path.as_ptr(),
-            std::ptr::from_mut(&mut attrs).cast(),
-            times.as_mut_ptr().cast(),
-            std::mem::size_of_val(&times),
+            c(path)?.as_ptr(),
+            std::ptr::from_mut(&mut list).cast(),
+            std::ptr::from_mut(&mut data).cast(),
+            std::mem::size_of::<Attributes>(),
             libc::FSOPT_NOFOLLOW,
         )
     })
@@ -220,17 +232,13 @@ mod btrfs {
 }
 
 #[cfg(target_os = "macos")]
-fn mac_flags(path: &Path, seal: bool, preparing_clone: bool) -> Result<()> {
+fn mac_flags(path: &Path, seal: bool) -> Result<()> {
     use std::os::macos::fs::MetadataExt as MacMetadataExt;
     let change = |path: &Path, metadata: &fs::Metadata| {
         let flags = metadata.st_flags();
-        ensure!(!preparing_clone || flags & 2 != 0, "unsealed APFS entry");
         let updated = if seal { flags | 2 } else { flags & !2 };
         if updated != flags {
             check(unsafe { libc::lchflags(c(path)?.as_ptr(), updated) })?;
-        }
-        if preparing_clone {
-            stamp(path)?;
         }
         Ok(())
     };
@@ -253,7 +261,7 @@ pub(super) fn seal(path: &Path) -> Result<()> {
     #[cfg(target_os = "linux")]
     btrfs::flags(path, Some(true))?;
     #[cfg(target_os = "macos")]
-    mac_flags(path, true, false)?;
+    mac_flags(path, true)?;
     Ok(())
 }
 
@@ -271,7 +279,7 @@ pub(super) fn clone(source: &Path, target: &Path, _entries: u32) -> Result<()> {
         use std::os::macos::fs::MetadataExt as MacMetadataExt;
         ensure!(metadata.st_flags() & 2 != 0, "unsealed seed");
         check(unsafe { libc::clonefile(c(source)?.as_ptr(), c(target)?.as_ptr(), 3) })?;
-        mac_flags(target, false, true)
+        native_mac::prepare(target)
     }
 }
 
@@ -297,7 +305,7 @@ pub(super) fn discard(path: &Path) -> Result<()> {
         }
     }
     #[cfg(target_os = "macos")]
-    mac_flags(path, false, false)?;
+    mac_flags(path, false)?;
     Ok(fs::remove_dir_all(path)?)
 }
 
@@ -309,9 +317,13 @@ fn stamping_a_dangling_symlink_preserves_its_missing_target() {
     let link = dir.path().join("link");
     std::os::unix::fs::symlink(&missing, &link).unwrap();
 
-    stamp(&link).unwrap();
+    let now = libc::timespec {
+        tv_sec: 1_700_000_000,
+        tv_nsec: 1234,
+    };
+    unseal_and_stamp(&link, 0, now).unwrap();
     assert_eq!(fs::read_link(&link).unwrap(), missing);
-    let error = stamp(&missing)
+    let error = unseal_and_stamp(&missing, 0, now)
         .unwrap_err()
         .downcast::<io::Error>()
         .unwrap();

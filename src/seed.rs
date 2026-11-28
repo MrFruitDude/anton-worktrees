@@ -160,7 +160,7 @@ fn inspect(
     repo: &Path,
     reference: &str,
     mode: u32,
-    attributes: &[PathBuf; 2],
+    attributes: &mut Option<[PathBuf; 2]>,
     branch: Option<&str>,
 ) -> Result<Checkout> {
     ensure!(
@@ -175,7 +175,7 @@ fn inspect(
     );
     let revision = format!("{reference}^{{commit}}");
     let tree = format!("{reference}^{{tree}}");
-    let mut revision_args = vec![
+    let mut paths_query = vec![
         "rev-parse",
         "--path-format=absolute",
         "--git-common-dir",
@@ -187,9 +187,9 @@ fn inspect(
         &tree,
     ];
     if branch.is_some() {
-        revision_args.extend(["--symbolic-full-name", reference]);
+        paths_query.extend(["--symbolic-full-name", reference]);
     }
-    let queries: [&[&str]; 2] = [&revision_args, &["config", "--null", "--list"]];
+    let queries: [&[&str]; 2] = [&paths_query, &["config", "--null", "--list"]];
     // Start both read-only Git queries before waiting, and reap both children.
     let children = queries.map(|args| {
         git_command(git, repo)
@@ -199,6 +199,12 @@ fn inspect(
             .stderr(Stdio::piped())
             .spawn()
     });
+    // Discover external attribute paths on the first inspection only. Both
+    // children must still be reaped if attribute discovery fails.
+    let attr_result = match attributes {
+        None => attribute_paths(git, repo).map(|value| *attributes = Some(value)),
+        Some(_) => Ok(()),
+    };
     let [paths, config] = children.map(|child| -> Result<Vec<u8>> {
         let output = child?.wait_with_output()?;
         ensure!(
@@ -207,6 +213,7 @@ fn inspect(
         );
         Ok(output.stdout)
     });
+    attr_result?;
     let (paths, config) = (paths?, config?);
     let rows: Vec<_> = paths
         .strip_suffix(b"\n")
@@ -250,7 +257,7 @@ fn inspect(
     // core.attributesFile overrides are rejected below. With the same Git
     // executable and process environment, the default paths stay the same.
     // Check for newly created files again immediately before publication.
-    for path in attributes {
+    for path in attributes.as_ref().context("unknown attributes")? {
         ensure!(absent(path), "external attributes");
     }
 
@@ -438,8 +445,8 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
     let mode_probe = probe.path().join("mode");
     fs::create_dir(&mode_probe)?;
     let mode = mode_probe.metadata()?.mode() & 0o777;
-    let attributes = attribute_paths(git, repo)?;
-    let checkout = inspect(git, repo, reference, mode, &attributes, None)?;
+    let mut attributes = None;
+    let checkout = inspect(git, repo, reference, mode, &mut attributes, None)?;
     let directory = cache_directory(cache, &checkout.common, true)?;
     let _lock = lock(&directory)?;
     let bundle = directory.join(&checkout.key);
@@ -474,7 +481,7 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
         #[cfg(target_os = "linux")]
         let _ = donor::share(repo, &root, &tree);
         ensure!(
-            inspect(git, repo, reference, mode, &attributes, None)? == checkout,
+            inspect(git, repo, reference, mode, &mut attributes, None)? == checkout,
             "checkout inputs changed"
         );
         fs::set_permissions(&index, fs::Permissions::from_mode(0o400))?;
@@ -691,6 +698,7 @@ impl Prepared {
         reference: &str,
         cache: &Path,
         detach: bool,
+        enrolled: Option<&Path>,
     ) -> Result<Self> {
         let terminal = target
             .as_os_str()
@@ -723,9 +731,20 @@ impl Prepared {
         fs::create_dir(&registration_parent)?;
         let registration_info = registration_parent.metadata()?;
         let mode = registration_info.mode() & 0o777;
-        let attributes = attribute_paths(git, repo)?;
         let attached = (!detach && reference != "HEAD").then(|| format!("refs/heads/{reference}"));
-        let checkout = inspect(git, repo, reference, mode, &attributes, attached.as_deref())?;
+        let mut attributes = None;
+        let checkout = inspect(
+            git,
+            repo,
+            reference,
+            mode,
+            &mut attributes,
+            attached.as_deref(),
+        )?;
+        ensure!(
+            enrolled.is_none_or(|common| checkout.common == common),
+            "repository changed since enrollment"
+        );
         let cache = cache_directory(cache, &checkout.common, false)?;
         let bundle = cache.join(&checkout.key);
         let _lock = lock(&cache)?;
@@ -738,13 +757,27 @@ impl Prepared {
         let cloned = stage.path().join("prepared");
         let ready = (|| -> Result<()> {
             native::clone(&tree, &cloned, entries)?;
-            ensure!(
-                absent(&target)
-                    && !listed(git, repo, &target)?
-                    && inspect(git, repo, reference, mode, &attributes, attached.as_deref())?
-                        == checkout,
-                "checkout inputs changed"
-            );
+            // Both queries start after cloning. All checks finish before registration.
+            std::thread::scope(|scope| -> Result<()> {
+                let listing = std::thread::Builder::new()
+                    .spawn_scoped(scope, || listed(git, repo, &target))?;
+                let current = inspect(
+                    git,
+                    repo,
+                    reference,
+                    mode,
+                    &mut attributes,
+                    attached.as_deref(),
+                );
+                let listed = listing
+                    .join()
+                    .map_err(|_| anyhow::anyhow!("worktree listing failed"))??;
+                ensure!(
+                    absent(&target) && !listed && current? == checkout,
+                    "checkout inputs changed"
+                );
+                Ok(())
+            })?;
             Ok(())
         })();
         if let Err(error) = ready {
@@ -763,7 +796,13 @@ impl Prepared {
         })
     }
 
-    fn publish(&self, git: &Path, admin: &Path, gitfile: &[u8]) -> Result<Vec<u8>> {
+    fn publish(
+        &self,
+        git: &Path,
+        admin: &Path,
+        gitfile: &[u8],
+        log: Result<Vec<u8>>,
+    ) -> Result<Vec<u8>> {
         let expected = self.attached.as_ref().map_or_else(
             || self.checkout.commit.clone(),
             |name| format!("ref: {name}"),
@@ -772,14 +811,7 @@ impl Prepared {
             fs::read(admin.join("HEAD"))? == format!("{expected}\n").as_bytes(),
             "unexpected HEAD"
         );
-        // Read the display summary and verify the registered commit in one Git process.
-        let log = checked(git_command(git, &self.registration).args([
-            "log",
-            "-1",
-            "--no-show-signature",
-            "--format=%H%x00%h%x20%s",
-            "HEAD",
-        ]))?;
+        let log = log?;
         let (head, summary) = log.split_at(
             log.iter()
                 .position(|b| *b == 0)
@@ -790,6 +822,7 @@ impl Prepared {
         // Git fills its own stat cache on first inspection. Prepopulating it
         // here can hide a same-size edit if a later caller disables ctime checks.
         write_new(&admin.join("index"), &self.index)?;
+        // Finish the private ref write before touching the registered branch.
         checked(private_git(git, &self.registration).args([
             "update-ref",
             "--no-deref",
@@ -832,12 +865,31 @@ pub fn try_add(
     cache: &Path,
     options: AddOptions<'_>,
 ) -> Result<Option<i32>> {
+    try_add_enrolled(git, repo, target, reference, cache, options, None)
+}
+
+pub fn try_add_enrolled(
+    git: &Path,
+    repo: &Path,
+    target: &Path,
+    reference: &str,
+    cache: &Path,
+    options: AddOptions<'_>,
+    enrolled: Option<&Path>,
+) -> Result<Option<i32>> {
     if options.reason.is_some() && !options.locked {
         return Ok(None);
     }
     let repo = repo.canonicalize()?;
-    let Ok(prepared) = Prepared::prepare(git, &repo, target, reference, cache, options.detach)
-    else {
+    let Ok(prepared) = Prepared::prepare(
+        git,
+        &repo,
+        target,
+        reference,
+        cache,
+        options.detach,
+        enrolled,
+    ) else {
         return Ok(None);
     };
     // Retain the stage on any uncertain registration or post-publication failure.
@@ -881,7 +933,29 @@ fn add_registered(
     } else {
         &prepared.checkout.commit
     };
-    let output = command.arg("--").arg(registration).arg(start).output()?;
+    // Format the pinned object while Git creates its private registration.
+    // Git still computes the live abbreviation and subject for each checkout.
+    let registration_attempt = std::thread::scope(|s| -> Result<_> {
+        let display = std::thread::Builder::new().spawn_scoped(s, || {
+            checked(git_command(git, repo).args([
+                "log",
+                "-1",
+                "--no-show-signature",
+                "--format=%H%x00%h%x20%s",
+                &prepared.checkout.commit,
+            ]))
+        })?;
+        let registered = command.arg("--").arg(registration).arg(start).output();
+        let log = display
+            .join()
+            .map_err(|_| anyhow::anyhow!("commit summary failed"))
+            .and_then(|result| result);
+        Ok((registered, log))
+    });
+    let Ok((output, log)) = registration_attempt else {
+        return Ok(None);
+    };
+    let output = output?;
     if !output.status.success() {
         ensure!(
             absent(registration) && !listed(git, repo, registration)?,
@@ -903,7 +977,7 @@ fn add_registered(
             && info.uid() == unsafe { libc::getuid() },
         "unexpected Git registration"
     );
-    let summary = match prepared.publish(git, &admin, &gitfile) {
+    let summary = match prepared.publish(git, &admin, &gitfile, log) {
         Ok(summary) => summary,
         Err(_) => {
             let rollback = private_git(git, repo)
