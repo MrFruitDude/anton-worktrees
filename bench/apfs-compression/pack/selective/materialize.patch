@@ -1,0 +1,493 @@
+--- a/materialize.rs
++++ b/materialize.rs
+@@ -7,6 +7,7 @@
+     ffi::{c_char, c_int, c_uint, c_ulong, c_void, OsStr, OsString},
+     fs::{self, File, OpenOptions},
+     io::{self, Read, Write},
++    ops::Range,
+     os::{
+         fd::AsRawFd,
+         macos::fs::MetadataExt as MacMetadataExt,
+@@ -17,9 +18,11 @@
+     },
+     path::{Component, Path, PathBuf},
+     process::{Command, Stdio},
++    thread,
++    time::Instant,
+ };
+
+-type Result<T> = std::result::Result<T, Box<dyn Error>>;
++type Result<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
+ type Oid = [u8; 20];
+ type Counts = BTreeMap<&'static str, u64>;
+
+@@ -28,6 +31,8 @@
+ const INDEX_HEADER: usize = 1032;
+ const CHECKSUM_SIZE: usize = 20;
+ const MAX_INLINE: usize = 3802;
++const APFS_BLOCK: usize = 4096;
++const MIN_SAVED_BLOCKS: usize = 3;
+ const MAX_LOGICAL: usize = 64 << 10;
+ const MAX_PACK: u64 = 64 << 20;
+ const NO_FOLLOW: c_int = 0x100;
+@@ -156,16 +161,18 @@
+ struct Stream {
+     encoding: Encoding,
+     logical: usize,
+-    zlib: Vec<u8>,
+-    checksum: [u8; 32],
++    zlib_start: usize,
++    saved_blocks: usize,
+ }
+
+-fn packed_blob(
+-    entry: &[u8],
+-    oid: &Oid,
++struct PackedEntry {
++    stream: Stream,
++    pack: usize,
++    range: Range<usize>,
+     crc: usize,
+-    allow_fork: bool,
+-) -> Result<std::result::Result<Stream, &'static str>> {
++}
++
++fn plan_blob(entry: &[u8]) -> Result<std::result::Result<Stream, &'static str>> {
+     let mut head = entry[0];
+     match head >> 4 & 7 {
+         6 | 7 => return Ok(Err("delta")),
+@@ -183,12 +190,15 @@
+         next += 1;
+     }
+     let stream = &entry[next..];
+-    let (encoding, overhead) = if stream.len() + 16 <= MAX_INLINE {
+-        (Encoding::Inline, 16)
+-    } else if allow_fork {
+-        (Encoding::ResourceFork, 16 + resource_fork::EXTRA_BYTES)
++    let (encoding, overhead, allocated_blocks) = if stream.len() + 16 <= MAX_INLINE {
++        (Encoding::Inline, 16, 1)
+     } else {
+-        return Ok(Err("large_xattr"));
++        let fork_len = stream.len() + resource_fork::EXTRA_BYTES;
++        (
++            Encoding::ResourceFork,
++            16 + resource_fork::EXTRA_BYTES,
++            1 + fork_len.div_ceil(APFS_BLOCK),
++        )
+     };
+     if logical > MAX_LOGICAL {
+         return Ok(Err("large_file"));
+@@ -196,10 +206,23 @@
+     if stream.len() + overhead >= logical {
+         return Ok(Err("insufficient_saving"));
+     }
++    Ok(Ok(Stream {
++        encoding,
++        logical,
++        zlib_start: next,
++        saved_blocks: logical
++            .div_ceil(APFS_BLOCK)
++            .saturating_sub(allocated_blocks),
++    }))
++}
++
++fn validate(entry: &[u8], stream: &Stream, oid: &Oid, crc: usize) -> Result<[u8; 32]> {
++    let logical = stream.logical;
+     require(
+         unsafe { crc32(0, entry.as_ptr(), entry.len() as c_uint) } as usize == crc,
+         "packed object CRC mismatch",
+     )?;
++    let stream = &entry[stream.zlib_start..];
+     let mut data = vec![0; logical];
+     let mut input_len = stream.len() as c_ulong;
+     let mut output_len = logical as c_ulong;
+@@ -218,23 +241,19 @@
+     let mut object = format!("blob {logical}\0").into_bytes();
+     object.extend_from_slice(&data);
+     require(sha1(&object) == *oid, "packed Git blob hash mismatch")?;
+-    Ok(Ok(Stream {
+-        encoding,
+-        logical,
+-        zlib: stream.to_vec(),
+-        checksum: sha256(&data),
+-    }))
++    Ok(sha256(&data))
+ }
+
+ #[derive(Default)]
+ struct Packs {
+-    streams: HashMap<Oid, Stream>,
++    entries: HashMap<Oid, PackedEntry>,
++    data: Vec<Vec<u8>>,
+     reasons: HashMap<Oid, &'static str>,
+     count: u64,
+ }
+
+ impl Packs {
+-    fn read(directory: &Path, wanted: &HashSet<Oid>, allow_fork: bool) -> Result<Self> {
++    fn read(directory: &Path, wanted: &HashSet<Oid>) -> Result<Self> {
+         let mut files = fs::read_dir(directory)?.collect::<io::Result<Vec<_>>>()?;
+         files.sort_by_key(|entry| entry.file_name());
+         let mut selected = Self::default();
+@@ -296,20 +315,29 @@
+             for (position, (offset, index)) in offsets.iter().copied().enumerate() {
+                 let oid_start = INDEX_HEADER + 20 * index;
+                 let oid: Oid = idx[oid_start..oid_start + 20].try_into().unwrap();
+-                if !wanted.contains(&oid) || selected.streams.contains_key(&oid) {
++                if !wanted.contains(&oid) || selected.entries.contains_key(&oid) {
+                     continue;
+                 }
+                 let next = offsets.get(position + 1).map_or(end, |(next, _)| *next);
+                 let crc = be32(&idx, crc_start + 4 * index);
+-                match packed_blob(&pack[offset..next], &oid, crc, allow_fork)? {
++                match plan_blob(&pack[offset..next])? {
+                     Ok(stream) => {
+-                        selected.streams.insert(oid, stream);
++                        selected.entries.insert(
++                            oid,
++                            PackedEntry {
++                                stream,
++                                pack: selected.data.len(),
++                                range: offset..next,
++                                crc,
++                            },
++                        );
+                     }
+                     Err(reason) => {
+                         selected.reasons.insert(oid, reason);
+                     }
+                 }
+             }
++            selected.data.push(pack);
+         }
+         Ok(selected)
+     }
+@@ -317,6 +345,7 @@
+
+ struct Stage {
+     source_objects: PathBuf,
++    index: PathBuf,
+     files: PathBuf,
+     prefix: Vec<OsString>,
+ }
+@@ -357,6 +386,7 @@
+             .join("fixture/.git/objects");
+         Ok(Self {
+             source_objects,
++            index,
+             files,
+             prefix,
+         })
+@@ -389,14 +419,15 @@
+         let written = child
+             .stdin
+             .take()
+-            .ok_or("checkout-index stdin missing")?
+-            .write_all(fallback);
++            .ok_or_else(|| io::Error::other("checkout-index stdin missing"))
++            .and_then(|mut input| input.write_all(fallback));
+         let status = child.wait()?;
+         written?;
+         require(status.success(), "native subset checkout failed")
+     }
+
+-    fn run(&self, allow_fork: bool) -> Result<Counts> {
++    fn run(&self, mode: Mode) -> Result<Counts> {
++        let planning = Instant::now();
+         self.output(&["read-tree", "--reset", TREE])?;
+         let index = self.output(&["ls-files", "--stage", "-z"])?;
+         let records = index
+@@ -430,47 +461,87 @@
+             "objects must belong to the disposable T3 source clone",
+         )?;
+         let pack_dir = objects.join("pack");
+-        let packs = Packs::read(&pack_dir, &wanted, allow_fork)?;
++        let packs = Packs::read(&pack_dir, &wanted)?;
+         let mut stats = Counts::from([
+             ("packs", packs.count),
+             ("tracked_paths", entries.len() as u64),
+         ]);
+         let mut fallback = Vec::new();
++        let mut selected = Vec::new();
+         let mut prepared_dirs = HashSet::new();
+-        for entry in entries {
+-            if let (Some(mode), Some(stream)) = (entry.inline_mode(), packs.streams.get(&entry.oid))
+-            {
+-                let parent = entry.path.parent().ok_or("missing output parent")?;
+-                if prepared_dirs.insert(parent.to_owned()) {
+-                    fs::create_dir_all(self.files.join(parent))?;
++        for entry in &entries {
++            let planned = packs.entries.get(&entry.oid);
++            if let (Some(file_mode), Some(record)) = (entry.inline_mode(), planned) {
++                let stream = &record.stream;
++                let kind = match stream.encoding {
++                    Encoding::Inline => "inline",
++                    Encoding::ResourceFork => "resource",
++                };
++                survey(&mut stats, kind, stream.saved_blocks);
++                if stream.saved_blocks >= MIN_SAVED_BLOCKS {
++                    *stats.entry("saved_blocks_estimate").or_default() +=
++                        stream.saved_blocks as u64;
++                    selected.push((entry, file_mode, record));
++                    if mode != Mode::Survey {
++                        let parent = entry.path.parent().ok_or("missing output parent")?;
++                        if prepared_dirs.insert(parent) {
++                            fs::create_dir_all(self.files.join(parent))?;
++                        }
++                    }
++                    continue;
+                 }
+-                put_compressed(&self.files.join(&entry.path), mode, stream)?;
+-                *stats.entry("reused_paths").or_default() += 1;
++            }
++            let reason = if entry.inline_mode().is_none() {
++                "native_control"
++            } else if planned.is_some() {
++                "below_block_threshold"
++            } else {
++                packs
++                    .reasons
++                    .get(&entry.oid)
++                    .copied()
++                    .unwrap_or("no_usable_pack")
++            };
++            *stats.entry(reason).or_default() += 1;
++            *stats.entry("native_paths").or_default() += 1;
++            fallback.extend_from_slice(entry.path.as_os_str().as_bytes());
++            fallback.push(0);
++        }
++        stats.insert("min_saved_blocks", MIN_SAVED_BLOCKS as u64);
++        stats.insert("reused_paths", selected.len() as u64);
++        if mode == Mode::Survey {
++            return Ok(stats);
++        }
++        stats.insert("planning_us", micros(planning));
++        let write_encoded = || {
++            let start = Instant::now();
++            for (entry, mode, plan) in selected {
++                let record = &packs.data[plan.pack][plan.range.clone()];
++                let stream = &plan.stream;
++                let checksum = validate(record, stream, &entry.oid, plan.crc)?;
++                let zlib = &record[stream.zlib_start..];
++                put_compressed(&self.files.join(&entry.path), mode, stream, zlib, checksum)?;
+                 let (paths, bytes) = match stream.encoding {
+                     Encoding::Inline => ("inline_paths", "inline_zlib_bytes"),
+                     Encoding::ResourceFork => ("resource_paths", "resource_zlib_bytes"),
+                 };
+                 *stats.entry(paths).or_default() += 1;
+-                *stats.entry(bytes).or_default() += stream.zlib.len() as u64;
++                *stats.entry(bytes).or_default() += zlib.len() as u64;
+                 *stats.entry("executable_reused").or_default() += u64::from(mode == 0o755);
+                 *stats.entry("logical_bytes_reused").or_default() += stream.logical as u64;
+-            } else {
+-                let reason = if entry.inline_mode().is_some() {
+-                    packs
+-                        .reasons
+-                        .get(&entry.oid)
+-                        .copied()
+-                        .unwrap_or("no_usable_pack")
+-                } else {
+-                    "native_control"
+-                };
+-                *stats.entry(reason).or_default() += 1;
+-                *stats.entry("native_paths").or_default() += 1;
+-                fallback.extend_from_slice(entry.path.as_os_str().as_bytes());
+-                fallback.push(0);
+             }
+-        }
+-        self.native_checkout(&fallback)?;
++            Ok(micros(start))
++        };
++        let native = || {
++            let start = Instant::now();
++            self.native_checkout(&fallback)?;
++            Ok(micros(start))
++        };
++        let (native_us, encoding_us) = checkout(mode, native, write_encoded)?;
++        stats.extend([
++            ("native_checkout_us", native_us),
++            ("encoding_us", encoding_us),
++        ]);
+         require(
+             stats.get("reused_paths").copied().unwrap_or(0) > 0
+                 && stats.get("native_paths").copied().unwrap_or(0) > 0
+@@ -481,6 +552,64 @@
+     }
+ }
+
++#[derive(Clone, Copy, PartialEq)]
++enum Mode {
++    Survey,
++    Serial,
++    Parallel,
++}
++
++fn survey(stats: &mut Counts, kind: &str, saved: usize) {
++    let bucket = match (kind, saved) {
++        ("inline", 0) => "inline_saved_0",
++        ("inline", 1) => "inline_saved_1",
++        ("inline", 2) => "inline_saved_2",
++        ("inline", 3) => "inline_saved_3",
++        ("inline", _) => "inline_saved_4_plus",
++        (_, 0) => "resource_saved_0",
++        (_, 1) => "resource_saved_1",
++        (_, 2) => "resource_saved_2",
++        (_, 3) => "resource_saved_3",
++        (_, _) => "resource_saved_4_plus",
++    };
++    *stats.entry(bucket).or_default() += 1;
++    *stats.entry("eligible_saved_blocks_estimate").or_default() += saved as u64;
++}
++
++// Always join the native branch before a partial stage can be cleaned up.
++fn checkout(
++    mode: Mode,
++    native: impl FnOnce() -> Result<u64> + Send,
++    encoded: impl FnOnce() -> Result<u64>,
++) -> Result<(u64, u64)> {
++    if mode == Mode::Parallel {
++        thread::scope(|scope| {
++            let worker = scope.spawn(native);
++            let written = encoded();
++            let checked_out = worker
++                .join()
++                .map_err(|_| "native checkout worker panicked")?;
++            Ok((checked_out?, written?))
++        })
++    } else {
++        let written = encoded()?;
++        Ok((native()?, written))
++    }
++}
++
++fn micros(since: Instant) -> u64 {
++    since.elapsed().as_micros() as u64
++}
++
++fn clear_failed_stage(files: &Path, index: &Path) -> Result<()> {
++    fs::remove_dir_all(files)?;
++    fs::create_dir(files)?;
++    match fs::remove_file(index) {
++        Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error.into()),
++        _ => Ok(()),
++    }
++}
++
+ fn set_xattr(file: &File, name: &std::ffi::CStr, data: &[u8], options: c_int) -> Result<()> {
+     if unsafe {
+         fsetxattr(
+@@ -498,7 +627,13 @@
+     Ok(())
+ }
+
+-fn put_compressed(path: &Path, mode: u32, stream: &Stream) -> Result<()> {
++fn put_compressed(
++    path: &Path,
++    mode: u32,
++    stream: &Stream,
++    zlib: &[u8],
++    checksum: [u8; 32],
++) -> Result<()> {
+     let file = OpenOptions::new()
+         .read(true)
+         .write(true)
+@@ -509,17 +644,17 @@
+     let kind: u32 = match stream.encoding {
+         Encoding::Inline => 3,
+         Encoding::ResourceFork => {
+-            let fork = resource_fork::resource_fork(&stream.zlib)?;
++            let fork = resource_fork::resource_fork(zlib)?;
+             set_xattr(&file, c"com.apple.ResourceFork", &fork, 0x02)?;
+             4
+         }
+     };
+-    let mut header = Vec::with_capacity(16 + if kind == 3 { stream.zlib.len() } else { 0 });
++    let mut header = Vec::with_capacity(16 + if kind == 3 { zlib.len() } else { 0 });
+     header.extend_from_slice(&0x636d_7066_u32.to_le_bytes());
+     header.extend_from_slice(&kind.to_le_bytes());
+     header.extend_from_slice(&(stream.logical as u64).to_le_bytes());
+     if kind == 3 {
+-        header.extend_from_slice(&stream.zlib);
++        header.extend_from_slice(zlib);
+     }
+     set_xattr(&file, c"com.apple.decmpfs", &header, 0x22)?;
+     if unsafe { fchflags(file.as_raw_fd(), COMPRESSED) } != 0 {
+@@ -539,7 +674,7 @@
+     file.take(stream.logical as u64 + 1)
+         .read_to_end(&mut data)?;
+     require(
+-        data.len() == stream.logical && sha256(&data) == stream.checksum,
++        data.len() == stream.logical && sha256(&data) == checksum,
+         "native compressed file readback differs",
+     )?;
+     Ok(())
+@@ -550,13 +685,20 @@
+     let cache = PathBuf::from(args.next().ok_or("missing private cache path")?);
+     let files = PathBuf::from(args.next().ok_or("missing private files path")?);
+     let tree = args.next().ok_or("missing fixture tree")?;
+-    let allowed = args.next().ok_or("missing compression mode")?;
+-    require(
+-        allowed == "inline" || allowed == "resource",
+-        "unsupported compression mode",
+-    )?;
++    let mode = match args.next().as_deref().and_then(OsStr::to_str) {
++        Some("survey") => Mode::Survey,
++        Some("serial") => Mode::Serial,
++        Some("parallel") => Mode::Parallel,
++        _ => return Err("unsupported compression mode".into()),
++    };
+     let stage = Stage::authorize(cache, files, tree, args.collect())?;
+-    let stats = stage.run(allowed == "resource")?;
++    let stats = match stage.run(mode) {
++        Ok(value) => value,
++        Err(e) => {
++            clear_failed_stage(&stage.files, &stage.index)?;
++            return Err(e);
++        }
++    };
+     let mut fields = stats.iter();
+     if let Some((key, value)) = fields.next() {
+         print!("{{\"{key}\":{value}");
+@@ -567,3 +709,42 @@
+     }
+     Ok(())
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::time::Duration;
++
++    #[test]
++    fn parallel_failure_waits_for_other_branch_before_cleanup() -> Result<()> {
++        let root = env::temp_dir().join(format!("pack-selective-test-{}", std::process::id()));
++        fs::create_dir(&root)?;
++        let files = root.join("files");
++        let index = root.join("index");
++        fs::create_dir(&files)?;
++        for native_fails in [false, true] {
++            fs::write(&index, b"private index")?;
++            let result = checkout(
++                Mode::Parallel,
++                || {
++                    thread::sleep(Duration::from_millis(10));
++                    fs::write(files.join("native"), b"native")?;
++                    require(!native_fails, "native failed")?;
++                    Ok(0)
++                },
++                || {
++                    fs::write(files.join("encoded"), b"encoded")?;
++                    require(native_fails, "encoded failed")?;
++                    Ok(0)
++                },
++            );
++            assert!(
++                result.is_err() && files.join("native").exists() && files.join("encoded").exists()
++            );
++            clear_failed_stage(&files, &index)?;
++            assert!(fs::read_dir(&files)?.next().is_none() && !index.exists());
++        }
++        fs::remove_dir_all(root)?;
++        Ok(())
++    }
++}
