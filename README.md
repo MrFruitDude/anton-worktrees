@@ -10,6 +10,8 @@ Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs
 
 Download the archive for your Mac or Linux system and its matching `.sha256` file into an empty directory. [Six native builds](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.2)
 
+A separate [Linux storage preview](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.3.0-alpha.1) adds tracked-range sharing and an opt-in scan for independent Bun files. [Package verification](bench/results/package-alpha1/README.md)
+
 ```sh
 shasum -a 256 -c anton-worktrees-*.tar.gz.sha256 &&
 tar -xzf anton-worktrees-*.tar.gz &&

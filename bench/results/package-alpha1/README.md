@@ -1,0 +1,9 @@
+# Anton v0.3.0-alpha.1 release qualification
+
+The annotated tag resolved to `a3d59080e504cd199a517067a4365d8399906b05` before and after anonymous download. The exact tag workflow succeeded. All six archives and six checksum files matched GitHub's published SHA-256 values. Each tarball had the expected license and executable alias. Both Linux musl executables were static, and all six binaries matched their advertised architecture. GitHub's release-level immutability field was false. [Release](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.3.0-alpha.1) · [Build](https://github.com/MrFruitDude/anton-worktrees/actions/runs/46184825353) · [Asset evidence](assets.json)
+
+The downloaded x86-64 musl build installed in a private HOME and accepted 262,144 bytes in a real, uniquely named transient systemd user job running the generated maintenance command. FIEMAP confirmed sharing and distinct inodes. The hardlinked case stayed unchanged. Independent edits, ordinary Git status, move and remove, disable, and uninstall passed. The fixed installer unit names were handled by a fixture wrapper, so existing services were left intact. [Linux evidence](linux.json)
+
+The same musl executable printed its version in network-disabled Debian 11.11 (glibc 2.31) and Debian 12.15 (glibc 2.36) containers. [Debian evidence](debian.txt)
+
+The Apple Silicon archive checksum also matched after transfer. The normal installer created its files in a private HOME. A real uniquely named LaunchAgent ran the generated maintenance command, warmed the APFS seed and was removed. Explicit installed dispatch recorded an APFS seed hit. The source hardlink and bytes stayed unchanged after an in-place edit to the independent checkout inode. Ordinary Git status, restore, move and remove passed. Uninstall removed the fixture agent and command links. The fixed installer label was handled by a fixture wrapper. [Apple Silicon evidence](mac.json)
