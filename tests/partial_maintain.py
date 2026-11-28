@@ -61,9 +61,9 @@ esac
                    "-c", "user.email=fixture@example.invalid", *args)
 
     rng = random.Random(761)
-    original = rng.randbytes(BLOCK * 256)
+    original = rng.randbytes(BLOCK * 1024)
     mixed = b"".join(rng.randbytes(BLOCK) if index % 2 else original[index * BLOCK:(index + 1) * BLOCK]
-                     for index in range(256))
+                     for index in range(1024))
     negative = rng.randbytes(BLOCK * 64)
     base = {"a-negative": negative, "b-overlap": original + b"source tail",
             "c-short": b"short source", "d-symlink": original, "e-fifo": original}
@@ -98,7 +98,7 @@ esac
         partial = report["partial"]
         assert partial["ioctl_calls"] <= 128
         assert partial["index_rows_examined"] <= 2048
-        assert partial["bytes_submitted"] <= 16 * 1024 * 1024
+        assert partial["bytes_submitted"] + partial["comparison_read_bytes"] <= 16 * 1024 * 1024
         assert partial["files_checked"] + report["files_checked"] <= 2048
         assert partial["bytes_submitted"] + report["bytes_submitted"] + report["bytes_skipped_mapped_shared"] <= 128 * 1024 * 1024
         return report

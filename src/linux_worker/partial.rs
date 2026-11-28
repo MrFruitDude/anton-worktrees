@@ -4,7 +4,10 @@ use super::{dedupe_outcome, identity, open_workfile, path, DedupeOutcome, Roots}
 use anyhow::Result;
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
-use std::{fs::File, os::unix::fs::MetadataExt};
+use std::{
+    fs::File,
+    os::unix::fs::{FileExt, MetadataExt},
+};
 
 const INDEX_ROWS: usize = 2048;
 const MAX_IOCTLS: usize = 128;
@@ -37,6 +40,7 @@ pub(super) struct Report {
     index_rows_examined: usize,
     ioctl_calls: usize,
     bytes_submitted: u64,
+    comparison_read_bytes: u64,
     bytes_accepted: u64,
     short_files: usize,
     cached_pairs: usize,
@@ -109,35 +113,34 @@ fn compare_ranges(
     progress: &mut Progress,
     report: &mut Report,
 ) -> bool {
-    let block = budget.block;
+    let block = budget.block as usize;
+    let capacity = (256 * 1024 / block).max(1) * block;
+    let mut left = vec![0; capacity];
+    let mut right = vec![0; capacity];
     while progress.offset < end {
-        let room = budget.bytes - report.bytes_submitted;
-        let length = (end - progress.offset).min(progress.width).min(room) / block * block;
-        if length == 0 || report.ioctl_calls >= MAX_IOCTLS {
+        // Reserve room for two reads and a possible verified kernel submission.
+        let room = (budget.bytes - report.comparison_read_bytes - report.bytes_submitted) / 3;
+        let n = (end - progress.offset).min(capacity as u64).min(room) as usize / block * block;
+        if n == 0 || report.ioctl_calls >= MAX_IOCTLS {
             return false;
         }
-
-        report.ioctl_calls += 1;
-        report.bytes_submitted += length;
-        match dedupe_outcome(source, dest, progress.offset, length) {
-            Ok(DedupeOutcome::Accepted(bytes)) if bytes > 0 => {
-                report.bytes_accepted += bytes;
-                if bytes % block != 0 {
-                    return true;
-                }
-                progress.accepted = true;
-                progress.offset += bytes;
-                progress.width = if bytes < length {
-                    bytes
-                } else {
-                    length.saturating_mul(2).min(MAX_RANGE.max(block))
-                };
-            }
-            Ok(DedupeOutcome::Differs) if length > block => {
-                progress.width = (length / block / 2) * block;
-            }
-            Ok(DedupeOutcome::Differs) => {
-                progress.offset += block;
+        report.comparison_read_bytes += 2 * n as u64;
+        if source
+            .read_exact_at(&mut left[..n], progress.offset)
+            .is_err()
+            || dest
+                .read_exact_at(&mut right[..n], progress.offset)
+                .is_err()
+        {
+            report.unavailable_pairs += 1;
+            return true;
+        }
+        let matches = |i: usize| left[i..i + block] == right[i..i + block];
+        let mut i = 0;
+        while i < n {
+            if !matches(i) {
+                progress.offset += block as u64;
+                i += block;
                 if !progress.accepted {
                     progress.misses += 1;
                     if progress.misses >= NEGATIVE_LEAVES {
@@ -145,11 +148,31 @@ fn compare_ranges(
                         return true;
                     }
                 }
+                continue;
             }
-            _ => {
-                report.unavailable_pairs += 1;
-                return true;
+            if report.ioctl_calls >= MAX_IOCTLS {
+                return false;
             }
+            let start = i;
+            i += block;
+            while i < n && matches(i) {
+                i += block;
+            }
+            let length = (i - start) as u64;
+            report.ioctl_calls += 1;
+            report.bytes_submitted += length;
+            match dedupe_outcome(source, dest, progress.offset, length) {
+                Ok(DedupeOutcome::Accepted(bytes)) if bytes == length => {
+                    report.bytes_accepted += bytes;
+                    progress.accepted = true;
+                }
+                Ok(DedupeOutcome::Differs) => {} // Concurrent edit. The kernel kept both files private.
+                _ => {
+                    report.unavailable_pairs += 1;
+                    return true;
+                }
+            }
+            progress.offset += length;
         }
     }
     true
@@ -290,7 +313,7 @@ pub(super) fn scan(
             continue;
         }
         if report.files_checked == file_budget
-            || budget.bytes - report.bytes_submitted < block
+            || budget.bytes - report.bytes_submitted - report.comparison_read_bytes < block * 3
             || report.ioctl_calls >= MAX_IOCTLS
         {
             report.limited = true;
