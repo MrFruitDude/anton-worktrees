@@ -204,8 +204,8 @@ mod linux {
             if unsafe { libc::statfs(path.as_ptr(), stat.as_mut_ptr()) } != 0 {
                 return false;
             }
-            const BTRFS_SUPER_MAGIC: libc::c_long = 0x9123_683e;
-            unsafe { stat.assume_init().f_type == BTRFS_SUPER_MAGIC }
+            let kind = unsafe { stat.assume_init().f_type };
+            i128::from(kind) == i128::from(libc::BTRFS_SUPER_MAGIC)
         }
 
         struct Fixture {

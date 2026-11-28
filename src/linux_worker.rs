@@ -112,8 +112,9 @@ pub(crate) fn btrfs_pair(source: &PinnedWorktree, destination: &PinnedWorktree) 
     }
     let (source_fs, destination_fs) =
         unsafe { (source_fs.assume_init(), destination_fs.assume_init()) };
-    const BTRFS_SUPER_MAGIC: libc::c_long = 0x9123_683e;
-    if source_fs.f_type != BTRFS_SUPER_MAGIC || destination_fs.f_type != BTRFS_SUPER_MAGIC {
+    // glibc and musl expose the filesystem type with different signedness.
+    let magic = i128::from(libc::BTRFS_SUPER_MAGIC);
+    if i128::from(source_fs.f_type) != magic || i128::from(destination_fs.f_type) != magic {
         return Ok(false);
     }
 
@@ -388,12 +389,35 @@ fn discover_root(root: &Path, reference: &Stamp, common: &Path) -> Result<Option
 }
 
 fn index_worktree(db: &Connection, git: &Path, root: &[u8], index: &Path) -> Result<()> {
+    // A sparse index can represent an entire excluded directory with one S record.
+    // Older Git accepts the tagged format but may reject --sparse before listing.
+    for sparse in [Some("--sparse"), None] {
+        let mut command = git_command(git, path(root));
+        command
+            .args(["ls-files", "-t", "--stage", "-z"])
+            .args(sparse)
+            .env("GIT_INDEX_FILE", index)
+            .env("GIT_NO_LAZY_FETCH", "1")
+            .env("GIT_ALLOW_PROTOCOL", "");
+        let (status, saw_record) = insert_index_entries(db, root, command)?;
+        if status.success() {
+            break;
+        }
+        if sparse.is_none() || saw_record || status.code() != Some(129) {
+            bail!("git ls-files failed with {status}");
+        }
+    }
+    Ok(())
+}
+
+fn insert_index_entries(
+    db: &Connection,
+    root: &[u8],
+    mut command: Command,
+) -> Result<(std::process::ExitStatus, bool)> {
     let mut insert = db.prepare_cached(INSERT)?;
-    let mut child = git_command(git, path(root))
-        .args(["ls-files", "--stage", "-z"])
-        .env("GIT_INDEX_FILE", index)
-        .stdout(Stdio::piped())
-        .spawn()?;
+    let mut child = command.stdout(Stdio::piped()).spawn()?;
+    let mut saw_record = false;
     let mut reader = BufReader::new(child.stdout.take().context("missing Git stdout")?);
     let rows = (|| -> Result<()> {
         let mut row = Vec::new();
@@ -404,6 +428,11 @@ fn index_worktree(db: &Connection, git: &Path, root: &[u8], index: &Path) -> Res
             }
             let Some(row) = row.strip_suffix(&[0]) else {
                 bail!("unterminated Git index entry")
+            };
+            saw_record = true;
+            // -t prefixes the metadata, never the NUL-delimited pathname.
+            let Some(row) = row.strip_prefix(b"H ") else {
+                continue;
             };
             let Some(tab) = row.iter().position(|&b| b == b'\t') else {
                 continue;
@@ -429,10 +458,7 @@ fn index_worktree(db: &Connection, git: &Path, root: &[u8], index: &Path) -> Res
     }
     let status = child.wait()?;
     rows?;
-    if !status.success() {
-        bail!("git ls-files failed with {status}");
-    }
-    Ok(())
+    Ok((status, saw_record))
 }
 
 #[repr(C)]
@@ -495,7 +521,7 @@ fn dedupe(source: &File, dest: &File, offset: u64, length: u64) -> io::Result<u6
     })
 }
 
-const FIEMAP_IOCTL: libc::c_ulong = 0xc020_660b;
+const FIEMAP_IOCTL: u32 = 0xc020_660b;
 const FIEMAP_EXTENT_LAST: u32 = 0x0000_0001;
 const FIEMAP_EXTENT_SHARED: u32 = 0x0000_2000;
 const FIEMAP_SAFE_FLAGS: u32 = FIEMAP_EXTENT_LAST | FIEMAP_EXTENT_SHARED;
@@ -541,7 +567,7 @@ fn mappings(file: &File, size: u64) -> Option<Vec<Mapping>> {
     let mut request: FiemapBuffer = unsafe { std::mem::zeroed() };
     request.length = u64::MAX;
     request.extent_count = FIEMAP_MAX_EXTENTS as u32;
-    if unsafe { libc::ioctl(file.as_raw_fd(), FIEMAP_IOCTL, &mut request) } < 0 {
+    if unsafe { libc::ioctl(file.as_raw_fd(), FIEMAP_IOCTL as _, &mut request) } < 0 {
         return None;
     }
     let count = usize::try_from(request.mapped_extents).ok()?;
@@ -865,12 +891,36 @@ pub fn scan(
             | rusqlite::OpenFlags::SQLITE_OPEN_CREATE
             | rusqlite::OpenFlags::SQLITE_OPEN_NOFOLLOW,
     )?;
+    let version = db.query_row("PRAGMA user_version", [], |row| row.get::<_, i64>(0))?;
+    if !(0..=2).contains(&version) {
+        return report.value("unsupported_state_version");
+    }
     db.execute_batch("PRAGMA foreign_keys=ON")?;
     db.execute_batch(SCHEMA)?;
     let tx = db.transaction()?;
-    if tx.query_row("PRAGMA user_version", [], |row| row.get::<_, i64>(0))? == 0 {
-        prune(&tx)?;
-        tx.execute_batch("PRAGMA user_version=1")?;
+    match version {
+        0 => {
+            prune(&tx)?;
+            tx.execute_batch("PRAGMA user_version=2")?;
+        }
+        1 => {
+            // Sparse configuration lives in each worktree's own Git directory.
+            // Ordinary reindexing restores the Python-compatible signatures
+            // within the index budget. Freed pages stay in SQLite for reuse.
+            // Skip-only nonsparse roots refresh at their next index write.
+            let mut stale = tx.prepare_cached("UPDATE roots SET signature='' WHERE root=?")?;
+            for (raw, root) in &roots {
+                if root
+                    .index
+                    .parent()
+                    .is_some_and(|admin| admin.join("info/sparse-checkout").is_file())
+                {
+                    stale.execute([raw])?;
+                }
+            }
+            tx.execute_batch("PRAGMA user_version=2")?;
+        }
+        _ => {}
     }
     let last: Option<f64> = tx
         .query_row("SELECT time FROM last_refresh", [], |row| row.get(0))

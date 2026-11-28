@@ -24,14 +24,22 @@ jobs:
             target: x86_64-unknown-linux-gnu
           - os: ubuntu-24.04-arm
             target: aarch64-unknown-linux-gnu
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-musl
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-musl
           - os: macos-15
             target: aarch64-apple-darwin
           - os: macos-15-intel
             target: x86_64-apple-darwin
     runs-on: ${{ matrix.os }}
+    env:
+      TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
       - name: Create Btrfs test volume
         if: runner.os == 'Linux'
         run: |
@@ -43,16 +51,37 @@ jobs:
           sudo mount -o loop,user_subvol_rm_allowed "$RUNNER_TEMP/test.img" "$RUNNER_TEMP/worktrees"
           sudo chown "$(id -u):$(id -g)" "$RUNNER_TEMP/worktrees"
           echo "READY_TEST_TMP=$RUNNER_TEMP/worktrees" >> "$GITHUB_ENV"
-      - name: Require filesystem acceleration in qualification tests
-        run: STRATA_REQUIRE_NATIVE=1 cargo test --locked
-      - run: cargo build --release --locked
-      - name: Package native binary
-        env:
-          TARGET: ${{ matrix.target }}
+      - name: Configure static musl toolchain
+        if: endsWith(matrix.target, '-musl')
         run: |
+          sudo apt-get install -y musl-tools
+          lower="${TARGET//-/_}"
+          upper="${lower^^}"
+          {
+            echo "CC_$lower=musl-gcc"
+            echo "CARGO_TARGET_${upper}_LINKER=musl-gcc"
+            echo "CARGO_TARGET_${upper}_RUSTFLAGS=-C target-feature=+crt-static"
+          } >> "$GITHUB_ENV"
+      - name: Require filesystem acceleration in qualification tests
+        run: STRATA_REQUIRE_NATIVE=1 cargo test --locked --target "$TARGET"
+      - run: cargo build --release --locked --target "$TARGET"
+      - name: Verify static musl linkage
+        if: endsWith(matrix.target, '-musl')
+        run: |
+          binary="target/$TARGET/release/strata-worktrees"
+          readelf -lW "$binary" > "$RUNNER_TEMP/program-headers"
+          readelf -dW "$binary" > "$RUNNER_TEMP/dynamic-section"
+          if grep -qE '^[[:space:]]*INTERP|[[:space:]]\(NEEDED\)' "$RUNNER_TEMP/program-headers" "$RUNNER_TEMP/dynamic-section"; then
+            echo "musl executable still needs a loader or shared library" >&2
+            exit 1
+          fi
+          "$binary" --version
+      - name: Package native binary
+        run: |
+          binary_dir="target/$TARGET/release"
           mkdir -p dist
-          ln -s strata-worktrees target/release/anton-worktrees
-          tar -czf "dist/anton-worktrees-$TARGET.tar.gz" -C target/release strata-worktrees anton-worktrees -C "$GITHUB_WORKSPACE" LICENSE
+          ln -s strata-worktrees "$binary_dir/anton-worktrees"
+          tar -czf "dist/anton-worktrees-$TARGET.tar.gz" -C "$binary_dir" strata-worktrees anton-worktrees -C "$GITHUB_WORKSPACE" LICENSE
           cd dist
           shasum -a 256 "anton-worktrees-$TARGET.tar.gz" > "anton-worktrees-$TARGET.tar.gz.sha256"
       - uses: actions/upload-artifact@v4

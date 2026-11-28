@@ -161,6 +161,7 @@ fn inspect(
     reference: &str,
     mode: u32,
     attributes: &[PathBuf; 2],
+    branch: Option<&str>,
 ) -> Result<Checkout> {
     ensure!(
         reference
@@ -174,20 +175,21 @@ fn inspect(
     );
     let revision = format!("{reference}^{{commit}}");
     let tree = format!("{reference}^{{tree}}");
-    let queries: [&[&str]; 2] = [
-        &[
-            "rev-parse",
-            "--path-format=absolute",
-            "--git-common-dir",
-            "--git-path",
-            "hooks",
-            "--git-path",
-            "info/attributes",
-            &revision,
-            &tree,
-        ],
-        &["config", "--null", "--list"],
+    let mut revision_args = vec![
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir",
+        "--git-path",
+        "hooks",
+        "--git-path",
+        "info/attributes",
+        &revision,
+        &tree,
     ];
+    if branch.is_some() {
+        revision_args.extend(["--symbolic-full-name", reference]);
+    }
+    let queries: [&[&str]; 2] = [&revision_args, &["config", "--null", "--list"]];
     // Start both read-only Git queries before waiting, and reap both children.
     let children = queries.map(|args| {
         git_command(git, repo)
@@ -212,9 +214,12 @@ fn inspect(
         .split(|b| *b == b'\n')
         .collect();
     ensure!(
-        rows.len() == 5 && hex(rows[3]) && hex(rows[4]),
+        rows.len() == 5 + usize::from(branch.is_some()) && hex(rows[3]) && hex(rows[4]),
         "ambiguous ref or path"
     );
+    if let Some(branch) = branch {
+        ensure!(rows[5] == branch.as_bytes(), "ambiguous branch");
+    }
     let common = absolute(rows[0])?.canonicalize()?;
     let hooks = absolute(rows[1])?;
     let metadata = common.metadata()?;
@@ -434,7 +439,7 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
     fs::create_dir(&mode_probe)?;
     let mode = mode_probe.metadata()?.mode() & 0o777;
     let attributes = attribute_paths(git, repo)?;
-    let checkout = inspect(git, repo, reference, mode, &attributes)?;
+    let checkout = inspect(git, repo, reference, mode, &attributes, None)?;
     let directory = cache_directory(cache, &checkout.common, true)?;
     let _lock = lock(&directory)?;
     let bundle = directory.join(&checkout.key);
@@ -469,7 +474,7 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
         #[cfg(target_os = "linux")]
         let _ = donor::share(repo, &root, &tree);
         ensure!(
-            inspect(git, repo, reference, mode, &attributes)? == checkout,
+            inspect(git, repo, reference, mode, &attributes, None)? == checkout,
             "checkout inputs changed"
         );
         fs::set_permissions(&index, fs::Permissions::from_mode(0o400))?;
@@ -719,23 +724,8 @@ impl Prepared {
         let registration_info = registration_parent.metadata()?;
         let mode = registration_info.mode() & 0o777;
         let attributes = attribute_paths(git, repo)?;
-        let checkout = inspect(git, repo, reference, mode, &attributes)?;
-        let attached = if !detach && reference != "HEAD" {
-            let branch = format!("refs/heads/{reference}");
-            let symbolic = checked(git_command(git, repo).args([
-                "rev-parse",
-                "--symbolic-full-name",
-                "--verify",
-                reference,
-            ]))?;
-            ensure!(
-                symbolic.strip_suffix(b"\n") == Some(branch.as_bytes()),
-                "ambiguous branch"
-            );
-            Some(branch)
-        } else {
-            None
-        };
+        let attached = (!detach && reference != "HEAD").then(|| format!("refs/heads/{reference}"));
+        let checkout = inspect(git, repo, reference, mode, &attributes, attached.as_deref())?;
         let cache = cache_directory(cache, &checkout.common, false)?;
         let bundle = cache.join(&checkout.key);
         let _lock = lock(&cache)?;
@@ -751,7 +741,8 @@ impl Prepared {
             ensure!(
                 absent(&target)
                     && !listed(git, repo, &target)?
-                    && inspect(git, repo, reference, mode, &attributes)? == checkout,
+                    && inspect(git, repo, reference, mode, &attributes, attached.as_deref())?
+                        == checkout,
                 "checkout inputs changed"
             );
             Ok(())

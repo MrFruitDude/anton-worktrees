@@ -3,6 +3,7 @@ use std::env;
 use std::ffi::{OsStr, OsString};
 use std::fs::OpenOptions;
 use std::io::Write;
+use std::os::unix::fs::MetadataExt;
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -136,10 +137,25 @@ fn accelerated(git: &Path, add: Add<'_>) -> Result<Option<i32>> {
     if !state.join("repositories.json").is_file() && !state.join("trusted-roots.json").is_file() {
         return Ok(None);
     }
-    let Ok(common) = registry::common(git, &add.cwd) else {
-        return Ok(None);
+    // A registered ordinary checkout already gives us an unambiguous directory
+    // to try. Prepared::prepare resolves the actual common directory with Git
+    // and checks the seed identity before it can use any cached content.
+    let local = add.cwd.join(".git");
+    let use_local = local
+        .symlink_metadata()
+        .is_ok_and(|entry| entry.is_dir() && entry.uid() == unsafe { libc::getuid() })
+        && matches!(local.join("commondir").symlink_metadata(), Err(e) if e.kind() == std::io::ErrorKind::NotFound)
+        && registry::registered(&state, &local).unwrap_or(false);
+    let (common, known) = if use_local {
+        (local, true)
+    } else {
+        let Ok(common) = registry::common(git, &add.cwd) else {
+            return Ok(None);
+        };
+        let known = registry::registered(&state, &common).unwrap_or(false);
+        (common, known)
     };
-    if !registry::registered(&state, &common).unwrap_or(false)
+    if !known
         && !(registry::can_enroll(&state, &add.cwd).unwrap_or(false)
             && registry::can_enroll(&state, &common).unwrap_or(false)
             && registry::register(git, &state, &add.cwd, false, true).unwrap_or(false))

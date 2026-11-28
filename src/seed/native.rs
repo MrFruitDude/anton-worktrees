@@ -25,7 +25,7 @@ pub(super) fn rename_into(
 ) -> Result<()> {
     let source = c(source)?;
     let target = CString::new(name.as_bytes())?;
-    #[cfg(target_os = "linux")]
+    #[cfg(all(target_os = "linux", not(target_env = "musl")))]
     unsafe {
         check(libc::renameat2(
             libc::AT_FDCWD,
@@ -34,6 +34,19 @@ pub(super) fn rename_into(
             target.as_ptr(),
             1,
         ))
+    }
+    #[cfg(all(target_os = "linux", target_env = "musl"))]
+    unsafe {
+        // Rust's bundled static musl lacks the renameat2 symbol. The same
+        // kernel operation still publishes exclusively and fails on collisions.
+        check(libc::syscall(
+            libc::SYS_renameat2,
+            libc::c_long::from(libc::AT_FDCWD),
+            source.as_ptr(),
+            libc::c_long::from(directory),
+            target.as_ptr(),
+            libc::c_long::from(libc::RENAME_NOREPLACE),
+        ) as libc::c_int)
     }
     #[cfg(target_os = "macos")]
     unsafe {
