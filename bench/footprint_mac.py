@@ -2,6 +2,7 @@
 """Compare the APFS footprint of real Git linked worktrees."""
 
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -96,9 +97,20 @@ def attach(image, mount):
     run("hdiutil", "attach", "-quiet", "-nobrowse", "-owners", "on", "-mountpoint", mount, image)
 
 
+def detach(mount):
+    for attempt in range(5):
+        try:
+            run("hdiutil", "detach", "-quiet", mount)
+            return
+        except subprocess.CalledProcessError as error:
+            if error.returncode != errno.EBUSY or attempt == 4:
+                raise
+            time.sleep(0.25 * (attempt + 1))
+
+
 def settled_capacity(image, mount):
     run("sync")
-    run("hdiutil", "detach", "-quiet", mount)
+    detach(mount)
     attach(image, mount)
     return image_capacity(mount)
 
@@ -223,7 +235,7 @@ def measure(base, source, method, count, fixture_data, image_size_gib, env, lega
         }
     finally:
         if os.path.ismount(mount):
-            run("hdiutil", "detach", "-quiet", mount)
+            detach(mount)
         image.unlink()
 
 

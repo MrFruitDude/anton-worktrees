@@ -195,14 +195,16 @@ class SeedTests(unittest.TestCase):
                       subprocess.check_output(["/bin/ls", "-le", target / "regular"]))
         self.git("worktree", "remove", target)
 
-    def test_checkout_and_checkout_filter_hooks_fall_through(self):
+    def test_hook_runs_only_at_checkout_and_filters_fall_through(self):
         post_checkout = self.repo / ".git" / "hooks" / "post-checkout"
         marker = self.root / "hook-invoked"
         post_checkout.write_text(f"#!/bin/sh\ntouch '{marker}'\n")
         post_checkout.chmod(0o755)
-        self.assertFalse(self.fast("with-hook"))
-        self.assertFalse(seed.warm(self.repo, self.cache, git=GIT))
+        self.assertTrue(seed.warm(self.repo, self.cache, git=GIT))
         self.assertFalse(marker.exists())
+        self.assertTrue(self.fast("with-hook"))
+        self.assertTrue(marker.exists())
+        marker.unlink()
         post_checkout.unlink()
         (self.repo / ".gitattributes").write_text("regular filter=external\n")
         self.git("add", ".gitattributes")

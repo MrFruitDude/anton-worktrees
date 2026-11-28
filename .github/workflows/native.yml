@@ -27,7 +27,7 @@ jobs:
           echo "STRATA_TEST_TEMP=$RUNNER_TEMP/strata-volume" >> "$GITHUB_ENV"
           echo "READY_TEST_TMP=$RUNNER_TEMP/strata-volume" >> "$GITHUB_ENV"
       - name: Test Git dispatch and native seeds
-        run: python -m unittest -v test_seed test_seed_times test_dispatch
+        run: python -m unittest -v test_seed test_seed_times test_dispatch test_post_checkout test_gitlinks
       - name: Test live extent sharing
         if: runner.os == 'Linux'
         run: |

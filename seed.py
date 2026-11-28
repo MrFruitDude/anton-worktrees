@@ -18,6 +18,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+from typing import Optional
 
 DARWIN = sys.platform == "darwin"
 LINUX = sys.platform == "linux"
@@ -34,7 +35,7 @@ ENV_ALLOWED = {"GIT_OPTIONAL_LOCKS", "GIT_TERMINAL_PROMPT", "GIT_PAGER",
                "GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE",
                "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE"}
 CONFIG_BLOCK = {
-    b"core.hookspath", b"core.sparsecheckout", b"core.sparsecheckoutcone",
+    b"core.sparsecheckout", b"core.sparsecheckoutcone",
     b"core.splitindex", b"core.fsmonitor", b"core.worktree",
     b"extensions.refstorage",
     b"index.sparse", b"worktree.userelativepaths", b"submodule.recurse",
@@ -46,6 +47,14 @@ ACTIVE_HOOKS = {"post-checkout", "post-index-change", "reference-transaction"}
 
 class SeedError(RuntimeError):
     """Registration may have changed. Stop instead of replaying the Git command."""
+
+
+class PostCheckoutExit(Exception):
+    """A published checkout's post-checkout hook returned nonzero."""
+
+    def __init__(self, status):
+        super().__init__(status)
+        self.status = status
 
 
 class Ineligible(Exception):
@@ -60,6 +69,7 @@ class Checkout:
     mode: int
     key: str
     filters: bool
+    post_checkout: Optional[Path]
 
 
 def _git(git, repo, *args, env=None, check=True):
@@ -69,8 +79,7 @@ def _git(git, repo, *args, env=None, check=True):
 
 
 def _private_git(git, repo, *args, env=None, check=True):
-    # A configured checkout hook is routed to ordinary Git. Keep hooks
-    # suppressed in a private scratch location even with live config changes.
+    # Never run hooks in a seed or in a temporary Git registration.
     hook_opts = [option for name in ACTIVE_HOOKS for option in ("-c", f"hook.{name}.enabled=false")]
     return _git(git, repo, "-c", "core.hooksPath=/dev/null", *hook_opts,
                 *args, env=env, check=check)
@@ -120,9 +129,19 @@ def _inspect(git, repo, ref, mode):
     common_info = common.stat()
     if common_info.st_uid != os.getuid():
         raise Ineligible("unowned repository")
-    if any(os.access(hooks / name, os.X_OK) and os.path.isfile(hooks / name)
-           for name in ACTIVE_HOOKS):
-        raise Ineligible("checkout, index or ref hook")
+    active_hooks = {name for name in ACTIVE_HOOKS if os.access(hooks / name, os.X_OK)
+                    and os.path.isfile(hooks / name)}
+    if active_hooks - {"post-checkout"}:
+        raise Ineligible("index or ref hook")
+    post_checkout = hooks / "post-checkout" if "post-checkout" in active_hooks else None
+    if post_checkout is None and not _missing(hooks / "post-checkout"):
+        raise Ineligible("Git owns diagnostics for ignored or invalid hooks")
+    if post_checkout:
+        # For a nonempty prefix, leave the stock caller's complete execution
+        # context intact. This path only reproduces repository-root invocation.
+        prefix = _git(git, repo, "rev-parse", "--show-prefix", env=env).stdout
+        if hooks != common / "hooks" or prefix != b"\n":
+            raise Ineligible("nonstandard post-checkout hook context")
     if any(not _missing(common / rel) for rel in ("refs/replace", "info/grafts")):
         raise Ineligible("Git object replacements or grafts")
     packed = common / "packed-refs"
@@ -151,7 +170,8 @@ def _inspect(git, repo, ref, mode):
     filters = False
     for record in config.split(b"\0"):
         key, _, value = record.partition(b"\n")
-        if (key.startswith((b"hook.", b"includeif.")) or key == b"core.attributesfile"
+        if (key.startswith((b"hook.", b"includeif."))
+                or key in (b"core.attributesfile", b"core.hookspath")
                 or key == b"core.checkstat" and value.lower() != b"default"
                 or key == b"core.trustctime" and value.lower() not in (b"true", b"yes", b"on", b"1")
                 or key in CONFIG_BLOCK and value.lower() not in (b"false", b"no", b"off", b"0")):
@@ -167,7 +187,8 @@ def _inspect(git, repo, ref, mode):
         filters |= key.startswith(b"filter.")
         if key.startswith(CONFIG_PREFIXES) and key not in PERFORMANCE_CONFIG:
             identity.update(b"\0" + record)
-    return Checkout(common, lines[3].decode(), lines[4].decode(), mode, identity.hexdigest(), filters)
+    return Checkout(common, lines[3].decode(), lines[4].decode(), mode, identity.hexdigest(),
+                    filters, post_checkout)
 
 
 def _assert_private(path):
@@ -400,8 +421,8 @@ def warm(repo, cache_dir, ref="HEAD", *, git="git"):
                                GIT_NO_LAZY_FETCH="1")
                     entries = _git(git, repo, "ls-tree", "-rz", checkout.tree, env=env).stdout
                     rows = entries.split(b"\0")[:-1]
-                    if any(row.startswith(b"160000 ") for row in rows):
-                        raise Ineligible("tree has Git submodules")
+                    gitlinks = [row.partition(b"\t")[2] for row in rows
+                                if row.startswith(b"160000 commit ")]
                     if checkout.filters:
                         names = b"".join(row.partition(b"\t")[2] + b"\0" for row in rows)
                         attributes = subprocess.run(
@@ -416,7 +437,20 @@ def warm(repo, cache_dir, ref="HEAD", *, git="git"):
                     # preserve seed inode and timestamps, but the published
                     # index is newer. Git must verify contents before it caches
                     # metadata from the actual worktree.
-                    _private_git(git, repo, "checkout-index", "--all", env=env)
+                    # Stock worktree add creates unpopulated submodule paths.
+                    # Never initialize, fetch or copy a source worktree's module.
+                    _private_git(git, repo, "-c", "submodule.recurse=false",
+                                 "checkout-index", "--all", env=env)
+                    for name in gitlinks:
+                        directory = root
+                        for part in name.split(b"/"):
+                            if part in (b"", b".", b".."):
+                                raise Ineligible("invalid gitlink path")
+                            directory = directory / os.fsdecode(part)
+                            if not stat.S_ISDIR(directory.lstat().st_mode):
+                                raise Ineligible("checkout gitlink is not a directory")
+                        if any(directory.iterdir()):
+                            raise Ineligible("checkout gitlink is not an empty directory")
                     if _inspect(git, repo, ref, mode) != checkout:
                         raise Ineligible("checkout inputs changed while preparing")
                     index.chmod(0o400)
@@ -484,9 +518,46 @@ def _emit(stream, data):
             stream.write(os.fsdecode(data))
 
 
+def _hook_environment(git, repo, git_options):
+    # git worktree add inherits its own setup_path and repository prefix, then
+    # explicitly clears GIT_DIR and GIT_WORK_TREE for the hook child.
+    path = _git(git, repo, "--exec-path").stdout.splitlines()
+    if len(path) != 1 or "PATH" not in os.environ:
+        raise Ineligible("nonstandard Git executable path")
+    exec_path = os.fspath(_path(path[0]))
+    env = dict(os.environ, GIT_PREFIX="", GIT_EXEC_PATH=exec_path,
+               PATH=exec_path + os.pathsep + os.environ["PATH"])
+    if git_options:
+        if list(git_options) != ["-c", "checkout.workers=0"] * (len(git_options) // 2):
+            raise Ineligible("nonstandard hook Git options")
+        env["GIT_CONFIG_PARAMETERS"] = " ".join(
+            ["'checkout.workers'='0'"] * (len(git_options) // 2)
+        )
+    return env
+
+
+def _run_post_checkout(hook, target, commit, env):
+    command = [hook, "0" * len(commit), commit, "1"]
+    # Git's run-command uses /dev/null, merges hook stdout into stderr, and
+    # retries ENOEXEC (a shell script without a shebang) via /bin/sh.
+    opts = dict(cwd=target, env=env, stdin=subprocess.DEVNULL, stdout=2)
+    try:
+        status = subprocess.run(command, **opts).returncode
+    except OSError as error:
+        if error.errno == errno.ENOEXEC:
+            status = subprocess.run(["/bin/sh", *command], **opts).returncode
+        else:
+            if error.errno == errno.ENOENT and _missing(hook):
+                return
+            print(f"error: cannot exec '{hook}': {error.strerror}", file=sys.stderr)
+            status = 1
+    if status:
+        raise PostCheckoutExit(128 - status if status < 0 else status)
+
+
 def try_add(repo, target, ref, cache_dir, *, git="git", create_branch=None,
-            detach=False, quiet=False, locked=False, reason=None):
-    """Return True when published, False on safe fallback, or raise SeedError."""
+            detach=False, quiet=False, locked=False, reason=None, hook_git_options=()):
+    """Publish a checkout or report fallback, recovery, or post-checkout status."""
     repo = Path(repo).resolve()
     target = Path(target)
     if (create_branch is not None or not target.name or target.name in (".", "..")
@@ -495,6 +566,7 @@ def try_add(repo, target, ref, cache_dir, *, git="git", create_branch=None,
     stage = None
     prepared = None
     retain_stage = False
+    published = False
     try:
         parent = target.parent.resolve(strict=True)
         target = parent / target.name
@@ -522,6 +594,7 @@ def try_add(repo, target, ref, cache_dir, *, git="git", create_branch=None,
 
         if not _missing(target) or _listed(git, repo, target) or _inspect(git, repo, ref, mode) != checkout:
             return False
+        hook_env = _hook_environment(git, repo, hook_git_options) if checkout.post_checkout else None
         expected_head = None
         if not detach and ref != "HEAD":
             expected_head = "refs/heads/" + ref
@@ -572,6 +645,7 @@ def try_add(repo, target, ref, cache_dir, *, git="git", create_branch=None,
             with (prepared / ".git").open("xb") as handle:
                 handle.write((registration / ".git").read_bytes())
             _rename_new(prepared, target)
+            published = True
         except (OSError, Ineligible, subprocess.SubprocessError):
             _rollback(git, repo, registration, admin)
             retain_stage = False
@@ -590,8 +664,14 @@ def try_add(repo, target, ref, cache_dir, *, git="git", create_branch=None,
         _emit(sys.stdout, result.stdout)
         if summary:
             _emit(sys.stdout, b"HEAD is now at " + summary)
+        if checkout.post_checkout:
+            shutil.rmtree(stage)
+            stage = None
+            _run_post_checkout(checkout.post_checkout, target, checkout.commit, hook_env)
         return True
     except (OSError, Ineligible, subprocess.SubprocessError) as error:
+        if published:
+            raise SeedError(f"Worktree was published at {target}. Inspect it before retrying.") from error
         if retain_stage:
             raise SeedError(f"Retained worktree recovery data at {stage}") from error
         return False

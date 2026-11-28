@@ -261,6 +261,7 @@ def dispatch(git, args):
         stock()
     cwd = Path.cwd()
     pos = 0
+    hook_git_options = []
     while pos + 1 < len(args) and args[pos] in ("-C", "-c"):
         opt, value = args[pos : pos + 2]
         pos += 2
@@ -271,6 +272,8 @@ def dispatch(git, args):
                     stock()
         elif value != "checkout.workers=0":
             stock()
+        else:
+            hook_git_options.extend((opt, value))
     if args[pos : pos + 2] != ["worktree", "add"]:
         stock()
     rest = args[pos + 2 :]
@@ -314,18 +317,25 @@ def dispatch(git, args):
         stock()
     import seed
 
-    if seed.try_add(
-        cwd,
-        cwd / rest[0],
-        rest[1],
-        cache_for(common),
-        git=git,
-        create_branch=new,
-        detach=det,
-        quiet=False,
-        locked=locked,
-        reason=reason,
-    ):
+    status = 0
+    try:
+        published = seed.try_add(
+            cwd,
+            cwd / rest[0],
+            rest[1],
+            cache_for(common),
+            git=git,
+            create_branch=new,
+            detach=det,
+            quiet=False,
+            locked=locked,
+            reason=reason,
+            hook_git_options=hook_git_options,
+        )
+    except seed.PostCheckoutExit as error:
+        published = True
+        status = error.status
+    if published:
         trace = os.environ.get("STRATA_TRACE")
         if trace:
             try:
@@ -333,7 +343,7 @@ def dispatch(git, args):
                     f.write("seed-hit\n")
             except OSError:
                 pass
-        return 0
+        return status
     # Keep one latest missed revision per enrolled repository. Git still
     # performs the actual checkout now; the timer can prepare a future hit.
     try:
