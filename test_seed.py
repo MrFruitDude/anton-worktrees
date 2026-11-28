@@ -61,6 +61,18 @@ class SeedTests(unittest.TestCase):
             for root in self.cache.glob("*/*/tree"):
                 seed._discard(root)
 
+    def test_unpopulated_worktree_config_extension(self):
+        self.git("config", "extensions.worktreeConfig", "true")
+        self.assertTrue(seed.warm(self.repo, self.cache, git=GIT))
+        self.assertTrue(self.fast("configured", "topic"))
+        linked = self.root / "configured"
+        self.assertEqual(self.git("status", "--porcelain", cwd=linked).stdout, b"")
+        self.git("config", "--worktree", "core.autocrlf", "true", cwd=linked)
+        self.assertFalse(seed.warm(linked, self.cache, git=GIT))
+        self.git("config", "--worktree", "core.autocrlf", "true")
+        self.assertFalse(self.fast("configured-fallback"))
+        self.assertFalse((self.root / "configured-fallback").exists())
+
     def test_materializes_detached_clean_checkout(self):
         normal = self.root / "normal"
         native = self.root / "native"

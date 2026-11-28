@@ -5,6 +5,7 @@ permissions:
 jobs:
   native:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
@@ -30,4 +31,4 @@ jobs:
       - name: Test live extent sharing
         if: runner.os == 'Linux'
         run: |
-          TMPDIR="$STRATA_TEST_TEMP" STRATA_TEST_NATIVE_DISCOVERY=1 python -m unittest -v test_linux_worker test_discovery
+          TMPDIR="$STRATA_TEST_TEMP" STRATA_TEST_NATIVE_DISCOVERY=1 STRATA_TEST_SUDO_MOUNT=1 python -m unittest -v test_linux_worker test_discovery

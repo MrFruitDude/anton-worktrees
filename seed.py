@@ -36,7 +36,7 @@ ENV_ALLOWED = {"GIT_OPTIONAL_LOCKS", "GIT_TERMINAL_PROMPT", "GIT_PAGER",
 CONFIG_BLOCK = {
     b"core.hookspath", b"core.sparsecheckout", b"core.sparsecheckoutcone",
     b"core.splitindex", b"core.fsmonitor", b"core.worktree",
-    b"extensions.worktreeconfig", b"extensions.refstorage",
+    b"extensions.refstorage",
     b"index.sparse", b"worktree.userelativepaths", b"submodule.recurse",
 }
 CONFIG_PREFIXES = (b"core.", b"extensions.", b"index.", b"checkout.", b"worktree.", b"filter.")
@@ -156,6 +156,14 @@ def _inspect(git, repo, ref, mode):
                 or key == b"core.trustctime" and value.lower() not in (b"true", b"yes", b"on", b"1")
                 or key in CONFIG_BLOCK and value.lower() not in (b"false", b"no", b"off", b"0")):
             raise Ineligible("checkout configuration")
+        if key == b"extensions.worktreeconfig" and value.lower() not in (b"false", b"no", b"off", b"0"):
+            # The extension can be enabled before any per-worktree config is
+            # created. A populated config is specific to a checkout location.
+            admin_path = _git(git, repo, "rev-parse", "--path-format=absolute",
+                              "--git-path", "config.worktree", env=env)
+            if (admin_path.stderr or not _missing(common / "config.worktree")
+                    or not _missing(_path(admin_path.stdout.rstrip(b"\n")))):
+                raise Ineligible("per-worktree checkout configuration")
         filters |= key.startswith(b"filter.")
         if key.startswith(CONFIG_PREFIXES) and key not in PERFORMANCE_CONFIG:
             identity.update(b"\0" + record)

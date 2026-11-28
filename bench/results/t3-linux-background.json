@@ -1,0 +1,294 @@
+{
+  "platform": "Linux",
+  "kernel": "7.2.15-1-omarchy",
+  "filesystem": "btrfs",
+  "worker_sha256": "bdb70fba3259e34805d048a3f40ea0c1ce9d73ff852967f2e59fd1e61a2b6c45",
+  "t3_version": "0.1.14-nightly.20261127.5345",
+  "git_version": "git version 2.56.0",
+  "mode": "stock_t3_git_background_only",
+  "fixture": {
+    "files_per_worktree": 128,
+    "bytes_per_file": 196608,
+    "linked_worktrees": 12,
+    "trees_including_main": 13,
+    "committed_revisions": 4,
+    "changed_files_per_revision": 4,
+    "changed_bytes_per_changed_file": 8192,
+    "dirty_linked_worktrees": 12,
+    "staged_files_per_linked_worktree": 1,
+    "unstaged_files_per_linked_worktree": 1,
+    "untracked_files_per_linked_worktree": 1
+  },
+  "measurement": "FIEMAP union of tracked regular-file data extents across main and linked worktrees, excluding Git objects, filesystem metadata, symlinks, untracked files and worker state",
+  "logical_tracked_file_bytes": 327155712,
+  "unique_physical_extent_bytes_before": 327155712,
+  "unique_physical_extent_bytes_after": 32243712,
+  "physical_extent_reduction_ratio": 10.146341463414634,
+  "t3_create_seconds": [
+    0.30681102999369614,
+    0.28797026399115566,
+    0.29518684900540393,
+    0.3913445050129667,
+    0.28763214900391176,
+    0.30120528500992805,
+    0.28239738500269596,
+    0.295162246999098,
+    0.30588650099525694,
+    0.28380966099211946,
+    0.23175813499256037,
+    0.3108360000042012
+  ],
+  "worker_budget": {
+    "max_files": 2048,
+    "max_bytes": 134217728,
+    "max_indexes": 2
+  },
+  "worker_total_seconds": 0.4289321980031673,
+  "worker_slices": [
+    {
+      "worktrees": 13,
+      "reindexed_worktrees": 2,
+      "files_checked": 115,
+      "bytes_submitted": 22609920,
+      "bytes_accepted": 22413312,
+      "limited": true,
+      "status": "limited",
+      "elapsed_seconds": 0.06253210600698367
+    },
+    {
+      "worktrees": 13,
+      "reindexed_worktrees": 2,
+      "files_checked": 254,
+      "bytes_submitted": 50528256,
+      "bytes_accepted": 49545216,
+      "limited": true,
+      "status": "limited",
+      "elapsed_seconds": 0.06154423899715766
+    },
+    {
+      "worktrees": 13,
+      "reindexed_worktrees": 2,
+      "files_checked": 254,
+      "bytes_submitted": 51118080,
+      "bytes_accepted": 49545216,
+      "limited": true,
+      "status": "limited",
+      "elapsed_seconds": 0.06459410199022386
+    },
+    {
+      "worktrees": 13,
+      "reindexed_worktrees": 2,
+      "files_checked": 254,
+      "bytes_submitted": 51118080,
+      "bytes_accepted": 49545216,
+      "limited": true,
+      "status": "limited",
+      "elapsed_seconds": 0.06394105798972305
+    },
+    {
+      "worktrees": 13,
+      "reindexed_worktrees": 2,
+      "files_checked": 254,
+      "bytes_submitted": 51118080,
+      "bytes_accepted": 49545216,
+      "limited": true,
+      "status": "limited",
+      "elapsed_seconds": 0.06672680500196293
+    },
+    {
+      "worktrees": 13,
+      "reindexed_worktrees": 2,
+      "files_checked": 254,
+      "bytes_submitted": 51118080,
+      "bytes_accepted": 49545216,
+      "limited": true,
+      "status": "limited",
+      "elapsed_seconds": 0.06389923799724784
+    },
+    {
+      "worktrees": 13,
+      "reindexed_worktrees": 1,
+      "files_checked": 127,
+      "bytes_submitted": 25559040,
+      "bytes_accepted": 24772608,
+      "limited": false,
+      "status": "complete",
+      "elapsed_seconds": 0.03949683999235276
+    },
+    {
+      "worktrees": 13,
+      "reindexed_worktrees": 0,
+      "files_checked": 0,
+      "bytes_submitted": 0,
+      "bytes_accepted": 0,
+      "limited": false,
+      "status": "idle",
+      "elapsed_seconds": 0.005930051993345842
+    }
+  ],
+  "verification": {
+    "tracked_hashes_unchanged": true,
+    "git_status_branch_and_commit_unchanged": true,
+    "staged_index_hashes_unchanged": true,
+    "checkout_snapshots_sha256_before": "6d05e6cc41d481880f0a5bc7622add046fc182d7286b2544b946bcf68b9d15d4",
+    "checkout_snapshots_sha256_after": "6d05e6cc41d481880f0a5bc7622add046fc182d7286b2544b946bcf68b9d15d4",
+    "private_untracked_bytes_unchanged": true,
+    "held_open_descriptors": 25,
+    "held_descriptor_bytes_and_inode_unchanged": true,
+    "post_scan_write_through_held_descriptor_remained_private": true
+  },
+  "verified_checkouts": [
+    {
+      "branch": "main",
+      "commit": "b0df7ca4d59451ab83b5f127c0a4ed1d18492e5e",
+      "porcelain": [],
+      "staged_index_sha256": "e5bfcdaea596ec88a2d68fdc7e95d84408bccae40415a306bb4edff2203d4f4f",
+      "tracked_contents_sha256": "3106ec40addfda7c4e8ffbe432ea1b3d77e89c24b5023ece2feb1017623a9374",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-00",
+      "commit": "d19fc4e8b73e0a34f32d2b2928824ab5d5c6c535",
+      "porcelain": [
+        " M d0/f32",
+        "M  d0/f64",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "d36a97a4669531e3ebf80ee87c495ee9296a7d01a16de18de3f7c15d1e8aaa0f",
+      "tracked_contents_sha256": "3fee34df78a21eca976176360c3fc407d90cea1c4bb30841182075ca194415b4",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-01",
+      "commit": "d19fc4e8b73e0a34f32d2b2928824ab5d5c6c535",
+      "porcelain": [
+        " M d1/f33",
+        "M  d1/f65",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "71d7e4ddb8a159ade5f5e926170e2d79748366d6372b26021a0bda00bdad026f",
+      "tracked_contents_sha256": "71f904f476f0bb70ebf48adea0df23a5f76529f362b7a62d4406a16503f9349b",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-02",
+      "commit": "d19fc4e8b73e0a34f32d2b2928824ab5d5c6c535",
+      "porcelain": [
+        " M d2/f34",
+        "M  d2/f66",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "8c067a5e34e8ea60a20c18fe65ae8e8e612335305689a046f8cfca7f9b4fddc5",
+      "tracked_contents_sha256": "04156e122abeeae33598c7ae951a0acf875e5a877405a6a0abf4103cc912c853",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-03",
+      "commit": "63054ce15f6a7b7f9792196a7703442bcb7bf718",
+      "porcelain": [
+        " M d3/f35",
+        "M  d3/f67",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "6c4ad1a0520b43b352e3910ecabdc8a36555ad68e44f99f51ff2341d02e00a05",
+      "tracked_contents_sha256": "897247eefeef5294accb98ce617d0262180d43778c178df4b091da41d5dc7ee5",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-04",
+      "commit": "63054ce15f6a7b7f9792196a7703442bcb7bf718",
+      "porcelain": [
+        " M d4/f36",
+        "M  d4/f68",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "04131d5c7e985e22ed6a747f7eb13788a1708a8698206c1b6b8bd52f78b60ce2",
+      "tracked_contents_sha256": "b5234087d263a7a0478bbeed78a2a4559df99b36641ea4b0e45b601e5f1b3884",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-05",
+      "commit": "63054ce15f6a7b7f9792196a7703442bcb7bf718",
+      "porcelain": [
+        " M d5/f37",
+        "M  d5/f69",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "aaf7c3e14506ff4f42f36c4f59b58d40e9f472b78ad75fe965bccfdb6e54c066",
+      "tracked_contents_sha256": "09707cf2ec3cca0021d3b79982725a479f98ef0272bdbc284960c452d1b915b4",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-06",
+      "commit": "2865bfa71c8627938e70ac15d26e23018e15516b",
+      "porcelain": [
+        " M d6/f38",
+        "M  d6/f70",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "05afea414f9d20b5fdcf3ea947685de8a58fd42c13778787921a779171accc51",
+      "tracked_contents_sha256": "30fcba0e2b952f1937e8dca072e822ae503dba5199ed18f5277f59ec23938239",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-07",
+      "commit": "2865bfa71c8627938e70ac15d26e23018e15516b",
+      "porcelain": [
+        " M d7/f39",
+        "M  d7/f71",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "ac8eb038ffaaf4892a3e9a81b0e9c0d2146426a2ed6e08ce063a56eea796bd76",
+      "tracked_contents_sha256": "d8143293a52bdaae40dd7f5a5c16ba35db25c7319868019f99552740ff8f1d78",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-08",
+      "commit": "2865bfa71c8627938e70ac15d26e23018e15516b",
+      "porcelain": [
+        " M d8/f40",
+        "M  d8/f72",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "e96b707d9d42e4d49a0e0984c429a36548f144ed999ed7deb0f60a73a3391000",
+      "tracked_contents_sha256": "5d4c117665ea77bc278425bcc52e8c0f37a83b7c2740ffc3417d9c3b6d5a0a35",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-09",
+      "commit": "b0df7ca4d59451ab83b5f127c0a4ed1d18492e5e",
+      "porcelain": [
+        " M d9/f41",
+        "M  d9/f73",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "09b5c8025d841cd1959e96145f830c105a0c606a448a8d27d59205047fd12818",
+      "tracked_contents_sha256": "f42ce94c3405282f48915ee546a7c39535f1d4f210536177dc295f64c64756f0",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-10",
+      "commit": "b0df7ca4d59451ab83b5f127c0a4ed1d18492e5e",
+      "porcelain": [
+        " M d10/f42",
+        "M  d10/f74",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "aba8fec4370b2b2b2b84ac1bf1f4f0270f3f7d33204ab6251c5ef31899d56a17",
+      "tracked_contents_sha256": "e4483d1e8b3c95d2fa824179a3fb74419fb2a23d8a1008418de6379589c8c9bd",
+      "symlink_target": "d0/f0"
+    },
+    {
+      "branch": "retained-11",
+      "commit": "b0df7ca4d59451ab83b5f127c0a4ed1d18492e5e",
+      "porcelain": [
+        " M d11/f43",
+        "M  d11/f75",
+        "?? private.txt"
+      ],
+      "staged_index_sha256": "4aa5150c8cc3abcfdbc829bc1b2b0668ce7f7e86e5042586c573fb8c4eba3c81",
+      "tracked_contents_sha256": "919f5f70b85a94224b986e14bfa9fd1c77e5d3058a81a36919fb55856f72c1a6",
+      "symlink_target": "d0/f0"
+    }
+  ]
+}

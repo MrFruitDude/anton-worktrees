@@ -1,7 +1,9 @@
+from contextlib import closing
 import os
 from pathlib import Path
 import random
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -79,15 +81,17 @@ class WorkerTest(unittest.TestCase):
     def test_bounded_progress_persists_across_invocations(self):
         files = [tree / "nested/payload" for tree in self.fixture(trees=1)]
         before = unique_extent_bytes(files)
-        self.assertTrue(self.scan(max_files=1, max_bytes=4096)["limited"])
         results = [self.scan(max_files=1, max_bytes=4096) for _ in range(len(self.payload) // 4096)]
+        self.assertEqual(results[0]["bytes_accepted"], 4096)
+        self.assertTrue(results[0]["limited"])
         self.assertTrue(all(item["files_checked"] <= 1 and item["bytes_submitted"] <= 4096 for item in results))
         self.assertEqual(results[-1]["status"], "complete")
-        self.assertEqual(sum(item["reindexed_worktrees"] for item in results), 0)
+        self.assertEqual(sum(item["reindexed_worktrees"] for item in results[1:]), 0)
         self.assertEqual(sum(item["bytes_accepted"] for item in results), len(self.payload))
         self.assertEqual(unique_extent_bytes(files), before // 2)
         with patch.object(linux_worker, "tracked", side_effect=AssertionError("idle read index")), \
-                patch.object(linux_worker, "file_fd", side_effect=AssertionError("idle opened payload")):
+                patch.object(linux_worker, "file_fd", side_effect=AssertionError("idle opened payload")), \
+                patch.object(linux_worker, "prune_pending", side_effect=AssertionError("idle pruned queue")):
             idle = self.scan()
         self.assertEqual(idle["status"], "idle")
         self.assertEqual(idle["files_checked"], 0)
@@ -98,8 +102,27 @@ class WorkerTest(unittest.TestCase):
             result = self.scan(max_indexes=1)
             self.assertEqual(result['reindexed_worktrees'], 1)
             self.assertEqual(result['limited'], index + 1 < len(trees))
+            self.assertEqual(result["files_checked"], int(index > 0))
         self.assertEqual(self.scan(max_indexes=1)['status'], 'idle')
         self.assertEqual(unique_extent_bytes(tree / "nested/payload" for tree in trees), len(self.payload))
+
+    def test_legacy_queue_skips_donor_rows_and_preserves_partial_work(self):
+        self.fixture(trees=1)
+        first = self.scan(max_files=1, max_bytes=4096)
+        self.assertEqual(first["bytes_accepted"], 4096)
+        path = next(self.state_dir.glob("strata-worktree-worker/*-v2.sqlite3"))
+        with closing(sqlite3.connect(path)) as db, db:
+            db.execute("PRAGMA user_version=0")
+            db.execute("UPDATE files SET pending=1 WHERE root=?", (os.fsencode(self.repo),))
+
+        result = self.scan(max_files=1, max_bytes=4096)
+        self.assertEqual(result["reindexed_worktrees"], 0)
+        self.assertEqual(result["files_checked"], 1)
+        self.assertEqual(result["bytes_accepted"], 4096)
+        with closing(sqlite3.connect(path)) as db:
+            self.assertEqual(db.execute(
+                "SELECT pending, offset FROM files ORDER BY id"
+            ).fetchall(), [(0, 0), (1, 8192)])
 
     def test_new_registered_root_only_ingests_new_index(self):
         copies = self.fixture(trees=1)
@@ -184,9 +207,16 @@ class WorkerTest(unittest.TestCase):
         outside.mkdir()
         (outside / "payload").write_bytes(self.payload)
         script = 'mount --bind "$1" "$2" || exit 77; shift 2; exec "$@"'
+        namespace = ["unshare", "-Urnm"]
+        run_as_user = []
+        if os.environ.get("STRATA_TEST_SUDO_MOUNT") == "1":
+            # Hosted Ubuntu restricts user namespaces. Only the setup of this
+            # disposable bind mount is privileged; the worker stays unprivileged.
+            namespace = ["sudo", "-n", "unshare", "--mount", "--propagation", "private"]
+            run_as_user = ["setpriv", "--reuid", str(os.getuid()), "--regid", str(os.getgid()), "--clear-groups"]
         result = subprocess.run(
-            ["unshare", "-Urnm", "sh", "-c", script, "strata-mount-test", str(outside),
-             str(copies[-1] / "nested"), sys.executable, str(Path(linux_worker.__file__).resolve()),
+            [*namespace, "sh", "-c", script, "strata-mount-test", str(outside),
+             str(copies[-1] / "nested"), *run_as_user, sys.executable, str(Path(linux_worker.__file__).resolve()),
              str(self.repo), "--state-dir", str(self.state_dir)],
             capture_output=True, text=True,
         )

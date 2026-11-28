@@ -50,6 +50,22 @@ CREATE INDEX IF NOT EXISTS pending_files ON files(id) WHERE pending=1;
 CREATE INDEX IF NOT EXISTS donors ON files(path, mode, blob, id);
 CREATE TABLE IF NOT EXISTS last_refresh(time REAL NOT NULL);
 """
+HAS_OLDER_DONOR = """
+EXISTS (SELECT 1 FROM files AS candidate
+        WHERE candidate.path=files.path AND candidate.mode=files.mode
+          AND candidate.blob=files.blob AND candidate.id<files.id)
+"""
+INSERT_FILE = """
+INSERT INTO files(root, path, mode, blob, pending)
+VALUES (?1, ?2, ?3, ?4, EXISTS (SELECT 1 FROM files WHERE path=?2 AND mode=?3 AND blob=?4))
+"""
+
+
+def prune_pending(db):
+    # The donor index answers this with a covering seek. Donor-only rows
+    # remain available as donors and never consume a file check.
+    db.execute(f"""UPDATE files SET pending=0, donor=NULL, offset=0, stamp=NULL
+                   WHERE pending=1 AND NOT {HAS_OLDER_DONOR}""")
 
 
 def git_args(repo, *args):
@@ -196,23 +212,31 @@ def deduplicate(first, second, offset, length):
 
 def jobs(db, roots, refresh, max_indexes):
     reindexed = 0
+    limited = False
     if refresh:
-        db.execute("UPDATE files SET pending=1, donor=NULL, offset=0, stamp=NULL")
+        db.execute(f"""UPDATE files SET pending={HAS_OLDER_DONOR},
+                       donor=NULL, offset=0, stamp=NULL""")
         db.execute("DELETE FROM last_refresh")
         db.execute("INSERT INTO last_refresh VALUES(?)", (time.time(),))
     known = dict(db.execute("SELECT root, signature FROM roots"))
-    db.executemany("DELETE FROM roots WHERE root=?", ((root,) for root in known.keys() - roots.keys()))
+    removed = known.keys() - roots.keys()
+    db.executemany("DELETE FROM roots WHERE root=?", ((root,) for root in removed))
+    donors_changed = bool(removed)
     for root, (stamp, index, index_stamp) in roots.items():
         signature = f"{stamp}:{index!r}:{index_stamp}"
         if known.get(root) == signature:
             continue
         if max_indexes is not None and reindexed >= max_indexes:
-            return reindexed, True
+            limited = True
+            break
+        donors_changed |= root in known
         db.execute("DELETE FROM roots WHERE root=?", (root,))
         db.execute("INSERT INTO roots VALUES(?, ?)", (root, signature))
-        db.executemany("INSERT INTO files(root, path, mode, blob) VALUES(?, ?, ?, ?)", tracked(root, index))
+        db.executemany(INSERT_FILE, tracked(root, index))
         reindexed += 1
-    return reindexed, False
+    if donors_changed:
+        prune_pending(db)
+    return reindexed, limited
 
 
 def process_file(db, roots, job, result, max_bytes, block_size):
@@ -318,6 +342,11 @@ def scan(repo, max_files=DEFAULT_FILES, max_bytes=DEFAULT_BYTES, state_dir=None,
         with closing(sqlite3.connect(cache / (key + "-v2.sqlite3"))) as db, db:
             db.execute("PRAGMA foreign_keys=ON")
             db.executescript(SCHEMA)
+            if db.execute("PRAGMA user_version").fetchone()[0] == 0:
+                # Migrate legacy queues once, including partially processed
+                # databases. No index rebuild or schema change is needed.
+                prune_pending(db)
+                db.execute("PRAGMA user_version=1")
             last = db.execute("SELECT time FROM last_refresh").fetchone()
             pending = db.execute("SELECT 1 FROM files WHERE pending=1 LIMIT 1").fetchone()
             refresh_due = last is None or time.time() - last[0] >= REFRESH_SECONDS
