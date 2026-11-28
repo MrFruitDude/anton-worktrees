@@ -518,7 +518,14 @@ fn reclaim_donor_stage(path: &Path) -> Result<()> {
         return Ok(fs::remove_file(path)?);
     }
     private(path)?;
-    apfs_donor::clear_workspace(path)?;
+    // macOS exposes paths such as /var through a symlink. Resolve the enclosing
+    // private attempt before opening its child without following any symlinks.
+    let parent = path
+        .parent()
+        .context("donor attempt has no parent")?
+        .canonicalize()?;
+    let name = path.file_name().context("donor workspace has no name")?;
+    apfs_donor::clear_workspace(&parent.join(name))?;
     Ok(fs::remove_dir(path)?)
 }
 
@@ -530,6 +537,8 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
             .create(cache)?;
     }
     private(cache)?;
+    #[cfg(target_os = "macos")]
+    let cache = &cache.canonicalize()?;
     let probe = stage(cache)?;
     let mode_probe = probe.path().join("mode");
     fs::create_dir(&mode_probe)?;

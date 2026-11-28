@@ -133,26 +133,83 @@ fn parent(root: &File, names: &[CString], dev: libc::dev_t) -> Result<File> {
     Ok(dir)
 }
 
-fn no_xattrs(fd: i32) -> bool {
-    // SHOWCOMPRESSION exposes decmpfs and resource forks hidden by a normal list.
-    if unsafe { libc::flistxattr(fd, ptr::null_mut(), 0, libc::XATTR_SHOWCOMPRESSION) } != 0 {
-        return false;
+type Provenance = Option<Vec<u8>>;
+const PROVENANCE: &CStr = c"com.apple.provenance";
+const MAX_PROVENANCE_BYTES: usize = 256;
+
+fn list_xattrs(fd: i32) -> Result<Option<()>> {
+    // A bounded list accepts zero names or exactly the one literal, including its NUL.
+    let mut names = [0u8; c"com.apple.provenance".to_bytes_with_nul().len()];
+    let count = unsafe {
+        libc::flistxattr(
+            fd,
+            names.as_mut_ptr().cast(),
+            names.len(),
+            libc::XATTR_SHOWCOMPRESSION,
+        )
+    };
+    match count {
+        0 => Ok(None),
+        n if n as usize == names.len() && names == PROVENANCE.to_bytes_with_nul() => Ok(Some(())),
+        _ => anyhow::bail!("unexpected or unreadable xattr list"),
     }
-    [c"com.apple.decmpfs", c"com.apple.ResourceFork"]
-        .iter()
-        .all(|name| {
-            (unsafe {
-                libc::fgetxattr(
-                    fd,
-                    name.as_ptr(),
-                    ptr::null_mut(),
-                    0,
-                    0,
-                    libc::XATTR_SHOWCOMPRESSION,
-                )
-            } == -1)
-                && io::Error::last_os_error().raw_os_error() == Some(libc::ENOATTR)
-        })
+}
+
+fn absent_xattr(fd: i32, name: &CStr) -> bool {
+    let size = unsafe {
+        libc::fgetxattr(
+            fd,
+            name.as_ptr(),
+            ptr::null_mut(),
+            0,
+            0,
+            libc::XATTR_SHOWCOMPRESSION,
+        )
+    };
+    size == -1 && io::Error::last_os_error().raw_os_error() == Some(libc::ENOATTR)
+}
+
+fn provenance(file: &File) -> Result<Provenance> {
+    let fd = file.as_raw_fd();
+    let before = change_time(&stat(file)?);
+    let listed = list_xattrs(fd)?;
+    // Explicitly reject hidden compression metadata and forks even if the name list omits them.
+    for name in [c"com.apple.decmpfs", c"com.apple.ResourceFork"] {
+        ensure!(absent_xattr(fd, name), "hidden filesystem metadata");
+    }
+    let value = if listed.is_some() {
+        let mut data = [0u8; MAX_PROVENANCE_BYTES];
+        let len = unsafe {
+            libc::fgetxattr(
+                fd,
+                PROVENANCE.as_ptr(),
+                data.as_mut_ptr().cast(),
+                data.len(),
+                0,
+                libc::XATTR_SHOWCOMPRESSION,
+            )
+        };
+        ensure!(
+            len >= 0 && (len as usize) <= data.len(),
+            "unreadable provenance"
+        );
+        Some(data[..len as usize].to_vec())
+    } else {
+        ensure!(
+            absent_xattr(fd, PROVENANCE),
+            "unlisted or unreadable provenance"
+        );
+        None
+    };
+    ensure!(
+        list_xattrs(fd)? == listed && change_time(&stat(file)?) == before,
+        "xattrs changed during inspection"
+    );
+    Ok(value)
+}
+
+fn change_time(s: &libc::stat) -> (i64, i64) {
+    (s.st_ctime, s.st_ctime_nsec)
 }
 
 // Reject devices, FIFOs and symlinks before opening; recheck the opened inode.
@@ -189,7 +246,6 @@ fn plain(file: &File, s: &libc::stat, dev: libc::dev_t) -> bool {
         && s.st_flags == 0
         && s.st_mode & 0o7022 == 0
         && (MIN_FILE..=MAX_FILE).contains(&(s.st_size as u64))
-        && no_xattrs(fd)
         && no_acl(file)
         && unsafe { libc::lseek(fd, 0, libc::SEEK_DATA) } == 0
         && unsafe { libc::lseek(fd, 0, libc::SEEK_HOLE) } == s.st_size
@@ -289,6 +345,9 @@ fn equal(left: &File, right: &File, len: u64, until: Instant) -> Result<bool> {
 struct Staged {
     clone: File,
     original: File,
+    donor: File,
+    donor_ctime: (i64, i64),
+    provenance: Provenance,
     parent: File,
     times: Vec<u8>,
     dir_times: Vec<u8>,
@@ -306,6 +365,7 @@ fn prepare(
     remaining: &mut u64,
     until: Instant,
     after_clone: &impl Fn(&File),
+    read_provenance: &impl Fn(&File) -> Result<Provenance>,
 ) -> Result<Staged> {
     let (name, components) = path.split_last().unwrap();
     let source_parent = parent(source, components, dev)?;
@@ -321,6 +381,11 @@ fn prepare(
             && plain(&original, &o, dev),
         "unsupported pair"
     );
+    let expected_provenance = read_provenance(&original)?;
+    ensure!(
+        read_provenance(&donor)? == expected_provenance,
+        "donor provenance differs"
+    );
     let len = o.st_size as u64;
     ensure!(
         len <= *remaining && Instant::now() < until,
@@ -332,10 +397,11 @@ fn prepare(
     let c = stat(&clone)?;
     let after = stat(&donor)?;
     ensure!(
-        d.st_ctime == after.st_ctime
-            && d.st_ctime_nsec == after.st_ctime_nsec
+        change_time(&d) == change_time(&after)
             && plain(&donor, &after, dev)
             && plain(&clone, &c, dev)
+            && read_provenance(&donor)? == expected_provenance
+            && read_provenance(&clone)? == expected_provenance
             && c.st_ino != d.st_ino
             && c.st_ino != o.st_ino
             && c.st_size == o.st_size,
@@ -356,13 +422,18 @@ fn prepare(
     set_times(&clone, &times)?;
     let c = stat(&clone)?;
     ensure!(
-        plain(&clone, &c, dev) && c.st_mode == o.st_mode,
+        plain(&clone, &c, dev)
+            && c.st_mode == o.st_mode
+            && read_provenance(&clone)? == expected_provenance,
         "clone metadata differs"
     );
     let dir_times = attrs(&parent, TIMES)?;
     Ok(Staged {
         clone,
         original,
+        donor,
+        donor_ctime: change_time(&d),
+        provenance: expected_provenance,
         parent,
         times,
         dir_times,
@@ -383,7 +454,12 @@ fn swap(scratch: &File, dest: &File, name: &CStr) -> io::Result<()> {
     })
 }
 
-fn install(staged: Staged, scratch: &File, name: &CStr) -> Result<bool> {
+fn install(
+    staged: Staged,
+    scratch: &File,
+    name: &CStr,
+    read_provenance: &impl Fn(&File) -> Result<Provenance>,
+) -> Result<bool> {
     if swap(scratch, &staged.parent, name).is_err() {
         return Ok(false);
     }
@@ -402,6 +478,10 @@ fn install(staged: Staged, scratch: &File, name: &CStr) -> Result<bool> {
         ensure!(
             plain(&installed, &s, staged.dev)
                 && s.st_mode == staged.mode
+                && read_provenance(&installed)? == staged.provenance
+                && read_provenance(&staged.original)? == staged.provenance
+                && read_provenance(&staged.donor)? == staged.provenance
+                && change_time(&stat(&staged.donor)?) == staged.donor_ctime
                 && attrs(&installed, OTHER)? == attrs(&staged.original, OTHER)?,
             "postcondition"
         );
@@ -416,6 +496,10 @@ fn install(staged: Staged, scratch: &File, name: &CStr) -> Result<bool> {
     if attrs(&staged.original, TIMES)? != staged.times {
         set_times(&staged.original, &staged.times)?;
     }
+    ensure!(
+        read_provenance(&staged.original)? == staged.provenance,
+        "oracle xattrs changed"
+    );
     Ok(false)
 }
 
@@ -447,8 +531,9 @@ pub(super) fn share(repo: &Path, oracle: &Path, workspace: &Path, rows: &[u8]) -
             &mut remaining,
             until,
             &|_| {},
+            &provenance,
         ) {
-            install(staged, &scratch, path.last().unwrap())?;
+            install(staged, &scratch, path.last().unwrap(), &provenance)?;
         }
         clear_clones(&scratch)?;
     }
