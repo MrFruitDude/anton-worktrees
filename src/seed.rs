@@ -508,17 +508,13 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
     let mode_probe = probe.path().join("mode");
     fs::create_dir(&mode_probe)?;
     let mode = mode_probe.metadata()?.mode() & 0o777;
+    probe.close()?;
     let mut attributes = None;
     let checkout = inspect(git, repo, reference, mode, &mut attributes, None)?;
     let directory = cache_directory(cache, &checkout.common, true)?;
     let _lock = lock(&directory)?;
     let bundle = directory.join(&checkout.key);
-    let building = directory.join(".warm-building");
-    // A killed warmer may leave a partially sealed clone. This fixed directory
-    // belongs to the holder of the per-repository lock.
-    #[cfg(target_os = "macos")]
-    let interrupted = !absent(&building);
-    discard_build(&building)?;
+    let _interrupted = reclaim_warm_stages(&directory)?;
     if !absent(&bundle) {
         if read_private_index_checked_for_hit(&bundle)?
             && bundle
@@ -543,25 +539,25 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
         "submodule"
     );
 
-    let root = building.join("tree");
-    let index = building.join("index");
-    let publish = |attributes: &mut Option<[PathBuf; 2]>| -> Result<()> {
+    let publish = |building: &Path, attributes: &mut Option<[PathBuf; 2]>| -> Result<()> {
         ensure!(
             inspect(git, repo, reference, mode, attributes, None)? == checkout,
             "checkout inputs changed"
         );
+        let index = building.join("index");
         fs::set_permissions(&index, fs::Permissions::from_mode(0o400))?;
         fs::write(building.join("index.sha256"), digest(&fs::read(&index)?))?;
-        native::seal(&root)?;
-        native::rename(&building, &bundle)
+        native::seal(&building.join("tree"))?;
+        native::rename(building, &bundle)
     };
     #[cfg(target_os = "macos")]
     let retained = (|| -> Result<PathBuf> {
-        ensure!(!interrupted, "interrupted warm");
+        ensure!(!_interrupted, "interrupted warm");
         let donor = adjacent::candidate(git, repo, &directory, &checkout, mode, &mut attributes)?;
-        DirBuilder::new().mode(0o700).create(&building)?;
-        adjacent::materialize(git, repo, &building, &checkout, &donor, mode, &tree)?;
-        publish(&mut attributes)?;
+        warm_attempt(&directory, |building| {
+            adjacent::materialize(git, repo, building, &checkout, &donor, mode, &tree)?;
+            publish(building, &mut attributes)
+        })?;
         Ok(directory.join(donor.key))
     })()
     .ok();
@@ -569,10 +565,9 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
     let retained: Option<PathBuf> = None;
 
     if retained.is_none() {
-        // Discard all results of a failed delta, including a partial seal.
-        discard_build(&building)?;
-        DirBuilder::new().mode(0o700).create(&building)?;
-        let result = (|| -> Result<()> {
+        warm_attempt(&directory, |building| {
+            let root = building.join("tree");
+            let index = building.join("index");
             native::create(&root)?;
             fs::set_permissions(&root, fs::Permissions::from_mode(mode))?;
             let command = || worktree_git(git, repo, &root, &index);
@@ -580,14 +575,46 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
             checked(command().args(["checkout-index", "--all"]))?;
             #[cfg(target_os = "linux")]
             let _ = donor::share(repo, &root, &tree);
-            publish(&mut attributes)
-        })();
-        discard_build(&building)?;
-        result?;
+            publish(building, &mut attributes)
+        })?;
     }
     #[cfg(target_os = "macos")]
     adjacent::remember(&directory, &checkout.commit)?;
     prune(&directory, &bundle, retained.as_deref())
+}
+
+const WARM_PREFIX: &str = ".warm-building-";
+
+fn reclaim_warm_stages(directory: &Path) -> Result<bool> {
+    let mut interrupted = false;
+    for entry in fs::read_dir(directory)? {
+        let entry = entry?;
+        let name = entry.file_name();
+        let bytes = name.as_bytes();
+        if bytes == b".warm-building"
+            || (bytes
+                .strip_prefix(WARM_PREFIX.as_bytes())
+                .is_some_and(|id| id.len() == 32 && id.iter().all(u8::is_ascii_alphanumeric)))
+        {
+            discard_build(&entry.path())?;
+            interrupted = true;
+        }
+    }
+    Ok(interrupted)
+}
+
+// A killed parent can release its flock before an already launched Git exits.
+// Each invocation gives Git a fresh namespace, even for a full retry after
+// a failed delta. A delayed orphan can never resolve a replacement's path.
+fn warm_attempt(directory: &Path, run: impl FnOnce(&Path) -> Result<()>) -> Result<()> {
+    let stage = tempfile::Builder::new()
+        .prefix(WARM_PREFIX)
+        .rand_bytes(32)
+        .permissions(fs::Permissions::from_mode(0o700))
+        .tempdir_in(directory)?;
+    let result = run(stage.path());
+    discard_build(stage.path())?;
+    result
 }
 
 fn worktree_git(git: &Path, repo: &Path, root: &Path, index: &Path) -> Command {
@@ -682,7 +709,7 @@ pub fn clear(state: &Path) -> Result<usize> {
             private(&directory)?;
             let _guard = lock(&directory)?;
             if directory.starts_with(&rust) {
-                discard_build(&directory.join(".warm-building"))?;
+                reclaim_warm_stages(&directory)?;
                 #[cfg(target_os = "macos")]
                 {
                     discard_build(&directory.join(".index-snapshot"))?;

@@ -391,3 +391,116 @@ fn fifth_warm_retains_its_oldest_donor_and_evicts_one_bundle() {
     );
     f.clear();
 }
+
+#[test]
+fn killed_warmer_cannot_redirect_its_orphan_git_into_the_retry() {
+    use std::os::unix::fs::OpenOptionsExt;
+    use std::process::Stdio;
+    use std::time::{Duration, Instant};
+
+    let f = Fixture::new();
+    let gate = &f.s.home;
+    for name in ["old", "new"] {
+        success(
+            f.s.command("/usr/bin/mkfifo")
+                .arg(gate.join(format!("{name}.trace")))
+                .output()
+                .unwrap(),
+        );
+    }
+    // Block the real Git inside trace2 initialization before checkout-index
+    // opens the working tree. The marker contains its actual PID and operands.
+    let wrapper = f.s.stubs.join("git");
+    write(
+        &wrapper,
+        br#"#!/bin/sh
+case " $* " in
+  *" checkout-index --all "*)
+    if mkdir "$HOME/claim" 2>/dev/null; then n=old; else n=new; fi
+    GIT_TRACE2_EVENT="$HOME/$n.trace" /usr/bin/git "$@" &
+    pid=$!
+    printf '%s\n%s\n' "$pid" "$GIT_WORK_TREE" > "$HOME/$n.pending"
+    mv "$HOME/$n.pending" "$HOME/$n.started"
+    wait "$pid"
+    code=$?
+    printf '%s\n' "$code" > "$HOME/$n.exit"
+    exit "$code";;
+esac
+exec /usr/bin/git "$@"
+"#,
+    );
+    fs::set_permissions(&wrapper, fs::Permissions::from_mode(0o755)).unwrap();
+    let start = || {
+        f.command(&f.s.user_cmd())
+            .arg("warm")
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .unwrap()
+    };
+    let poll = |path: &Path| {
+        let deadline = Instant::now() + Duration::from_secs(10);
+        loop {
+            if let Ok(s) = fs::read_to_string(path) {
+                if !s.is_empty() {
+                    return s;
+                }
+            }
+            assert!(Instant::now() < deadline, "waiting for {}", path.display());
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    };
+    let stage_path = |which: &str| {
+        let started = poll(&gate.join(format!("{which}.started")));
+        let (pid, path) = started.trim_end().split_once('\n').unwrap();
+        let args = success(
+            f.s.command("/bin/ps")
+                .args(["-p", pid, "-o", "command="])
+                .output()
+                .unwrap(),
+        );
+        assert!(String::from_utf8_lossy(&args.stdout).contains("checkout-index"));
+        PathBuf::from(path)
+    };
+    let release = |which: &str| {
+        let _reader = fs::OpenOptions::new()
+            .read(true)
+            .custom_flags(libc::O_NONBLOCK)
+            .open(gate.join(format!("{which}.trace")))
+            .unwrap();
+        poll(&gate.join(format!("{which}.exit")))
+    };
+    let mut initial = start();
+    let old = stage_path("old");
+    initial.kill().unwrap();
+    initial.wait().unwrap();
+
+    // Use a different tracked path set in the replacement, so stray writes
+    // from the superseded index would be visible even after a clean Git exit.
+    write(&f.repo.join("replacement"), "second revision");
+    f.commit("second");
+    let mut retry = start();
+    let new = stage_path("new");
+    let disjoint = old != new && !old.exists() && new.is_dir();
+    let old_status = release("old");
+    let new_status = release("new");
+    assert!(retry.wait().unwrap().success());
+    assert!(disjoint, "the two Git children shared a namespace");
+    assert_ne!(old_status.trim(), "0");
+    assert_eq!(new_status.trim(), "0");
+    assert_eq!(f.bundles().len(), 1);
+    let target = f.checkout("HEAD", "delivered");
+    assert_eq!(
+        fs::read_to_string(f.s.home.join("hits")).unwrap(),
+        "seed-hit\n"
+    );
+    assert_eq!(
+        fs::read(target.join("replacement")).unwrap(),
+        b"second revision"
+    );
+    assert!(f
+        .git(&target, &["status", "--porcelain", "--ignored"])
+        .is_empty());
+    assert!(!old.exists() && !new.exists());
+    f.clear();
+}
