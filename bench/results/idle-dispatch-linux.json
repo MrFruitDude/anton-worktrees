@@ -1,0 +1,422 @@
+{
+  "binary_sha256": {
+    "baseline": "c70228d68917cce025e7af4afeb2294e74d7fb0064aa00d29b4bb8586cd8bf99",
+    "candidate": "db0b2eabd6ef31bb6c855872285d2864143b9649f10d0fa070442c45c8326157"
+  },
+  "filesystem": "btrfs",
+  "kernel": "7.2.15-1-omarchy",
+  "pairs_per_case": 8,
+  "cases": {
+    "1": {
+      "medians": {
+        "baseline": {
+          "git_processes": 3.0,
+          "cpu_ms": 5.568,
+          "wall_ms": 12.403483
+        },
+        "candidate": {
+          "git_processes": 2.0,
+          "cpu_ms": 4.238000000000006,
+          "wall_ms": 9.710678
+        }
+      },
+      "statuses": {
+        "idle": 1
+      },
+      "trials": [
+        {
+          "pair": 1,
+          "arm": "baseline",
+          "cpu_ms": 5.512000000000001,
+          "wall_ms": 12.085531,
+          "git_processes": 3,
+          "git_commands": {
+            "rev-parse": 2,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 1,
+          "arm": "candidate",
+          "cpu_ms": 4.031,
+          "wall_ms": 7.924696,
+          "git_processes": 2,
+          "git_commands": {
+            "rev-parse": 1,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 2,
+          "arm": "candidate",
+          "cpu_ms": 4.058999999999997,
+          "wall_ms": 5.454007,
+          "git_processes": 2,
+          "git_commands": {
+            "rev-parse": 1,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 2,
+          "arm": "baseline",
+          "cpu_ms": 5.434000000000008,
+          "wall_ms": 9.977686,
+          "git_processes": 3,
+          "git_commands": {
+            "rev-parse": 2,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 3,
+          "arm": "baseline",
+          "cpu_ms": 5.623999999999997,
+          "wall_ms": 15.280977,
+          "git_processes": 3,
+          "git_commands": {
+            "rev-parse": 2,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 3,
+          "arm": "candidate",
+          "cpu_ms": 4.267,
+          "wall_ms": 8.291405,
+          "git_processes": 2,
+          "git_commands": {
+            "rev-parse": 1,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 4,
+          "arm": "candidate",
+          "cpu_ms": 4.339999999999996,
+          "wall_ms": 9.865964,
+          "git_processes": 2,
+          "git_commands": {
+            "rev-parse": 1,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 4,
+          "arm": "baseline",
+          "cpu_ms": 4.884000000000007,
+          "wall_ms": 5.956169,
+          "git_processes": 3,
+          "git_commands": {
+            "rev-parse": 2,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 5,
+          "arm": "baseline",
+          "cpu_ms": 5.070000000000005,
+          "wall_ms": 10.670676,
+          "git_processes": 3,
+          "git_commands": {
+            "rev-parse": 2,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 5,
+          "arm": "candidate",
+          "cpu_ms": 4.072999999999993,
+          "wall_ms": 9.555392,
+          "git_processes": 2,
+          "git_commands": {
+            "rev-parse": 1,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 6,
+          "arm": "candidate",
+          "cpu_ms": 4.4830000000000005,
+          "wall_ms": 10.166797,
+          "git_processes": 2,
+          "git_commands": {
+            "rev-parse": 1,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 6,
+          "arm": "baseline",
+          "cpu_ms": 5.691999999999989,
+          "wall_ms": 12.721435,
+          "git_processes": 3,
+          "git_commands": {
+            "rev-parse": 2,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 7,
+          "arm": "baseline",
+          "cpu_ms": 5.788999999999989,
+          "wall_ms": 13.129186,
+          "git_processes": 3,
+          "git_commands": {
+            "rev-parse": 2,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 7,
+          "arm": "candidate",
+          "cpu_ms": 4.2370000000000045,
+          "wall_ms": 10.153596,
+          "git_processes": 2,
+          "git_commands": {
+            "rev-parse": 1,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 8,
+          "arm": "candidate",
+          "cpu_ms": 4.239000000000007,
+          "wall_ms": 11.545117,
+          "git_processes": 2,
+          "git_commands": {
+            "rev-parse": 1,
+            "worktree": 1
+          }
+        },
+        {
+          "pair": 8,
+          "arm": "baseline",
+          "cpu_ms": 5.706000000000003,
+          "wall_ms": 16.842702,
+          "git_processes": 3,
+          "git_commands": {
+            "rev-parse": 2,
+            "worktree": 1
+          }
+        }
+      ],
+      "differential": {
+        "pending_warm": "equal",
+        "git_override": "equal"
+      }
+    },
+    "25": {
+      "medians": {
+        "baseline": {
+          "git_processes": 78.0,
+          "cpu_ms": 132.5510000000001,
+          "wall_ms": 802.261944
+        },
+        "candidate": {
+          "git_processes": 55.0,
+          "cpu_ms": 101.10549999999996,
+          "wall_ms": 527.8688179999999
+        }
+      },
+      "statuses": {
+        "idle": 20,
+        "complete": 3
+      },
+      "trials": [
+        {
+          "pair": 1,
+          "arm": "baseline",
+          "cpu_ms": 127.226,
+          "wall_ms": 725.67225,
+          "git_processes": 78,
+          "git_commands": {
+            "rev-parse": 49,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 1,
+          "arm": "candidate",
+          "cpu_ms": 108.05900000000001,
+          "wall_ms": 320.012925,
+          "git_processes": 55,
+          "git_commands": {
+            "rev-parse": 26,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 2,
+          "arm": "candidate",
+          "cpu_ms": 108.27999999999993,
+          "wall_ms": 325.859144,
+          "git_processes": 55,
+          "git_commands": {
+            "rev-parse": 26,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 2,
+          "arm": "baseline",
+          "cpu_ms": 142.2199999999998,
+          "wall_ms": 1356.666044,
+          "git_processes": 78,
+          "git_commands": {
+            "rev-parse": 49,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 3,
+          "arm": "baseline",
+          "cpu_ms": 130.57600000000002,
+          "wall_ms": 2002.58156,
+          "git_processes": 78,
+          "git_commands": {
+            "rev-parse": 49,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 3,
+          "arm": "candidate",
+          "cpu_ms": 113.18599999999978,
+          "wall_ms": 2109.755332,
+          "git_processes": 55,
+          "git_commands": {
+            "rev-parse": 26,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 4,
+          "arm": "candidate",
+          "cpu_ms": 100.85199999999995,
+          "wall_ms": 649.00298,
+          "git_processes": 55,
+          "git_commands": {
+            "rev-parse": 26,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 4,
+          "arm": "baseline",
+          "cpu_ms": 135.44500000000005,
+          "wall_ms": 488.283162,
+          "git_processes": 78,
+          "git_commands": {
+            "rev-parse": 49,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 5,
+          "arm": "baseline",
+          "cpu_ms": 140.50099999999998,
+          "wall_ms": 878.851638,
+          "git_processes": 78,
+          "git_commands": {
+            "rev-parse": 49,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 5,
+          "arm": "candidate",
+          "cpu_ms": 96.7389999999999,
+          "wall_ms": 406.734656,
+          "git_processes": 55,
+          "git_commands": {
+            "rev-parse": 26,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 6,
+          "arm": "candidate",
+          "cpu_ms": 92.20699999999971,
+          "wall_ms": 245.858618,
+          "git_processes": 55,
+          "git_commands": {
+            "rev-parse": 26,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 6,
+          "arm": "baseline",
+          "cpu_ms": 119.27200000000005,
+          "wall_ms": 267.70319,
+          "git_processes": 78,
+          "git_commands": {
+            "rev-parse": 49,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 7,
+          "arm": "baseline",
+          "cpu_ms": 121.53599999999986,
+          "wall_ms": 282.419555,
+          "git_processes": 78,
+          "git_commands": {
+            "rev-parse": 49,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 7,
+          "arm": "candidate",
+          "cpu_ms": 101.35899999999998,
+          "wall_ms": 822.762235,
+          "git_processes": 55,
+          "git_commands": {
+            "rev-parse": 26,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 8,
+          "arm": "candidate",
+          "cpu_ms": 98.85000000000011,
+          "wall_ms": 1347.546109,
+          "git_processes": 55,
+          "git_commands": {
+            "rev-parse": 26,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        },
+        {
+          "pair": 8,
+          "arm": "baseline",
+          "cpu_ms": 134.52600000000015,
+          "wall_ms": 1557.139181,
+          "git_processes": 78,
+          "git_commands": {
+            "rev-parse": 49,
+            "worktree": 23,
+            "ls-files": 6
+          }
+        }
+      ]
+    }
+  }
+}
