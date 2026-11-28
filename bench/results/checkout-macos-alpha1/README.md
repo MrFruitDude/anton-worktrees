@@ -23,6 +23,6 @@ All 28 checkouts passed branch, HEAD, clean-status, and tracked-content manifest
 - Anton source commit: `a3d59080e504cd199a517067a4365d8399906b05`; native release executable SHA-256: `855b61ac69af1472d20b6594a75404706afb8d7938b511510df2f889c51c0876`
 - Fixture bundle SHA-256: `8a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8`; Git tree `b9fd7825cf27b09c946322d8f54d52884813154b`
 
-`raw.json` contains all request-level timings, validation digests, cache-sharing counts, and sampled mtimes. `run.py` and `harness/` preserve the existing T3 cache benchmark with only the repeat count, mtime sampling, and browser-skip controls needed for this isolated run. No live T3 install, service, or public release was changed.
+`raw.json` contains all request-level timings, validation digests, cache-sharing counts, and sampled mtimes. The [runner](run.py) uses the [shared T3 harness](../../t3_builtin_cache.py). Timing includes launching a Node client and opening an authenticated connection per request in both arms. No live T3 install, service, or public release was changed.
 
 To reproduce, extract the verified T3 archive, build Anton from the source commit above, materialize the bundle with `git clone --branch main source.bundle source-repo`, then run `python3 run.py` with `--t3`, `--anton`, `--scratch`, `--fixture`, `--output`, `--node`, `--path`, `--anton-head`, and `--fixture-bundle-sha256`.

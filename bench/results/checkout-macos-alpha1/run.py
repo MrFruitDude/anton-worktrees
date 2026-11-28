@@ -2,9 +2,7 @@
 """Run two reversed packaged-T3/Anton RPC pairs in private profiles."""
 import argparse
 import hashlib
-import importlib.util
 import json
-import os
 import platform
 import subprocess
 import sys
@@ -12,12 +10,8 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE / "harness"))
-spec = importlib.util.spec_from_file_location(
-    "t3_builtin_cache", HERE / "harness" / "t3_builtin_cache.py"
-)
-bench = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(bench)
+sys.path.insert(0, str(HERE.parents[1]))
+import t3_builtin_cache as bench
 
 
 def sha(path):
@@ -46,12 +40,11 @@ def main():
     a.mixed = False
     a.messages = 80
     a.rounds = 1
-    # Six requests after the first miss. Each arm gets two fresh profiles per
-    # reversed pair. Browser timing is outside this checkout-focused run.
-    old_trial = bench.trial
+    # Six repeat requests follow the cold checkout in each fresh profile.
 
-    os.environ["ANTON_QUALIFY_REPEATS"] = "7"
-    os.environ["ANTON_SKIP_BROWSER"] = "1"
+    a.repeats = 7
+    a.skip_browser = True
+    a.sample_mtime = True
     result = {
         "status": "RUNNING",
         "purpose": "latest packaged T3 versus Anton preview, repeated exact hits",
@@ -85,7 +78,7 @@ def main():
         for position, arm in enumerate(order, 1):
             with tempfile.TemporaryDirectory(prefix=f"pair{block}-{arm}-", dir=a.scratch) as d:
                 root = Path(d)
-                row = old_trial(a, root, arm, None)
+                row = bench.trial(a, root, arm, None)
                 row["profile"] = "fresh isolated profile"
                 row.update(block=block, position=position)
                 result["trials"].append(row)

@@ -223,7 +223,7 @@ def trial(a, root, arm, capacity):
         if p and not (repo / p).is_symlink() and (repo / p).is_file()
     ]
     variants = {"main": {"head": head, "checksum": digest, "changed": []}}
-    refs = ["main"] * 4
+    refs = ["main"] * getattr(a, "repeats", 4)
     if a.mixed:
         nonempty = [p for p in paths if (repo / p).stat().st_size]
         for number, name in enumerate(("sibling-b", "sibling-c")):
@@ -385,6 +385,25 @@ def trial(a, root, arm, capacity):
                     readiness_ms = (time.monotonic_ns() - finish) / 1e6
             after = published()
             snap = storage(repo, trees, cache, after, paths) if MAC else None
+            mtime_samples = []
+            if getattr(a, "sample_mtime", False) and MAC and after:
+                for rel in paths[:8]:
+                    source_file = repo / rel
+                    worktree_file = path / rel
+                    payload_file = after[0] / rel
+                    source_ns = source_file.lstat().st_mtime_ns
+                    worktree_ns = worktree_file.lstat().st_mtime_ns
+                    payload_ns = payload_file.lstat().st_mtime_ns
+                    mtime_samples.append(
+                        {
+                            "path": str(rel),
+                            "source_mtime_ns": source_ns,
+                            "worktree_mtime_ns": worktree_ns,
+                            "payload_mtime_ns": payload_ns,
+                            "matches_payload": worktree_ns == payload_ns,
+                            "matches_source": worktree_ns == source_ns,
+                        }
+                    )
             assert (
                 not status
                 and output(git, "-C", path, "branch", "--show-current", env=env)
@@ -408,6 +427,7 @@ def trial(a, root, arm, capacity):
                     "cache_published_before": bool(before),
                     "cache_published_after": bool(after),
                     "storage": snap,
+                    **({"mtime_samples": mtime_samples} if getattr(a, "sample_mtime", False) else {}),
                     "status": status,
                     "checksum": variants[ref]["checksum"],
                 }
@@ -417,7 +437,7 @@ def trial(a, root, arm, capacity):
     final_volume = capacity() if capacity else None
     warm = []
     cold = []
-    if MAC and not capacity:
+    if MAC and not capacity and not getattr(a, "skip_browser", False):
         insert_transcripts(db, trees[:4], 80)
         with service(command, root / "browser.log", repo, env) as proc:
             wait(url + "/.well-known/t3/environment", proc)

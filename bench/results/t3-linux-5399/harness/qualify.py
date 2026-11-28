@@ -9,10 +9,13 @@ from pathlib import Path
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import time
 from types import SimpleNamespace
 
+BENCH = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(BENCH), str(BENCH / "results/checkout-macos-rc2/harness/t3")]
 from persistent import connection
 from thread_open import browser, port, service, wait
 from thread_open_holdout import fixture, insert_transcripts, manifest, output, sha
