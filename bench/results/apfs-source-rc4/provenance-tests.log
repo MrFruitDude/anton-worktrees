@@ -1,0 +1,60 @@
+   Compiling anton-worktrees v0.2.0-rc.4 (/private/tmp/anton-rc4-donor.nObDPZz3/source)
+    Finished `release` profile [optimized] target(s) in 2.82s
+     Running unittests src/lib.rs (/private/tmp/anton-rc4-donor.nObDPZz3/target/release/deps/strata_worktrees-435ff32127fd710d)
+
+running 13 tests
+test install::launch_agent::plist_preserves_literal_xml_text ... ok
+test seed::apfs_donor::tests::actual_foreign_owner_is_rejected_as_input ... ok
+test seed::apfs_donor::tests::clean_copy_restores_exact_mode_and_five_times_and_preserves_open_source ... FAILED
+test seed::apfs_donor::tests::concurrent_and_post_clone_writes_never_change_the_oracle ... FAILED
+test seed::apfs_donor::tests::dirty_last_byte_preserves_both_inodes_and_all_times ... ok
+test seed::apfs_donor::tests::hidden_compression_and_resource_fork_are_rejected_even_on_the_private_clone ... ignored, requires a real decmpfs resource-fork fixture, set APFS_COMPRESSED_FIXTURE
+test seed::apfs_donor::tests::post_clone_byte_mismatch_and_post_swap_failure_keep_git_inode ... FAILED
+test seed::apfs_donor::tests::rejects_file_or_cloned_metadata_that_git_did_not_materialize ... FAILED
+test seed::apfs_donor::tests::rejects_symlink_components_leaf_fifos_and_untrusted_parents ... ok
+test seed::apfs_donor::tests::replacing_the_donor_name_after_snapshot_preserves_outside_data ... FAILED
+test seed::apfs_donor::tests::wrong_owner_and_budget_cannot_qualify ... ok
+test seed::native::stamping_a_dangling_symlink_preserves_its_missing_target ... ok
+test seed::publication_tests::a_concurrently_created_parent_keeps_its_contents ... ok
+
+failures:
+
+---- seed::apfs_donor::tests::clean_copy_restores_exact_mode_and_five_times_and_preserves_open_source stdout ----
+
+thread 'seed::apfs_donor::tests::clean_copy_restores_exact_mode_and_five_times_and_preserves_open_source' (55352002) panicked at src/seed/apfs_donor_tests.rs:137:9:
+assertion `left != right` failed
+  left: 886779489
+ right: 886779489
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- seed::apfs_donor::tests::concurrent_and_post_clone_writes_never_change_the_oracle stdout ----
+
+thread 'seed::apfs_donor::tests::concurrent_and_post_clone_writes_never_change_the_oracle' (55352004) panicked at src/seed/apfs_donor_tests.rs:292:48:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+---- seed::apfs_donor::tests::post_clone_byte_mismatch_and_post_swap_failure_keep_git_inode stdout ----
+
+thread 'seed::apfs_donor::tests::post_clone_byte_mismatch_and_post_swap_failure_keep_git_inode' (55352006) panicked at src/seed/apfs_donor_tests.rs:378:45:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+---- seed::apfs_donor::tests::rejects_file_or_cloned_metadata_that_git_did_not_materialize stdout ----
+
+thread 'seed::apfs_donor::tests::rejects_file_or_cloned_metadata_that_git_did_not_materialize' (55352007) panicked at src/seed/apfs_donor_tests.rs:239:64:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+---- seed::apfs_donor::tests::replacing_the_donor_name_after_snapshot_preserves_outside_data stdout ----
+
+thread 'seed::apfs_donor::tests::replacing_the_donor_name_after_snapshot_preserves_outside_data' (55352014) panicked at src/seed/apfs_donor_tests.rs:327:51:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+
+failures:
+    seed::apfs_donor::tests::clean_copy_restores_exact_mode_and_five_times_and_preserves_open_source
+    seed::apfs_donor::tests::concurrent_and_post_clone_writes_never_change_the_oracle
+    seed::apfs_donor::tests::post_clone_byte_mismatch_and_post_swap_failure_keep_git_inode
+    seed::apfs_donor::tests::rejects_file_or_cloned_metadata_that_git_did_not_materialize
+    seed::apfs_donor::tests::replacing_the_donor_name_after_snapshot_preserves_outside_data
+
+test result: FAILED. 7 passed; 5 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `--lib`

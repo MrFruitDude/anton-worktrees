@@ -1,0 +1,75 @@
+{
+  "filesystem": "Btrfs",
+  "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "real_equal_artifact": {
+    "attempted": true,
+    "status": 0,
+    "accepted_bytes": 1409444,
+    "wall_seconds": 0.00128584100457374,
+    "child_cpu_seconds": 0.0010539999999999994,
+    "child_input_blocks": 0,
+    "child_output_blocks": 0,
+    "sha256": "eeace050c3510f9a2875b5d10509dc89d6e94a8d0300bc93a5b505ff4292a585",
+    "shared_extent_map": true
+  },
+  "different_artifact": {
+    "attempted": true,
+    "status": 1,
+    "accepted_bytes": 0,
+    "wall_seconds": 0.0010329329961678013,
+    "child_cpu_seconds": 0.0007899999999999852,
+    "child_input_blocks": 0,
+    "child_output_blocks": 0,
+    "unchanged": true
+  },
+  "preexisting_reflink": {
+    "attempted": true,
+    "status": 0,
+    "accepted_bytes": 1409444,
+    "wall_seconds": 0.009436806998564862,
+    "child_cpu_seconds": 0.0016590000000000216,
+    "child_input_blocks": 624,
+    "child_output_blocks": 0,
+    "already_shared": true,
+    "reported_bytes_are_new_savings": false
+  },
+  "hardlink_alias": {
+    "attempted": false,
+    "same_inode": true,
+    "accepted_bytes": 0,
+    "wall_seconds": 0.00114907200622838,
+    "child_cpu_seconds": 0.0008599999999999719,
+    "child_input_blocks": 0,
+    "child_output_blocks": 0
+  },
+  "edit_saved_only_to_destination_inode": true,
+  "native_cargo_artifacts": {
+    "rlib": {
+      "attempted": true,
+      "status": 0,
+      "accepted_bytes": 87924,
+      "wall_seconds": 0.00143342099909205,
+      "child_cpu_seconds": 0.0008660000000000334,
+      "child_input_blocks": 0,
+      "child_output_blocks": 0,
+      "sha256": "d8877fc02c635a5b60ce8204dee017ff7ba9749f766432de2583045f84816043",
+      "shared_extent_map": true,
+      "same_inode_and_shared_after_cargo": true
+    },
+    "rmeta": {
+      "attempted": true,
+      "status": 0,
+      "accepted_bytes": 83672,
+      "wall_seconds": 0.0010462700010975823,
+      "child_cpu_seconds": 0.0008259999999999934,
+      "child_input_blocks": 0,
+      "child_output_blocks": 0,
+      "sha256": "98768a65268a1e08b7fedb70c3a71bec265b991f43cb09d21db26870513a7488",
+      "shared_extent_map": true,
+      "same_inode_and_shared_after_cargo": true
+    }
+  },
+  "native_cargo_tests_passed": 1,
+  "native_cargo_build_passed": true,
+  "linked_executable_output": "42"
+}

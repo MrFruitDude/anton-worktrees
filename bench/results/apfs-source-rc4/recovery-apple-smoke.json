@@ -1,0 +1,195 @@
+{
+  "status": "COMPLETE",
+  "initial_host_available_bytes": 190012194816,
+  "image_limit_bytes": 8589934592,
+  "platform": "arm64 APFS",
+  "macos": "27.2.1",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "node": "v25.2.1",
+  "versions": {
+    "t3": "t3 v0.1.14-nightly.20261128.5399",
+    "anton": "strata-worktrees 0.2.0-rc.4"
+  },
+  "sha256": {
+    "t3": "c0a7f5fa268a350a65d36f3cba97ed61172cc99181db3ead77aae4c03c958cf8",
+    "t3_archive": "a57423b6c711648fa0abb3f2defd599e403d8e64e4c97e0143d07b4e910a333c",
+    "anton": "f9a5e1daeceb5005636bc688676f499bf50b964979db32de9a0b0f4c78a629a6"
+  },
+  "t3_commit": "c48413adf9ccba9aace252012155bdc8e99b9e5a",
+  "anton_base_commit": "ca43300bcec8f8c72829fcc3ee4c5fbdb619318e",
+  "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "fixture_head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+  "fixture_bundle_sha256": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+  "intended_checkouts": 2,
+  "external_home": true,
+  "volume_primary_group": true,
+  "preparation": "one removed native priming checkout per cache arm",
+  "arms": [
+    {
+      "arm": "anton",
+      "status": "COMPLETE",
+      "requests": [
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 0,
+          "branch": "bench-00",
+          "rpc_ms": 3495.022458,
+          "first_status_ms": 41.803209,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "anton_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 3343
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 1,
+          "branch": "bench-01",
+          "rpc_ms": 2807.971,
+          "first_status_ms": 27.898458,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "anton_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 3343
+        }
+      ],
+      "host_available_bytes": 190012186624,
+      "volume_root_owner_group": [
+        501,
+        20
+      ],
+      "empty_container_bytes": 26398720,
+      "source": {
+        "files": 6001,
+        "logical_bytes": 114354961,
+        "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+        "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7"
+      },
+      "source_eligibility": {
+        "counts": {
+          "below_minimum": {
+            "files": 2658,
+            "logical_bytes": 4902466,
+            "allocated_bytes": 10887168
+          },
+          "eligible_source": {
+            "files": 3343,
+            "logical_bytes": 109452495,
+            "allocated_bytes": 116781056
+          }
+        },
+        "xattr_names_for_exclusions": {},
+        "minimum_bytes": 4096,
+        "maximum_bytes": 16777216,
+        "scope": "source file checks before directory, oracle and private clone validation"
+      },
+      "normal_uid_gid": [
+        501,
+        20
+      ],
+      "source_root_owner_group": [
+        501,
+        20
+      ],
+      "source_example_owner_group": [
+        501,
+        20
+      ],
+      "server_version": "0.1.14-nightly.20261128.5399",
+      "initial_source_profile_bytes": 190644224,
+      "explicit_warm": {
+        "elapsed_ms": 11998.708041,
+        "child_cpu_ms": 3855.817
+      },
+      "priming_warm_reports": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "source_to_seed": {
+        "files": 3343,
+        "logical_bytes": 109452495,
+        "allocated_bytes": 116781056,
+        "payload_allocated_bytes": 127668224,
+        "shared_paths_sha256": "93d69531ce6cdb0671d01d662b69c7260f9e700a6320c5339e6a1da969df0e63"
+      },
+      "priming": {
+        "cold_rpc_ms": 2660.711917,
+        "cache_ready_after_rpc_ms": 12076.83775,
+        "remove_rpc_and_branch_ms": 699.784875,
+        "lifecycle_elapsed_ms": 17158.318709,
+        "child_cpu_ms": 9410.194000000001,
+        "only_source_registered": true,
+        "priming_branch_removed": true
+      },
+      "cache_payload": {
+        "files": 6001,
+        "logical_bytes": 114354961,
+        "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+        "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7"
+      },
+      "source_seed_sample_xattrs": {
+        "source": [],
+        "seed": []
+      },
+      "cache_index": {
+        "bytes": 729826,
+        "allocated_bytes": 733184,
+        "version": 2,
+        "entries": 6001
+      },
+      "prepared_source_profile_cache_bytes": 205852672,
+      "completed_container_bytes": 212025344,
+      "increment_over_source_profile_bytes": 21381120,
+      "total_above_empty_bytes": 185626624,
+      "net_priming_bytes": 15208448,
+      "growth_after_priming_bytes": 6172672,
+      "cache_all_regular_file_logical_bytes": 115084871,
+      "post_measure_edit": {
+        "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "was_source_shared": true,
+        "git_detected": true,
+        "peer_source_and_cache_unchanged": true,
+        "restored_clean": true
+      },
+      "accounting_scope_check": {
+        "external_home": true,
+        "external_checkout_cache": false,
+        "t3_profile_db": true,
+        "checkout_cache_index": true,
+        "source_git_objects": true,
+        "all_worktrees_on_volume": true,
+        "external_home_top_level": [
+          ".codex",
+          ".npm"
+        ]
+      }
+    }
+  ]
+}

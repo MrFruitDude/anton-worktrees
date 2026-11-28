@@ -1,0 +1,74 @@
+{
+  "corpus": {
+    "registered_worktrees": 27,
+    "deps_directories": 15,
+    "worktrees_with_artifacts": 11,
+    "artifact_paths": 1654,
+    "path_logical_bytes": 2486336473,
+    "distinct_inodes": 1654,
+    "inode_logical_bytes": 2486336473,
+    "inode_st_blocks_bytes": 2489647104,
+    "hardlink_aliases_removed": 0,
+    "hardlink_logical_bytes_removed": 0
+  },
+  "candidate_key": "same profile, relative artifact basename, size",
+  "min_artifact_bytes": 65536,
+  "max_artifact_bytes": 4194304,
+  "all_scoped": {
+    "files": 1654,
+    "logical_bytes": 2486336473
+  },
+  "all_with_multiple_hardlinks": {
+    "files": 8,
+    "logical_bytes": 39250627
+  },
+  "all_eligible_before_duplicate_filter": {
+    "files": 1204,
+    "logical_bytes": 1007015211
+  },
+  "duplicate_participants": {
+    "files": 1405,
+    "logical_bytes": 1700857910
+  },
+  "duplicate_participants_with_multiple_hardlinks": {
+    "files": 0,
+    "logical_bytes": 0
+  },
+  "duplicate_participants_outside_size_bound": {
+    "files": 372,
+    "logical_bytes": 884187833
+  },
+  "eligible_duplicate_participants": {
+    "files": 1033,
+    "logical_bytes": 816670077
+  },
+  "screening": {
+    "groups": 212,
+    "pair_slots": 5704,
+    "hash_inputs": 1524,
+    "hash_logical_bytes": 2022280982,
+    "wall_seconds": 32.549423,
+    "process_cpu_seconds": 5.954073,
+    "process_storage_read_bytes": 750903296
+  },
+  "path_and_content_equal": {
+    "duplicate_content_groups": 185,
+    "exact_duplicate_inodes_beyond_one": 1220,
+    "exact_duplicate_logical_bytes_beyond_one": 1473711493,
+    "identically_mapped_logical_bytes_beyond_one": 0,
+    "additional_logical_bytes_upper_bound": 1473711493,
+    "different_complete_map_logical_bytes": 1473711493,
+    "duplicate_inodes_without_usable_map": 0,
+    "plain_complete_duplicate_group_physical_bytes": 20430848,
+    "plain_complete_duplicate_group_non_donor_physical_bytes": 15323136
+  },
+  "eligible_path_and_content_equal": {
+    "duplicate_content_groups": 137,
+    "exact_duplicate_inodes_beyond_one": 896,
+    "exact_duplicate_logical_bytes_beyond_one": 712077261,
+    "identically_mapped_logical_bytes_beyond_one": 0,
+    "additional_logical_bytes_upper_bound": 712077261,
+    "different_complete_map_logical_bytes": 712077261,
+    "duplicate_inodes_without_usable_map": 0
+  }
+}

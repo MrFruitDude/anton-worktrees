@@ -1,0 +1,965 @@
+diff --git i/src/seed.rs w/src/seed.rs
+index c7fe54d..5708e4a 100644
+--- i/src/seed.rs
++++ w/src/seed.rs
+@@ -1,6 +1,8 @@
+ //! Private filesystem seeds for Git worktrees. A miss is safe to replay only
+ //! before registration, or after Git has removed the temporary registration.
+ 
++#[cfg(target_os = "macos")]
++mod apfs_donor;
+ #[cfg(target_os = "linux")]
+ mod donor;
+ mod native;
+@@ -554,6 +556,19 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
+         checked(command().args(["checkout-index", "--all"]))?;
+         #[cfg(target_os = "linux")]
+         let _ = donor::share(repo, &root, &tree);
++        #[cfg(target_os = "macos")]
++        {
++            let donor_scratch = stage(cache)?;
++            let sharing = apfs_donor::share(repo, &root, donor_scratch.path(), &tree);
++            donor_scratch.close()?;
++            if sharing.is_err() {
++                // Even a failed post-swap rollback cannot publish an uncertain seed.
++                native::discard(&root)?;
++                native::create(&root)?;
++                fs::set_permissions(&root, fs::Permissions::from_mode(mode))?;
++                checked(command().args(["checkout-index", "--all"]))?;
++            }
++        }
+         ensure!(
+             inspect(git, repo, reference, mode, &mut attributes, None)? == checkout,
+             "checkout inputs changed"
+diff --git 1/src/seed/apfs_donor.rs 2/src/seed/apfs_donor.rs
+new file mode 100644
+index 0000000..3f724fb
+--- /dev/null
++++ 2/src/seed/apfs_donor.rs
+@@ -0,0 +1,477 @@
++//! Optional sharing during cold warm only. Git has already populated a private
++//! tree. All writable descriptors and both temporary clones live in staging.
++use anyhow::{ensure, Result};
++use std::{
++    ffi::{CStr, CString},
++    fs::File,
++    io, mem,
++    os::{
++        fd::{AsRawFd, FromRawFd},
++        unix::{
++            ffi::OsStrExt,
++            fs::{FileExt, MetadataExt},
++        },
++    },
++    path::Path,
++    ptr,
++    time::{Duration, Instant},
++};
++
++const MAX_BYTES: u64 = 128 << 20;
++const MAX_FILE: u64 = 16 << 20;
++const MIN_FILE: u64 = 4 << 10;
++const MAX_FILES: usize = 8192;
++const MAX_ROWS: usize = 8192;
++const TIME: Duration = Duration::from_secs(10);
++const TIMES: u32 = libc::ATTR_CMN_CRTIME
++    | libc::ATTR_CMN_MODTIME
++    | libc::ATTR_CMN_ACCTIME
++    | libc::ATTR_CMN_BKUPTIME
++    | libc::ATTR_CMN_ADDEDTIME;
++const OTHER: u32 =
++    libc::ATTR_CMN_SCRIPT | libc::ATTR_CMN_FNDRINFO | libc::ATTR_CMN_DATA_PROTECT_FLAGS;
++
++fn check(rc: i32) -> io::Result<()> {
++    if rc == -1 {
++        Err(io::Error::last_os_error())
++    } else {
++        Ok(())
++    }
++}
++
++fn open(dir: i32, name: &CStr, flags: i32) -> io::Result<File> {
++    let fd = unsafe {
++        libc::openat(
++            dir,
++            name.as_ptr(),
++            flags | libc::O_CLOEXEC | libc::O_NOFOLLOW_ANY | libc::O_NONBLOCK,
++        )
++    };
++    check(fd)?;
++    Ok(unsafe { File::from_raw_fd(fd) })
++}
++
++fn no_acl(file: &File) -> bool {
++    unsafe extern "C" {
++        fn acl_get_fd_np(fd: i32, kind: i32) -> *mut libc::c_void;
++        fn acl_free(p: *mut libc::c_void) -> i32;
++    }
++    let acl = unsafe { acl_get_fd_np(file.as_raw_fd(), 0x100) }; // ACL_TYPE_EXTENDED
++    if acl.is_null() {
++        io::Error::last_os_error().raw_os_error() == Some(libc::ENOENT)
++    } else {
++        unsafe { acl_free(acl) };
++        false
++    }
++}
++
++fn stat(file: &File) -> io::Result<libc::stat> {
++    let mut info = mem::MaybeUninit::uninit();
++    check(unsafe { libc::fstat(file.as_raw_fd(), info.as_mut_ptr()) })?;
++    Ok(unsafe { info.assume_init() })
++}
++
++fn owned(s: &libc::stat) -> bool {
++    s.st_uid == unsafe { libc::geteuid() } && s.st_gid == unsafe { libc::getegid() }
++}
++
++fn directory(file: &File) -> Result<()> {
++    let s = stat(file)?;
++    ensure!(
++        owned(&s) && s.st_mode & 0o022 == 0 && no_acl(file),
++        "untrusted directory"
++    );
++    Ok(())
++}
++
++fn root(path: &Path) -> Result<File> {
++    let name = CString::new(path.as_os_str().as_bytes())?;
++    let file = open(libc::AT_FDCWD, &name, libc::O_DIRECTORY)?;
++    directory(&file)?;
++    let mut v = mem::MaybeUninit::<libc::statfs>::uninit();
++    check(unsafe { libc::fstatfs(file.as_raw_fd(), v.as_mut_ptr()) })?;
++    let v = unsafe { v.assume_init() };
++    ensure!(
++        unsafe { CStr::from_ptr(v.f_fstypename.as_ptr()) } == c"apfs"
++            && v.f_flags & libc::MNT_IGNORE_OWNERSHIP as u32 == 0,
++        "expected ownership-enabled APFS"
++    );
++    Ok(file)
++}
++
++fn names(row: &[u8]) -> Option<Vec<CString>> {
++    let tab = row.iter().position(|b| *b == b'\t')?;
++    let oid = row[..tab]
++        .strip_prefix(b"100644 blob ")
++        .or_else(|| row[..tab].strip_prefix(b"100755 blob "))?;
++    if !super::hex(oid) {
++        return None;
++    }
++    row[tab + 1..]
++        .split(|b| *b == b'/')
++        .map(|part| {
++            if part.is_empty()
++                || part == b"."
++                || part == b".."
++                || part.eq_ignore_ascii_case(b".git")
++            {
++                None
++            } else {
++                CString::new(part).ok()
++            }
++        })
++        .collect()
++}
++
++fn parent(root: &File, names: &[CString], dev: libc::dev_t) -> Result<File> {
++    let mut dir = root.try_clone()?;
++    for name in names {
++        dir = open(dir.as_raw_fd(), name, libc::O_DIRECTORY)?;
++        directory(&dir)?;
++        ensure!(stat(&dir)?.st_dev == dev, "mount point");
++    }
++    Ok(dir)
++}
++
++fn no_xattrs(fd: i32) -> bool {
++    // SHOWCOMPRESSION exposes decmpfs and resource forks hidden by a normal list.
++    if unsafe { libc::flistxattr(fd, ptr::null_mut(), 0, libc::XATTR_SHOWCOMPRESSION) } != 0 {
++        return false;
++    }
++    [c"com.apple.decmpfs", c"com.apple.ResourceFork"]
++        .iter()
++        .all(|name| {
++            (unsafe {
++                libc::fgetxattr(
++                    fd,
++                    name.as_ptr(),
++                    ptr::null_mut(),
++                    0,
++                    0,
++                    libc::XATTR_SHOWCOMPRESSION,
++                )
++            } == -1)
++                && io::Error::last_os_error().raw_os_error() == Some(libc::ENOATTR)
++        })
++}
++
++// Reject devices, FIFOs and symlinks before opening; recheck the opened inode.
++fn input(dir: &File, name: &CStr) -> Result<File> {
++    let mut info = mem::MaybeUninit::uninit();
++    check(unsafe {
++        libc::fstatat(
++            dir.as_raw_fd(),
++            name.as_ptr(),
++            info.as_mut_ptr(),
++            libc::AT_SYMLINK_NOFOLLOW,
++        )
++    })?;
++    let before = unsafe { info.assume_init() };
++    ensure!(
++        before.st_mode & libc::S_IFMT == libc::S_IFREG && owned(&before),
++        "not an owned regular file"
++    );
++    let file = open(dir.as_raw_fd(), name, 0)?;
++    let after = stat(&file)?;
++    ensure!(
++        (before.st_dev, before.st_ino) == (after.st_dev, after.st_ino),
++        "path changed"
++    );
++    Ok(file)
++}
++
++fn plain(file: &File, s: &libc::stat, dev: libc::dev_t) -> bool {
++    let fd = file.as_raw_fd();
++    s.st_mode & libc::S_IFMT == libc::S_IFREG
++        && s.st_dev == dev
++        && owned(s)
++        && s.st_nlink == 1
++        && s.st_flags == 0
++        && s.st_mode & 0o7022 == 0
++        && (MIN_FILE..=MAX_FILE).contains(&(s.st_size as u64))
++        && no_xattrs(fd)
++        && no_acl(file)
++        && unsafe { libc::lseek(fd, 0, libc::SEEK_DATA) } == 0
++        && unsafe { libc::lseek(fd, 0, libc::SEEK_HOLE) } == s.st_size
++}
++
++// Returned bitmap, length and packed data are checked before using attribute values.
++fn request(mask: u32) -> libc::attrlist {
++    libc::attrlist {
++        bitmapcount: 5,
++        reserved: 0,
++        commonattr: mask,
++        volattr: 0,
++        dirattr: 0,
++        fileattr: 0,
++        forkattr: 0,
++    }
++}
++
++fn attrs(file: &File, mask: u32) -> Result<Vec<u8>> {
++    let mut req = request(mask | libc::ATTR_CMN_RETURNED_ATTRS);
++    let mut out = [0u8; 160];
++    check(unsafe {
++        libc::fgetattrlist(
++            file.as_raw_fd(),
++            (&mut req as *mut libc::attrlist).cast(),
++            out.as_mut_ptr().cast(),
++            out.len(),
++            0,
++        )
++    })?;
++    let len = u32::from_ne_bytes(out[..4].try_into()?) as usize;
++    ensure!((24..=out.len()).contains(&len), "invalid attribute length");
++    let returned = u32::from_ne_bytes(out[4..8].try_into()?);
++    if mask == OTHER {
++        // APFS omits FinderInfo when absent. The empty xattr check independently
++        // establishes its absence. Require affirmative encoding and protection data.
++        let required = libc::ATTR_CMN_RETURNED_ATTRS
++            | libc::ATTR_CMN_SCRIPT
++            | libc::ATTR_CMN_DATA_PROTECT_FLAGS;
++        ensure!(
++            returned & required == required,
++            "unreported APFS attributes"
++        );
++    }
++    if mask == TIMES {
++        ensure!(
++            returned == req.commonattr && len == 24 + 5 * mem::size_of::<libc::timespec>(),
++            "incomplete APFS times"
++        );
++    }
++    Ok(out[4..len].to_vec())
++}
++
++fn set_times(file: &File, expected: &[u8]) -> Result<()> {
++    let mut req = request(TIMES);
++    let mut data = expected[20..].to_vec();
++    check(unsafe {
++        libc::fsetattrlist(
++            file.as_raw_fd(),
++            (&mut req as *mut libc::attrlist).cast(),
++            data.as_mut_ptr().cast(),
++            data.len(),
++            0,
++        )
++    })?;
++    ensure!(attrs(file, TIMES)? == expected, "timestamps differ");
++    Ok(())
++}
++
++fn clone_into(source: &File, dir: &File, name: &CStr) -> Result<File> {
++    // CLONE_NOOWNERCOPY | CLONE_ACL. Preserve a raced-in ACL for inspection.
++    check(unsafe {
++        libc::fclonefileat(source.as_raw_fd(), dir.as_raw_fd(), name.as_ptr(), 2 | 4)
++    })?;
++    Ok(open(dir.as_raw_fd(), name, 0)?)
++}
++
++fn equal(left: &File, right: &File, len: u64, until: Instant) -> Result<bool> {
++    let mut a = [0u8; 32768];
++    let mut b = [0u8; 32768];
++    let mut offset = 0;
++    while offset < len {
++        if Instant::now() >= until {
++            return Ok(false);
++        }
++        let n = (len - offset).min(a.len() as u64) as usize;
++        left.read_exact_at(&mut a[..n], offset)?;
++        right.read_exact_at(&mut b[..n], offset)?;
++        if a[..n] != b[..n] {
++            return Ok(false);
++        }
++        offset += n as u64;
++    }
++    Ok(true)
++}
++
++struct Staged {
++    clone: File,
++    original: File,
++    parent: File,
++    times: Vec<u8>,
++    dir_times: Vec<u8>,
++    mode: libc::mode_t,
++    dev: libc::dev_t,
++}
++
++#[allow(clippy::too_many_arguments)]
++fn prepare(
++    source: &File,
++    tree: &File,
++    scratch: &File,
++    path: &[CString],
++    dev: libc::dev_t,
++    remaining: &mut u64,
++    until: Instant,
++    after_clone: &impl Fn(&File),
++) -> Result<Staged> {
++    let (name, components) = path.split_last().unwrap();
++    let source_parent = parent(source, components, dev)?;
++    let parent = parent(tree, components, dev)?;
++    let original = input(&parent, name)?;
++    let donor = input(&source_parent, name)?;
++    let d = stat(&donor)?;
++    let o = stat(&original)?;
++    ensure!(
++        d.st_size == o.st_size
++            && d.st_ino != o.st_ino
++            && plain(&donor, &d, dev)
++            && plain(&original, &o, dev),
++        "unsupported pair"
++    );
++    let len = o.st_size as u64;
++    ensure!(
++        len <= *remaining && Instant::now() < until,
++        "budget exhausted"
++    );
++    *remaining -= len;
++    let clone = clone_into(&donor, scratch, c"candidate")?;
++    after_clone(&clone);
++    let c = stat(&clone)?;
++    let after = stat(&donor)?;
++    ensure!(
++        d.st_ctime == after.st_ctime
++            && d.st_ctime_nsec == after.st_ctime_nsec
++            && plain(&donor, &after, dev)
++            && plain(&clone, &c, dev)
++            && c.st_ino != d.st_ino
++            && c.st_ino != o.st_ino
++            && c.st_size == o.st_size,
++        "unstable donor"
++    );
++    // Reading an oracle clone preserves Git's atime even on a mismatch.
++    let reference = clone_into(&original, scratch, c"reference")?;
++    ensure!(
++        equal(&clone, &reference, len, until)?,
++        "bytes differ or deadline reached"
++    );
++    ensure!(
++        attrs(&clone, OTHER)? == attrs(&original, OTHER)?,
++        "other APFS attributes differ"
++    );
++    let times = attrs(&original, TIMES)?;
++    check(unsafe { libc::fchmod(clone.as_raw_fd(), o.st_mode & 0o777) })?;
++    set_times(&clone, &times)?;
++    let c = stat(&clone)?;
++    ensure!(
++        plain(&clone, &c, dev) && c.st_mode == o.st_mode,
++        "clone metadata differs"
++    );
++    let dir_times = attrs(&parent, TIMES)?;
++    Ok(Staged {
++        clone,
++        original,
++        parent,
++        times,
++        dir_times,
++        mode: o.st_mode,
++        dev,
++    })
++}
++
++fn swap(scratch: &File, dest: &File, name: &CStr) -> io::Result<()> {
++    check(unsafe {
++        libc::renameatx_np(
++            scratch.as_raw_fd(),
++            c"candidate".as_ptr(),
++            dest.as_raw_fd(),
++            name.as_ptr(),
++            libc::RENAME_SWAP,
++        )
++    })
++}
++
++fn install(staged: Staged, scratch: &File, name: &CStr) -> Result<bool> {
++    if swap(scratch, &staged.parent, name).is_err() {
++        return Ok(false);
++    }
++    // Cross-directory swap can reset date-added. Verify the installed inode in
++    // its final private location while the original is still available to swap back.
++    let validate = || -> Result<()> {
++        let installed = open(staged.parent.as_raw_fd(), name, 0)?;
++        ensure!(
++            installed.metadata()?.ino() == staged.clone.metadata()?.ino(),
++            "different inode"
++        );
++        if attrs(&installed, TIMES)? != staged.times {
++            set_times(&installed, &staged.times)?;
++        }
++        let s = stat(&installed)?;
++        ensure!(
++            plain(&installed, &s, staged.dev)
++                && s.st_mode == staged.mode
++                && attrs(&installed, OTHER)? == attrs(&staged.original, OTHER)?,
++            "postcondition"
++        );
++        set_times(&staged.parent, &staged.dir_times)
++    };
++    if validate().is_ok() {
++        return Ok(true);
++    }
++    swap(scratch, &staged.parent, name)?;
++    set_times(&staged.parent, &staged.dir_times)?;
++    // Never publish the bundle if even rollback left metadata uncertain.
++    if attrs(&staged.original, TIMES)? != staged.times {
++        set_times(&staged.original, &staged.times)?;
++    }
++    Ok(false)
++}
++
++pub(super) fn share(repo: &Path, oracle: &Path, workspace: &Path, rows: &[u8]) -> Result<()> {
++    let (Ok(source), Ok(tree), Ok(scratch)) = (root(repo), root(oracle), root(workspace)) else {
++        return Ok(());
++    };
++    let dev = stat(&tree)?.st_dev;
++    if stat(&source)?.st_dev != dev || stat(&scratch)?.st_dev != dev {
++        return Ok(());
++    }
++    let until = Instant::now() + TIME;
++    let mut remaining = MAX_BYTES;
++    for path in rows
++        .split(|b| *b == 0)
++        .take(MAX_ROWS)
++        .filter_map(names)
++        .take(MAX_FILES)
++    {
++        if Instant::now() >= until || remaining < MIN_FILE {
++            break;
++        }
++        if let Ok(staged) = prepare(
++            &source,
++            &tree,
++            &scratch,
++            &path,
++            dev,
++            &mut remaining,
++            until,
++            &|_| {},
++        ) {
++            install(staged, &scratch, path.last().unwrap())?;
++        }
++        // Remove temporary inodes before reusing their names. The probe
++        // directory is outside the seed bundle.
++        for name in [c"candidate", c"reference"] {
++            if unsafe { libc::unlinkat(scratch.as_raw_fd(), name.as_ptr(), 0) } != 0
++                && io::Error::last_os_error().raw_os_error() != Some(libc::ENOENT)
++            {
++                // The only names in this private probe are fresh COW inodes.
++                // A raced user-immutable flag is safe to clear on this clone.
++                let file = open(scratch.as_raw_fd(), name, 0)?;
++                let s = stat(&file)?;
++                ensure!(
++                    owned(&s) && s.st_nlink == 1 && s.st_mode & libc::S_IFMT == libc::S_IFREG,
++                    "unexpected scratch inode"
++                );
++                check(unsafe { libc::fchflags(file.as_raw_fd(), 0) })?;
++                check(unsafe { libc::unlinkat(scratch.as_raw_fd(), name.as_ptr(), 0) })?;
++            }
++        }
++    }
++    Ok(())
++}
++
++#[cfg(test)]
++#[path = "apfs_donor_tests.rs"]
++mod tests;
+diff --git 1/src/seed/apfs_donor_tests.rs 2/src/seed/apfs_donor_tests.rs
+new file mode 100644
+index 0000000..4e8be44
+--- /dev/null
++++ 2/src/seed/apfs_donor_tests.rs
+@@ -0,0 +1,443 @@
++use super::*;
++use std::{
++    fs::{self, OpenOptions},
++    os::unix::fs::{symlink, PermissionsExt},
++    path::PathBuf,
++    process::Command,
++    sync::{
++        atomic::{AtomicBool, Ordering},
++        Arc, Barrier,
++    },
++};
++use tempfile::TempDir;
++
++struct Pair {
++    _temp: TempDir,
++    repo: PathBuf,
++    tree: PathBuf,
++    probe: PathBuf,
++    data: Vec<u8>,
++}
++
++impl Pair {
++    fn new() -> Self {
++        let base = std::env::var_os("READY_TEST_TMP")
++            .or_else(|| std::env::var_os("HOME"))
++            .unwrap();
++        let temp = tempfile::tempdir_in(base).unwrap();
++        let base = temp.path().canonicalize().unwrap();
++        let repo = base.join("repo");
++        let tree = base.join("tree");
++        let probe = base.join("probe");
++        for dir in [&repo, &tree, &probe] {
++            fs::create_dir(dir).unwrap();
++            root(dir).unwrap();
++        }
++        let data: Vec<_> = (0..131072).map(|i| (i % 251) as u8).collect();
++        for dir in [&repo, &tree] {
++            fs::create_dir(dir.join("nested")).unwrap();
++            fs::write(dir.join("nested/file"), &data).unwrap();
++        }
++        Self {
++            _temp: temp,
++            repo,
++            tree,
++            probe,
++            data,
++        }
++    }
++    fn source(&self) -> PathBuf {
++        self.repo.join("nested/file")
++    }
++    fn dest(&self) -> PathBuf {
++        self.tree.join("nested/file")
++    }
++    fn run(&self) {
++        share(
++            &self.repo,
++            &self.tree,
++            &self.probe,
++            b"100755 blob aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\tnested/file\0",
++        )
++        .unwrap();
++    }
++    fn prepare(&self, hook: impl Fn(&File)) -> Result<Staged> {
++        let src = root(&self.repo)?;
++        let tree = root(&self.tree)?;
++        let dir = root(&self.probe)?;
++        let mut budget = MAX_BYTES;
++        prepare(
++            &src,
++            &tree,
++            &dir,
++            &[CString::new("nested")?, CString::new("file")?],
++            stat(&src)?.st_dev,
++            &mut budget,
++            Instant::now() + Duration::from_secs(5),
++            &hook,
++        )
++    }
++}
++
++fn facts(file: &File) -> (libc::ino_t, u16, i64, i64, Vec<u8>) {
++    let s = stat(file).unwrap();
++    (
++        s.st_ino,
++        s.st_mode,
++        s.st_ctime,
++        s.st_ctime_nsec,
++        attrs(file, TIMES).unwrap(),
++    )
++}
++
++fn xattr(file: &Path, name: &CStr) {
++    let fd = File::open(file).unwrap();
++    assert_eq!(
++        unsafe { libc::fsetxattr(fd.as_raw_fd(), name.as_ptr(), b"x".as_ptr().cast(), 1, 0, 0) },
++        0
++    );
++    assert!(!no_xattrs(fd.as_raw_fd()));
++}
++fn acl(file: &Path) {
++    assert!(Command::new("/bin/chmod")
++        .args(["+a", "everyone allow read"])
++        .arg(file)
++        .status()
++        .unwrap()
++        .success());
++    assert!(!no_acl(&File::open(file).unwrap()));
++}
++
++#[test]
++fn clean_copy_restores_exact_mode_and_five_times_and_preserves_open_source() {
++    for (old, git_mode) in [(0o600, 0o755), (0o755, 0o644)] {
++        let f = Pair::new();
++        fs::set_permissions(f.source(), fs::Permissions::from_mode(old)).unwrap();
++        fs::set_permissions(f.dest(), fs::Permissions::from_mode(git_mode)).unwrap();
++        let mut touch = Command::new("/usr/bin/touch");
++        assert!(touch
++            .args(["-t", "200103010101"])
++            .arg(f.source())
++            .status()
++            .unwrap()
++            .success());
++        let source = OpenOptions::new()
++            .read(true)
++            .write(true)
++            .open(f.source())
++            .unwrap();
++        let original = File::open(f.dest()).unwrap();
++        let source_before = facts(&source);
++        let dir = File::open(f.dest().parent().unwrap()).unwrap();
++        let dir_before = attrs(&dir, TIMES).unwrap();
++        let before = facts(&original);
++        f.run();
++        let installed = File::open(f.dest()).unwrap();
++        let after = facts(&installed);
++        assert_ne!(after.0, before.0);
++        assert_ne!(after.0, source_before.0);
++        assert_eq!(after.1, before.1);
++        assert_eq!(after.4, before.4);
++        assert_eq!(dir_before, attrs(&dir, TIMES).unwrap());
++        assert_eq!(facts(&source), source_before);
++        assert_eq!(fs::metadata(f.source()).unwrap().ino(), source_before.0);
++        source.write_all_at(b"edit", 65536).unwrap();
++        assert_eq!(fs::read(f.dest()).unwrap(), f.data);
++        fs::write(f.dest(), b"seed-only").unwrap();
++        let mut got = [0; 4];
++        source.read_exact_at(&mut got, 65536).unwrap();
++        assert_eq!(&got, b"edit");
++        assert_eq!(fs::read_dir(&f.probe).unwrap().count(), 0);
++    }
++}
++
++#[test]
++fn dirty_last_byte_preserves_both_inodes_and_all_times() {
++    let f = Pair::new();
++    let mut dirty = f.data.clone();
++    *dirty.last_mut().unwrap() ^= 1;
++    fs::write(f.source(), &dirty).unwrap();
++    let source = File::open(f.source()).unwrap();
++    let oracle = File::open(f.dest()).unwrap();
++    let a = facts(&source);
++    let b = facts(&oracle);
++    f.run();
++    assert_eq!(a, facts(&source));
++    assert_eq!(b, facts(&File::open(f.dest()).unwrap()));
++    assert_eq!(fs::read(f.dest()).unwrap(), f.data);
++    assert_eq!(fs::read(f.source()).unwrap(), dirty);
++}
++
++#[test]
++fn rejects_file_or_cloned_metadata_that_git_did_not_materialize() {
++    for which in ["donor", "candidate", "oracle"] {
++        for change in [
++            "xattr",
++            "fork",
++            "hidden",
++            "acl",
++            "hardlink",
++            "group",
++            "setuid",
++            "immutable",
++        ] {
++            let f = Pair::new();
++            let oracle = File::open(f.dest()).unwrap().metadata().unwrap().ino();
++            let apply = |p: &Path| {
++                let name = CString::new(p.as_os_str().as_bytes()).unwrap();
++                match change {
++                    "xattr" => xattr(p, c"com.example.test"),
++                    "fork" => xattr(p, c"com.apple.ResourceFork"),
++                    "acl" => acl(p),
++                    "hidden" | "immutable" => check(unsafe {
++                        libc::chflags(
++                            name.as_ptr(),
++                            if change == "immutable" {
++                                libc::UF_IMMUTABLE
++                            } else {
++                                libc::UF_HIDDEN
++                            },
++                        )
++                    })
++                    .unwrap(),
++                    "hardlink" => fs::hard_link(p, f.probe.join("link")).unwrap(),
++                    "group" => {
++                        // Use a supplementary group the current user belongs to.
++                        let id = Command::new("/usr/bin/id").arg("-G").output().unwrap();
++                        let gid = String::from_utf8(id.stdout)
++                            .unwrap()
++                            .split_whitespace()
++                            .filter_map(|s| s.parse::<u32>().ok())
++                            .find(|g| *g != unsafe { libc::getegid() });
++                        if let Some(gid) = gid {
++                            check(unsafe { libc::chown(name.as_ptr(), u32::MAX, gid) }).unwrap();
++                        } else {
++                            fs::set_permissions(p, fs::Permissions::from_mode(0o666)).unwrap();
++                        }
++                    }
++                    _ => fs::set_permissions(p, fs::Permissions::from_mode(0o4755)).unwrap(),
++                }
++            };
++            let path = match which {
++                "candidate" => f.probe.join("candidate"),
++                "oracle" => f.dest(),
++                _ => f.source(),
++            };
++            if which != "candidate" {
++                apply(&path);
++            }
++            let result = f.prepare(|_| {
++                if which == "candidate" {
++                    apply(&path);
++                }
++            });
++            assert!(result.is_err(), "{which} {change}");
++            assert_eq!(fs::metadata(f.dest()).unwrap().ino(), oracle);
++            assert_eq!(fs::read(f.dest()).unwrap(), f.data);
++            if change == "immutable" {
++                let c = CString::new(path.as_os_str().as_bytes()).unwrap();
++                check(unsafe { libc::chflags(c.as_ptr(), 0) }).unwrap();
++            }
++        }
++    }
++}
++
++#[test]
++fn rejects_symlink_components_leaf_fifos_and_untrusted_parents() {
++    for (base, change) in [
++        ("source", "dir-link"),
++        ("private", "dir-link"),
++        ("source", "leaf-link"),
++        ("source", "fifo"),
++        ("source", "writable-dir"),
++    ] {
++        let f = Pair::new();
++        let root = if base == "source" { &f.repo } else { &f.tree };
++        let path = root.join("nested/file");
++        let other = f._temp.path().join("outside");
++        let before = fs::metadata(f.dest()).unwrap().ino();
++        match change {
++            "dir-link" => {
++                fs::rename(root.join("nested"), &other).unwrap();
++                symlink(&other, root.join("nested")).unwrap();
++            }
++            "leaf-link" => {
++                fs::rename(&path, &other).unwrap();
++                symlink(&other, &path).unwrap();
++            }
++            "fifo" => {
++                fs::remove_file(&path).unwrap();
++                let p = CString::new(path.as_os_str().as_bytes()).unwrap();
++                check(unsafe { libc::mkfifo(p.as_ptr(), 0o600) }).unwrap();
++            }
++            _ => {
++                fs::set_permissions(root.join("nested"), fs::Permissions::from_mode(0o777)).unwrap()
++            }
++        }
++        f.run();
++        assert_eq!(fs::metadata(f.dest()).unwrap().ino(), before);
++        assert_eq!(fs::read(f.dest()).unwrap(), f.data);
++    }
++}
++
++#[test]
++fn concurrent_and_post_clone_writes_never_change_the_oracle() {
++    let f = Pair::new();
++    let fd = OpenOptions::new().write(true).open(f.source()).unwrap();
++    let ino = fd.metadata().unwrap().ino();
++    // Deterministically mutate the still-open original after the kernel returns.
++    let result = f.prepare(|_| fd.write_all_at(b"dirty", 0).unwrap());
++    assert!(result.is_err());
++    assert_eq!(fs::read(f.dest()).unwrap(), f.data);
++    fs::remove_file(f.probe.join("candidate")).unwrap();
++    let stop = Arc::new(AtomicBool::new(false));
++    let barrier = Arc::new(Barrier::new(2));
++    let ready = barrier.clone();
++    let done = stop.clone();
++    let worker = std::thread::spawn(move || {
++        let bytes = [0xa5; 8192];
++        fd.write_all_at(&bytes, 32768).unwrap();
++        ready.wait();
++        while !done.load(Ordering::Relaxed) {
++            fd.write_all_at(&bytes, 32768).unwrap();
++        }
++    });
++    barrier.wait();
++    let previous = fs::metadata(f.dest()).unwrap().ino();
++    f.run();
++    stop.store(true, Ordering::Relaxed);
++    worker.join().unwrap();
++    assert_eq!(fs::metadata(f.dest()).unwrap().ino(), previous);
++    assert_eq!(fs::metadata(f.source()).unwrap().ino(), ino);
++    assert_eq!(fs::read(f.dest()).unwrap(), f.data);
++}
++
++#[test]
++fn replacing_the_donor_name_after_snapshot_preserves_outside_data() {
++    let f = Pair::new();
++    let outside = f._temp.path().join("outside");
++    fs::write(&outside, b"outside").unwrap();
++    let handle = File::open(f.source()).unwrap();
++    let ino = handle.metadata().unwrap().ino();
++    let _ = f.prepare(|_| {
++        fs::rename(f.source(), f.repo.join("saved")).unwrap();
++        symlink(&outside, f.source()).unwrap();
++    });
++    assert_eq!(fs::read(&outside).unwrap(), b"outside");
++    assert_eq!(fs::metadata(f.repo.join("saved")).unwrap().ino(), ino);
++    assert_eq!(fs::read(f.dest()).unwrap(), f.data);
++}
++
++#[test]
++fn wrong_owner_and_budget_cannot_qualify() {
++    let f = Pair::new();
++    let source = File::open(f.source()).unwrap();
++    let mut s = stat(&source).unwrap();
++    s.st_uid = s.st_uid.wrapping_add(1);
++    assert!(!plain(&source, &s, s.st_dev));
++    let dir = root(&f.repo).unwrap();
++    let tree = root(&f.tree).unwrap();
++    let probe = root(&f.probe).unwrap();
++    let path = [
++        CString::new("nested").unwrap(),
++        CString::new("file").unwrap(),
++    ];
++    let mut rem = 4096;
++    let r = prepare(
++        &dir,
++        &tree,
++        &probe,
++        &path,
++        s.st_dev,
++        &mut rem,
++        Instant::now() + TIME,
++        &|_| panic!("unexpected clone"),
++    );
++    assert!(r.is_err());
++    assert_eq!(rem, 4096);
++}
++
++#[test]
++fn post_clone_byte_mismatch_and_post_swap_failure_keep_git_inode() {
++    let f = Pair::new();
++    let want = facts(&File::open(f.dest()).unwrap());
++    let guard = File::open(f.dest().parent().unwrap()).unwrap();
++    let dir_times = attrs(&guard, TIMES).unwrap();
++    assert!(f
++        .prepare(|_| {
++            let candidate = OpenOptions::new()
++                .write(true)
++                .open(f.probe.join("candidate"))
++                .unwrap();
++            candidate
++                .write_all_at(&[0xff], f.data.len() as u64 - 1)
++                .unwrap();
++        })
++        .is_err());
++    for name in ["candidate", "reference"] {
++        fs::remove_file(f.probe.join(name)).unwrap();
++    }
++    let mut staged = f.prepare(|_| {}).unwrap();
++    staged.mode ^= 1; // Force post-swap verification to fail.
++    assert!(!install(staged, &root(&f.probe).unwrap(), c"file").unwrap());
++    let got = facts(&File::open(f.dest()).unwrap());
++    assert_eq!((got.0, got.1, got.4), (want.0, want.1, want.4));
++    assert_eq!(attrs(&guard, TIMES).unwrap(), dir_times);
++    assert_eq!(fs::read(f.dest()).unwrap(), f.data);
++}
++
++#[test]
++fn actual_foreign_owner_is_rejected_as_input() {
++    if unsafe { libc::geteuid() } == 0 {
++        return;
++    }
++    let bin = File::open("/bin").unwrap();
++    assert_eq!(fs::metadata("/bin/ls").unwrap().uid(), 0);
++    assert!(input(&bin, c"ls").is_err());
++}
++
++#[test]
++#[ignore = "requires a real decmpfs resource-fork fixture, set APFS_COMPRESSED_FIXTURE"]
++fn hidden_compression_and_resource_fork_are_rejected_even_on_the_private_clone() {
++    let sample = PathBuf::from(std::env::var_os("APFS_COMPRESSED_FIXTURE").unwrap());
++    let f = Pair::new();
++    // ditto preserves the native compression representation on APFS.
++    fs::remove_file(f.source()).unwrap();
++    assert!(Command::new("/usr/bin/ditto")
++        .arg("--preserveHFSCompression")
++        .arg(&sample)
++        .arg(f.source())
++        .status()
++        .unwrap()
++        .success());
++    let bytes = fs::read(&sample).unwrap();
++    assert_eq!(fs::read(f.source()).unwrap(), bytes);
++    fs::write(f.dest(), &bytes).unwrap();
++    let donor = File::open(f.source()).unwrap();
++    let dir = root(&f.probe).unwrap();
++    let copy = clone_into(&donor, &dir, c"compress-test").unwrap();
++    for file in [&donor, &copy] {
++        let fd = file.as_raw_fd();
++        assert_eq!(unsafe { libc::flistxattr(fd, ptr::null_mut(), 0, 0) }, 0);
++        assert_ne!(stat(file).unwrap().st_flags & libc::UF_COMPRESSED, 0);
++        for name in [c"com.apple.ResourceFork", c"com.apple.decmpfs"] {
++            assert!(
++                unsafe {
++                    libc::fgetxattr(
++                        fd,
++                        name.as_ptr(),
++                        ptr::null_mut(),
++                        0,
++                        0,
++                        libc::XATTR_SHOWCOMPRESSION,
++                    )
++                } > 0
++            );
++        }
++        assert!(!no_xattrs(fd));
++    }
++    let ino = fs::metadata(f.dest()).unwrap().ino();
++    f.run();
++    assert_eq!(fs::metadata(f.dest()).unwrap().ino(), ino);
++    assert_eq!(fs::read(f.dest()).unwrap(), bytes);
++}

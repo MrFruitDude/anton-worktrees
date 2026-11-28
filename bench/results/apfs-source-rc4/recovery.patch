@@ -1,0 +1,104 @@
+--- a/src/seed.rs
++++ b/src/seed.rs
+@@ -439,6 +439,8 @@
+ const WARM_STAGE_ID_LEN: usize = 32;
+ const WARM_STAGE_MARKER: &str = ".anton-warm-attempt";
+ const WARM_STAGE_SIGNATURE: &[u8] = b"anton-warm-stage-v1\n";
++#[cfg(target_os = "macos")]
++const WARM_STAGE_DONOR: &str = "apfs-donor";
+ 
+ fn warm_stage(directory: &Path) -> Result<TempDir> {
+     // A Git child can outlive its worker. Give every attempt an exclusive,
+@@ -501,10 +503,25 @@
+     } else {
+         native::discard(&tree)?;
+     }
++    #[cfg(target_os = "macos")]
++    reclaim_donor_stage(&path.join(WARM_STAGE_DONOR))?;
+     fs::remove_dir_all(path)?;
+     Ok(true)
+ }
+ 
++#[cfg(target_os = "macos")]
++fn reclaim_donor_stage(path: &Path) -> Result<()> {
++    if absent(path) {
++        return Ok(());
++    }
++    if path.symlink_metadata()?.file_type().is_symlink() {
++        return Ok(fs::remove_file(path)?);
++    }
++    private(path)?;
++    apfs_donor::clear_workspace(path)?;
++    Ok(fs::remove_dir(path)?)
++}
++
+ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result<()> {
+     if absent(cache) {
+         DirBuilder::new()
+@@ -558,9 +575,10 @@
+         let _ = donor::share(repo, &root, &tree);
+         #[cfg(target_os = "macos")]
+         {
+-            let donor_scratch = stage(cache)?;
+-            let sharing = apfs_donor::share(repo, &root, donor_scratch.path(), &tree);
+-            donor_scratch.close()?;
++            let donor_scratch = building.path().join(WARM_STAGE_DONOR);
++            DirBuilder::new().mode(0o700).create(&donor_scratch)?;
++            let sharing = apfs_donor::share(repo, &root, &donor_scratch, &tree);
++            reclaim_donor_stage(&donor_scratch)?;
+             if sharing.is_err() {
+                 // Even a failed post-swap rollback cannot publish an uncertain seed.
+                 native::discard(&root)?;
+--- a/src/seed/apfs_donor.rs
++++ b/src/seed/apfs_donor.rs
+@@ -450,24 +450,33 @@
+         ) {
+             install(staged, &scratch, path.last().unwrap())?;
+         }
+-        // Remove temporary inodes before reusing their names. The probe
+-        // directory is outside the seed bundle.
+-        for name in [c"candidate", c"reference"] {
+-            if unsafe { libc::unlinkat(scratch.as_raw_fd(), name.as_ptr(), 0) } != 0
+-                && io::Error::last_os_error().raw_os_error() != Some(libc::ENOENT)
+-            {
+-                // The only names in this private probe are fresh COW inodes.
+-                // A raced user-immutable flag is safe to clear on this clone.
+-                let file = open(scratch.as_raw_fd(), name, 0)?;
+-                let s = stat(&file)?;
+-                ensure!(
+-                    owned(&s) && s.st_nlink == 1 && s.st_mode & libc::S_IFMT == libc::S_IFREG,
+-                    "unexpected scratch inode"
+-                );
+-                check(unsafe { libc::fchflags(file.as_raw_fd(), 0) })?;
+-                check(unsafe { libc::unlinkat(scratch.as_raw_fd(), name.as_ptr(), 0) })?;
+-            }
++        clear_clones(&scratch)?;
++    }
++    Ok(())
++}
++
++// The workspace is owner-only and lives inside a marked warm attempt.
++pub(super) fn clear_workspace(path: &Path) -> Result<()> {
++    let name = CString::new(path.as_os_str().as_bytes())?;
++    let workspace = open(libc::AT_FDCWD, &name, libc::O_DIRECTORY)?;
++    clear_clones(&workspace)
++}
++
++fn clear_clones(scratch: &File) -> Result<()> {
++    for name in [c"candidate", c"reference"] {
++        let remove = || check(unsafe { libc::unlinkat(scratch.as_raw_fd(), name.as_ptr(), 0) });
++        match remove() {
++            Ok(()) => continue,
++            Err(error) if error.raw_os_error() == Some(libc::ENOENT) => continue,
++            Err(error) if error.raw_os_error() == Some(libc::EPERM) => {}
++            Err(error) => return Err(error.into()),
+         }
++        // Only a fresh single-link COW inode may be unflagged.
++        let file = input(scratch, name)?;
++        let s = stat(&file)?;
++        ensure!(owned(&s) && s.st_nlink == 1, "unexpected scratch inode");
++        check(unsafe { libc::fchflags(file.as_raw_fd(), s.st_flags & !libc::UF_IMMUTABLE) })?;
++        remove()?;
+     }
+     Ok(())
+ }
