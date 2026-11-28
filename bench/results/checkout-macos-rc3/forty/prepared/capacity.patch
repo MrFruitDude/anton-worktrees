@@ -1,0 +1,208 @@
+--- a/bench/results/checkout-macos-rc3/forty/capacity.py
++++ b/bench/results/checkout-macos-rc3/forty/capacity.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Measure remounted APFS occupancy for 40 exact packaged T3 repeats."""
++"""Measure remounted APFS occupancy for 40 prepared-cache packaged T3 repeats."""
+ import argparse
+ import hashlib
+ import json
+@@ -7,9 +7,11 @@
+ from pathlib import Path
+ import platform
+ import plistlib
++import resource
+ import shlex
+ import shutil
+ import stat
++import struct
+ import subprocess
+ import sys
+ import tempfile
+@@ -22,7 +24,7 @@
+
+ bench = holdout.bench
+ GIB = 1 << 30
+-ARM_NAMES = ("stock", "builtin", "anton")
++ARM_NAMES = ("builtin", "anton")
+ CHECKOUTS = 40
+
+
+@@ -93,6 +95,21 @@
+     return tuple(bench.apfs_stream(root / os.fsdecode(name))[0] for name in names)
+
+
++def index_info(path):
++    info = path.lstat()
++    assert stat.S_ISREG(info.st_mode)
++    with path.open("rb") as stream:
++        magic, version, entries = struct.unpack(">4sII", stream.read(12))
++    assert magic == b"DIRC" and entries == holdout.FILES
++    return {"bytes": info.st_size, "allocated_bytes": info.st_blocks * 512,
++            "version": version, "entries": entries}
++
++
++def child_cpu():
++    value = resource.getrusage(resource.RUSAGE_CHILDREN)
++    return value.ru_utime + value.ru_stime
++
++
+ def trial(a, arm, row, base, image, root, checkpoint):
+     profile, repo, home, state = (root / name for name in ("profile", "fixture", "home", "anton"))
+     ready = root / ".metadata_never_index"
+@@ -177,12 +194,64 @@
+     checkpoint()
+     print(arm, "baseline", row["initial_source_profile_bytes"], flush=True)
+
+-    payload_clones = ()
++    def worktrees():
++        listing = git(repo, "worktree", "list", "--porcelain", "-z")
++        return {line[9:] for line in listing.split("\0") if line.startswith("worktree ")}
++
++    prime_branch = "bench-prime"
++    prime_start = time.monotonic_ns()
++    cpu_start = child_cpu()
++    with bench.service(server, base / "priming-server.log", repo, env) as process:
++        assert bench.wait(url, process)["serverVersion"] == row["server_version"]
++        assert rpc("server.getSettings", {})["fastWorktreeCheckout"] is enabled
++        assert not published() and not hits() and worktrees() == {str(repo)}
++        create_start = time.monotonic_ns()
++        response = rpc("vcs.createWorktree", {"cwd": str(repo), "refName": "main",
++                                              "newRefName": prime_branch, "path": None})
++        create_end = time.monotonic_ns()
++        prime = Path(response["worktree"]["path"]).resolve(strict=True)
++        assert prime.parent == profile / "worktrees/fixture"
++        assert git(prime, "rev-parse", "HEAD") == head
++        assert git(prime, "branch", "--show-current") == prime_branch
++        assert not git(prime, "status", "--porcelain=v1", "--untracked-files=all")
++        if arm == "anton":
++            reports = [json.loads(line) for line in command(a.anton, "warm").splitlines()]
++            assert reports == [{"requested_warm": True}, {"warm": True}]
++            row["priming_warm_reports"] = reports
++        deadline = time.monotonic() + 60
++        while not published() and time.monotonic() < deadline:
++            time.sleep(0.02)
++        payload, = published()
++        ready = time.monotonic_ns()
++        assert checked_content(payload, names) == proof
++        payload_clones = clones(payload, names)
++        assert not any(x == y for x, y in zip(clones(prime, names), payload_clones))
++        assert not hits()
++        remove_start = time.monotonic_ns()
++        rpc("vcs.removeWorktree", {"cwd": str(repo), "path": str(prime), "force": False})
++        git(repo, "branch", "-d", "--", prime_branch)
++        remove_end = time.monotonic_ns()
++        assert not prime.exists() and worktrees() == {str(repo)}
++        assert not git(repo, "branch", "--list", prime_branch)
++        assert published() == [payload]
++
++    row["priming"] = {"cold_rpc_ms": (create_end-create_start)/1e6,
++                      "cache_ready_after_rpc_ms": (ready-create_end)/1e6,
++                      "remove_rpc_and_branch_ms": (remove_end-remove_start)/1e6,
++                      "lifecycle_elapsed_ms": (time.monotonic_ns()-prime_start)/1e6,
++                      "child_cpu_ms": (child_cpu()-cpu_start)*1e3,
++                      "only_source_registered": True, "priming_branch_removed": True}
++    row["cache_payload"] = proof
++    row["cache_index"] = index_info(payload.parent / "index")
++    row["prepared_source_profile_cache_bytes"] = settled(image, root)
++    checkpoint()
++    print(arm, "prepared", row["prepared_source_profile_cache_bytes"], flush=True)
++
+     trees = []
+     with bench.service(server, base / "measured-server.log", repo, env) as process:
+         assert bench.wait(url, process)["serverVersion"] == row["server_version"]
+         assert rpc("server.getSettings", {})["fastWorktreeCheckout"] is enabled
+-        assert not published() and not hits()
++        assert published() == [payload] and not hits() and worktrees() == {str(repo)}
+         for i in range(CHECKOUTS):
+             branch = f"bench-{i:02d}"
+             ready_before = published()
+@@ -197,48 +266,53 @@
+             status_start = time.monotonic_ns()
+             status = git(tree, "status", "--porcelain=v1", "--untracked-files=all")
+             status_ms = (time.monotonic_ns() - status_start) / 1e6
+-            expected = bool(i) and arm != "stock"
+-            assert bool(ready_before) is expected
+-            if i == 0 and arm != "stock":
+-                if arm == "anton":
+-                    reports = [json.loads(line) for line in command(a.anton, "warm").splitlines()]
+-                    assert reports == [{"requested_warm": True}, {"warm": True}]
+-                    row["cold_warm_reports"] = reports
+-                deadline = time.monotonic() + 60
+-                while not published() and time.monotonic() < deadline:
+-                    time.sleep(0.02)
+-                payload, = published()
+-                row["cache_ready_after_first_rpc_ms"] = (time.monotonic_ns() - finished) / 1e6
+-                assert checked_content(payload, names) == proof
+-                payload_clones = clones(payload, names)
+-            after = published()
+-            assert len(after) == (arm != "stock") and not status
++            assert ready_before == published() == [payload] and not status
+             assert git(tree, "rev-parse", "HEAD") == head
+             assert git(tree, "branch", "--show-current") == branch
+             assert git(tree, "ls-files", "--stage", "-z") == index
+             assert checked_content(tree, names) == proof
+             tree_clones = clones(tree, names)
+             shared = sum(x == y for x, y in zip(tree_clones, payload_clones))
+-            assert shared == holdout.FILES * expected
++            assert shared == holdout.FILES
+             source_shared = sum(x == y for x, y in zip(tree_clones, source_clones))
+             traced = hits() - hit_before
+-            assert traced == int(arm == "anton" and expected)
+-            row["requests"].append(dict(index=i, branch=branch, rpc_ms=(finished-started)/1e6,
++            assert traced == int(arm == "anton")
++            linked_index = Path(git(tree, "rev-parse", "--path-format=absolute", "--git-path", "index"))
++            row["requests"].append(dict(git_index=index_info(linked_index), index=i, branch=branch, rpc_ms=(finished-started)/1e6,
+                                         first_status_ms=status_ms, status=status, head=head, **proof,
+-                                        observed_cache_hit=expected, rc3_seed_hits=traced,
+-                                        cache_entry_count=len(after), payload_clone_matches=shared,
++                                        observed_cache_hit=True, rc3_seed_hits=traced,
++                                        cache_entry_count=len(ready_before), payload_clone_matches=shared,
+                                         source_clone_matches=source_shared))
+             if (i + 1) % 5 == 0:
+                 checkpoint()
+                 print(arm, i + 1, "verified", flush=True)
+-    linked = git(repo, "worktree", "list", "--porcelain", "-z")
+-    registered = {line[9:] for line in linked.split("\0") if line.startswith("worktree ")}
+-    assert registered == {str(tree) for tree in [repo, *trees]}
++    assert worktrees() == {str(tree) for tree in [repo, *trees]}
+     assert checked_content(repo, names) == proof
+     row["completed_40_container_bytes"] = settled(image, root)
+     row["increment_over_source_profile_bytes"] = row["completed_40_container_bytes"] - row["initial_source_profile_bytes"]
+     row["total_above_empty_bytes"] = row["completed_40_container_bytes"] - row["empty_container_bytes"]
+-    assert 0 < row["empty_container_bytes"] < row["initial_source_profile_bytes"] < row["completed_40_container_bytes"] <= 8 * GIB
++    row["net_priming_bytes"] = row["prepared_source_profile_cache_bytes"] - row["initial_source_profile_bytes"]
++    row["growth_after_priming_bytes"] = row["completed_40_container_bytes"] - row["prepared_source_profile_cache_bytes"]
++    cache_files = [item for item in cache.rglob("*") if item.is_file() and not item.is_symlink()]
++    row["cache_all_regular_file_logical_bytes"] = sum(item.stat().st_size for item in cache_files)
++    assert 0 < row["empty_container_bytes"] < row["initial_source_profile_bytes"]
++    assert row["initial_source_profile_bytes"] < row["prepared_source_profile_cache_bytes"]
++    assert row["prepared_source_profile_cache_bytes"] < row["completed_40_container_bytes"] <= 8 * GIB
++
++    relative = next(os.fsdecode(name) for name in names if name.isascii() and name.endswith(b".ts")
++                    and (repo / os.fsdecode(name)).stat().st_size)
++    original = (repo / relative).read_bytes()
++    edited = trees[-1] / relative
++    with edited.open("r+b") as stream:
++        stream.write(bytes([original[0] ^ 1]))
++    changed = subprocess.check_output([a.git, "-C", trees[-1], "status", "--porcelain=v1", "-z"],
++                                      env=env, timeout=30)
++    assert changed == b" M " + os.fsencode(relative) + b"\0", changed
++    assert all((tree / relative).read_bytes() == original for tree in (repo, payload, trees[0]))
++    git(trees[-1], "restore", "--", relative)
++    assert edited.read_bytes() == original and not git(trees[-1], "status", "--porcelain=v1")
++    row["post_measure_edit"] = {"git_detected": True, "peer_source_and_cache_unchanged": True,
++                                "restored_clean": True}
+     row["status"] = "COMPLETE"
+     checkpoint()
+
+@@ -274,7 +348,8 @@
+                   git=bench.output(a.git, "--version"),node=bench.output(a.node, "--version"),
+                   versions=versions, sha256=digest, t3_commit=holdout.T3_COMMIT,
+                   anton_commit=holdout.ANTON_COMMIT, fixture_tree=holdout.FIXTURE_TREE,
+-                  fixture_head=a.head, fixture_bundle_sha256=bundle, intended_checkouts=CHECKOUTS, arms=[])
++                  fixture_head=a.head, fixture_bundle_sha256=bundle, intended_checkouts=CHECKOUTS,
++                  preparation="one removed native priming checkout per cache arm", arms=[])
+
+     def checkpoint():
+         atomic_json(a.output, result)

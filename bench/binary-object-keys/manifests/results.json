@@ -1,0 +1,1154 @@
+{
+  "host": {
+    "system": "Linux",
+    "release": "7.2.15-1-omarchy",
+    "machine": "x86_64"
+  },
+  "filesystem": "btrfs",
+  "revision": "c48413adf9ccba9aace252012155bdc8e99b9e5a",
+  "cone": "packages/client-runtime,packages/shared",
+  "worktrees": 12,
+  "case_results": [
+    {
+      "forced_hash_collision_kept_distinct": true,
+      "case": "repeated",
+      "roots": 13,
+      "records_total": 10413,
+      "unique_manifests": 1,
+      "manifest_assignments": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "manifest_sizes": [
+        801
+      ],
+      "skipped_by_root": [
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        }
+      ],
+      "indexed_worktree_file_data": {
+        "regular_files_seen": 10413,
+        "logical_bytes": 114306257,
+        "allocated_bytes": 137433088
+      },
+      "fixture_setup_and_capture_wall_s": 1.920638689000043,
+      "index_capture_process_cpu_s": 0.025534259000000004,
+      "git_index_capture_child_cpu_s": 0.023081999999999936,
+      "exact_manifest_grouping_wall_s": 0.007906297003501095,
+      "exact_manifest_grouping_process_cpu_s": 0.007879866000000013,
+      "database_arms": {
+        "v4": {
+          "bytes": 2031616,
+          "allocated_bytes": 2031616,
+          "page_count": 496,
+          "page_size": 4096,
+          "schema_objects": 10,
+          "table_count": 5,
+          "index_count": 5,
+          "objects": [
+            {
+              "type": "index",
+              "name": "donors",
+              "sql": "CREATE INDEX donors ON files(path,mode,blob,id)"
+            },
+            {
+              "type": "index",
+              "name": "pending_files",
+              "sql": "CREATE INDEX pending_files ON files(id) WHERE pending=1"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_files_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_path_names_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "files",
+              "sql": "CREATE TABLE files(id INTEGER PRIMARY KEY AUTOINCREMENT, root BLOB NOT NULL REFERENCES roots(root) ON DELETE CASCADE, path BLOB NOT NULL, mode BLOB NOT NULL, blob BLOB NOT NULL, pending INTEGER NOT NULL DEFAULT 1, donor INTEGER, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT, UNIQUE(root,path))"
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "path_names",
+              "sql": "CREATE TABLE path_names(id INTEGER PRIMARY KEY AUTOINCREMENT, name BLOB NOT NULL UNIQUE)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 4.690408099006163,
+          "build_process_cpu_s": 0.043283706000000005,
+          "materialize_wall_s": null,
+          "materialize_process_cpu_s": null,
+          "expanded_exact_equal": null,
+          "expanded_sha256": null,
+          "donor_order_equal": null
+        },
+        "v5": {
+          "bytes": 1585152,
+          "allocated_bytes": 1585152,
+          "page_count": 387,
+          "page_size": 4096,
+          "schema_objects": 10,
+          "table_count": 5,
+          "index_count": 5,
+          "objects": [
+            {
+              "type": "index",
+              "name": "donors",
+              "sql": "CREATE INDEX donors ON files(path,mode,blob,id)"
+            },
+            {
+              "type": "index",
+              "name": "pending_files",
+              "sql": "CREATE INDEX pending_files ON files(id) WHERE pending=1"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_files_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_path_names_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "files",
+              "sql": "CREATE TABLE files(id INTEGER PRIMARY KEY AUTOINCREMENT, root BLOB NOT NULL REFERENCES roots(root) ON DELETE CASCADE, path BLOB NOT NULL, mode BLOB NOT NULL, blob BLOB NOT NULL, pending INTEGER NOT NULL DEFAULT 1, donor INTEGER, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT, UNIQUE(root,path))"
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "path_names",
+              "sql": "CREATE TABLE path_names(id INTEGER PRIMARY KEY AUTOINCREMENT, name BLOB NOT NULL UNIQUE)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 0.06924106800579466,
+          "build_process_cpu_s": 0.039875781,
+          "materialize_wall_s": null,
+          "materialize_process_cpu_s": null,
+          "expanded_exact_equal": null,
+          "expanded_sha256": null,
+          "donor_order_equal": null
+        },
+        "dictionary": {
+          "bytes": 61440,
+          "allocated_bytes": 61440,
+          "page_count": 15,
+          "page_size": 4096,
+          "schema_objects": 9,
+          "table_count": 5,
+          "index_count": 4,
+          "objects": [
+            {
+              "type": "index",
+              "name": "manifest_fingerprints",
+              "sql": "CREATE INDEX manifest_fingerprints ON manifests(fingerprint)"
+            },
+            {
+              "type": "index",
+              "name": "roots_manifest",
+              "sql": "CREATE INDEX roots_manifest ON roots(manifest,root_order)"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_queue_state_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "manifests",
+              "sql": "CREATE TABLE manifests(id INTEGER PRIMARY KEY AUTOINCREMENT, fingerprint BLOB NOT NULL, record_count INTEGER NOT NULL, payload BLOB NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "queue_state",
+              "sql": "CREATE TABLE queue_state(root BLOB PRIMARY KEY, cursor INTEGER NOT NULL, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL, manifest INTEGER NOT NULL, root_order INTEGER NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 0.03843790300015826,
+          "build_process_cpu_s": 0.007408154,
+          "materialize_wall_s": 0.0040090749971568584,
+          "materialize_process_cpu_s": 0.0039191929999999875,
+          "expanded_exact_equal": true,
+          "expanded_sha256": "f1040fb44138ba29adc0d07261807031a63b38db3e8d6e434467bd57434d0358",
+          "donor_order_equal": true
+        },
+        "normalized": {
+          "bytes": 237568,
+          "allocated_bytes": 237568,
+          "page_count": 58,
+          "page_size": 4096,
+          "schema_objects": 14,
+          "table_count": 7,
+          "index_count": 7,
+          "objects": [
+            {
+              "type": "index",
+              "name": "manifest_donors",
+              "sql": "CREATE INDEX manifest_donors ON manifest_entries(path,mode,blob,manifest,position)"
+            },
+            {
+              "type": "index",
+              "name": "manifest_fingerprints",
+              "sql": "CREATE INDEX manifest_fingerprints ON manifests(fingerprint)"
+            },
+            {
+              "type": "index",
+              "name": "roots_manifest",
+              "sql": "CREATE INDEX roots_manifest ON roots(manifest,root_order)"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_manifest_entries_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_path_names_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_queue_state_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "manifest_entries",
+              "sql": "CREATE TABLE manifest_entries(manifest INTEGER NOT NULL, position INTEGER NOT NULL, path INTEGER NOT NULL, mode BLOB NOT NULL, blob BLOB NOT NULL, PRIMARY KEY(manifest,position))"
+            },
+            {
+              "type": "table",
+              "name": "manifests",
+              "sql": "CREATE TABLE manifests(id INTEGER PRIMARY KEY AUTOINCREMENT, fingerprint BLOB NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "path_names",
+              "sql": "CREATE TABLE path_names(id INTEGER PRIMARY KEY AUTOINCREMENT, name BLOB NOT NULL UNIQUE)"
+            },
+            {
+              "type": "table",
+              "name": "queue_state",
+              "sql": "CREATE TABLE queue_state(root BLOB PRIMARY KEY, cursor INTEGER NOT NULL, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL, manifest INTEGER NOT NULL, root_order INTEGER NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 0.04988835399853997,
+          "build_process_cpu_s": 0.011975930999999995,
+          "materialize_wall_s": 0.02444064899464138,
+          "materialize_process_cpu_s": 0.024353760999999974,
+          "expanded_exact_equal": true,
+          "expanded_sha256": "f1040fb44138ba29adc0d07261807031a63b38db3e8d6e434467bd57434d0358",
+          "donor_order_equal": true
+        },
+        "packed": {
+          "bytes": 98304,
+          "allocated_bytes": 98304,
+          "page_count": 24,
+          "page_size": 4096,
+          "schema_objects": 9,
+          "table_count": 5,
+          "index_count": 4,
+          "objects": [
+            {
+              "type": "index",
+              "name": "manifest_fingerprints",
+              "sql": "CREATE INDEX manifest_fingerprints ON manifests(fingerprint)"
+            },
+            {
+              "type": "index",
+              "name": "roots_manifest",
+              "sql": "CREATE INDEX roots_manifest ON roots(manifest,root_order)"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_queue_state_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "manifests",
+              "sql": "CREATE TABLE manifests(id INTEGER PRIMARY KEY AUTOINCREMENT, fingerprint BLOB NOT NULL, record_count INTEGER NOT NULL, payload BLOB NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "queue_state",
+              "sql": "CREATE TABLE queue_state(root BLOB PRIMARY KEY, cursor INTEGER NOT NULL, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL, manifest INTEGER NOT NULL, root_order INTEGER NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 0.04169440901023336,
+          "build_process_cpu_s": 0.006903318000000047,
+          "materialize_wall_s": 0.004588049006997608,
+          "materialize_process_cpu_s": 0.004573118999999959,
+          "expanded_exact_equal": true,
+          "expanded_sha256": "f1040fb44138ba29adc0d07261807031a63b38db3e8d6e434467bd57434d0358",
+          "donor_order_equal": true
+        },
+        "zstd": {
+          "bytes": 61440,
+          "allocated_bytes": 61440,
+          "page_count": 15,
+          "page_size": 4096,
+          "schema_objects": 9,
+          "table_count": 5,
+          "index_count": 4,
+          "objects": [
+            {
+              "type": "index",
+              "name": "manifest_fingerprints",
+              "sql": "CREATE INDEX manifest_fingerprints ON manifests(fingerprint)"
+            },
+            {
+              "type": "index",
+              "name": "roots_manifest",
+              "sql": "CREATE INDEX roots_manifest ON roots(manifest,root_order)"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_queue_state_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "manifests",
+              "sql": "CREATE TABLE manifests(id INTEGER PRIMARY KEY AUTOINCREMENT, fingerprint BLOB NOT NULL, record_count INTEGER NOT NULL, payload BLOB NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "queue_state",
+              "sql": "CREATE TABLE queue_state(root BLOB PRIMARY KEY, cursor INTEGER NOT NULL, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL, manifest INTEGER NOT NULL, root_order INTEGER NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 0.03627760399831459,
+          "build_process_cpu_s": 0.007177948000000045,
+          "materialize_wall_s": 0.0038604419969487935,
+          "materialize_process_cpu_s": 0.003850454000000003,
+          "expanded_exact_equal": true,
+          "expanded_sha256": "f1040fb44138ba29adc0d07261807031a63b38db3e8d6e434467bd57434d0358",
+          "donor_order_equal": true
+        }
+      },
+      "manifest_digest_collision_checks": "SHA-256 bucket followed by exact list equality before encoding; packed manifests are decoded and verified against stored fingerprints and the expanded V5 rows",
+      "candidate_total_process_cpu_s": {
+        "v4": 0.043283706000000005,
+        "v5": 0.039875781,
+        "dictionary": 0.015288020000000013,
+        "normalized": 0.01985579700000001,
+        "packed": 0.01478318400000006,
+        "zstd": 0.015057814000000058
+      },
+      "candidate_payload_bytes": {
+        "v4": 2031616,
+        "v5": 1585152,
+        "dictionary": 61440,
+        "normalized": 237568,
+        "packed": 98304,
+        "zstd": 61440
+      }
+    },
+    {
+      "forced_hash_collision_kept_distinct": true,
+      "case": "diverging",
+      "roots": 13,
+      "records_total": 8860,
+      "unique_manifests": 8,
+      "manifest_assignments": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        3,
+        4,
+        7,
+        7
+      ],
+      "manifest_sizes": [
+        801,
+        501,
+        323,
+        801,
+        802,
+        800,
+        801,
+        802
+      ],
+      "skipped_by_root": [
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 55,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 55,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 55,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 55,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 3,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        },
+        {
+          "sparse_or_non_H": 54,
+          "unsupported_mode": 0,
+          "nonzero_stage": 0,
+          "unsafe_path": 0,
+          "malformed": 0
+        }
+      ],
+      "indexed_worktree_file_data": {
+        "regular_files_seen": 8860,
+        "logical_bytes": 99028217,
+        "allocated_bytes": 118726656
+      },
+      "fixture_setup_and_capture_wall_s": 1.9905976060108515,
+      "index_capture_process_cpu_s": 0.01843343399999997,
+      "git_index_capture_child_cpu_s": 0.01964100000000002,
+      "exact_manifest_grouping_wall_s": 0.006498787988675758,
+      "exact_manifest_grouping_process_cpu_s": 0.00647186200000005,
+      "database_arms": {
+        "v4": {
+          "bytes": 1740800,
+          "allocated_bytes": 1740800,
+          "page_count": 425,
+          "page_size": 4096,
+          "schema_objects": 10,
+          "table_count": 5,
+          "index_count": 5,
+          "objects": [
+            {
+              "type": "index",
+              "name": "donors",
+              "sql": "CREATE INDEX donors ON files(path,mode,blob,id)"
+            },
+            {
+              "type": "index",
+              "name": "pending_files",
+              "sql": "CREATE INDEX pending_files ON files(id) WHERE pending=1"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_files_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_path_names_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "files",
+              "sql": "CREATE TABLE files(id INTEGER PRIMARY KEY AUTOINCREMENT, root BLOB NOT NULL REFERENCES roots(root) ON DELETE CASCADE, path BLOB NOT NULL, mode BLOB NOT NULL, blob BLOB NOT NULL, pending INTEGER NOT NULL DEFAULT 1, donor INTEGER, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT, UNIQUE(root,path))"
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "path_names",
+              "sql": "CREATE TABLE path_names(id INTEGER PRIMARY KEY AUTOINCREMENT, name BLOB NOT NULL UNIQUE)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 10.449364176005474,
+          "build_process_cpu_s": 0.24149826100000005,
+          "materialize_wall_s": null,
+          "materialize_process_cpu_s": null,
+          "expanded_exact_equal": null,
+          "expanded_sha256": null,
+          "donor_order_equal": null
+        },
+        "v5": {
+          "bytes": 1368064,
+          "allocated_bytes": 1368064,
+          "page_count": 334,
+          "page_size": 4096,
+          "schema_objects": 10,
+          "table_count": 5,
+          "index_count": 5,
+          "objects": [
+            {
+              "type": "index",
+              "name": "donors",
+              "sql": "CREATE INDEX donors ON files(path,mode,blob,id)"
+            },
+            {
+              "type": "index",
+              "name": "pending_files",
+              "sql": "CREATE INDEX pending_files ON files(id) WHERE pending=1"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_files_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_path_names_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "files",
+              "sql": "CREATE TABLE files(id INTEGER PRIMARY KEY AUTOINCREMENT, root BLOB NOT NULL REFERENCES roots(root) ON DELETE CASCADE, path BLOB NOT NULL, mode BLOB NOT NULL, blob BLOB NOT NULL, pending INTEGER NOT NULL DEFAULT 1, donor INTEGER, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT, UNIQUE(root,path))"
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "path_names",
+              "sql": "CREATE TABLE path_names(id INTEGER PRIMARY KEY AUTOINCREMENT, name BLOB NOT NULL UNIQUE)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 0.5935436970030423,
+          "build_process_cpu_s": 0.03734364000000001,
+          "materialize_wall_s": null,
+          "materialize_process_cpu_s": null,
+          "expanded_exact_equal": null,
+          "expanded_sha256": null,
+          "donor_order_equal": null
+        },
+        "dictionary": {
+          "bytes": 69632,
+          "allocated_bytes": 69632,
+          "page_count": 17,
+          "page_size": 4096,
+          "schema_objects": 9,
+          "table_count": 5,
+          "index_count": 4,
+          "objects": [
+            {
+              "type": "index",
+              "name": "manifest_fingerprints",
+              "sql": "CREATE INDEX manifest_fingerprints ON manifests(fingerprint)"
+            },
+            {
+              "type": "index",
+              "name": "roots_manifest",
+              "sql": "CREATE INDEX roots_manifest ON roots(manifest,root_order)"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_queue_state_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "manifests",
+              "sql": "CREATE TABLE manifests(id INTEGER PRIMARY KEY AUTOINCREMENT, fingerprint BLOB NOT NULL, record_count INTEGER NOT NULL, payload BLOB NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "queue_state",
+              "sql": "CREATE TABLE queue_state(root BLOB PRIMARY KEY, cursor INTEGER NOT NULL, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL, manifest INTEGER NOT NULL, root_order INTEGER NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 0.5685263930063229,
+          "build_process_cpu_s": 0.016307248000000163,
+          "materialize_wall_s": 0.011530446994584054,
+          "materialize_process_cpu_s": 0.011479929999999916,
+          "expanded_exact_equal": true,
+          "expanded_sha256": "6e0c892ba098bde7cf4aaad4f2f44084a4a1b7df9d40f8e4e6b22b28aea2f6bc",
+          "donor_order_equal": true
+        },
+        "normalized": {
+          "bytes": 729088,
+          "allocated_bytes": 729088,
+          "page_count": 178,
+          "page_size": 4096,
+          "schema_objects": 14,
+          "table_count": 7,
+          "index_count": 7,
+          "objects": [
+            {
+              "type": "index",
+              "name": "manifest_donors",
+              "sql": "CREATE INDEX manifest_donors ON manifest_entries(path,mode,blob,manifest,position)"
+            },
+            {
+              "type": "index",
+              "name": "manifest_fingerprints",
+              "sql": "CREATE INDEX manifest_fingerprints ON manifests(fingerprint)"
+            },
+            {
+              "type": "index",
+              "name": "roots_manifest",
+              "sql": "CREATE INDEX roots_manifest ON roots(manifest,root_order)"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_manifest_entries_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_path_names_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_queue_state_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "manifest_entries",
+              "sql": "CREATE TABLE manifest_entries(manifest INTEGER NOT NULL, position INTEGER NOT NULL, path INTEGER NOT NULL, mode BLOB NOT NULL, blob BLOB NOT NULL, PRIMARY KEY(manifest,position))"
+            },
+            {
+              "type": "table",
+              "name": "manifests",
+              "sql": "CREATE TABLE manifests(id INTEGER PRIMARY KEY AUTOINCREMENT, fingerprint BLOB NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "path_names",
+              "sql": "CREATE TABLE path_names(id INTEGER PRIMARY KEY AUTOINCREMENT, name BLOB NOT NULL UNIQUE)"
+            },
+            {
+              "type": "table",
+              "name": "queue_state",
+              "sql": "CREATE TABLE queue_state(root BLOB PRIMARY KEY, cursor INTEGER NOT NULL, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL, manifest INTEGER NOT NULL, root_order INTEGER NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 0.9852775530016515,
+          "build_process_cpu_s": 0.027870771999999988,
+          "materialize_wall_s": 0.020239695004420355,
+          "materialize_process_cpu_s": 0.020189621999999963,
+          "expanded_exact_equal": true,
+          "expanded_sha256": "6e0c892ba098bde7cf4aaad4f2f44084a4a1b7df9d40f8e4e6b22b28aea2f6bc",
+          "donor_order_equal": true
+        },
+        "packed": {
+          "bytes": 450560,
+          "allocated_bytes": 450560,
+          "page_count": 110,
+          "page_size": 4096,
+          "schema_objects": 9,
+          "table_count": 5,
+          "index_count": 4,
+          "objects": [
+            {
+              "type": "index",
+              "name": "manifest_fingerprints",
+              "sql": "CREATE INDEX manifest_fingerprints ON manifests(fingerprint)"
+            },
+            {
+              "type": "index",
+              "name": "roots_manifest",
+              "sql": "CREATE INDEX roots_manifest ON roots(manifest,root_order)"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_queue_state_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "manifests",
+              "sql": "CREATE TABLE manifests(id INTEGER PRIMARY KEY AUTOINCREMENT, fingerprint BLOB NOT NULL, record_count INTEGER NOT NULL, payload BLOB NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "queue_state",
+              "sql": "CREATE TABLE queue_state(root BLOB PRIMARY KEY, cursor INTEGER NOT NULL, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL, manifest INTEGER NOT NULL, root_order INTEGER NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 0.6839977319905302,
+          "build_process_cpu_s": 0.014813566000000167,
+          "materialize_wall_s": 0.01171668799361214,
+          "materialize_process_cpu_s": 0.011668466000000155,
+          "expanded_exact_equal": true,
+          "expanded_sha256": "6e0c892ba098bde7cf4aaad4f2f44084a4a1b7df9d40f8e4e6b22b28aea2f6bc",
+          "donor_order_equal": true
+        },
+        "zstd": {
+          "bytes": 225280,
+          "allocated_bytes": 225280,
+          "page_count": 55,
+          "page_size": 4096,
+          "schema_objects": 9,
+          "table_count": 5,
+          "index_count": 4,
+          "objects": [
+            {
+              "type": "index",
+              "name": "manifest_fingerprints",
+              "sql": "CREATE INDEX manifest_fingerprints ON manifests(fingerprint)"
+            },
+            {
+              "type": "index",
+              "name": "roots_manifest",
+              "sql": "CREATE INDEX roots_manifest ON roots(manifest,root_order)"
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_queue_state_1",
+              "sql": null
+            },
+            {
+              "type": "index",
+              "name": "sqlite_autoindex_roots_1",
+              "sql": null
+            },
+            {
+              "type": "table",
+              "name": "last_refresh",
+              "sql": "CREATE TABLE last_refresh(time REAL NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "manifests",
+              "sql": "CREATE TABLE manifests(id INTEGER PRIMARY KEY AUTOINCREMENT, fingerprint BLOB NOT NULL, record_count INTEGER NOT NULL, payload BLOB NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "queue_state",
+              "sql": "CREATE TABLE queue_state(root BLOB PRIMARY KEY, cursor INTEGER NOT NULL, offset INTEGER NOT NULL DEFAULT 0, stamp TEXT)"
+            },
+            {
+              "type": "table",
+              "name": "roots",
+              "sql": "CREATE TABLE roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL, manifest INTEGER NOT NULL, root_order INTEGER NOT NULL)"
+            },
+            {
+              "type": "table",
+              "name": "sqlite_sequence",
+              "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+            }
+          ],
+          "build_wall_s": 0.7833192710095318,
+          "build_process_cpu_s": 0.01670864399999994,
+          "materialize_wall_s": 0.01182661899656523,
+          "materialize_process_cpu_s": 0.011741730000000006,
+          "expanded_exact_equal": true,
+          "expanded_sha256": "6e0c892ba098bde7cf4aaad4f2f44084a4a1b7df9d40f8e4e6b22b28aea2f6bc",
+          "donor_order_equal": true
+        }
+      },
+      "special_cases": {
+        "intent_to_add": {
+          "path": "packages/shared/manifest-intent-control.txt",
+          "git_debug_flags_hex": "20004000",
+          "intent_flag_set": true,
+          "present_in_current_ls_files_manifest": true,
+          "indexed_object_hex": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "note": "The current ls-files parser represents intent-to-add as the empty-blob OID; this model preserves that incumbent row instead of silently dropping it."
+        },
+        "unmerged": {
+          "path": "packages/shared/src/AgentScope.test.ts",
+          "nonzero_stage_rows_omitted": 3
+        }
+      },
+      "manifest_digest_collision_checks": "SHA-256 bucket followed by exact list equality before encoding; packed manifests are decoded and verified against stored fingerprints and the expanded V5 rows",
+      "candidate_total_process_cpu_s": {
+        "v4": 0.24149826100000005,
+        "v5": 0.03734364000000001,
+        "dictionary": 0.022779110000000213,
+        "normalized": 0.03434263400000004,
+        "packed": 0.021285428000000217,
+        "zstd": 0.02318050599999999
+      },
+      "candidate_payload_bytes": {
+        "v4": 1740800,
+        "v5": 1368064,
+        "dictionary": 69632,
+        "normalized": 729088,
+        "packed": 450560,
+        "zstd": 225280
+      }
+    }
+  ]
+}
