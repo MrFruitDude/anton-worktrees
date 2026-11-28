@@ -469,6 +469,7 @@ fn index_worktree(
     key: &[u8],
     root: &Root,
     interned: bool,
+    packed_oids: bool,
 ) -> Result<()> {
     // A sparse index can represent an entire excluded directory with one S record.
     // Older Git accepts the tagged format but may reject --sparse before listing.
@@ -480,7 +481,7 @@ fn index_worktree(
             .env("GIT_INDEX_FILE", &root.index)
             .env("GIT_NO_LAZY_FETCH", "1")
             .env("GIT_ALLOW_PROTOCOL", "");
-        let (status, saw_record) = insert_index_entries(db, key, command, interned)?;
+        let (status, saw_record) = insert_index_entries(db, key, command, interned, packed_oids)?;
         if status.success() {
             break;
         }
@@ -496,6 +497,7 @@ fn insert_index_entries(
     root: &[u8],
     mut command: Command,
     interned: bool,
+    packed_oids: bool,
 ) -> Result<(std::process::ExitStatus, bool)> {
     let mut insert = db.prepare_cached(INSERT)?;
     let mut names = if interned {
@@ -536,6 +538,13 @@ fn insert_index_entries(
                     .split(|&b| b == b'/')
                     .all(|p| !matches!(p, b"" | b"." | b".." | b".git"))
                 {
+                    let mut packed = [0u8; 32];
+                    let oid = if packed_oids {
+                        let length = decode_object_key(blob, &mut packed)?;
+                        &packed[..length]
+                    } else {
+                        blob
+                    };
                     if let Some((lookup, add)) = &mut names {
                         let key = match lookup
                             .query_row([name], |row| row.get::<_, i64>(0))
@@ -544,9 +553,9 @@ fn insert_index_entries(
                             Some(key) => key,
                             None => add.query_row([name], |row| row.get(0))?,
                         };
-                        insert.execute(params![root, key, mode, blob])?;
+                        insert.execute(params![root, key, mode, oid])?;
                     } else {
-                        insert.execute(params![root, name, mode, blob])?;
+                        insert.execute(params![root, name, mode, oid])?;
                     }
                 }
             }
@@ -560,6 +569,29 @@ fn insert_index_entries(
     let status = child.wait()?;
     rows?;
     Ok((status, saw_record))
+}
+
+/// Keep the legacy Git hexadecimal OID representation unless the isolated v5
+/// queue is selected. Packed binary bytes preserve equality and lexicographic
+/// ordering for Git's lowercase hexadecimal object names.
+fn decode_object_key(hex: &[u8], bytes: &mut [u8; 32]) -> Result<usize> {
+    if !matches!(hex.len(), 40 | 64) {
+        bail!("unsupported Git object ID length: {}", hex.len());
+    }
+    let (pairs, remainder) = hex.as_chunks::<2>();
+    debug_assert!(remainder.is_empty());
+    for (index, pair) in pairs.iter().enumerate() {
+        let digit = |value: u8| match value {
+            b'0'..=b'9' => Some(value - b'0'),
+            b'a'..=b'f' => Some(value - b'a' + 10),
+            b'A'..=b'F' => Some(value - b'A' + 10),
+            _ => None,
+        };
+        let high = digit(pair[0]).context("invalid Git object ID hex")?;
+        let low = digit(pair[1]).context("invalid Git object ID hex")?;
+        bytes[index] = (high << 4) | low;
+    }
+    Ok(hex.len() / 2)
 }
 
 #[repr(C)]
@@ -1091,14 +1123,28 @@ pub(crate) fn scan_with_location(
     // that file if present. A new enrollment can use Git's shorter admin-directory IDs.
     let legacy_db = cache.join(format!("{key}-v2.sqlite3"));
     let compact_db = cache.join(format!("{key}-v3.sqlite3"));
-    let (format_version, db_path) = if legacy_db.try_exists()? {
+    let interned_db = cache.join(format!("{key}-v4.sqlite3"));
+    let packed_db = cache.join(format!("{key}-v5.sqlite3"));
+    // The packed-key experiment always uses a fresh, separately named v5 DB.
+    // Older binaries ignore that filename and retain their v2/v3/v4 behavior.
+    // No legacy file is opened or rewritten by this opt-in path.
+    let packed_oids =
+        std::env::var("ANTON_EXPERIMENTAL_BINARY_OBJECT_KEYS").is_ok_and(|value| value == "1");
+    let (format_version, db_path) = if packed_db.try_exists()? {
+        (5, packed_db)
+    } else if legacy_db.try_exists()? {
         (2, legacy_db)
     } else if compact_db.try_exists()? {
         (3, compact_db)
+    } else if interned_db.try_exists()? {
+        (4, interned_db)
+    } else if packed_oids {
+        (5, packed_db)
     } else {
-        (4, cache.join(format!("{key}-v4.sqlite3")))
+        (4, interned_db)
     };
-    let interned = format_version == 4;
+    let interned = format_version >= 4;
+    let packed_oids = format_version == 5;
     if format_version >= 3 {
         let mut compact_roots = Roots::new();
         for key in &mut order {
@@ -1196,7 +1242,7 @@ pub(crate) fn scan_with_location(
             "INSERT INTO roots VALUES(?,?)",
             params![raw, root.signature],
         )?;
-        index_worktree(&tx, git, &raw, root, interned)?;
+        index_worktree(&tx, git, &raw, root, interned, packed_oids)?;
         report.reindexed_worktrees += 1;
     }
     if donors_changed {
@@ -1275,6 +1321,47 @@ pub(crate) fn scan_with_location(
 #[cfg(test)]
 mod stamp_tests {
     use super::*;
+
+    #[test]
+    fn packed_oid_is_half_size_and_preserves_hex_order() {
+        let sha1 = b"0123456789abcdef0123456789abcdef01234567";
+        let mut packed = [0; 32];
+        let length = decode_object_key(sha1, &mut packed).unwrap();
+        assert_eq!(length, 20);
+        assert_eq!(
+            &packed[..length],
+            [
+                1, 35, 69, 103, 137, 171, 205, 239, 1, 35, 69, 103, 137, 171, 205, 239, 1, 35, 69,
+                103
+            ]
+        );
+
+        let sha256 = b"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f";
+        assert_eq!(decode_object_key(sha256, &mut packed).unwrap(), 32);
+        assert_eq!(&packed[..], (0u8..32).collect::<Vec<_>>().as_slice());
+        assert!(decode_object_key(b"not-an-object-id", &mut packed).is_err());
+        assert!(
+            decode_object_key(b"0123456789abcdef0123456789abcdef0123456g", &mut packed).is_err()
+        );
+
+        let ordered = [
+            b"0000000000000000000000000000000000000000".as_slice(),
+            b"0000000000000000000000000000000000000001".as_slice(),
+            b"1000000000000000000000000000000000000000".as_slice(),
+            b"ffffffffffffffffffffffffffffffffffffffff".as_slice(),
+        ];
+        let hex_order = ordered.windows(2).all(|pair| pair[0] < pair[1]);
+        let packed_order = ordered
+            .iter()
+            .map(|oid| {
+                let mut bytes = [0; 32];
+                let length = decode_object_key(oid, &mut bytes).unwrap();
+                bytes[..length].to_vec()
+            })
+            .collect::<Vec<_>>();
+        assert!(hex_order);
+        assert!(packed_order.windows(2).all(|pair| pair[0] < pair[1]));
+    }
 
     #[test]
     fn pinned_descriptors_match_proc_and_distinguish_a_replacement() {

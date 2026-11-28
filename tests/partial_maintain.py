@@ -46,6 +46,8 @@ esac
     env = {"HOME": str(home), "STRATA_HOME": str(state), "PATH": f"{bin_dir}:/usr/bin:/bin",
            "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
            "GIT_OPTIONAL_LOCKS": "0", "LANG": "C"}
+    if os.environ.get("ANTON_EXPERIMENTAL_BINARY_OBJECT_KEYS"):
+        env["ANTON_EXPERIMENTAL_BINARY_OBJECT_KEYS"] = "1"
 
     def run(*args):
         job = subprocess.run(args, env=env, capture_output=True, text=True, check=False, timeout=30)
@@ -113,11 +115,14 @@ esac
     digests = {p: byte_digest(p) for p in watched if stat.S_ISREG(before[p][2])}
     first = maintain()
     verify(before, digests)
-    database, = state.rglob("*-v4.sqlite3")
+    databases = list(state.rglob("*-v5.sqlite3")) or list(state.rglob("*-v4.sqlite3"))
+    assert len(databases) == 1, databases
+    database = databases[0]
+    expected_version = 5 if database.name.endswith("-v5.sqlite3") else 4
 
     def progress():
         with sqlite3.connect(f"file:{database}?mode=ro", uri=True) as db:
-            assert db.execute("PRAGMA user_version").fetchone() == (4,)
+            assert db.execute("PRAGMA user_version").fetchone() == (expected_version,)
             _, state_json = db.execute("SELECT cursor,active FROM partial_cursor WHERE id=1").fetchone()
         return json.loads(state_json) if state_json else None
 
