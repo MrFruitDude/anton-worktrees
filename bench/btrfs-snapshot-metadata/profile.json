@@ -1,0 +1,2759 @@
+{
+  "guest_sha256": "1ff9e098ceee23e1021bd9f543a21403b7bcc3e909be8188cabf096d79d55459",
+  "kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "runner_sha256": "6c0bf034475da888bdaf806b3a01ee6d6c3db44875deccbd666b557da4b37e61",
+  "pairs": 2,
+  "snapshot_index": "refresh",
+  "runs": [
+    {
+      "pair": 0,
+      "arm": "stock",
+      "snapshot_index": "refresh",
+      "source_setup": {
+        "wall_seconds": 0.5225020090000001,
+        "process_cpu_seconds": 0.22636600000000007,
+        "device": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 10326016,
+          "write_ops": 214
+        }
+      },
+      "seed_setup": null,
+      "capacity": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768,
+          "total": 327680
+        },
+        "source": {
+          "data": 6819840,
+          "metadata": 2195456,
+          "system": 32768,
+          "total": 9048064
+        },
+        "seeded": {
+          "data": 6819840,
+          "metadata": 2195456,
+          "system": 32768,
+          "total": 9048064
+        },
+        "final": {
+          "data": 21598208,
+          "metadata": 5406720,
+          "system": 32768,
+          "total": 27037696
+        }
+      },
+      "allocation": {
+        "source_over_empty": {
+          "data": 6819840,
+          "metadata": 1900544,
+          "system": 0,
+          "total": 8720384
+        },
+        "seed_over_source": {
+          "data": 0,
+          "metadata": 0,
+          "system": 0,
+          "total": 0
+        },
+        "final_over_empty": {
+          "data": 21598208,
+          "metadata": 5111808,
+          "system": 0,
+          "total": 26710016
+        },
+        "seed_and_targets_over_source": {
+          "data": 14778368,
+          "metadata": 3211264,
+          "system": 0,
+          "total": 17989632
+        }
+      },
+      "checkout": [
+        {
+          "revision": "base",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 0.2913696990000001,
+            "process_cpu_seconds": 0.054741999999999846,
+            "device": {
+              "read_bytes": 2904064,
+              "read_ops": 98,
+              "write_bytes": 1966080,
+              "write_ops": 60
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.03875984699999968,
+            "process_cpu_seconds": 0.012581999999999871,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "c6d512e0f29a4e6ea1e3ba0e03a13605edc63645e0636b4933b80f021719d327",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.005337218000000199,
+              "process_cpu_seconds": 0.0025050000000002015
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.004809043999999929,
+              "process_cpu_seconds": 0.002137999999999751
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.28102713300000026,
+              "process_cpu_seconds": 0.04985100000000031
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 0.2072691080000002,
+            "process_cpu_seconds": 0.04194500000000012,
+            "device": {
+              "read_bytes": 319488,
+              "read_ops": 12,
+              "write_bytes": 2228224,
+              "write_ops": 52
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.02011193799999944,
+            "process_cpu_seconds": 0.01140600000000025,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "c3073b37855e482554ff54ead6d9e55201e748f751f6eb7744a2fb3a6596e1a3",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.02568386200000017,
+              "process_cpu_seconds": 0.004979000000000067
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.04285829099999994,
+              "process_cpu_seconds": 0.002719000000000138
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.13854033300000035,
+              "process_cpu_seconds": 0.03399200000000002
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common",
+            "right"
+          ],
+          "create": {
+            "wall_seconds": 0.11630554999999987,
+            "process_cpu_seconds": 0.04511699999999985,
+            "device": {
+              "read_bytes": 1126400,
+              "read_ops": 35,
+              "write_bytes": 2232320,
+              "write_ops": 63
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.023112371999999937,
+            "process_cpu_seconds": 0.012691000000000008,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "704fc799e4fe5a6714533f919c2c2fc5cf78d00ceca49965bec426edec60f4dd",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.004682799000000237,
+              "process_cpu_seconds": 0.0025260000000000282
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.003579329000000797,
+              "process_cpu_seconds": 0.001962999999999937
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.10790950099999996,
+              "process_cpu_seconds": 0.040453000000000294
+            }
+          ]
+        },
+        {
+          "revision": "base",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.05782368499999979,
+            "process_cpu_seconds": 0.02764499999999992,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 1212416,
+              "write_ops": 37
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.01601568199999992,
+            "process_cpu_seconds": 0.008898999999999768,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "d9e4eb2d0b55bafd8b64073c18bed4f05eec9aa311d1ebeecaed666ee70a0b87",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.007774143999999872,
+              "process_cpu_seconds": 0.0027199999999998337
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.003030655999999965,
+              "process_cpu_seconds": 0.0018920000000000048
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.046794648999999744,
+              "process_cpu_seconds": 0.022823000000000038
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common",
+            "right"
+          ],
+          "create": {
+            "wall_seconds": 0.1458246480000005,
+            "process_cpu_seconds": 0.04660500000000001,
+            "device": {
+              "read_bytes": 73728,
+              "read_ops": 2,
+              "write_bytes": 2129920,
+              "write_ops": 56
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.018485460999999148,
+            "process_cpu_seconds": 0.012238000000000193,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 139264,
+              "write_ops": 4
+            }
+          },
+          "content": {
+            "digest": "c758ce66e7cb1d7579f0156228711edd08b6d0e6d61c103e58b8870e489691d1",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.004965711000000539,
+              "process_cpu_seconds": 0.00263100000000005
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.006844442999999423,
+              "process_cpu_seconds": 0.002223000000000086
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.13376952399999986,
+              "process_cpu_seconds": 0.041515999999999886
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 0.17765855999999935,
+            "process_cpu_seconds": 0.05825299999999989,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 2031616,
+              "write_ops": 62
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.012408324999999998,
+            "process_cpu_seconds": 0.012158999999999809,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "b7fc38655467357e1f770aad72bbed4fff73e421ad223005e0ab000673bc3073",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.010894175999999867,
+              "process_cpu_seconds": 0.00302200000000008
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.005949495999999499,
+              "process_cpu_seconds": 0.0020560000000000578
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.1584248930000003,
+              "process_cpu_seconds": 0.05291800000000002
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.0613579780000002,
+            "process_cpu_seconds": 0.028675999999999924,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 1179648,
+              "write_ops": 28
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.027904112999999953,
+            "process_cpu_seconds": 0.009098000000000273,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "711a3ddbde718cf23e94eb32c9798c91a73d428f71f0e4e780ab0c7731550a6b",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.004741146999999835,
+              "process_cpu_seconds": 0.0026010000000002975
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.002087148000000205,
+              "process_cpu_seconds": 0.0018800000000001038
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.05438497299999945,
+              "process_cpu_seconds": 0.02399299999999971
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.05657010799999984,
+            "process_cpu_seconds": 0.02790300000000001,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 1376256,
+              "write_ops": 42
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.00979922600000016,
+            "process_cpu_seconds": 0.008419999999999872,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "966ac83ad562f956e5564c32189aa3e83b25dd22614f90c7b89b08d040e9a77c",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.005816788000000628,
+              "process_cpu_seconds": 0.0026170000000000915
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.004373089000000441,
+              "process_cpu_seconds": 0.0021180000000000643
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.046232700000000015,
+              "process_cpu_seconds": 0.022971000000000075
+            }
+          ]
+        }
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 16
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_version": "git version 2.56.0",
+      "btrfs_progs": "btrfs-progs v7.1\n-EXPERIMENTAL -INJECT -STATIC +LZO +ZSTD +UDEV +FSVERITY +ZONED CRYPTO=libgcrypt",
+      "edits": {
+        "same_size": true,
+        "mtime_restored_ns": true,
+        "native_git_detected": true,
+        "all_peer_bytes_unchanged": true,
+        "restored_clean": true
+      },
+      "later_git_config": {
+        "core.trustctime=false": {
+          "later_override_detected_edit": false,
+          "default_detected_edit_after_override": true,
+          "independent_bytes_unchanged": true,
+          "mtime_restored_ns": true,
+          "native_optional_locks_disabled": true
+        },
+        "core.checkStat=minimal": {
+          "later_override_detected_edit": false,
+          "default_detected_edit_after_override": true,
+          "independent_bytes_unchanged": true,
+          "mtime_restored_ns": true,
+          "native_optional_locks_disabled": true
+        }
+      },
+      "sharing_sample": {
+        "logical_bytes_per_file": 32768,
+        "target_count": 8,
+        "equal_native_physical_maps": 0,
+        "against": "ordinary source checkout"
+      },
+      "snapshot_parent_verified": false,
+      "native_git_remove": {
+        "exit": 0,
+        "tree_still_exists": false,
+        "errno_message": null
+      },
+      "verified": true
+    },
+    {
+      "pair": 0,
+      "arm": "snapshot",
+      "snapshot_index": "refresh",
+      "source_setup": {
+        "wall_seconds": 1.158159307,
+        "process_cpu_seconds": 0.24202099999999982,
+        "device": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 10227712,
+          "write_ops": 232
+        }
+      },
+      "seed_setup": {
+        "wall_seconds": 1.1709723539999994,
+        "process_cpu_seconds": 0.07261099999999998,
+        "device": {
+          "read_bytes": 2904064,
+          "read_ops": 98,
+          "write_bytes": 3747840,
+          "write_ops": 95
+        }
+      },
+      "capacity": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768,
+          "total": 327680
+        },
+        "source": {
+          "data": 6819840,
+          "metadata": 2097152,
+          "system": 32768,
+          "total": 8949760
+        },
+        "seeded": {
+          "data": 8986624,
+          "metadata": 2588672,
+          "system": 32768,
+          "total": 11608064
+        },
+        "final": {
+          "data": 11608064,
+          "metadata": 4554752,
+          "system": 32768,
+          "total": 16195584
+        }
+      },
+      "allocation": {
+        "source_over_empty": {
+          "data": 6819840,
+          "metadata": 1802240,
+          "system": 0,
+          "total": 8622080
+        },
+        "seed_over_source": {
+          "data": 2166784,
+          "metadata": 491520,
+          "system": 0,
+          "total": 2658304
+        },
+        "final_over_empty": {
+          "data": 11608064,
+          "metadata": 4259840,
+          "system": 0,
+          "total": 15867904
+        },
+        "seed_and_targets_over_source": {
+          "data": 4788224,
+          "metadata": 2457600,
+          "system": 0,
+          "total": 7245824
+        }
+      },
+      "checkout": [
+        {
+          "revision": "base",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 1.0713698420000002,
+            "process_cpu_seconds": 0.061172000000000226,
+            "device": {
+              "read_bytes": 2969600,
+              "read_ops": 117,
+              "write_bytes": 483328,
+              "write_ops": 13
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.030305100999999723,
+            "process_cpu_seconds": 0.0018199999999999328,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "c6d512e0f29a4e6ea1e3ba0e03a13605edc63645e0636b4933b80f021719d327",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.033445458000000095,
+              "process_cpu_seconds": 0.00421399999999994
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.08813116800000032,
+              "process_cpu_seconds": 0.002950999999999926
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.004517765000000118,
+              "process_cpu_seconds": 0.0020560000000000578
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.01068482399999926,
+              "process_cpu_seconds": 0.0023050000000000015
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.00601051599999991,
+              "process_cpu_seconds": 0.0017879999999999008
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.006381472000000166,
+              "process_cpu_seconds": 0.0019699999999998052
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.015038104000000274,
+              "process_cpu_seconds": 0.0032559999999999256
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.013198650999999728,
+              "process_cpu_seconds": 0.002031000000000116
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.009972807999999667,
+              "process_cpu_seconds": 0.0023329999999999185
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.606610807,
+              "process_cpu_seconds": 0.023279999999999745
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.2171960730000002,
+              "process_cpu_seconds": 0.010048000000000057
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.052878231999999414,
+              "process_cpu_seconds": 0.003622000000000236
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 2.215270778,
+            "process_cpu_seconds": 0.06740499999999994,
+            "device": {
+              "read_bytes": 2433024,
+              "read_ops": 76,
+              "write_bytes": 679936,
+              "write_ops": 23
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.021219573999999852,
+            "process_cpu_seconds": 0.004925999999999764,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "c3073b37855e482554ff54ead6d9e55201e748f751f6eb7744a2fb3a6596e1a3",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.04690207800000046,
+              "process_cpu_seconds": 0.002459000000000211
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 1.8404718559999997,
+              "process_cpu_seconds": 0.002986999999999851
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.003959700999999427,
+              "process_cpu_seconds": 0.0020009999999999195
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.010536588999999097,
+              "process_cpu_seconds": 0.0022900000000001253
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.0036415089999994876,
+              "process_cpu_seconds": 0.0018220000000002123
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.00415116900000001,
+              "process_cpu_seconds": 0.0018250000000001876
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.005257981999999828,
+              "process_cpu_seconds": 0.0025679999999999037
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.009853475999999972,
+              "process_cpu_seconds": 0.0021489999999997345
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.0065770159999996025,
+              "process_cpu_seconds": 0.0026209999999999845
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.22281299600000004,
+              "process_cpu_seconds": 0.02897900000000031
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.02042232300000002,
+              "process_cpu_seconds": 0.00614099999999973
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.03718613400000059,
+              "process_cpu_seconds": 0.010278000000000231
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common",
+            "right"
+          ],
+          "create": {
+            "wall_seconds": 0.4613444419999997,
+            "process_cpu_seconds": 0.08872199999999997,
+            "device": {
+              "read_bytes": 3264512,
+              "read_ops": 98,
+              "write_bytes": 1957888,
+              "write_ops": 48
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.029662289000000897,
+            "process_cpu_seconds": 0.007627999999999968,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "704fc799e4fe5a6714533f919c2c2fc5cf78d00ceca49965bec426edec60f4dd",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.0022127660000013094,
+              "process_cpu_seconds": 0.002144000000000146
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.06424188799999975,
+              "process_cpu_seconds": 0.003025999999999529
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.010124800999999906,
+              "process_cpu_seconds": 0.0022449999999998305
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.012553302000000599,
+              "process_cpu_seconds": 0.0021729999999999805
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.008544424000000106,
+              "process_cpu_seconds": 0.0021539999999999893
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.010520539999999912,
+              "process_cpu_seconds": 0.0019370000000000775
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.01405843400000073,
+              "process_cpu_seconds": 0.0031559999999999366
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.012693305999999183,
+              "process_cpu_seconds": 0.0023280000000001078
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.014914400000000327,
+              "process_cpu_seconds": 0.0029040000000000177
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.15923663099999885,
+              "process_cpu_seconds": 0.028741000000000128
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.07094802399999978,
+              "process_cpu_seconds": 0.022922999999999805
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.06727037399999958,
+              "process_cpu_seconds": 0.013330999999999982
+            }
+          ]
+        },
+        {
+          "revision": "base",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.2633055449999997,
+            "process_cpu_seconds": 0.06237399999999993,
+            "device": {
+              "read_bytes": 2129920,
+              "read_ops": 65,
+              "write_bytes": 1335296,
+              "write_ops": 17
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.003912062999999577,
+            "process_cpu_seconds": 0.002855000000000274,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "d9e4eb2d0b55bafd8b64073c18bed4f05eec9aa311d1ebeecaed666ee70a0b87",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.007041476999999574,
+              "process_cpu_seconds": 0.002747000000000055
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.05720884900000023,
+              "process_cpu_seconds": 0.0030410000000000714
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.009725129999999638,
+              "process_cpu_seconds": 0.003362999999999783
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.004467100999999474,
+              "process_cpu_seconds": 0.0019899999999999363
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.0029382460000011434,
+              "process_cpu_seconds": 0.0017119999999999358
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.004802037999999342,
+              "process_cpu_seconds": 0.0019770000000001176
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.008026061000000695,
+              "process_cpu_seconds": 0.0028560000000001917
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.007685023000000513,
+              "process_cpu_seconds": 0.0021249999999999325
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.008448628000000014,
+              "process_cpu_seconds": 0.0026159999999999517
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.12000904900000009,
+              "process_cpu_seconds": 0.02748499999999998
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.02473326500000006,
+              "process_cpu_seconds": 0.00792000000000015
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.0035834389999997995,
+              "process_cpu_seconds": 0.0034320000000001016
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common",
+            "right"
+          ],
+          "create": {
+            "wall_seconds": 0.6746551749999998,
+            "process_cpu_seconds": 0.08142300000000002,
+            "device": {
+              "read_bytes": 2129920,
+              "read_ops": 65,
+              "write_bytes": 1130496,
+              "write_ops": 17
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.028604447000001088,
+            "process_cpu_seconds": 0.008028000000000146,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "c758ce66e7cb1d7579f0156228711edd08b6d0e6d61c103e58b8870e489691d1",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.004938392999999763,
+              "process_cpu_seconds": 0.0023970000000002045
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.06865331000000019,
+              "process_cpu_seconds": 0.003046000000000104
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.010561767000000444,
+              "process_cpu_seconds": 0.0021649999999999725
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.009284104000000681,
+              "process_cpu_seconds": 0.002578999999999887
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.0033010359999998684,
+              "process_cpu_seconds": 0.001910999999999774
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.007666800999999168,
+              "process_cpu_seconds": 0.001959000000000044
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.007072792999998967,
+              "process_cpu_seconds": 0.002882999999999969
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.003054003999999111,
+              "process_cpu_seconds": 0.001972000000000085
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.006995677999999117,
+              "process_cpu_seconds": 0.002547000000000299
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.2963392030000005,
+              "process_cpu_seconds": 0.02592699999999981
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.2177184729999997,
+              "process_cpu_seconds": 0.022310000000000274
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.03669947000000029,
+              "process_cpu_seconds": 0.010396000000000072
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 0.516529663,
+            "process_cpu_seconds": 0.058542000000000094,
+            "device": {
+              "read_bytes": 2129920,
+              "read_ops": 65,
+              "write_bytes": 1216512,
+              "write_ops": 16
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.01178085099999926,
+            "process_cpu_seconds": 0.00401499999999988,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "b7fc38655467357e1f770aad72bbed4fff73e421ad223005e0ab000673bc3073",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.025847541000000973,
+              "process_cpu_seconds": 0.0028919999999998947
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.18354538700000056,
+              "process_cpu_seconds": 0.0034119999999999706
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.010409198999999703,
+              "process_cpu_seconds": 0.0026289999999999925
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.009957680999999496,
+              "process_cpu_seconds": 0.002433999999999825
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.006339863000000889,
+              "process_cpu_seconds": 0.002199000000000062
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.006028476000000893,
+              "process_cpu_seconds": 0.002054999999999918
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.008790889000000135,
+              "process_cpu_seconds": 0.003131000000000217
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.00657488200000067,
+              "process_cpu_seconds": 0.0021249999999999325
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.005342954999999705,
+              "process_cpu_seconds": 0.0023930000000000895
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.1853169440000002,
+              "process_cpu_seconds": 0.020237999999999978
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.03182481199999998,
+              "process_cpu_seconds": 0.006274000000000113
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.03130030999999889,
+              "process_cpu_seconds": 0.007382
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.3978563449999992,
+            "process_cpu_seconds": 0.05764099999999983,
+            "device": {
+              "read_bytes": 2129920,
+              "read_ops": 65,
+              "write_bytes": 1105920,
+              "write_ops": 17
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.003920239999999353,
+            "process_cpu_seconds": 0.0033290000000001374,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "711a3ddbde718cf23e94eb32c9798c91a73d428f71f0e4e780ab0c7731550a6b",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.002602533000001017,
+              "process_cpu_seconds": 0.002415000000000056
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.04467827599999907,
+              "process_cpu_seconds": 0.002687000000000106
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.0024961980000011152,
+              "process_cpu_seconds": 0.0020009999999999195
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.007348831999999916,
+              "process_cpu_seconds": 0.0021210000000000395
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.003315474000000762,
+              "process_cpu_seconds": 0.0015769999999999396
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.004971739000000142,
+              "process_cpu_seconds": 0.001714999999999911
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.004348266000000933,
+              "process_cpu_seconds": 0.003071000000000268
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.006416472999999812,
+              "process_cpu_seconds": 0.0008339999999997794
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.008491584999999802,
+              "process_cpu_seconds": 0.002585999999999977
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.2794299139999996,
+              "process_cpu_seconds": 0.022421000000000024
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.014005743999998543,
+              "process_cpu_seconds": 0.007821999999999774
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.01763470500000075,
+              "process_cpu_seconds": 0.0072830000000001505
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.3704561739999992,
+            "process_cpu_seconds": 0.06474199999999963,
+            "device": {
+              "read_bytes": 2129920,
+              "read_ops": 65,
+              "write_bytes": 970752,
+              "write_ops": 14
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.0056786060000000305,
+            "process_cpu_seconds": 0.003594999999999793,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "966ac83ad562f956e5564c32189aa3e83b25dd22614f90c7b89b08d040e9a77c",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.01031962000000064,
+              "process_cpu_seconds": 0.0026300000000001322
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.08052667100000122,
+              "process_cpu_seconds": 0.002995000000000081
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.01897365800000017,
+              "process_cpu_seconds": 0.0029129999999999434
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.008532038000000242,
+              "process_cpu_seconds": 0.002450999999999759
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.0046608139999992915,
+              "process_cpu_seconds": 0.0018810000000000215
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.005279330999998777,
+              "process_cpu_seconds": 0.001999000000000084
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.007112857000000972,
+              "process_cpu_seconds": 0.003155000000000241
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.009198282999999918,
+              "process_cpu_seconds": 0.0021370000000000555
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.009581976999999853,
+              "process_cpu_seconds": 0.002754999999999841
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.17977867699999983,
+              "process_cpu_seconds": 0.02522499999999983
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.012982371000001436,
+              "process_cpu_seconds": 0.007959000000000271
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.014602521999998785,
+              "process_cpu_seconds": 0.007140000000000146
+            }
+          ]
+        }
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 16
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_version": "git version 2.56.0",
+      "btrfs_progs": "btrfs-progs v7.1\n-EXPERIMENTAL -INJECT -STATIC +LZO +ZSTD +UDEV +FSVERITY +ZONED CRYPTO=libgcrypt",
+      "edits": {
+        "same_size": true,
+        "mtime_restored_ns": true,
+        "native_git_detected": true,
+        "all_peer_bytes_unchanged": true,
+        "restored_clean": true
+      },
+      "later_git_config": {
+        "core.trustctime=false": {
+          "later_override_detected_edit": false,
+          "default_detected_edit_after_override": true,
+          "independent_bytes_unchanged": true,
+          "mtime_restored_ns": true,
+          "native_optional_locks_disabled": true
+        },
+        "core.checkStat=minimal": {
+          "later_override_detected_edit": false,
+          "default_detected_edit_after_override": true,
+          "independent_bytes_unchanged": true,
+          "mtime_restored_ns": true,
+          "native_optional_locks_disabled": true
+        }
+      },
+      "sharing_sample": {
+        "logical_bytes_per_file": 32768,
+        "target_count": 8,
+        "equal_native_physical_maps": 8,
+        "against": "registered snapshot seed"
+      },
+      "snapshot_parent_verified": true,
+      "native_git_remove": {
+        "exit": 0,
+        "tree_still_exists": false,
+        "errno_message": null
+      },
+      "verified": true
+    },
+    {
+      "pair": 1,
+      "arm": "snapshot",
+      "snapshot_index": "refresh",
+      "source_setup": {
+        "wall_seconds": 0.847362833,
+        "process_cpu_seconds": 0.2767470000000001,
+        "device": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 10297344,
+          "write_ops": 242
+        }
+      },
+      "seed_setup": {
+        "wall_seconds": 0.8156271039999989,
+        "process_cpu_seconds": 0.06568399999999985,
+        "device": {
+          "read_bytes": 2920448,
+          "read_ops": 99,
+          "write_bytes": 3747840,
+          "write_ops": 94
+        }
+      },
+      "capacity": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768,
+          "total": 327680
+        },
+        "source": {
+          "data": 6819840,
+          "metadata": 2228224,
+          "system": 32768,
+          "total": 9080832
+        },
+        "seeded": {
+          "data": 8986624,
+          "metadata": 2752512,
+          "system": 32768,
+          "total": 11771904
+        },
+        "final": {
+          "data": 11608064,
+          "metadata": 4685824,
+          "system": 32768,
+          "total": 16326656
+        }
+      },
+      "allocation": {
+        "source_over_empty": {
+          "data": 6819840,
+          "metadata": 1933312,
+          "system": 0,
+          "total": 8753152
+        },
+        "seed_over_source": {
+          "data": 2166784,
+          "metadata": 524288,
+          "system": 0,
+          "total": 2691072
+        },
+        "final_over_empty": {
+          "data": 11608064,
+          "metadata": 4390912,
+          "system": 0,
+          "total": 15998976
+        },
+        "seed_and_targets_over_source": {
+          "data": 4788224,
+          "metadata": 2457600,
+          "system": 0,
+          "total": 7245824
+        }
+      },
+      "checkout": [
+        {
+          "revision": "base",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 0.8360529400000001,
+            "process_cpu_seconds": 0.06295499999999987,
+            "device": {
+              "read_bytes": 2985984,
+              "read_ops": 118,
+              "write_bytes": 446464,
+              "write_ops": 14
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.025941002999999796,
+            "process_cpu_seconds": 0.003470000000000084,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "c6d512e0f29a4e6ea1e3ba0e03a13605edc63645e0636b4933b80f021719d327",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.019451465000001278,
+              "process_cpu_seconds": 0.003647000000000178
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.02033948199999891,
+              "process_cpu_seconds": 0.002854000000000134
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.01177339900000085,
+              "process_cpu_seconds": 0.0023850000000000815
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.020765234000000632,
+              "process_cpu_seconds": 0.0026370000000000005
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.026962566999999993,
+              "process_cpu_seconds": 0.0020380000000002063
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.026349873999999218,
+              "process_cpu_seconds": 0.0017259999999998943
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.030049847000000796,
+              "process_cpu_seconds": 0.004221999999999948
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.012549789999999561,
+              "process_cpu_seconds": 0.0022120000000001028
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.010668783999999931,
+              "process_cpu_seconds": 0.0023720000000000407
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.572658101,
+              "process_cpu_seconds": 0.023695999999999717
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.07235313999999882,
+              "process_cpu_seconds": 0.009471999999999925
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.006176491999999811,
+              "process_cpu_seconds": 0.004179000000000155
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 0.7325063860000007,
+            "process_cpu_seconds": 0.06071499999999985,
+            "device": {
+              "read_bytes": 2449408,
+              "read_ops": 77,
+              "write_bytes": 647168,
+              "write_ops": 23
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.02050374400000088,
+            "process_cpu_seconds": 0.0049200000000000355,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "c3073b37855e482554ff54ead6d9e55201e748f751f6eb7744a2fb3a6596e1a3",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.03446839499999932,
+              "process_cpu_seconds": 0.0025420000000000442
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.029979859999999192,
+              "process_cpu_seconds": 0.0030089999999998174
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.014416698999999866,
+              "process_cpu_seconds": 0.00247099999999989
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.005010106000000292,
+              "process_cpu_seconds": 0.0018890000000000295
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.003013247000000163,
+              "process_cpu_seconds": 0.001847000000000154
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.0057355179999998285,
+              "process_cpu_seconds": 0.001851000000000047
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.011806103999999706,
+              "process_cpu_seconds": 0.0031120000000000037
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.1436351509999998,
+              "process_cpu_seconds": 0.002264000000000266
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.004179436000001147,
+              "process_cpu_seconds": 0.002293999999999796
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.22701120599999847,
+              "process_cpu_seconds": 0.020750000000000046
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.08918667100000022,
+              "process_cpu_seconds": 0.005399999999999849
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.1523608379999999,
+              "process_cpu_seconds": 0.011665999999999954
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common",
+            "right"
+          ],
+          "create": {
+            "wall_seconds": 0.5147860780000002,
+            "process_cpu_seconds": 0.08218300000000012,
+            "device": {
+              "read_bytes": 3264512,
+              "read_ops": 98,
+              "write_bytes": 1925120,
+              "write_ops": 50
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.050878393999999716,
+            "process_cpu_seconds": 0.004376999999999853,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 233472,
+              "write_ops": 7
+            }
+          },
+          "content": {
+            "digest": "704fc799e4fe5a6714533f919c2c2fc5cf78d00ceca49965bec426edec60f4dd",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.007188454999999649,
+              "process_cpu_seconds": 0.0027209999999999734
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.014798140999999987,
+              "process_cpu_seconds": 0.0031399999999999206
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.008859796999999503,
+              "process_cpu_seconds": 0.002183000000000046
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.017611798999999095,
+              "process_cpu_seconds": 0.0030639999999999556
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.018131692000000754,
+              "process_cpu_seconds": 0.0017260000000001163
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.010670769000000746,
+              "process_cpu_seconds": 0.0019919999999997717
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.01845387600000059,
+              "process_cpu_seconds": 0.003219000000000305
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.01379098600000006,
+              "process_cpu_seconds": 0.002374999999999794
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.012260002999999742,
+              "process_cpu_seconds": 0.0025760000000001337
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.1793594899999995,
+              "process_cpu_seconds": 0.02156899999999995
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.11595726400000039,
+              "process_cpu_seconds": 0.022817999999999783
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.08839258800000138,
+              "process_cpu_seconds": 0.013305000000000122
+            }
+          ]
+        },
+        {
+          "revision": "base",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.24353470600000016,
+            "process_cpu_seconds": 0.05448300000000006,
+            "device": {
+              "read_bytes": 2129920,
+              "read_ops": 65,
+              "write_bytes": 1134592,
+              "write_ops": 14
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.004660666999999563,
+            "process_cpu_seconds": 0.0027690000000000214,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "d9e4eb2d0b55bafd8b64073c18bed4f05eec9aa311d1ebeecaed666ee70a0b87",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.028028223999999824,
+              "process_cpu_seconds": 0.0028730000000003475
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.022254571000001278,
+              "process_cpu_seconds": 0.003243000000000107
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.005912845000000999,
+              "process_cpu_seconds": 0.0019479999999998387
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.007924829000000244,
+              "process_cpu_seconds": 0.0021250000000003766
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.004250921000000574,
+              "process_cpu_seconds": 0.001727000000000256
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.003952629999998791,
+              "process_cpu_seconds": 0.001682999999999879
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.004962520999999498,
+              "process_cpu_seconds": 0.002603000000000133
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.0045827300000009785,
+              "process_cpu_seconds": 0.0018560000000000798
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.004001759000001215,
+              "process_cpu_seconds": 0.0022289999999998145
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.12548920099999883,
+              "process_cpu_seconds": 0.020960999999999785
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.01496249499999891,
+              "process_cpu_seconds": 0.007876000000000216
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.01539949700000065,
+              "process_cpu_seconds": 0.004106999999999861
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common",
+            "right"
+          ],
+          "create": {
+            "wall_seconds": 0.17878130799999958,
+            "process_cpu_seconds": 0.06871499999999986,
+            "device": {
+              "read_bytes": 2129920,
+              "read_ops": 65,
+              "write_bytes": 1564672,
+              "write_ops": 37
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.016138062999999647,
+            "process_cpu_seconds": 0.007615999999999845,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "c758ce66e7cb1d7579f0156228711edd08b6d0e6d61c103e58b8870e489691d1",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.007560194999999936,
+              "process_cpu_seconds": 0.002507000000000259
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.017416442000000032,
+              "process_cpu_seconds": 0.003038000000000096
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.011095319000000714,
+              "process_cpu_seconds": 0.00212699999999999
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.003080900000000497,
+              "process_cpu_seconds": 0.002082999999999835
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.001583571999999478,
+              "process_cpu_seconds": 0.0015160000000002949
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.0015907910000017011,
+              "process_cpu_seconds": 0.001494999999999802
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.0024374360000010142,
+              "process_cpu_seconds": 0.0022849999999998705
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.0028832829999991816,
+              "process_cpu_seconds": 0.0016889999999998295
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.003058508000000515,
+              "process_cpu_seconds": 0.0021400000000000308
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.06623098900000102,
+              "process_cpu_seconds": 0.01929599999999998
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.04303313600000003,
+              "process_cpu_seconds": 0.0189379999999999
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.016417815000000502,
+              "process_cpu_seconds": 0.010318999999999523
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 0.1899120519999986,
+            "process_cpu_seconds": 0.05955500000000047,
+            "device": {
+              "read_bytes": 2129920,
+              "read_ops": 65,
+              "write_bytes": 1040384,
+              "write_ops": 13
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.007113111999998978,
+            "process_cpu_seconds": 0.003739000000000381,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "b7fc38655467357e1f770aad72bbed4fff73e421ad223005e0ab000673bc3073",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.006923666999998801,
+              "process_cpu_seconds": 0.0025930000000000675
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.01450784300000052,
+              "process_cpu_seconds": 0.0029090000000000504
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.0044698339999982295,
+              "process_cpu_seconds": 0.0021090000000001385
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.005047427000000937,
+              "process_cpu_seconds": 0.0022300000000001763
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.004465944999999749,
+              "process_cpu_seconds": 0.001775000000000082
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.004922964999998669,
+              "process_cpu_seconds": 0.0018329999999999735
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.0052202460000003725,
+              "process_cpu_seconds": 0.0027040000000002617
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.0055123150000007115,
+              "process_cpu_seconds": 0.0022409999999999375
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.00601223399999995,
+              "process_cpu_seconds": 0.0025060000000001192
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.10200632299999768,
+              "process_cpu_seconds": 0.025071000000000287
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.0140704300000003,
+              "process_cpu_seconds": 0.005919999999999703
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.015352466999999592,
+              "process_cpu_seconds": 0.0064150000000000595
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.23382164700000274,
+            "process_cpu_seconds": 0.062107000000000134,
+            "device": {
+              "read_bytes": 2129920,
+              "read_ops": 65,
+              "write_bytes": 1105920,
+              "write_ops": 18
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.00999707400000105,
+            "process_cpu_seconds": 0.0038450000000000983,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 69632,
+              "write_ops": 2
+            }
+          },
+          "content": {
+            "digest": "711a3ddbde718cf23e94eb32c9798c91a73d428f71f0e4e780ab0c7731550a6b",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.004565198999998188,
+              "process_cpu_seconds": 0.0026490000000003455
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.022804172000000733,
+              "process_cpu_seconds": 0.0028969999999999274
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.00827804000000043,
+              "process_cpu_seconds": 0.0021810000000002105
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.010046817999999291,
+              "process_cpu_seconds": 0.0023570000000003866
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.003440952000001829,
+              "process_cpu_seconds": 0.0016099999999998893
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.003455622000000602,
+              "process_cpu_seconds": 0.0016259999999999053
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.008916408000001042,
+              "process_cpu_seconds": 0.0030839999999998646
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.005532465999998237,
+              "process_cpu_seconds": 0.0018729999999997915
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.006505367999999123,
+              "process_cpu_seconds": 0.0024450000000002525
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.10766107800000313,
+              "process_cpu_seconds": 0.024343000000000004
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.02612269999999839,
+              "process_cpu_seconds": 0.007713999999999999
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.025315995999999785,
+              "process_cpu_seconds": 0.008194000000000035
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.28129969899999807,
+            "process_cpu_seconds": 0.06981100000000007,
+            "device": {
+              "read_bytes": 2129920,
+              "read_ops": 65,
+              "write_bytes": 942080,
+              "write_ops": 13
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.006694315000000728,
+            "process_cpu_seconds": 0.0035809999999996123,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "966ac83ad562f956e5564c32189aa3e83b25dd22614f90c7b89b08d040e9a77c",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.005594388000002226,
+              "process_cpu_seconds": 0.0030000000000001137
+            },
+            {
+              "command": "btrfs subvolume snapshot",
+              "wall_seconds": 0.012841256999998052,
+              "process_cpu_seconds": 0.0032610000000001804
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.00952183000000062,
+              "process_cpu_seconds": 0.0025290000000000035
+            },
+            {
+              "command": "git config",
+              "wall_seconds": 0.009748796000000226,
+              "process_cpu_seconds": 0.00238999999999967
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.00418007600000081,
+              "process_cpu_seconds": 0.0015710000000002111
+            },
+            {
+              "command": "git rev-parse",
+              "wall_seconds": 0.007269335000000154,
+              "process_cpu_seconds": 0.0018519999999999648
+            },
+            {
+              "command": "git read-tree",
+              "wall_seconds": 0.009747645000000915,
+              "process_cpu_seconds": 0.0030679999999998486
+            },
+            {
+              "command": "git ls-files",
+              "wall_seconds": 0.0058434339999990925,
+              "process_cpu_seconds": 0.002146999999999899
+            },
+            {
+              "command": "git update-index --skip-worktree",
+              "wall_seconds": 0.008681172999999376,
+              "process_cpu_seconds": 0.0027799999999995606
+            },
+            {
+              "command": "git update-index --refresh",
+              "wall_seconds": 0.17019048899999945,
+              "process_cpu_seconds": 0.031546000000000074
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.021093311000001336,
+              "process_cpu_seconds": 0.007962000000000025
+            },
+            {
+              "command": "git switch",
+              "wall_seconds": 0.014363737000000043,
+              "process_cpu_seconds": 0.006445000000000256
+            }
+          ]
+        }
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 16
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_version": "git version 2.56.0",
+      "btrfs_progs": "btrfs-progs v7.1\n-EXPERIMENTAL -INJECT -STATIC +LZO +ZSTD +UDEV +FSVERITY +ZONED CRYPTO=libgcrypt",
+      "edits": {
+        "same_size": true,
+        "mtime_restored_ns": true,
+        "native_git_detected": true,
+        "all_peer_bytes_unchanged": true,
+        "restored_clean": true
+      },
+      "later_git_config": {
+        "core.trustctime=false": {
+          "later_override_detected_edit": false,
+          "default_detected_edit_after_override": true,
+          "independent_bytes_unchanged": true,
+          "mtime_restored_ns": true,
+          "native_optional_locks_disabled": true
+        },
+        "core.checkStat=minimal": {
+          "later_override_detected_edit": false,
+          "default_detected_edit_after_override": true,
+          "independent_bytes_unchanged": true,
+          "mtime_restored_ns": true,
+          "native_optional_locks_disabled": true
+        }
+      },
+      "sharing_sample": {
+        "logical_bytes_per_file": 32768,
+        "target_count": 8,
+        "equal_native_physical_maps": 8,
+        "against": "registered snapshot seed"
+      },
+      "snapshot_parent_verified": true,
+      "native_git_remove": {
+        "exit": 0,
+        "tree_still_exists": false,
+        "errno_message": null
+      },
+      "verified": true
+    },
+    {
+      "pair": 1,
+      "arm": "stock",
+      "snapshot_index": "refresh",
+      "source_setup": {
+        "wall_seconds": 1.252180365,
+        "process_cpu_seconds": 0.24651800000000001,
+        "device": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 10297344,
+          "write_ops": 186
+        }
+      },
+      "seed_setup": null,
+      "capacity": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768,
+          "total": 327680
+        },
+        "source": {
+          "data": 6819840,
+          "metadata": 2162688,
+          "system": 32768,
+          "total": 9015296
+        },
+        "seeded": {
+          "data": 6819840,
+          "metadata": 2162688,
+          "system": 32768,
+          "total": 9015296
+        },
+        "final": {
+          "data": 21598208,
+          "metadata": 5472256,
+          "system": 32768,
+          "total": 27103232
+        }
+      },
+      "allocation": {
+        "source_over_empty": {
+          "data": 6819840,
+          "metadata": 1867776,
+          "system": 0,
+          "total": 8687616
+        },
+        "seed_over_source": {
+          "data": 0,
+          "metadata": 0,
+          "system": 0,
+          "total": 0
+        },
+        "final_over_empty": {
+          "data": 21598208,
+          "metadata": 5177344,
+          "system": 0,
+          "total": 26775552
+        },
+        "seed_and_targets_over_source": {
+          "data": 14778368,
+          "metadata": 3309568,
+          "system": 0,
+          "total": 18087936
+        }
+      },
+      "checkout": [
+        {
+          "revision": "base",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 1.7914687970000003,
+            "process_cpu_seconds": 0.06549199999999988,
+            "device": {
+              "read_bytes": 2904064,
+              "read_ops": 98,
+              "write_bytes": 1900544,
+              "write_ops": 58
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.029384501000000007,
+            "process_cpu_seconds": 0.0047960000000000225,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 36864,
+              "write_ops": 1
+            }
+          },
+          "content": {
+            "digest": "c6d512e0f29a4e6ea1e3ba0e03a13605edc63645e0636b4933b80f021719d327",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.019777376999999596,
+              "process_cpu_seconds": 0.0027960000000000207
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.004882901999999412,
+              "process_cpu_seconds": 0.0020599999999999508
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 1.765241702,
+              "process_cpu_seconds": 0.06039400000000006
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 3.213635492,
+            "process_cpu_seconds": 0.04565700000000006,
+            "device": {
+              "read_bytes": 303104,
+              "read_ops": 11,
+              "write_bytes": 1867776,
+              "write_ops": 56
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.034516017999999704,
+            "process_cpu_seconds": 0.009182000000000023,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 327680,
+              "write_ops": 10
+            }
+          },
+          "content": {
+            "digest": "c3073b37855e482554ff54ead6d9e55201e748f751f6eb7744a2fb3a6596e1a3",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.023281690000000133,
+              "process_cpu_seconds": 0.0030809999999998894
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.019761656000000016,
+              "process_cpu_seconds": 0.0019699999999998052
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 3.1704380830000005,
+              "process_cpu_seconds": 0.04038699999999995
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common",
+            "right"
+          ],
+          "create": {
+            "wall_seconds": 1.7268448490000008,
+            "process_cpu_seconds": 0.08388699999999982,
+            "device": {
+              "read_bytes": 1126400,
+              "read_ops": 35,
+              "write_bytes": 2129920,
+              "write_ops": 65
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.04410388399999832,
+            "process_cpu_seconds": 0.005315999999999876,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "704fc799e4fe5a6714533f919c2c2fc5cf78d00ceca49965bec426edec60f4dd",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.0034580559999994875,
+              "process_cpu_seconds": 0.0022820000000001173
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.00516853399999917,
+              "process_cpu_seconds": 0.0020899999999999253
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 1.7180590509999991,
+              "process_cpu_seconds": 0.07929700000000017
+            }
+          ]
+        },
+        {
+          "revision": "base",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.11454632300000078,
+            "process_cpu_seconds": 0.03018999999999994,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 983040,
+              "write_ops": 29
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.03168532800000001,
+            "process_cpu_seconds": 0.009519999999999973,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 229376,
+              "write_ops": 7
+            }
+          },
+          "content": {
+            "digest": "d9e4eb2d0b55bafd8b64073c18bed4f05eec9aa311d1ebeecaed666ee70a0b87",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.004165699999999717,
+              "process_cpu_seconds": 0.0026300000000001322
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.003979122000000501,
+              "process_cpu_seconds": 0.0023050000000000015
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.10625795300000007,
+              "process_cpu_seconds": 0.02508300000000019
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common",
+            "right"
+          ],
+          "create": {
+            "wall_seconds": 0.3204931010000003,
+            "process_cpu_seconds": 0.041340000000000154,
+            "device": {
+              "read_bytes": 73728,
+              "read_ops": 2,
+              "write_bytes": 2396160,
+              "write_ops": 73
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.08242490900000021,
+            "process_cpu_seconds": 0.013497999999999788,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "c758ce66e7cb1d7579f0156228711edd08b6d0e6d61c103e58b8870e489691d1",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.003915259999999421,
+              "process_cpu_seconds": 0.0023570000000003866
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.006300979000000595,
+              "process_cpu_seconds": 0.0023290000000000255
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.3101357250000003,
+              "process_cpu_seconds": 0.0364850000000001
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common",
+            "left"
+          ],
+          "create": {
+            "wall_seconds": 2.666474159999998,
+            "process_cpu_seconds": 0.04456100000000007,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 2031616,
+              "write_ops": 62
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.012722202999999155,
+            "process_cpu_seconds": 0.005158999999999914,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 65536,
+              "write_ops": 2
+            }
+          },
+          "content": {
+            "digest": "b7fc38655467357e1f770aad72bbed4fff73e421ad223005e0ab000673bc3073",
+            "files": 322
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.014451313000000354,
+              "process_cpu_seconds": 0.0024930000000003005
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.013893522000000047,
+              "process_cpu_seconds": 0.002143000000000006
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 2.637493203000002,
+              "process_cpu_seconds": 0.03964999999999996
+            }
+          ]
+        },
+        {
+          "revision": "next",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.1664224989999994,
+            "process_cpu_seconds": 0.02960900000000022,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 1212416,
+              "write_ops": 37
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.043727410000002465,
+            "process_cpu_seconds": 0.010863999999999763,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          "content": {
+            "digest": "711a3ddbde718cf23e94eb32c9798c91a73d428f71f0e4e780ab0c7731550a6b",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.0026254839999992896,
+              "process_cpu_seconds": 0.0022980000000001333
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.005267580000001715,
+              "process_cpu_seconds": 0.0019479999999998387
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.15836928499999914,
+              "process_cpu_seconds": 0.025171999999999972
+            }
+          ]
+        },
+        {
+          "revision": "other",
+          "sparse_paths": [
+            "common"
+          ],
+          "create": {
+            "wall_seconds": 0.3651069619999987,
+            "process_cpu_seconds": 0.08319499999999969,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 819200,
+              "write_ops": 25
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.00974033700000021,
+            "process_cpu_seconds": 0.008437000000000028,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 557056,
+              "write_ops": 17
+            }
+          },
+          "content": {
+            "digest": "966ac83ad562f956e5564c32189aa3e83b25dd22614f90c7b89b08d040e9a77c",
+            "files": 194
+          },
+          "create_commands": [
+            {
+              "command": "git worktree",
+              "wall_seconds": 0.015518287999999103,
+              "process_cpu_seconds": 0.004385000000000083
+            },
+            {
+              "command": "git sparse-checkout",
+              "wall_seconds": 0.014533784999997579,
+              "process_cpu_seconds": 0.003073999999999799
+            },
+            {
+              "command": "git reset",
+              "wall_seconds": 0.33482604699999996,
+              "process_cpu_seconds": 0.075523
+            }
+          ]
+        }
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 16
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_version": "git version 2.56.0",
+      "btrfs_progs": "btrfs-progs v7.1\n-EXPERIMENTAL -INJECT -STATIC +LZO +ZSTD +UDEV +FSVERITY +ZONED CRYPTO=libgcrypt",
+      "edits": {
+        "same_size": true,
+        "mtime_restored_ns": true,
+        "native_git_detected": true,
+        "all_peer_bytes_unchanged": true,
+        "restored_clean": true
+      },
+      "later_git_config": {
+        "core.trustctime=false": {
+          "later_override_detected_edit": false,
+          "default_detected_edit_after_override": true,
+          "independent_bytes_unchanged": true,
+          "mtime_restored_ns": true,
+          "native_optional_locks_disabled": true
+        },
+        "core.checkStat=minimal": {
+          "later_override_detected_edit": false,
+          "default_detected_edit_after_override": true,
+          "independent_bytes_unchanged": true,
+          "mtime_restored_ns": true,
+          "native_optional_locks_disabled": true
+        }
+      },
+      "sharing_sample": {
+        "logical_bytes_per_file": 32768,
+        "target_count": 8,
+        "equal_native_physical_maps": 0,
+        "against": "ordinary source checkout"
+      },
+      "snapshot_parent_verified": false,
+      "native_git_remove": {
+        "exit": 0,
+        "tree_still_exists": false,
+        "errno_message": null
+      },
+      "verified": true
+    }
+  ]
+}

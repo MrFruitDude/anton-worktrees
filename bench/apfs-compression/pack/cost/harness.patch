@@ -1,0 +1,154 @@
+--- a/bench/apfs-compression/cache_stage.py
++++ b/bench/apfs-compression/cache_stage.py
+@@ -59,7 +59,15 @@
+     cpu_start = cpu()
+     stage_start = time.monotonic()
+     start = time.monotonic()
+-    if mode in ("streamed", "direct"):
++    hybrid = None
++    if mode in ("hybrid-resource", "hybrid-cost"):
++        assert tree == "dc2bc7102cf41b0ebacbc8b0534d7baac7060d09" and not any(files.iterdir())
++        assert git == "/opt/homebrew/bin/git"
++        binary = Path(__file__).resolve().parent / ("pack-cost" if mode == "hybrid-cost" else "pack-materializer")
++        encoding = "resource"
++        output = subprocess.check_output([binary, cache, files, tree, encoding, *args[:split]])
++        hybrid = json.loads(output)
++    elif mode in ("streamed", "direct"):
+         assert not any(files.iterdir())
+         subprocess.run([git, *args[:split], "read-tree", "--reset", tree], check=True)
+         stream_fixture(git, args[:split], files, tree, mode)
+@@ -86,7 +94,7 @@
+     count = sum(bool(p.stat().st_flags & 32) for p in entries)
+     assert (count == 0) if mode == "builtin" else (0 < count <= len(entries))
+     with open(log, "x") as output:
+-        json.dump(dict(wall_s=wall, compressed=count, file_count=len(entries), symlink_mode=link_mode,
++        json.dump(dict(wall_s=wall, compressed=count, file_count=len(entries), symlink_mode=link_mode, hybrid=hybrid,
+                        stage_wall_s=time.monotonic()-stage_start, stage_cpu_s=cpu()-cpu_start), output)
+
+
+--- a/bench/apfs-compression/t3_compression.py
++++ b/bench/apfs-compression/t3_compression.py
+@@ -1,14 +1,18 @@
+ """Change the representation of only the private cache in a disposable T3 profile."""
+ import argparse
++import ctypes
+ import hashlib
+ import json
+ import os
+ from pathlib import Path
++import plistlib
+ import shlex
+ import stat
++import struct
+ import sys
+ import subprocess
+ import tempfile
++import time
+ from types import SimpleNamespace
+ from measure import Image
+ from pages import Probe
+@@ -19,6 +23,27 @@
+ NATIVE_GIT = "/opt/homebrew/bin/git"
+
+
++class TrialImage(Image):
++    def detach(self):
++        if not self.attached:
++            return
++        # An unmount may complete before ejection. Resolve only our image on
++        # every attempt, including when its mount point has disappeared.
++        for _ in range(20):
++            listing = plistlib.loads(subprocess.check_output(["hdiutil", "info", "-plist"]))
++            match = next((row for row in listing["images"] if row.get("image-path") and
++                          Path(row["image-path"]).resolve() == self.path.resolve()), None)
++            if match is None:
++                self.attached = False
++                return
++            device = match["system-entities"][0]["dev-entry"]
++            result = subprocess.run(["hdiutil", "detach", "-quiet", device], capture_output=True)
++            if result.returncode == 0:
++                self.attached = False
++                return
++            time.sleep(0.5)
++        result.check_returncode()
++
+ def native_env(home):
+     return dict(HOME=str(home), PATH="/opt/homebrew/bin:/usr/bin:/bin", LANG="C",
+                 GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="/dev/null")
+@@ -57,8 +82,31 @@
+     return result
+
+
+-def restored_mtime_edits(repo, checkouts, cache, home):
++def compression_type(path):
++    libc = ctypes.CDLL(None, use_errno=True)
++    libc.fgetxattr.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_void_p,
++                              ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
++    libc.fgetxattr.restype = ctypes.c_ssize_t
++    payload = ctypes.create_string_buffer(3802)
++    with path.open("rb") as f:
++        length = libc.fgetxattr(f.fileno(), b"com.apple.decmpfs", payload, len(payload), 0, 0x20)
++    assert 16 <= length <= len(payload)
++    magic, kind = struct.unpack_from("<II", payload)
++    assert magic == 0x636D7066
++    return kind
++
++
++def restored_mtime_edits(repo, checkouts, cache, home, arm):
+     relative = (repo / "link").readlink()
++    required_type = {"builtin": None, "hybrid-resource": 4, "hybrid-cost": 4}[arm]
++    observed_type = None
++    if required_type:
++        compressed = next(p for p in sorted(checkouts[1].rglob("*.ts"))
++                          if p.stat().st_flags & 32 and compression_type(p) == required_type)
++        relative = compressed.relative_to(checkouts[1])
++        observed_type = compression_type(compressed)
++    warm_compressed = bool((checkouts[1] / relative).stat().st_flags & 32)
++    assert warm_compressed == bool(required_type) and observed_type == required_type
+     original = (repo / relative).read_bytes()
+     changed = bytes([original[0] ^ 1]) + original[1:]
+     payloads = [marker.parent / "files" for marker in cache.glob("*/*/directories")
+@@ -86,7 +134,8 @@
+         untouched = [repo, *payloads, *checkouts[index + 1:]]
+         assert all((root / relative).read_bytes() == original for root in untouched)
+     return {"cold_and_warm_status_equal": statuses[0] == statuses[1],
+-            "same_size": True, "mtime_restored": True, "source_cache_and_peers_unchanged": True}
++            "same_size": True, "mtime_restored": True, "source_cache_and_peers_unchanged": True,
++            "warm_target_initially_compressed": warm_compressed, "compression_type_edited": observed_type}
+
+
+ def main():
+@@ -95,9 +144,6 @@
+         parser.add_argument('--'+arg,type=Path,required=True)
+     parser.add_argument('--measure-io',action='store_true')
+     parser.add_argument('--file-reads', action='store_true', help='measure ordinary reads after checkout')
+-    modes = parser.add_mutually_exclusive_group()
+-    modes.add_argument('--stream', action='store_true', help='compare CPIO-to-ditto with the native cache')
+-    modes.add_argument('--compare-streams', action='store_true', help='compare both streaming extractors')
+     parser.add_argument('--chromium', type=Path)
+     parser.add_argument('--chromedriver', type=Path)
+     a=parser.parse_args()
+@@ -113,12 +159,11 @@
+         file_count = len(list(repo.rglob('*.ts')))
+         assert file_count in (256, 1615)
+         answer['typescript_files'] = file_count
+-        candidate = 'streamed' if a.stream else 'compressed'
+-        arms = ('builtin', 'streamed', 'direct') if a.compare_streams else ('builtin', candidate)
++        arms = ('builtin', 'hybrid-resource', 'hybrid-cost')
+         for pair,order in enumerate([arms, tuple(reversed(arms))]):
+             for arm in order:
+                 with tempfile.TemporaryDirectory(dir=work) as cell:
+-                    image=Image(Path(cell))
++                    image=TrialImage(Path(cell))
+                     try:
+                         image.attach()
+                         top=image.mount
+@@ -200,7 +245,7 @@
+                                                 for key in ['cold', 'warm']}
+                         if a.file_reads:
+                             trace['file_reads'] = measure_reads(repo, checkouts[1], image, probe)
+-                        trace["restored_mtime_edit"] = restored_mtime_edits(top/'fixture', checkouts, cache, work)
++                        trace["restored_mtime_edit"] = restored_mtime_edits(top/'fixture', checkouts, cache, work, arm)
+                         trace["build"]=json.loads(log.read_text())
+                         rows=[]
+                         for c in r['creates']:

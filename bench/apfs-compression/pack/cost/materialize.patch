@@ -1,0 +1,229 @@
+--- a/materialize.rs
++++ b/materialize.rs
+@@ -4,9 +4,10 @@
+     collections::{BTreeMap, HashMap, HashSet},
+     env,
+     error::Error,
+-    ffi::{c_char, c_int, c_uint, c_ulong, c_void, OsStr, OsString},
++    ffi::{c_char, c_int, c_uint, c_ulong, c_void, CString, OsStr, OsString},
+     fs::{self, File, OpenOptions},
+     io::{self, Read, Write},
++    ops::Range,
+     os::{
+         fd::AsRawFd,
+         macos::fs::MetadataExt as MacMetadataExt,
+@@ -17,6 +18,8 @@
+     },
+     path::{Component, Path, PathBuf},
+     process::{Command, Stdio},
++    ptr::NonNull,
++    slice,
+ };
+
+ type Result<T> = std::result::Result<T, Box<dyn Error>>;
+@@ -56,6 +59,16 @@
+         options: c_int,
+     ) -> c_int;
+     fn fchflags(fd: c_int, flags: c_uint) -> c_int;
++    fn clonefile(source: *const c_char, destination: *const c_char, flags: u32) -> c_int;
++    fn mmap(
++        address: *mut c_void,
++        length: usize,
++        protection: c_int,
++        flags: c_int,
++        fd: c_int,
++        offset: i64,
++    ) -> *mut c_void;
++    fn munmap(address: *mut c_void, length: usize) -> c_int;
+ }
+
+ fn require(condition: bool, message: &'static str) -> Result<()> {
+@@ -156,7 +169,8 @@
+ struct Stream {
+     encoding: Encoding,
+     logical: usize,
+-    zlib: Vec<u8>,
++    zlib: Range<usize>,
++    pack: usize,
+     checksum: [u8; 32],
+ }
+
+@@ -221,20 +235,74 @@
+     Ok(Ok(Stream {
+         encoding,
+         logical,
+-        zlib: stream.to_vec(),
++        zlib: next..entry.len(),
++        pack: 0,
+         checksum: sha256(&data),
+     }))
+ }
+
++struct PackSnapshot {
++    address: NonNull<u8>,
++    length: usize,
++}
++
++impl PackSnapshot {
++    fn open(source: &Path, private_name: &Path) -> Result<Self> {
++        let source = CString::new(source.as_os_str().as_bytes())?;
++        let destination = CString::new(private_name.as_os_str().as_bytes())?;
++        // CLONE_NOFOLLOW. The CoW copy gives the experiment its own bytes even
++        // when Git replaces its source pack. No other process gets this fd.
++        if unsafe { clonefile(source.as_ptr(), destination.as_ptr(), 1) } != 0 {
++            return Err(io::Error::last_os_error().into());
++        }
++        let opened = OpenOptions::new()
++            .read(true)
++            .custom_flags(NO_FOLLOW)
++            .open(private_name);
++        fs::remove_file(private_name)?;
++        let file = opened?;
++        let metadata = file.metadata()?;
++        require(
++            metadata.is_file() && (32..=MAX_PACK).contains(&metadata.len()),
++            "invalid private pack clone",
++        )?;
++        let length = metadata.len() as usize;
++        // PROT_READ, MAP_PRIVATE. The only name was unlinked before mapping;
++        // all callers see immutable bytes from the private snapshot.
++        let address = unsafe { mmap(std::ptr::null_mut(), length, 1, 2, file.as_raw_fd(), 0) };
++        if address as isize == -1 {
++            return Err(io::Error::last_os_error().into());
++        }
++        let address = NonNull::new(address.cast()).ok_or("null private pack mapping")?;
++        Ok(Self { address, length })
++    }
++
++    fn bytes(&self) -> &[u8] {
++        unsafe { slice::from_raw_parts(self.address.as_ptr(), self.length) }
++    }
++}
++
++impl Drop for PackSnapshot {
++    fn drop(&mut self) {
++        unsafe { munmap(self.address.as_ptr().cast(), self.length) };
++    }
++}
++
+ #[derive(Default)]
+ struct Packs {
+     streams: HashMap<Oid, Stream>,
+     reasons: HashMap<Oid, &'static str>,
+     count: u64,
++    snapshots: Vec<PackSnapshot>,
+ }
+
+ impl Packs {
+-    fn read(directory: &Path, wanted: &HashSet<Oid>, allow_fork: bool) -> Result<Self> {
++    fn read(
++        directory: &Path,
++        staging: &Path,
++        wanted: &HashSet<Oid>,
++        allow_fork: bool,
++    ) -> Result<Self> {
+         let mut files = fs::read_dir(directory)?.collect::<io::Result<Vec<_>>>()?;
+         files.sort_by_key(|entry| entry.file_name());
+         let mut selected = Self::default();
+@@ -263,11 +331,9 @@
+             if n == 0 || idx.len() != INDEX_HEADER + 2 * CHECKSUM_SIZE + 28 * n {
+                 continue; // Includes indexes with 64-bit offsets.
+             }
+-            let pack = fs::read(pack_file)?;
+-            require(
+-                (32..=MAX_PACK as usize).contains(&pack.len()),
+-                "Git pack changed size during read",
+-            )?;
++            let private = staging.join(format!(".pack-cost-{}.pack", selected.snapshots.len()));
++            let snapshot = PackSnapshot::open(&pack_file, &private)?;
++            let pack = snapshot.bytes();
+             let end = pack.len() - CHECKSUM_SIZE;
+             let tail = idx.len() - CHECKSUM_SIZE;
+             require(
+@@ -302,7 +368,9 @@
+                 let next = offsets.get(position + 1).map_or(end, |(next, _)| *next);
+                 let crc = be32(&idx, crc_start + 4 * index);
+                 match packed_blob(&pack[offset..next], &oid, crc, allow_fork)? {
+-                    Ok(stream) => {
++                    Ok(mut stream) => {
++                        stream.zlib = (offset + stream.zlib.start)..(offset + stream.zlib.end);
++                        stream.pack = selected.snapshots.len();
+                         selected.streams.insert(oid, stream);
+                     }
+                     Err(reason) => {
+@@ -310,6 +378,7 @@
+                     }
+                 }
+             }
++            selected.snapshots.push(snapshot);
+         }
+         Ok(selected)
+     }
+@@ -430,10 +499,18 @@
+             "objects must belong to the disposable T3 source clone",
+         )?;
+         let pack_dir = objects.join("pack");
+-        let packs = Packs::read(&pack_dir, &wanted, allow_fork)?;
++        let staging = self
++            .files
++            .parent()
++            .ok_or("missing private staging directory")?;
++        let packs = Packs::read(&pack_dir, staging, &wanted, allow_fork)?;
+         let mut stats = Counts::from([
+             ("packs", packs.count),
+             ("tracked_paths", entries.len() as u64),
++            (
++                "mapped_pack_bytes",
++                packs.snapshots.iter().map(|p| p.length as u64).sum(),
++            ),
+         ]);
+         let mut fallback = Vec::new();
+         let mut prepared_dirs = HashSet::new();
+@@ -444,14 +521,15 @@
+                 if prepared_dirs.insert(parent.to_owned()) {
+                     fs::create_dir_all(self.files.join(parent))?;
+                 }
+-                put_compressed(&self.files.join(&entry.path), mode, stream)?;
++                let zlib = &packs.snapshots[stream.pack].bytes()[stream.zlib.clone()];
++                put_compressed(&self.files.join(&entry.path), mode, stream, zlib)?;
+                 *stats.entry("reused_paths").or_default() += 1;
+                 let (paths, bytes) = match stream.encoding {
+                     Encoding::Inline => ("inline_paths", "inline_zlib_bytes"),
+                     Encoding::ResourceFork => ("resource_paths", "resource_zlib_bytes"),
+                 };
+                 *stats.entry(paths).or_default() += 1;
+-                *stats.entry(bytes).or_default() += stream.zlib.len() as u64;
++                *stats.entry(bytes).or_default() += zlib.len() as u64;
+                 *stats.entry("executable_reused").or_default() += u64::from(mode == 0o755);
+                 *stats.entry("logical_bytes_reused").or_default() += stream.logical as u64;
+             } else {
+@@ -498,7 +576,7 @@
+     Ok(())
+ }
+
+-fn put_compressed(path: &Path, mode: u32, stream: &Stream) -> Result<()> {
++fn put_compressed(path: &Path, mode: u32, stream: &Stream, zlib: &[u8]) -> Result<()> {
+     let file = OpenOptions::new()
+         .read(true)
+         .write(true)
+@@ -509,17 +587,17 @@
+     let kind: u32 = match stream.encoding {
+         Encoding::Inline => 3,
+         Encoding::ResourceFork => {
+-            let fork = resource_fork::resource_fork(&stream.zlib)?;
++            let fork = resource_fork::resource_fork(zlib)?;
+             set_xattr(&file, c"com.apple.ResourceFork", &fork, 0x02)?;
+             4
+         }
+     };
+-    let mut header = Vec::with_capacity(16 + if kind == 3 { stream.zlib.len() } else { 0 });
++    let mut header = Vec::with_capacity(16 + if kind == 3 { zlib.len() } else { 0 });
+     header.extend_from_slice(&0x636d_7066_u32.to_le_bytes());
+     header.extend_from_slice(&kind.to_le_bytes());
+     header.extend_from_slice(&(stream.logical as u64).to_le_bytes());
+     if kind == 3 {
+-        header.extend_from_slice(&stream.zlib);
++        header.extend_from_slice(zlib);
+     }
+     set_xattr(&file, c"com.apple.decmpfs", &header, 0x22)?;
+     if unsafe { fchflags(file.as_raw_fd(), COMPRESSED) } != 0 {
