@@ -13,6 +13,10 @@ An earlier seed implementation on the same 16-worktree fixture used 367.05 MB ag
 
 On Btrfs, 11 ordinary Git checkouts shared 176 MiB of physically distinct tracked extents down to 16 MiB in three runs. The FIEMAP measure covers the tracked file payload and excludes Git objects, filesystem metadata and worker state. This is an 11× extent reduction. [Btrfs trial data](results/btrfs-worker.json)
 
+## Comparison with duperemove
+
+Three alternating Btrfs trials compared Strata with duperemove 0.15.2 on the same 1,408 tracked files. Both reached the same 11× physical payload reduction. Duperemove completed the first pass faster (370 ms vs 925 ms median). Strata completed unchanged follow-up scans faster (5.02 ms vs 39.52 ms median). Both reported zero file payload rereads on those follow-ups. Each tool retained its own on-disk state. [Trial data](results/duperemove.json) · [Benchmark script](dedup_compare.py)
+
 ## Packaged T3
 
 Each row shows median milliseconds for five calls per arm. The two synthetic fixtures use 512 files of 128 KiB or 64 files of 4 MiB. All five timed calls in every managed arm used the seed. Each comparison used the same native Git and T3 package on the same host. The JSON records the tested seed revision and individual timings.
@@ -32,7 +36,7 @@ A separate qualification used a traditional post-checkout hook, an enabled workt
 
 ## Linux background mode in T3
 
-T3 created 12 worktrees from four related revisions using stock Git. Each revision changed 4 of 128 tracked files. Each worktree also had staged, unstaged and untracked changes. With the main checkout included, unique tracked file extents dropped from 312 MiB to 30.75 MiB (10.15×). Seven bounded background passes did the sharing in 0.43 seconds total including the final idle check. The test compared every tree and index before and after and verified 25 open file descriptors. The denominator excludes Git objects, filesystem metadata, untracked files and the worker database. [Raw data](results/t3-linux-background.json)
+T3 created 12 worktrees from four related revisions using stock Git. Each revision changed 4 of 128 tracked files. Each worktree also had staged, unstaged and untracked changes. With the main checkout included, unique tracked file extents dropped from 312 MiB to 30.75 MiB (10.15×). Seven bounded background passes did the sharing in 0.43 seconds total including the final idle check. The test compared every tree and index before and after and verified 25 open file descriptors. The denominator excludes Git objects, filesystem metadata, untracked files and the worker database. [Raw data](results/t3-linux-background.json) · [Reproduce the background test](t3_background.py)
 
 ## Reproduce
 

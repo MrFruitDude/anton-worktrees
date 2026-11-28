@@ -1,0 +1,130 @@
+{
+  "platform": "Linux",
+  "kernel": "7.2.15-1-omarchy",
+  "filesystem": "btrfs",
+  "git_version": "git version 2.56.0",
+  "duperemove_version": "duperemove 0.15.2",
+  "duperemove_binary_sha256": "ed504766ffeb5efea370cefabcfce4d2702cc90188a11a641d7d581c71ee6de1",
+  "duperemove_package_sha256": "19c179a7e7acab5ad67f5c40ec4723ba720e8d34b65b5edaa6208ef033b7b187",
+  "worker_sha256": "bdb70fba3259e34805d048a3f40ea0c1ce9d73ff852967f2e59fd1e61a2b6c45",
+  "fixture": {
+    "files_per_tree": 128,
+    "bytes_per_file": 131072,
+    "linked_worktrees": 10
+  },
+  "protocol": {
+    "allocation": "FIEMAP union of uncompressed data extents for tracked regular files only. Git objects, metadata and state databases excluded.",
+    "timing": "Three alternating fresh pairs, with stock Git checkouts and prewarmed filesystem cache. Strata drains its bounded queue. Duperemove uses defaults with -q -d --hashfile and tracked files on stdin. Three unchanged timed runs reuse each arm's state.",
+    "idle": "The tools' work counters report zero idle payload rereads. Duperemove counters come from a separate untimed verbose repeat."
+  },
+  "worker_budget": {
+    "max_indexes": 2,
+    "max_files": 2048,
+    "max_bytes": 134217728
+  },
+  "rounds": [
+    [
+      {
+        "tool": "strata",
+        "unique_physical_bytes_before": 184549376,
+        "unique_physical_bytes_after": 16777216,
+        "contents_and_status_verified": true,
+        "cold_seconds": 0.670127,
+        "cold_slices": 6,
+        "idle_seconds": [
+          0.005066,
+          0.004754,
+          0.00479
+        ],
+        "idle_reread_bytes": 0,
+        "idle_reread_evidence": "No tracked files checked or kernel bytes submitted"
+      },
+      {
+        "tool": "duperemove",
+        "unique_physical_bytes_before": 184549376,
+        "unique_physical_bytes_after": 16777216,
+        "contents_and_status_verified": true,
+        "cold_seconds": 0.369621,
+        "idle_seconds": [
+          0.039521,
+          0.039289,
+          0.039598
+        ],
+        "idle_reread_bytes": 0,
+        "idle_reread_evidence": "Untimed verbose pass reported zero bytes scanned"
+      }
+    ],
+    [
+      {
+        "tool": "duperemove",
+        "unique_physical_bytes_before": 184549376,
+        "unique_physical_bytes_after": 16777216,
+        "contents_and_status_verified": true,
+        "cold_seconds": 0.379125,
+        "idle_seconds": [
+          0.039703,
+          0.039359,
+          0.039119
+        ],
+        "idle_reread_bytes": 0,
+        "idle_reread_evidence": "Untimed verbose pass reported zero bytes scanned"
+      },
+      {
+        "tool": "strata",
+        "unique_physical_bytes_before": 184549376,
+        "unique_physical_bytes_after": 16777216,
+        "contents_and_status_verified": true,
+        "cold_seconds": 0.924887,
+        "cold_slices": 6,
+        "idle_seconds": [
+          0.005067,
+          0.004825,
+          0.005017
+        ],
+        "idle_reread_bytes": 0,
+        "idle_reread_evidence": "No tracked files checked or kernel bytes submitted"
+      }
+    ],
+    [
+      {
+        "tool": "strata",
+        "unique_physical_bytes_before": 184549376,
+        "unique_physical_bytes_after": 16777216,
+        "contents_and_status_verified": true,
+        "cold_seconds": 1.777268,
+        "cold_slices": 6,
+        "idle_seconds": [
+          0.005091,
+          0.005024,
+          0.005008
+        ],
+        "idle_reread_bytes": 0,
+        "idle_reread_evidence": "No tracked files checked or kernel bytes submitted"
+      },
+      {
+        "tool": "duperemove",
+        "unique_physical_bytes_before": 184549376,
+        "unique_physical_bytes_after": 16777216,
+        "contents_and_status_verified": true,
+        "cold_seconds": 0.368469,
+        "idle_seconds": [
+          0.039973,
+          0.039479,
+          0.039598
+        ],
+        "idle_reread_bytes": 0,
+        "idle_reread_evidence": "Untimed verbose pass reported zero bytes scanned"
+      }
+    ]
+  ],
+  "medians": {
+    "strata": {
+      "cold_seconds": 0.924887,
+      "idle_seconds": 0.005017
+    },
+    "duperemove": {
+      "cold_seconds": 0.369621,
+      "idle_seconds": 0.039521
+    }
+  }
+}
