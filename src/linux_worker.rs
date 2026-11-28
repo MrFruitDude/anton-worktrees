@@ -1032,7 +1032,6 @@ pub(crate) fn scan_with_location(
         bail!("byte budget must be at least the filesystem block size ({block})");
     }
     // Reuse only the current maintenance tick's Git query on the same checkout.
-    // Git still enumerates worktrees every tick, including single-root entries.
     let common = if let Some(location) = location.filter(|location| {
         location.root == repo && location.checkout.matches(&directory, &reference)
     }) {
@@ -1048,6 +1047,17 @@ pub(crate) fn scan_with_location(
             .context("path is not inside a Git worktree")?;
         path(common.strip_suffix(b"\n").unwrap_or(common)).canonicalize()?
     };
+    // Git records each linked worktree under its common directory's worktrees/.
+    // Check afresh each tick. Anything but ENOENT follows the normal Git path.
+    if common == repo.join(".git")
+        && matches!(common.join("worktrees").symlink_metadata(), Err(e) if e.kind() == io::ErrorKind::NotFound)
+        && git
+            .canonicalize()
+            .is_ok_and(|bin| bin == Path::new("/usr/bin/git"))
+    {
+        report.worktrees = usize::from(discover_root(&repo, &reference, &common)?.is_some());
+        return report.value("idle");
+    }
     let listing = git_output(git, &repo, &["worktree", "list", "--porcelain", "-z"])?;
     let mut roots = Roots::new();
     let mut order = Vec::new();
