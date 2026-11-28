@@ -24,7 +24,7 @@ total = [row["total_above_empty_bytes"] / 1e9 for row in ordered]
 
 fig, ax = plt.subplots(figsize=(9.6, 4.1))
 ax.barh(range(3), baseline, height=0.48, color="#acbbc2", label="Source and profile")
-ax.barh(range(3), added, left=baseline, height=0.48, color="#286c75", label="Added by 40 worktrees and cache")
+ax.barh(range(3), added, left=baseline, height=0.48, color="#286c75", label="Growth during 40 checkouts, including runtime home")
 for i, size in enumerate(total):
     ax.text(size + .08, i, f"{size:.3f} GB", va="center", fontweight="bold")
 ax.set_yticks(range(3), names.values())

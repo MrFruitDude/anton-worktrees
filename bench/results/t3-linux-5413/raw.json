@@ -1,0 +1,698 @@
+{
+  "status": "COMPLETE",
+  "filesystem": "Btrfs",
+  "architecture": "x86_64",
+  "kernel": "7.2.15-1-omarchy",
+  "logical_cpus": 6,
+  "git": "git version 2.56.0",
+  "node": "v26.12.0",
+  "chromium": "Chromium 158.0.8127.88 Omarchy",
+  "chromedriver": "ChromeDriver 158.0.8127.88",
+  "t3_version": "0.1.14-nightly.20261128.5413",
+  "anton_version": "0.2.0-rc.4",
+  "t3_sha256": "d71f30db86ab301b7e0c59ab5aa9c8467806b21108ca613f438167c4b091850c",
+  "anton_sha256": "e0640194148f1cc015edb013ecfbe41273eece2e5d3cf672fbcb379967630656",
+  "orders": [
+    [
+      "stock",
+      "rc4"
+    ],
+    [
+      "rc4",
+      "stock"
+    ]
+  ],
+  "warm_rounds": 36,
+  "profiles": [
+    {
+      "fixture_source_logical_bytes": 2097152,
+      "creates": [
+        {
+          "ref": "main",
+          "branch": "bench-0",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 445.791582
+        },
+        {
+          "ref": "main",
+          "branch": "bench-1",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 335.997894
+        },
+        {
+          "ref": "main",
+          "branch": "bench-2",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 556.302346
+        },
+        {
+          "ref": "divergent",
+          "branch": "bench-3",
+          "checksum": "ee98ca74130bd1919e3df4a6030d3aa7629694525e819f21bc6a73a282995f6f",
+          "head": "3cdbed1a8e610fc7dcd203b6bfdd20b966a08f6e",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 396.9956
+        }
+      ],
+      "cache": [
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        }
+      ],
+      "maintenance": [],
+      "server_version": "0.1.14-nightly.20261128.5413",
+      "capability_present": false,
+      "fast_worktree_capability": null,
+      "setting_default": false,
+      "setting_set_true": true,
+      "setting_readback_true": true,
+      "btrfs": {
+        "sample_independent_before": true,
+        "sample_shared_after": false,
+        "divergent_sample_remained_distinct": true,
+        "accepted_bytes": 0
+      },
+      "setting_persisted_after_restart": true,
+      "thread_open": {
+        "synthetic_messages_per_thread": 12,
+        "cold_route_count": 4,
+        "warm_route_count": 36,
+        "rendered_markers_and_routes_verified": true,
+        "cold_ms": [
+          3290.3999999910593,
+          560,
+          741.7000000029802,
+          409.70000000298023
+        ],
+        "warm_ms": [
+          148.5,
+          165,
+          203.09999999403954,
+          127.5,
+          115.79999999701977,
+          114.69999998807907,
+          108,
+          218,
+          208.80000001192093,
+          168.5,
+          105.20000000298023,
+          91.70000000298023,
+          112.29999999701977,
+          81.69999998807907,
+          79.5,
+          76.79999999701977,
+          80.90000000596046,
+          74.5,
+          70.6000000089407,
+          74.79999999701977,
+          76.29999999701977,
+          74.09999999403954,
+          77.70000000298023,
+          83.5,
+          79,
+          121.09999999403954,
+          83.6000000089407,
+          94.29999999701977,
+          153.09999999403954,
+          101.3999999910593,
+          128.90000000596046,
+          92.79999999701977,
+          137.3999999910593,
+          101.70000000298023,
+          83.09999999403954,
+          98.40000000596046
+        ]
+      },
+      "setting_set_false": false,
+      "setting_readback_false": false,
+      "block": 1,
+      "position": 1,
+      "route": "stock",
+      "load_before": [
+        10.2626953125,
+        11.8203125,
+        7.77099609375
+      ],
+      "load_after": [
+        14.6845703125,
+        12.84033203125,
+        8.3564453125
+      ]
+    },
+    {
+      "fixture_source_logical_bytes": 2097152,
+      "creates": [
+        {
+          "ref": "main",
+          "branch": "bench-0",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 201.863928
+        },
+        {
+          "ref": "main",
+          "branch": "bench-1",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 279.14655
+        },
+        {
+          "ref": "main",
+          "branch": "bench-2",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 405.380815
+        },
+        {
+          "ref": "divergent",
+          "branch": "bench-3",
+          "checksum": "ee98ca74130bd1919e3df4a6030d3aa7629694525e819f21bc6a73a282995f6f",
+          "head": "3cdbed1a8e610fc7dcd203b6bfdd20b966a08f6e",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 383.356585
+        }
+      ],
+      "cache": [
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        }
+      ],
+      "maintenance": [
+        {
+          "bytes_accepted": 2097152,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_submitted": 2097152,
+          "files_checked": 64,
+          "limited": true,
+          "reindexed_worktrees": 2,
+          "status": "limited",
+          "worktrees": 5
+        },
+        {
+          "bytes_accepted": 4194304,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_submitted": 4194304,
+          "files_checked": 128,
+          "limited": true,
+          "reindexed_worktrees": 2,
+          "status": "limited",
+          "worktrees": 5
+        },
+        {
+          "bytes_accepted": 2064384,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_submitted": 2064384,
+          "files_checked": 63,
+          "limited": false,
+          "reindexed_worktrees": 1,
+          "status": "complete",
+          "worktrees": 5
+        },
+        {
+          "bytes_accepted": 0,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_submitted": 0,
+          "files_checked": 0,
+          "limited": false,
+          "reindexed_worktrees": 0,
+          "status": "idle",
+          "worktrees": 5
+        }
+      ],
+      "server_version": "0.1.14-nightly.20261128.5413",
+      "capability_present": false,
+      "fast_worktree_capability": null,
+      "setting_default": false,
+      "setting_set_true": true,
+      "setting_readback_true": true,
+      "btrfs": {
+        "sample_independent_before": true,
+        "sample_shared_after": true,
+        "divergent_sample_remained_distinct": true,
+        "accepted_bytes": 8355840
+      },
+      "setting_persisted_after_restart": true,
+      "thread_open": {
+        "synthetic_messages_per_thread": 12,
+        "cold_route_count": 4,
+        "warm_route_count": 36,
+        "rendered_markers_and_routes_verified": true,
+        "cold_ms": [
+          931.4000000059605,
+          299.5,
+          274,
+          595
+        ],
+        "warm_ms": [
+          127.5,
+          190,
+          93.30000001192093,
+          201.6000000089407,
+          175.20000000298023,
+          138.29999999701977,
+          99.79999999701977,
+          96.29999999701977,
+          87.70000000298023,
+          80.5,
+          93.79999999701977,
+          78.5,
+          80.79999999701977,
+          77.40000000596046,
+          78.5,
+          88.30000001192093,
+          84.59999999403954,
+          77.09999999403954,
+          81.80000001192093,
+          78.70000000298023,
+          86.09999999403954,
+          76.5,
+          88.79999999701977,
+          86.59999999403954,
+          168.5,
+          121.30000001192093,
+          104.59999999403954,
+          135.20000000298023,
+          116.6000000089407,
+          88.79999999701977,
+          94.20000000298023,
+          84.79999999701977,
+          88.5,
+          81.70000000298023,
+          83.3999999910593,
+          81
+        ]
+      },
+      "setting_set_false": false,
+      "setting_readback_false": false,
+      "block": 1,
+      "position": 2,
+      "route": "rc4",
+      "load_before": [
+        14.6845703125,
+        12.84033203125,
+        8.3564453125
+      ],
+      "load_after": [
+        14.1826171875,
+        12.8828125,
+        8.49072265625
+      ]
+    },
+    {
+      "fixture_source_logical_bytes": 2097152,
+      "creates": [
+        {
+          "ref": "main",
+          "branch": "bench-0",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 136.310429
+        },
+        {
+          "ref": "main",
+          "branch": "bench-1",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 114.630359
+        },
+        {
+          "ref": "main",
+          "branch": "bench-2",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 140.352167
+        },
+        {
+          "ref": "divergent",
+          "branch": "bench-3",
+          "checksum": "ee98ca74130bd1919e3df4a6030d3aa7629694525e819f21bc6a73a282995f6f",
+          "head": "3cdbed1a8e610fc7dcd203b6bfdd20b966a08f6e",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 142.791134
+        }
+      ],
+      "cache": [
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        }
+      ],
+      "maintenance": [
+        {
+          "bytes_accepted": 2097152,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_submitted": 2097152,
+          "files_checked": 64,
+          "limited": true,
+          "reindexed_worktrees": 2,
+          "status": "limited",
+          "worktrees": 5
+        },
+        {
+          "bytes_accepted": 4194304,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_submitted": 4194304,
+          "files_checked": 128,
+          "limited": true,
+          "reindexed_worktrees": 2,
+          "status": "limited",
+          "worktrees": 5
+        },
+        {
+          "bytes_accepted": 2064384,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_submitted": 2064384,
+          "files_checked": 63,
+          "limited": false,
+          "reindexed_worktrees": 1,
+          "status": "complete",
+          "worktrees": 5
+        },
+        {
+          "bytes_accepted": 0,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_submitted": 0,
+          "files_checked": 0,
+          "limited": false,
+          "reindexed_worktrees": 0,
+          "status": "idle",
+          "worktrees": 5
+        }
+      ],
+      "server_version": "0.1.14-nightly.20261128.5413",
+      "capability_present": false,
+      "fast_worktree_capability": null,
+      "setting_default": false,
+      "setting_set_true": true,
+      "setting_readback_true": true,
+      "btrfs": {
+        "sample_independent_before": true,
+        "sample_shared_after": true,
+        "divergent_sample_remained_distinct": true,
+        "accepted_bytes": 8355840
+      },
+      "setting_persisted_after_restart": true,
+      "thread_open": {
+        "synthetic_messages_per_thread": 12,
+        "cold_route_count": 4,
+        "warm_route_count": 36,
+        "rendered_markers_and_routes_verified": true,
+        "cold_ms": [
+          790.9000000059605,
+          273.29999999701977,
+          239.59999999403954,
+          242
+        ],
+        "warm_ms": [
+          112.40000000596046,
+          95.40000000596046,
+          93.79999999701977,
+          84.79999999701977,
+          107.29999999701977,
+          77.90000000596046,
+          71.29999999701977,
+          68.5,
+          81,
+          73.09999999403954,
+          71.90000000596046,
+          92.90000000596046,
+          66.69999998807907,
+          67.09999999403954,
+          77.3999999910593,
+          75.3999999910593,
+          70,
+          69.8999999910593,
+          68.5,
+          77.79999999701977,
+          68.5,
+          74.90000000596046,
+          72.79999999701977,
+          65.70000000298023,
+          68.5,
+          65.79999999701977,
+          67.09999999403954,
+          67.6000000089407,
+          73.6000000089407,
+          72.5,
+          67.1000000089407,
+          179.5,
+          247.5,
+          200.3999999910593,
+          112.19999998807907,
+          299.70000000298023
+        ]
+      },
+      "setting_set_false": false,
+      "setting_readback_false": false,
+      "block": 2,
+      "position": 1,
+      "route": "rc4",
+      "load_before": [
+        14.1826171875,
+        12.8828125,
+        8.49072265625
+      ],
+      "load_after": [
+        16.5087890625,
+        13.54541015625,
+        8.87158203125
+      ]
+    },
+    {
+      "fixture_source_logical_bytes": 2097152,
+      "creates": [
+        {
+          "ref": "main",
+          "branch": "bench-0",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 228.695357
+        },
+        {
+          "ref": "main",
+          "branch": "bench-1",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 197.841807
+        },
+        {
+          "ref": "main",
+          "branch": "bench-2",
+          "checksum": "35540f41e64d6c86dd847c576129e7e17275622f5252ea6107f4abd35df33bae",
+          "head": "e4902971d232cac6a73f43b8d3d8c3efe80056bb",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 221.896309
+        },
+        {
+          "ref": "divergent",
+          "branch": "bench-3",
+          "checksum": "ee98ca74130bd1919e3df4a6030d3aa7629694525e819f21bc6a73a282995f6f",
+          "head": "3cdbed1a8e610fc7dcd203b6bfdd20b966a08f6e",
+          "clean_status": true,
+          "native_git_worktree_add": 1,
+          "rpc_ms": 221.38468
+        }
+      ],
+      "cache": [
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        },
+        {
+          "directory_present": false,
+          "entries": 0,
+          "published": 0
+        }
+      ],
+      "maintenance": [],
+      "server_version": "0.1.14-nightly.20261128.5413",
+      "capability_present": false,
+      "fast_worktree_capability": null,
+      "setting_default": false,
+      "setting_set_true": true,
+      "setting_readback_true": true,
+      "btrfs": {
+        "sample_independent_before": true,
+        "sample_shared_after": false,
+        "divergent_sample_remained_distinct": true,
+        "accepted_bytes": 0
+      },
+      "setting_persisted_after_restart": true,
+      "thread_open": {
+        "synthetic_messages_per_thread": 12,
+        "cold_route_count": 4,
+        "warm_route_count": 36,
+        "rendered_markers_and_routes_verified": true,
+        "cold_ms": [
+          1364.5,
+          1081.2999999970198,
+          477.09999999403954,
+          620.2999999970198
+        ],
+        "warm_ms": [
+          351,
+          585,
+          395.79999999701977,
+          210.79999999701977,
+          216.20000000298023,
+          229.5,
+          102.1000000089407,
+          98.40000000596046,
+          103.09999999403954,
+          231.79999999701977,
+          219.20000000298023,
+          147.79999999701977,
+          694.7999999970198,
+          342.79999999701977,
+          291.59999999403954,
+          438.1000000089407,
+          173.09999999403954,
+          348.70000000298023,
+          118.79999999701977,
+          100.1000000089407,
+          144.20000000298023,
+          185.80000001192093,
+          221,
+          96.29999999701977,
+          134.6000000089407,
+          126.29999999701977,
+          126,
+          179.5,
+          82.70000000298023,
+          103.59999999403954,
+          110.80000001192093,
+          100.8999999910593,
+          125.79999999701977,
+          194,
+          107.8999999910593,
+          218.29999999701977
+        ]
+      },
+      "setting_set_false": false,
+      "setting_readback_false": false,
+      "block": 2,
+      "position": 2,
+      "route": "stock",
+      "load_before": [
+        16.5087890625,
+        13.54541015625,
+        8.87158203125
+      ],
+      "load_after": [
+        17.57080078125,
+        14.12255859375,
+        9.23779296875
+      ]
+    }
+  ]
+}

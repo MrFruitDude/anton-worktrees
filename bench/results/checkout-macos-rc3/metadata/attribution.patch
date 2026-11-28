@@ -1,0 +1,113 @@
+--- a/bench/results/checkout-macos-rc3/forty/prepared_capacity.py
++++ b/bench/results/checkout-macos-rc3/forty/prepared_capacity.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Measure remounted APFS occupancy for 40 prepared-cache packaged T3 repeats."""
++"""Measure remounted APFS occupancy for 10 prepared-cache packaged T3 repeats."""
+ import argparse
+ import hashlib
+ import json
+@@ -21,11 +21,12 @@
+ sys.path.insert(0, str(HERE.parent))
+ import run as holdout
+ from footprint_mac import attach, image_capacity
++from attribution import groups, inventory, remove_stages
+ 
+ bench = holdout.bench
+ GIB = 1 << 30
+ ARM_NAMES = ("builtin", "anton")
+-CHECKOUTS = 40
++CHECKOUTS = 10
+ 
+ 
+ def host_available(path):
+@@ -112,6 +113,9 @@
+ 
+ def trial(a, arm, row, base, image, root, checkpoint):
+     profile, repo, home, state = (root / name for name in ("profile", "fixture", "home", "anton"))
++    if a.isolate_home:
++        home = base / "home"
++    row["home_outside_image"] = a.isolate_home
+     ready = root / ".metadata_never_index"
+     ready.touch()
+     (root / ".fseventsd").mkdir(exist_ok=True)
+@@ -244,9 +248,14 @@
+     row["cache_payload"] = proof
+     row["cache_index"] = index_info(payload.parent / "index")
+     row["prepared_source_profile_cache_bytes"] = settled(image, root)
++    row["attribution"] = {"prepared": {
++        "occupied_container_bytes": row["prepared_source_profile_cache_bytes"],
++        "inventory": inventory(base, groups(profile, repo, home, state, cache, [])),
++    }}
+     checkpoint()
+     print(arm, "prepared", row["prepared_source_profile_cache_bytes"], flush=True)
+ 
++    indexes = []
+     trees = []
+     with bench.service(server, base / "measured-server.log", repo, env) as process:
+         assert bench.wait(url, process)["serverVersion"] == row["server_version"]
+@@ -278,6 +287,7 @@
+             traced = hits() - hit_before
+             assert traced == int(arm == "anton")
+             linked_index = Path(git(tree, "rev-parse", "--path-format=absolute", "--git-path", "index"))
++            indexes.append(linked_index)
+             row["requests"].append(dict(git_index=index_info(linked_index), index=i, branch=branch, rpc_ms=(finished-started)/1e6,
+                                         first_status_ms=status_ms, status=status, head=head, **proof,
+                                         observed_cache_hit=True, rc3_seed_hits=traced,
+@@ -288,31 +298,29 @@
+                 print(arm, i + 1, "verified", flush=True)
+     assert worktrees() == {str(tree) for tree in [repo, *trees]}
+     assert checked_content(repo, names) == proof
+-    row["completed_40_container_bytes"] = settled(image, root)
+-    row["increment_over_source_profile_bytes"] = row["completed_40_container_bytes"] - row["initial_source_profile_bytes"]
+-    row["total_above_empty_bytes"] = row["completed_40_container_bytes"] - row["empty_container_bytes"]
++    row["completed_10_container_bytes"] = settled(image, root)
++    row["increment_over_source_profile_bytes"] = row["completed_10_container_bytes"] - row["initial_source_profile_bytes"]
++    row["total_above_empty_bytes"] = row["completed_10_container_bytes"] - row["empty_container_bytes"]
+     row["net_priming_bytes"] = row["prepared_source_profile_cache_bytes"] - row["initial_source_profile_bytes"]
+-    row["growth_after_priming_bytes"] = row["completed_40_container_bytes"] - row["prepared_source_profile_cache_bytes"]
++    row["growth_after_priming_bytes"] = row["completed_10_container_bytes"] - row["prepared_source_profile_cache_bytes"]
+     cache_files = [item for item in cache.rglob("*") if item.is_file() and not item.is_symlink()]
+     row["cache_all_regular_file_logical_bytes"] = sum(item.stat().st_size for item in cache_files)
+     assert 0 < row["empty_container_bytes"] < row["initial_source_profile_bytes"]
+     assert row["initial_source_profile_bytes"] < row["prepared_source_profile_cache_bytes"]
+-    assert row["prepared_source_profile_cache_bytes"] < row["completed_40_container_bytes"] <= 8 * GIB
++    assert row["prepared_source_profile_cache_bytes"] < row["completed_10_container_bytes"] <= 8 * GIB
+ 
+-    relative = next(os.fsdecode(name) for name in names if name.isascii() and name.endswith(b".ts")
+-                    and (repo / os.fsdecode(name)).stat().st_size)
+-    original = (repo / relative).read_bytes()
+-    edited = trees[-1] / relative
+-    with edited.open("r+b") as stream:
+-        stream.write(bytes([original[0] ^ 1]))
+-    changed = subprocess.check_output([a.git, "-C", trees[-1], "status", "--porcelain=v1", "-z"],
+-                                      env=env, timeout=30)
+-    assert changed == b" M " + os.fsencode(relative) + b"\0", changed
+-    assert all((tree / relative).read_bytes() == original for tree in (repo, payload, trees[0]))
+-    git(trees[-1], "restore", "--", relative)
+-    assert edited.read_bytes() == original and not git(trees[-1], "status", "--porcelain=v1")
+-    row["post_measure_edit"] = {"git_detected": True, "peer_source_and_cache_unchanged": True,
+-                                "restored_clean": True}
++    def capture(label):
++        cap = settled(image, root)
++        members = [tree for tree in trees if tree.exists()]
++        row["attribution"][label] = {
++            "occupied_container_bytes": cap,
++            "inventory": inventory(base, groups(profile, repo, home, state, cache, members)),
++        }
++        checkpoint()
++        print(arm, label, cap, flush=True)
++
++    capture("completed")
++    remove_stages(root, trees, indexes, git, repo, worktrees, capture)
+     row["status"] = "COMPLETE"
+     checkpoint()
+ 
+@@ -322,6 +330,7 @@
+     for flag in ("t3", "anton", "scratch", "fixture", "output", "t3-archive", "anton-archive"):
+         parser.add_argument("--" + flag, type=Path, required=True)
+     parser.add_argument("--fixture-bundle", type=Path)
++    parser.add_argument("--isolate-home", action="store_true")
+     parser.add_argument("--node", required=True)
+     parser.add_argument("--path", required=True)
+     a = parser.parse_args()

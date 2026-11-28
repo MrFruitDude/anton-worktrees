@@ -1,0 +1,567 @@
+{
+  "catalog_sha256": "51597cdce44f2c21bdd84b1cabb8fc80c903f7cda84990e808a60be4bd8fa61f",
+  "kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "runner_sha256": "d0b05aa6a6bea26d1153f2ce82f9573c2c68899d6604b8daab199b446db034c6",
+  "guest_sha256": "eaf2945752fe5387151c80ba60f7f68cf89e56728418cbe04f8aae24d3ee9658",
+  "snapshot_helper_sha256": "1ff9e098ceee23e1021bd9f543a21403b7bcc3e909be8188cabf096d79d55459",
+  "corpus_helper_sha256": "f620f8b82c44b4c3a5311cc07d4c0ae636f2c12d023b60065a25ffdcb8a506ab",
+  "compression_runner_sha256": "016c36ae3f30b925292d9e454af2511eb9ca0ebedba0bb85babe7b072c5bf9dd",
+  "sharing_guest_sha256": "5afc054fd6b92b93b5afea3164b51e4ed3583b125e5ea039517f48b05857699e",
+  "compression_guest_sha256": "4f9ba1c8a0bf57080b419b72208609993985ee094477e41b1e5aeb0605a2ca67",
+  "run": {
+    "pair": 0,
+    "arm": "snapshot",
+    "sparse_paths": [
+      "packages",
+      "apps/web/src",
+      "apps/server/src",
+      "apps/desktop/src"
+    ],
+    "source_head": "c48413adf9ccba9aace252012155bdc8e99b9e5a",
+    "revision_sample": [
+      "c48413adf9ccba9aace252012155bdc8e99b9e5a",
+      "1f754784c17830dd6ef034599e58eb091e485f9c",
+      "153f9cf70733a82052930c532be933f9948ac547",
+      "53e2d9f168dc0de47a9853e7df33b06856021946",
+      "7df779833d84aa970028ded68d1f7706633e7089",
+      "ab9d039ae87eb2244f3ab6537519d787dae61c6a",
+      "83bdae15dc6c221a1959a3aa619d49938ef18812",
+      "9d1f3629b7f14756a35326eebac00715c77ced7b",
+      "f5e72b63d45db6d05689324b1f7e9c20f6e197f8",
+      "901a17c1a8c4ee9b764e3b7171d2a9af2fe3cddc",
+      "53a5508e4952cb3e8df0e544b295c966157b29cc",
+      "7d31551cfd53d55cdf3922c72901056e7b4ff7ef"
+    ],
+    "capacity": {
+      "empty": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768,
+        "total": 327680
+      },
+      "catalog": {
+        "data": 156585984,
+        "metadata": 851968,
+        "system": 32768,
+        "total": 157470720
+      },
+      "source": {
+        "data": 200720384,
+        "metadata": 13500416,
+        "system": 32768,
+        "total": 214253568
+      },
+      "seed": {
+        "data": 201912320,
+        "metadata": 25460736,
+        "system": 32768,
+        "total": 227405824
+      },
+      "final": {
+        "data": 252592128,
+        "metadata": 63897600,
+        "system": 32768,
+        "total": 316522496
+      }
+    },
+    "over_empty": {
+      "data": 252592128,
+      "metadata": 63602688,
+      "system": 0,
+      "total": 316194816
+    },
+    "phases": {
+      "catalog": {
+        "wall_seconds": 3.9777384430000002,
+        "process_cpu_seconds": 1.118982,
+        "device": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 157970432,
+          "write_ops": 166
+        }
+      },
+      "source": {
+        "wall_seconds": 6.067032815,
+        "process_cpu_seconds": 1.0342730000000002,
+        "device": {
+          "read_bytes": 89538560,
+          "read_ops": 91,
+          "write_bytes": 58265600,
+          "write_ops": 4527
+        }
+      },
+      "seed": {
+        "wall_seconds": 7.485720794999999,
+        "process_cpu_seconds": 3.2898099999999997,
+        "device": {
+          "read_bytes": 117940224,
+          "read_ops": 7145,
+          "write_bytes": 57860096,
+          "write_ops": 4509
+        }
+      },
+      "checkout": [
+        {
+          "head": "c48413adf9ccba9aace252012155bdc8e99b9e5a",
+          "create": {
+            "wall_seconds": 8.428256957999999,
+            "process_cpu_seconds": 1.4669050000000006,
+            "device": {
+              "read_bytes": 120745984,
+              "read_ops": 3837,
+              "write_bytes": 4878336,
+              "write_ops": 165
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.054369005000001636,
+            "process_cpu_seconds": 0.05706299999999942,
+            "device": {
+              "read_bytes": 65536,
+              "read_ops": 4,
+              "write_bytes": 471040,
+              "write_ops": 12
+            }
+          }
+        },
+        {
+          "head": "1f754784c17830dd6ef034599e58eb091e485f9c",
+          "create": {
+            "wall_seconds": 2.4691039319999994,
+            "process_cpu_seconds": 1.2752189999999999,
+            "device": {
+              "read_bytes": 46280704,
+              "read_ops": 3382,
+              "write_bytes": 5734400,
+              "write_ops": 202
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.08225567399999889,
+            "process_cpu_seconds": 0.07799200000000006,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 258048,
+              "write_ops": 8
+            }
+          }
+        },
+        {
+          "head": "153f9cf70733a82052930c532be933f9948ac547",
+          "create": {
+            "wall_seconds": 7.245627466000002,
+            "process_cpu_seconds": 1.391888999999999,
+            "device": {
+              "read_bytes": 45084672,
+              "read_ops": 3377,
+              "write_bytes": 8613888,
+              "write_ops": 344
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.1058014930000013,
+            "process_cpu_seconds": 0.08811800000000147,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        },
+        {
+          "head": "53e2d9f168dc0de47a9853e7df33b06856021946",
+          "create": {
+            "wall_seconds": 3.902148552,
+            "process_cpu_seconds": 1.4324959999999969,
+            "device": {
+              "read_bytes": 42799104,
+              "read_ops": 3368,
+              "write_bytes": 10842112,
+              "write_ops": 479
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.09438384799999966,
+            "process_cpu_seconds": 0.09018800000000127,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 1105920,
+              "write_ops": 35
+            }
+          }
+        },
+        {
+          "head": "7df779833d84aa970028ded68d1f7706633e7089",
+          "create": {
+            "wall_seconds": 2.897327308999998,
+            "process_cpu_seconds": 1.614886999999996,
+            "device": {
+              "read_bytes": 42766336,
+              "read_ops": 3366,
+              "write_bytes": 10014720,
+              "write_ops": 475
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.10238634399999569,
+            "process_cpu_seconds": 0.09488200000000191,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 1507328,
+              "write_ops": 43
+            }
+          }
+        },
+        {
+          "head": "ab9d039ae87eb2244f3ab6537519d787dae61c6a",
+          "create": {
+            "wall_seconds": 16.007692431000002,
+            "process_cpu_seconds": 2.3244620000000005,
+            "device": {
+              "read_bytes": 45641728,
+              "read_ops": 3369,
+              "write_bytes": 9453568,
+              "write_ops": 474
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.2571766430000011,
+            "process_cpu_seconds": 0.10481300000000005,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 163840,
+              "write_ops": 6
+            }
+          }
+        },
+        {
+          "head": "83bdae15dc6c221a1959a3aa619d49938ef18812",
+          "create": {
+            "wall_seconds": 17.316140006000005,
+            "process_cpu_seconds": 2.033798000000001,
+            "device": {
+              "read_bytes": 44023808,
+              "read_ops": 3367,
+              "write_bytes": 11563008,
+              "write_ops": 525
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.8630505459999966,
+            "process_cpu_seconds": 0.19191999999999965,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 2748416,
+              "write_ops": 127
+            }
+          }
+        },
+        {
+          "head": "9d1f3629b7f14756a35326eebac00715c77ced7b",
+          "create": {
+            "wall_seconds": 21.467303836,
+            "process_cpu_seconds": 3.801586999999998,
+            "device": {
+              "read_bytes": 42766336,
+              "read_ops": 3368,
+              "write_bytes": 15183872,
+              "write_ops": 657
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.3551082379999997,
+            "process_cpu_seconds": 0.22075700000000253,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 4907008,
+              "write_ops": 182
+            }
+          }
+        },
+        {
+          "head": "f5e72b63d45db6d05689324b1f7e9c20f6e197f8",
+          "create": {
+            "wall_seconds": 12.967689507000003,
+            "process_cpu_seconds": 1.8533729999999977,
+            "device": {
+              "read_bytes": 42782720,
+              "read_ops": 3370,
+              "write_bytes": 12824576,
+              "write_ops": 625
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.20199224399999594,
+            "process_cpu_seconds": 0.18583200000000133,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 4423680,
+              "write_ops": 119
+            }
+          }
+        },
+        {
+          "head": "901a17c1a8c4ee9b764e3b7171d2a9af2fe3cddc",
+          "create": {
+            "wall_seconds": 3.626677309999991,
+            "process_cpu_seconds": 1.7684700000000007,
+            "device": {
+              "read_bytes": 55496704,
+              "read_ops": 3394,
+              "write_bytes": 15380480,
+              "write_ops": 765
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.22737467999999694,
+            "process_cpu_seconds": 0.2029149999999973,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 3489792,
+              "write_ops": 93
+            }
+          }
+        },
+        {
+          "head": "53a5508e4952cb3e8df0e544b295c966157b29cc",
+          "create": {
+            "wall_seconds": 5.617408828999999,
+            "process_cpu_seconds": 2.0782969999999956,
+            "device": {
+              "read_bytes": 50085888,
+              "read_ops": 3386,
+              "write_bytes": 16101376,
+              "write_ops": 769
+            }
+          },
+          "first_status": {
+            "wall_seconds": 0.24749800099999675,
+            "process_cpu_seconds": 0.22438600000000264,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 2506752,
+              "write_ops": 115
+            }
+          }
+        },
+        {
+          "head": "7d31551cfd53d55cdf3922c72901056e7b4ff7ef",
+          "create": {
+            "wall_seconds": 5.071338470000015,
+            "process_cpu_seconds": 2.19426,
+            "device": {
+              "read_bytes": 43507712,
+              "read_ops": 3369,
+              "write_bytes": 12193792,
+              "write_ops": 595
+            }
+          },
+          "first_status": {
+            "wall_seconds": 1.5215803929999936,
+            "process_cpu_seconds": 0.22977200000000408,
+            "device": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 8847360,
+              "write_ops": 387
+            }
+          }
+        }
+      ],
+      "final_flush": {
+        "wall_seconds": 0.1459966580000014,
+        "process_cpu_seconds": 0.007951999999995962,
+        "device": {
+          "read_bytes": 16384,
+          "read_ops": 1,
+          "write_bytes": 8626176,
+          "write_ops": 529
+        }
+      },
+      "verify_after_accounting": {
+        "wall_seconds": 97.831248539,
+        "process_cpu_seconds": 21.074243999999993,
+        "device": {
+          "read_bytes": 683233280,
+          "read_ops": 46336,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      }
+    },
+    "counter_control": {
+      "write": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 1355776,
+        "write_ops": 24
+      },
+      "read": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      }
+    },
+    "verified": true,
+    "manifests": [
+      {
+        "digest": "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+        "files": 6022
+      },
+      {
+        "digest": "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+        "files": 6022
+      },
+      {
+        "digest": "efd5a6805f50963d27e6b1e9e9503bc403b883b870e5cdfad5129fbaf40b1090",
+        "files": 6021
+      },
+      {
+        "digest": "9e4164ef2f79b5adb2d190a3c32a2a77dd7f8df1ddc06e72aeb234b216fea240",
+        "files": 6021
+      },
+      {
+        "digest": "92d358b63027bc46e0856b1dca43a51710b4d61fe0b1d45a7bbe941d2350b150",
+        "files": 6021
+      },
+      {
+        "digest": "1d4b11f50c424930d656ad404a482202545b0c2c9809ea1331a07bd928e6be0c",
+        "files": 6021
+      },
+      {
+        "digest": "d688e1c96f637e953df9870f4b8a852edb834af1a6c7fb6f5030ec0394e5f2b3",
+        "files": 6021
+      },
+      {
+        "digest": "e587045ee816355854af7da22deaf9f78f2e15d8354e18641839a4c8b40a3caf",
+        "files": 6021
+      },
+      {
+        "digest": "48d32df5322ccecc6b2f00598e0332a732005903c15ca0e4a23b43fabed36218",
+        "files": 6019
+      },
+      {
+        "digest": "97ab863184c2494acbc8465b01640935900e1a85b4f7b3b2577230650ecad765",
+        "files": 6019
+      },
+      {
+        "digest": "a360d14646e44685bce616804b940d999c4a73f292813cdfaeecea07e0445993",
+        "files": 6019
+      },
+      {
+        "digest": "5568bd71adfbf2f5eced7ef4539e0a121342fef2576a05b7126de7260989f640",
+        "files": 6019
+      },
+      {
+        "digest": "391f3486d6c5f023f439e646d8204dc284a1a7dc7e1cf8fb651fac0121bd8248",
+        "files": 6013
+      }
+    ],
+    "unchanged_extent_samples": [
+      {
+        "path": "apps/desktop/src/backend/DesktopBackendConfiguration.test.ts",
+        "logical_bytes": 44959,
+        "sha256": "019dc7aec3c03ac0cee1a8dbf5ce1e9cbbeb40e2dd99d18523f949fccf2856d5",
+        "equal_source_physical_maps": 12,
+        "targets_sampled": 12
+      },
+      {
+        "path": "apps/desktop/src/backend/DesktopBackendConfiguration.ts",
+        "logical_bytes": 35416,
+        "sha256": "1b420abfcddf9b57520037882ed23464b74114925ecb65130c61021d06d8db3a",
+        "equal_source_physical_maps": 12,
+        "targets_sampled": 12
+      },
+      {
+        "path": "apps/desktop/src/backend/DesktopBackendManager.test.ts",
+        "logical_bytes": 42691,
+        "sha256": "153814685c92145e7f5d41ecfa6a047eeb759356ffaf54107b516efb798fa702",
+        "equal_source_physical_maps": 12,
+        "targets_sampled": 12
+      }
+    ],
+    "dirty_edit_controls": {
+      "default": {
+        "immediate_detected": true,
+        "default_detected": true,
+        "peer_bytes_intact": true,
+        "mtime_restored_ns": true
+      },
+      "core.trustctime=false": {
+        "immediate_detected": false,
+        "default_detected": true,
+        "peer_bytes_intact": true,
+        "mtime_restored_ns": true
+      },
+      "core.checkStat=minimal": {
+        "immediate_detected": false,
+        "default_detected": true,
+        "peer_bytes_intact": true,
+        "mtime_restored_ns": true
+      }
+    },
+    "native_remove": {
+      "ok": true,
+      "target_absent": true
+    },
+    "shared_git_catalog": true,
+    "native_git": "git version 2.56.0",
+    "source_to_seed_shared": {
+      "kernel_comparison": {
+        "eligible_files": 6022,
+        "eligible_bytes": 114505954,
+        "kernel_status_0": 6022,
+        "accepted_bytes": 114505954
+      },
+      "sharing_phase": {
+        "wall_seconds": 5.921907792000001,
+        "process_cpu_seconds": 2.6675079999999998,
+        "device": {
+          "read_bytes": 49987584,
+          "read_ops": 7008,
+          "write_bytes": 15515648,
+          "write_ops": 913
+        }
+      },
+      "seed_verified": true,
+      "source_equals_seed_physical_maps": [
+        true,
+        true,
+        true
+      ]
+    },
+    "compression": {
+      "mount_option": "compress=zstd:3",
+      "fiemap_samples": [
+        {
+          "path": "apps/desktop/src/backend/DesktopBackendConfiguration.test.ts",
+          "files_sampled": 13,
+          "encoded_files": 13
+        },
+        {
+          "path": "apps/desktop/src/backend/DesktopBackendConfiguration.ts",
+          "files_sampled": 13,
+          "encoded_files": 13
+        },
+        {
+          "path": "apps/desktop/src/backend/DesktopBackendManager.test.ts",
+          "files_sampled": 13,
+          "encoded_files": 13
+        }
+      ],
+      "native_command_timeout_seconds": 240
+    }
+  }
+}

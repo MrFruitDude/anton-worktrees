@@ -1,0 +1,2428 @@
+{
+  "status": "COMPLETE",
+  "initial_host_available_bytes": 191440146432,
+  "image_limit_bytes": 8589934592,
+  "platform": "arm64 APFS",
+  "macos": "27.2.1",
+  "git": "git version 2.55.0",
+  "node": "v25.2.1",
+  "versions": {
+    "t3": "t3 v0.1.14-nightly.20261128.5399",
+    "anton": "strata-worktrees 0.2.0-rc.3"
+  },
+  "sha256": {
+    "t3": "c0a7f5fa268a350a65d36f3cba97ed61172cc99181db3ead77aae4c03c958cf8",
+    "t3_archive": "a57423b6c711648fa0abb3f2defd599e403d8e64e4c97e0143d07b4e910a333c",
+    "anton": "1805918c8ddfb1c59bb1ed1e228c82eceb47b4242e1d60f66a5bfbe605472110",
+    "anton_archive": "78cbf281f33e09ba388c9adfcaf7e5bd098bf9681b6f19a8b676173b8a080e24"
+  },
+  "t3_commit": "c48413adf9ccba9aace252012155bdc8e99b9e5a",
+  "anton_commit": "fcdc3b4bad3c1e19dba365cf57b0c9ef2d58df7e",
+  "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "fixture_head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+  "fixture_bundle_sha256": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+  "intended_checkouts": 10,
+  "preparation": "one removed native priming checkout per cache arm",
+  "arms": [
+    {
+      "arm": "builtin",
+      "status": "COMPLETE",
+      "requests": [
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 0,
+          "branch": "bench-00",
+          "rpc_ms": 3673.006333,
+          "first_status_ms": 52.192541,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 0,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 1,
+          "branch": "bench-01",
+          "rpc_ms": 2017.75725,
+          "first_status_ms": 26.435709,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 0,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 2,
+          "branch": "bench-02",
+          "rpc_ms": 1002.268958,
+          "first_status_ms": 26.191541,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 0,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 3,
+          "branch": "bench-03",
+          "rpc_ms": 1236.9915,
+          "first_status_ms": 26.034709,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 0,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 4,
+          "branch": "bench-04",
+          "rpc_ms": 1909.435583,
+          "first_status_ms": 25.769584,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 0,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 5,
+          "branch": "bench-05",
+          "rpc_ms": 1731.281084,
+          "first_status_ms": 28.411875,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 0,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 6,
+          "branch": "bench-06",
+          "rpc_ms": 1982.489208,
+          "first_status_ms": 25.717625,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 0,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 7,
+          "branch": "bench-07",
+          "rpc_ms": 1226.379541,
+          "first_status_ms": 26.253333,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 0,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 8,
+          "branch": "bench-08",
+          "rpc_ms": 922.859917,
+          "first_status_ms": 34.291833,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 0,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 9,
+          "branch": "bench-09",
+          "rpc_ms": 923.40575,
+          "first_status_ms": 26.153084,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 0,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        }
+      ],
+      "host_available_bytes": 191440134144,
+      "home_outside_image": true,
+      "empty_container_bytes": 26398720,
+      "source": {
+        "files": 6001,
+        "logical_bytes": 114354961,
+        "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+        "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7"
+      },
+      "server_version": "0.1.14-nightly.20261128.5399",
+      "initial_source_profile_bytes": 191078400,
+      "priming": {
+        "cold_rpc_ms": 2274.622667,
+        "cache_ready_after_rpc_ms": 1147.171708,
+        "remove_rpc_and_branch_ms": 491.190125,
+        "lifecycle_elapsed_ms": 5284.483916,
+        "child_cpu_ms": 7522.489000000001,
+        "only_source_registered": true,
+        "priming_branch_removed": true
+      },
+      "cache_payload": {
+        "files": 6001,
+        "logical_bytes": 114354961,
+        "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+        "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7"
+      },
+      "cache_index": {
+        "bytes": 729826,
+        "allocated_bytes": 733184,
+        "version": 2,
+        "entries": 6001
+      },
+      "prepared_source_profile_cache_bytes": 323137536,
+      "attribution": {
+        "prepared": {
+          "occupied_container_bytes": 323137536,
+          "inventory": {
+            "checkout_trees": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "linked_git_admin": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "source_git": {
+              "files": 28,
+              "directories": 16,
+              "logical_bytes": 31925342,
+              "file_allocated_bytes": 32014336,
+              "apfs_private_bytes": 32014336,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 28,
+              "distinct_clone_id_allocated_bytes": 32014336,
+              "distinct_content_sha256_count": 26,
+              "distinct_content_logical_bytes": 31924922,
+              "file_clone_refcounts": {
+                "1": 28
+              },
+              "xattrs": {
+                "com.apple.provenance": 44
+              }
+            },
+            "source_payload": {
+              "files": 6001,
+              "directories": 400,
+              "logical_bytes": 114354961,
+              "file_allocated_bytes": 127668224,
+              "apfs_private_bytes": 127668224,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6001,
+              "distinct_clone_id_allocated_bytes": 127668224,
+              "distinct_content_sha256_count": 5973,
+              "distinct_content_logical_bytes": 114351794,
+              "file_clone_refcounts": {
+                "1": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6401
+              }
+            },
+            "cache": {
+              "files": 6003,
+              "directories": 403,
+              "logical_bytes": 115108483,
+              "file_allocated_bytes": 128425984,
+              "apfs_private_bytes": 128425984,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6003,
+              "distinct_clone_id_allocated_bytes": 128425984,
+              "distinct_content_sha256_count": 5975,
+              "distinct_content_logical_bytes": 115105316,
+              "file_clone_refcounts": {
+                "1": 6003
+              },
+              "xattrs": {
+                "com.apple.provenance": 6406
+              }
+            },
+            "anton_other": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "profile_other": {
+              "files": 24,
+              "directories": 12,
+              "logical_bytes": 2441068,
+              "file_allocated_bytes": 2514944,
+              "apfs_private_bytes": 2514944,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 24,
+              "distinct_clone_id_allocated_bytes": 2514944,
+              "distinct_content_sha256_count": 24,
+              "distinct_content_logical_bytes": 2441068,
+              "file_clone_refcounts": {
+                "1": 23,
+                "0": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 36
+              }
+            },
+            "home_codex": {
+              "files": 5577,
+              "directories": 2438,
+              "logical_bytes": 113801472,
+              "file_allocated_bytes": 127692800,
+              "apfs_private_bytes": 127692800,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 5577,
+              "distinct_clone_id_allocated_bytes": 127692800,
+              "distinct_content_sha256_count": 5200,
+              "distinct_content_logical_bytes": 111116812,
+              "file_clone_refcounts": {
+                "1": 5573,
+                "0": 4
+              },
+              "xattrs": {
+                "com.apple.provenance": 8015
+              }
+            },
+            "home_npm": {
+              "files": 5,
+              "directories": 11,
+              "logical_bytes": 5841383,
+              "file_allocated_bytes": 5853184,
+              "apfs_private_bytes": 5853184,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 5,
+              "distinct_clone_id_allocated_bytes": 5853184,
+              "distinct_content_sha256_count": 5,
+              "distinct_content_logical_bytes": 5841383,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 4
+              },
+              "xattrs": {
+                "com.apple.provenance": 16
+              }
+            },
+            "home_other": {
+              "files": 1,
+              "directories": 1,
+              "logical_bytes": 60,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 1,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 1,
+              "distinct_content_logical_bytes": 60,
+              "file_clone_refcounts": {
+                "1": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 2
+              }
+            }
+          }
+        },
+        "completed": {
+          "occupied_container_bytes": 354553856,
+          "inventory": {
+            "checkout_trees": {
+              "files": 60020,
+              "directories": 4000,
+              "logical_bytes": 1143551090,
+              "file_allocated_bytes": 1276723200,
+              "apfs_private_bytes": 40960,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6011,
+              "distinct_clone_id_allocated_bytes": 127709184,
+              "distinct_content_sha256_count": 5983,
+              "distinct_content_logical_bytes": 114353274,
+              "file_clone_refcounts": {
+                "11": 60010,
+                "1": 10
+              },
+              "xattrs": {
+                "com.apple.provenance": 64020
+              }
+            },
+            "linked_git_admin": {
+              "files": 50,
+              "directories": 31,
+              "logical_bytes": 7301570,
+              "file_allocated_bytes": 7495680,
+              "apfs_private_bytes": 7495680,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 50,
+              "distinct_clone_id_allocated_bytes": 7495680,
+              "distinct_content_sha256_count": 41,
+              "distinct_content_logical_bytes": 7301516,
+              "file_clone_refcounts": {
+                "1": 50
+              },
+              "xattrs": {
+                "com.apple.provenance": 81
+              }
+            },
+            "source_git": {
+              "files": 48,
+              "directories": 16,
+              "logical_bytes": 31927532,
+              "file_allocated_bytes": 32096256,
+              "apfs_private_bytes": 32096256,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 48,
+              "distinct_clone_id_allocated_bytes": 32096256,
+              "distinct_content_sha256_count": 36,
+              "distinct_content_logical_bytes": 31926702,
+              "file_clone_refcounts": {
+                "1": 48
+              },
+              "xattrs": {
+                "com.apple.provenance": 64
+              }
+            },
+            "source_payload": {
+              "files": 6001,
+              "directories": 400,
+              "logical_bytes": 114354961,
+              "file_allocated_bytes": 127668224,
+              "apfs_private_bytes": 127668224,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6001,
+              "distinct_clone_id_allocated_bytes": 127668224,
+              "distinct_content_sha256_count": 5973,
+              "distinct_content_logical_bytes": 114351794,
+              "file_clone_refcounts": {
+                "1": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6401
+              }
+            },
+            "cache": {
+              "files": 6003,
+              "directories": 403,
+              "logical_bytes": 115108483,
+              "file_allocated_bytes": 128425984,
+              "apfs_private_bytes": 757760,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6003,
+              "distinct_clone_id_allocated_bytes": 128425984,
+              "distinct_content_sha256_count": 5975,
+              "distinct_content_logical_bytes": 115105316,
+              "file_clone_refcounts": {
+                "1": 2,
+                "11": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6406
+              }
+            },
+            "anton_other": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "profile_other": {
+              "files": 24,
+              "directories": 12,
+              "logical_bytes": 3943498,
+              "file_allocated_bytes": 4018176,
+              "apfs_private_bytes": 4018176,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 24,
+              "distinct_clone_id_allocated_bytes": 4018176,
+              "distinct_content_sha256_count": 24,
+              "distinct_content_logical_bytes": 3943498,
+              "file_clone_refcounts": {
+                "1": 23,
+                "0": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 36
+              }
+            },
+            "home_codex": {
+              "files": 11065,
+              "directories": 4838,
+              "logical_bytes": 200251040,
+              "file_allocated_bytes": 227684352,
+              "apfs_private_bytes": 227684352,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 11065,
+              "distinct_clone_id_allocated_bytes": 227684352,
+              "distinct_content_sha256_count": 5205,
+              "distinct_content_logical_bytes": 112044075,
+              "file_clone_refcounts": {
+                "1": 11058,
+                "0": 7
+              },
+              "xattrs": {
+                "com.apple.provenance": 15903
+              }
+            },
+            "home_npm": {
+              "files": 6,
+              "directories": 11,
+              "logical_bytes": 5843505,
+              "file_allocated_bytes": 5857280,
+              "apfs_private_bytes": 5857280,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6,
+              "distinct_clone_id_allocated_bytes": 5857280,
+              "distinct_content_sha256_count": 6,
+              "distinct_content_logical_bytes": 5843505,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 5
+              },
+              "xattrs": {
+                "com.apple.provenance": 17
+              }
+            },
+            "home_other": {
+              "files": 1,
+              "directories": 1,
+              "logical_bytes": 60,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 1,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 1,
+              "distinct_content_logical_bytes": 60,
+              "file_clone_refcounts": {
+                "1": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 2
+              }
+            }
+          }
+        },
+        "after_linked_indexes_unlinked": {
+          "occupied_container_bytes": 347217920,
+          "inventory": {
+            "checkout_trees": {
+              "files": 60020,
+              "directories": 4000,
+              "logical_bytes": 1143551090,
+              "file_allocated_bytes": 1276723200,
+              "apfs_private_bytes": 40960,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6011,
+              "distinct_clone_id_allocated_bytes": 127709184,
+              "distinct_content_sha256_count": 5983,
+              "distinct_content_logical_bytes": 114353274,
+              "file_clone_refcounts": {
+                "11": 60010,
+                "1": 10
+              },
+              "xattrs": {
+                "com.apple.provenance": 64020
+              }
+            },
+            "linked_git_admin": {
+              "files": 40,
+              "directories": 31,
+              "logical_bytes": 3310,
+              "file_allocated_bytes": 163840,
+              "apfs_private_bytes": 163840,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 40,
+              "distinct_clone_id_allocated_bytes": 163840,
+              "distinct_content_sha256_count": 31,
+              "distinct_content_logical_bytes": 3256,
+              "file_clone_refcounts": {
+                "1": 40
+              },
+              "xattrs": {
+                "com.apple.provenance": 71
+              }
+            },
+            "source_git": {
+              "files": 48,
+              "directories": 16,
+              "logical_bytes": 31927532,
+              "file_allocated_bytes": 32096256,
+              "apfs_private_bytes": 32096256,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 48,
+              "distinct_clone_id_allocated_bytes": 32096256,
+              "distinct_content_sha256_count": 36,
+              "distinct_content_logical_bytes": 31926702,
+              "file_clone_refcounts": {
+                "1": 48
+              },
+              "xattrs": {
+                "com.apple.provenance": 64
+              }
+            },
+            "source_payload": {
+              "files": 6001,
+              "directories": 400,
+              "logical_bytes": 114354961,
+              "file_allocated_bytes": 127668224,
+              "apfs_private_bytes": 127668224,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6001,
+              "distinct_clone_id_allocated_bytes": 127668224,
+              "distinct_content_sha256_count": 5973,
+              "distinct_content_logical_bytes": 114351794,
+              "file_clone_refcounts": {
+                "1": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6401
+              }
+            },
+            "cache": {
+              "files": 6003,
+              "directories": 403,
+              "logical_bytes": 115108483,
+              "file_allocated_bytes": 128425984,
+              "apfs_private_bytes": 757760,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6003,
+              "distinct_clone_id_allocated_bytes": 128425984,
+              "distinct_content_sha256_count": 5975,
+              "distinct_content_logical_bytes": 115105316,
+              "file_clone_refcounts": {
+                "1": 2,
+                "11": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6406
+              }
+            },
+            "anton_other": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "profile_other": {
+              "files": 24,
+              "directories": 12,
+              "logical_bytes": 3943498,
+              "file_allocated_bytes": 4018176,
+              "apfs_private_bytes": 4018176,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 24,
+              "distinct_clone_id_allocated_bytes": 4018176,
+              "distinct_content_sha256_count": 24,
+              "distinct_content_logical_bytes": 3943498,
+              "file_clone_refcounts": {
+                "1": 23,
+                "0": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 36
+              }
+            },
+            "home_codex": {
+              "files": 11065,
+              "directories": 4838,
+              "logical_bytes": 200251040,
+              "file_allocated_bytes": 227684352,
+              "apfs_private_bytes": 227684352,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 11065,
+              "distinct_clone_id_allocated_bytes": 227684352,
+              "distinct_content_sha256_count": 5205,
+              "distinct_content_logical_bytes": 112044075,
+              "file_clone_refcounts": {
+                "1": 11058,
+                "0": 7
+              },
+              "xattrs": {
+                "com.apple.provenance": 15903
+              }
+            },
+            "home_npm": {
+              "files": 6,
+              "directories": 11,
+              "logical_bytes": 5843505,
+              "file_allocated_bytes": 5857280,
+              "apfs_private_bytes": 5857280,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6,
+              "distinct_clone_id_allocated_bytes": 5857280,
+              "distinct_content_sha256_count": 6,
+              "distinct_content_logical_bytes": 5843505,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 5
+              },
+              "xattrs": {
+                "com.apple.provenance": 17
+              }
+            },
+            "home_other": {
+              "files": 1,
+              "directories": 1,
+              "logical_bytes": 60,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 1,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 1,
+              "distinct_content_logical_bytes": 60,
+              "file_clone_refcounts": {
+                "1": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 2
+              }
+            }
+          }
+        },
+        "after_checkout_directories_removed": {
+          "occupied_container_bytes": 324939776,
+          "inventory": {
+            "checkout_trees": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "linked_git_admin": {
+              "files": 40,
+              "directories": 31,
+              "logical_bytes": 3310,
+              "file_allocated_bytes": 163840,
+              "apfs_private_bytes": 163840,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 40,
+              "distinct_clone_id_allocated_bytes": 163840,
+              "distinct_content_sha256_count": 31,
+              "distinct_content_logical_bytes": 3256,
+              "file_clone_refcounts": {
+                "1": 40
+              },
+              "xattrs": {
+                "com.apple.provenance": 71
+              }
+            },
+            "source_git": {
+              "files": 48,
+              "directories": 16,
+              "logical_bytes": 31927532,
+              "file_allocated_bytes": 32096256,
+              "apfs_private_bytes": 32096256,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 48,
+              "distinct_clone_id_allocated_bytes": 32096256,
+              "distinct_content_sha256_count": 36,
+              "distinct_content_logical_bytes": 31926702,
+              "file_clone_refcounts": {
+                "1": 48
+              },
+              "xattrs": {
+                "com.apple.provenance": 64
+              }
+            },
+            "source_payload": {
+              "files": 6001,
+              "directories": 400,
+              "logical_bytes": 114354961,
+              "file_allocated_bytes": 127668224,
+              "apfs_private_bytes": 127668224,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6001,
+              "distinct_clone_id_allocated_bytes": 127668224,
+              "distinct_content_sha256_count": 5973,
+              "distinct_content_logical_bytes": 114351794,
+              "file_clone_refcounts": {
+                "1": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6401
+              }
+            },
+            "cache": {
+              "files": 6003,
+              "directories": 403,
+              "logical_bytes": 115108483,
+              "file_allocated_bytes": 128425984,
+              "apfs_private_bytes": 128425984,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6003,
+              "distinct_clone_id_allocated_bytes": 128425984,
+              "distinct_content_sha256_count": 5975,
+              "distinct_content_logical_bytes": 115105316,
+              "file_clone_refcounts": {
+                "1": 6003
+              },
+              "xattrs": {
+                "com.apple.provenance": 6406
+              }
+            },
+            "anton_other": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "profile_other": {
+              "files": 24,
+              "directories": 12,
+              "logical_bytes": 3943498,
+              "file_allocated_bytes": 4018176,
+              "apfs_private_bytes": 4018176,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 24,
+              "distinct_clone_id_allocated_bytes": 4018176,
+              "distinct_content_sha256_count": 24,
+              "distinct_content_logical_bytes": 3943498,
+              "file_clone_refcounts": {
+                "1": 23,
+                "0": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 36
+              }
+            },
+            "home_codex": {
+              "files": 11065,
+              "directories": 4838,
+              "logical_bytes": 200251040,
+              "file_allocated_bytes": 227684352,
+              "apfs_private_bytes": 227684352,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 11065,
+              "distinct_clone_id_allocated_bytes": 227684352,
+              "distinct_content_sha256_count": 5205,
+              "distinct_content_logical_bytes": 112044075,
+              "file_clone_refcounts": {
+                "1": 11058,
+                "0": 7
+              },
+              "xattrs": {
+                "com.apple.provenance": 15903
+              }
+            },
+            "home_npm": {
+              "files": 6,
+              "directories": 11,
+              "logical_bytes": 5843505,
+              "file_allocated_bytes": 5857280,
+              "apfs_private_bytes": 5857280,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6,
+              "distinct_clone_id_allocated_bytes": 5857280,
+              "distinct_content_sha256_count": 6,
+              "distinct_content_logical_bytes": 5843505,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 5
+              },
+              "xattrs": {
+                "com.apple.provenance": 17
+              }
+            },
+            "home_other": {
+              "files": 1,
+              "directories": 1,
+              "logical_bytes": 60,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 1,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 1,
+              "distinct_content_logical_bytes": 60,
+              "file_clone_refcounts": {
+                "1": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 2
+              }
+            }
+          }
+        },
+        "after_git_admin_and_branch_cleanup": {
+          "occupied_container_bytes": 324644864,
+          "inventory": {
+            "checkout_trees": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "linked_git_admin": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "source_git": {
+              "files": 28,
+              "directories": 16,
+              "logical_bytes": 31925342,
+              "file_allocated_bytes": 32014336,
+              "apfs_private_bytes": 32014336,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 28,
+              "distinct_clone_id_allocated_bytes": 32014336,
+              "distinct_content_sha256_count": 26,
+              "distinct_content_logical_bytes": 31924922,
+              "file_clone_refcounts": {
+                "1": 28
+              },
+              "xattrs": {
+                "com.apple.provenance": 44
+              }
+            },
+            "source_payload": {
+              "files": 6001,
+              "directories": 400,
+              "logical_bytes": 114354961,
+              "file_allocated_bytes": 127668224,
+              "apfs_private_bytes": 127668224,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6001,
+              "distinct_clone_id_allocated_bytes": 127668224,
+              "distinct_content_sha256_count": 5973,
+              "distinct_content_logical_bytes": 114351794,
+              "file_clone_refcounts": {
+                "1": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6401
+              }
+            },
+            "cache": {
+              "files": 6003,
+              "directories": 403,
+              "logical_bytes": 115108483,
+              "file_allocated_bytes": 128425984,
+              "apfs_private_bytes": 128425984,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6003,
+              "distinct_clone_id_allocated_bytes": 128425984,
+              "distinct_content_sha256_count": 5975,
+              "distinct_content_logical_bytes": 115105316,
+              "file_clone_refcounts": {
+                "1": 6003
+              },
+              "xattrs": {
+                "com.apple.provenance": 6406
+              }
+            },
+            "anton_other": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "profile_other": {
+              "files": 24,
+              "directories": 12,
+              "logical_bytes": 3943498,
+              "file_allocated_bytes": 4018176,
+              "apfs_private_bytes": 4018176,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 24,
+              "distinct_clone_id_allocated_bytes": 4018176,
+              "distinct_content_sha256_count": 24,
+              "distinct_content_logical_bytes": 3943498,
+              "file_clone_refcounts": {
+                "1": 23,
+                "0": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 36
+              }
+            },
+            "home_codex": {
+              "files": 11065,
+              "directories": 4838,
+              "logical_bytes": 200251040,
+              "file_allocated_bytes": 227684352,
+              "apfs_private_bytes": 227684352,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 11065,
+              "distinct_clone_id_allocated_bytes": 227684352,
+              "distinct_content_sha256_count": 5205,
+              "distinct_content_logical_bytes": 112044075,
+              "file_clone_refcounts": {
+                "1": 11058,
+                "0": 7
+              },
+              "xattrs": {
+                "com.apple.provenance": 15903
+              }
+            },
+            "home_npm": {
+              "files": 6,
+              "directories": 11,
+              "logical_bytes": 5843505,
+              "file_allocated_bytes": 5857280,
+              "apfs_private_bytes": 5857280,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6,
+              "distinct_clone_id_allocated_bytes": 5857280,
+              "distinct_content_sha256_count": 6,
+              "distinct_content_logical_bytes": 5843505,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 5
+              },
+              "xattrs": {
+                "com.apple.provenance": 17
+              }
+            },
+            "home_other": {
+              "files": 1,
+              "directories": 1,
+              "logical_bytes": 60,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 1,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 1,
+              "distinct_content_logical_bytes": 60,
+              "file_clone_refcounts": {
+                "1": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 2
+              }
+            }
+          }
+        }
+      },
+      "completed_10_container_bytes": 354553856,
+      "increment_over_source_profile_bytes": 163475456,
+      "total_above_empty_bytes": 328155136,
+      "net_priming_bytes": 132059136,
+      "growth_after_priming_bytes": 31416320,
+      "cache_all_regular_file_logical_bytes": 115108483
+    },
+    {
+      "arm": "anton",
+      "status": "COMPLETE",
+      "requests": [
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 0,
+          "branch": "bench-00",
+          "rpc_ms": 2039.969875,
+          "first_status_ms": 25.287084,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 1,
+          "branch": "bench-01",
+          "rpc_ms": 1979.353667,
+          "first_status_ms": 27.967875,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 2,
+          "branch": "bench-02",
+          "rpc_ms": 1604.058667,
+          "first_status_ms": 26.358334,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 3,
+          "branch": "bench-03",
+          "rpc_ms": 2122.089667,
+          "first_status_ms": 27.445875,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 4,
+          "branch": "bench-04",
+          "rpc_ms": 2002.491042,
+          "first_status_ms": 26.092958,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 5,
+          "branch": "bench-05",
+          "rpc_ms": 1841.162458,
+          "first_status_ms": 26.576791,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 6,
+          "branch": "bench-06",
+          "rpc_ms": 1895.19275,
+          "first_status_ms": 28.724333,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 7,
+          "branch": "bench-07",
+          "rpc_ms": 1704.959667,
+          "first_status_ms": 29.490417,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 8,
+          "branch": "bench-08",
+          "rpc_ms": 1601.233625,
+          "first_status_ms": 26.226333,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        },
+        {
+          "git_index": {
+            "bytes": 729826,
+            "allocated_bytes": 733184,
+            "version": 2,
+            "entries": 6001
+          },
+          "index": 9,
+          "branch": "bench-09",
+          "rpc_ms": 1688.346916,
+          "first_status_ms": 26.857625,
+          "status": "",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "files": 6001,
+          "logical_bytes": 114354961,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7",
+          "observed_cache_hit": true,
+          "rc3_seed_hits": 1,
+          "cache_entry_count": 1,
+          "payload_clone_matches": 6001,
+          "source_clone_matches": 0
+        }
+      ],
+      "host_available_bytes": 192601079808,
+      "home_outside_image": true,
+      "empty_container_bytes": 26398720,
+      "source": {
+        "files": 6001,
+        "logical_bytes": 114354961,
+        "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+        "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7"
+      },
+      "server_version": "0.1.14-nightly.20261128.5399",
+      "initial_source_profile_bytes": 191012864,
+      "priming_warm_reports": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "priming": {
+        "cold_rpc_ms": 2267.299083,
+        "cache_ready_after_rpc_ms": 1572.887125,
+        "remove_rpc_and_branch_ms": 595.464959,
+        "lifecycle_elapsed_ms": 5836.179917,
+        "child_cpu_ms": 8386.158999999992,
+        "only_source_registered": true,
+        "priming_branch_removed": true
+      },
+      "cache_payload": {
+        "files": 6001,
+        "logical_bytes": 114354961,
+        "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+        "permission_manifest": "c85ac2099f5929023aed47f80527b8d00429d9c5a143e9683f4198b8fa0d24a7"
+      },
+      "cache_index": {
+        "bytes": 729826,
+        "allocated_bytes": 733184,
+        "version": 2,
+        "entries": 6001
+      },
+      "prepared_source_profile_cache_bytes": 323149824,
+      "attribution": {
+        "prepared": {
+          "occupied_container_bytes": 323149824,
+          "inventory": {
+            "checkout_trees": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "linked_git_admin": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "source_git": {
+              "files": 28,
+              "directories": 16,
+              "logical_bytes": 31925342,
+              "file_allocated_bytes": 32014336,
+              "apfs_private_bytes": 32014336,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 28,
+              "distinct_clone_id_allocated_bytes": 32014336,
+              "distinct_content_sha256_count": 26,
+              "distinct_content_logical_bytes": 31924922,
+              "file_clone_refcounts": {
+                "1": 28
+              },
+              "xattrs": {
+                "com.apple.provenance": 44
+              }
+            },
+            "source_payload": {
+              "files": 6001,
+              "directories": 400,
+              "logical_bytes": 114354961,
+              "file_allocated_bytes": 127668224,
+              "apfs_private_bytes": 127668224,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6001,
+              "distinct_clone_id_allocated_bytes": 127668224,
+              "distinct_content_sha256_count": 5973,
+              "distinct_content_logical_bytes": 114351794,
+              "file_clone_refcounts": {
+                "1": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6401
+              }
+            },
+            "cache": {
+              "files": 6005,
+              "directories": 405,
+              "logical_bytes": 115084871,
+              "file_allocated_bytes": 128409600,
+              "apfs_private_bytes": 128409600,
+              "immutable_entries": 6401,
+              "distinct_clone_ids": 6005,
+              "distinct_clone_id_allocated_bytes": 128409600,
+              "distinct_content_sha256_count": 5977,
+              "distinct_content_logical_bytes": 115081704,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 6004
+              },
+              "xattrs": {
+                "com.apple.provenance": 6410
+              }
+            },
+            "anton_other": {
+              "files": 3,
+              "directories": 1,
+              "logical_bytes": 205,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 3,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 2,
+              "distinct_content_logical_bytes": 205,
+              "file_clone_refcounts": {
+                "1": 1,
+                "0": 2
+              },
+              "xattrs": {
+                "com.apple.provenance": 4
+              }
+            },
+            "profile_other": {
+              "files": 24,
+              "directories": 12,
+              "logical_bytes": 2351797,
+              "file_allocated_bytes": 2424832,
+              "apfs_private_bytes": 2424832,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 24,
+              "distinct_clone_id_allocated_bytes": 2424832,
+              "distinct_content_sha256_count": 24,
+              "distinct_content_logical_bytes": 2351797,
+              "file_clone_refcounts": {
+                "1": 23,
+                "0": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 36
+              }
+            },
+            "home_codex": {
+              "files": 5572,
+              "directories": 2437,
+              "logical_bytes": 87436460,
+              "file_allocated_bytes": 101163008,
+              "apfs_private_bytes": 101163008,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 5572,
+              "distinct_clone_id_allocated_bytes": 101163008,
+              "distinct_content_sha256_count": 5200,
+              "distinct_content_logical_bytes": 84764251,
+              "file_clone_refcounts": {
+                "1": 5568,
+                "0": 4
+              },
+              "xattrs": {
+                "com.apple.provenance": 8009
+              }
+            },
+            "home_npm": {
+              "files": 5,
+              "directories": 11,
+              "logical_bytes": 5841310,
+              "file_allocated_bytes": 5853184,
+              "apfs_private_bytes": 5853184,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 5,
+              "distinct_clone_id_allocated_bytes": 5853184,
+              "distinct_content_sha256_count": 5,
+              "distinct_content_logical_bytes": 5841310,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 4
+              },
+              "xattrs": {
+                "com.apple.provenance": 16
+              }
+            },
+            "home_other": {
+              "files": 1,
+              "directories": 1,
+              "logical_bytes": 154,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 1,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 1,
+              "distinct_content_logical_bytes": 154,
+              "file_clone_refcounts": {
+                "1": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 2
+              }
+            }
+          }
+        },
+        "completed": {
+          "occupied_container_bytes": 354951168,
+          "inventory": {
+            "checkout_trees": {
+              "files": 60020,
+              "directories": 4000,
+              "logical_bytes": 1143551070,
+              "file_allocated_bytes": 1276723200,
+              "apfs_private_bytes": 40960,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6011,
+              "distinct_clone_id_allocated_bytes": 127709184,
+              "distinct_content_sha256_count": 5983,
+              "distinct_content_logical_bytes": 114353254,
+              "file_clone_refcounts": {
+                "11": 60010,
+                "1": 10
+              },
+              "xattrs": {
+                "com.apple.provenance": 64020
+              }
+            },
+            "linked_git_admin": {
+              "files": 60,
+              "directories": 31,
+              "logical_bytes": 7303700,
+              "file_allocated_bytes": 7536640,
+              "apfs_private_bytes": 7536640,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 60,
+              "distinct_clone_id_allocated_bytes": 7536640,
+              "distinct_content_sha256_count": 42,
+              "distinct_content_logical_bytes": 7303277,
+              "file_clone_refcounts": {
+                "1": 60
+              },
+              "xattrs": {
+                "com.apple.provenance": 91
+              }
+            },
+            "source_git": {
+              "files": 48,
+              "directories": 16,
+              "logical_bytes": 31927532,
+              "file_allocated_bytes": 32096256,
+              "apfs_private_bytes": 32096256,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 48,
+              "distinct_clone_id_allocated_bytes": 32096256,
+              "distinct_content_sha256_count": 36,
+              "distinct_content_logical_bytes": 31926702,
+              "file_clone_refcounts": {
+                "1": 48
+              },
+              "xattrs": {
+                "com.apple.provenance": 64
+              }
+            },
+            "source_payload": {
+              "files": 6001,
+              "directories": 400,
+              "logical_bytes": 114354961,
+              "file_allocated_bytes": 127668224,
+              "apfs_private_bytes": 127668224,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6001,
+              "distinct_clone_id_allocated_bytes": 127668224,
+              "distinct_content_sha256_count": 5973,
+              "distinct_content_logical_bytes": 114351794,
+              "file_clone_refcounts": {
+                "1": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6401
+              }
+            },
+            "cache": {
+              "files": 6005,
+              "directories": 405,
+              "logical_bytes": 115084871,
+              "file_allocated_bytes": 128409600,
+              "apfs_private_bytes": 741376,
+              "immutable_entries": 6401,
+              "distinct_clone_ids": 6005,
+              "distinct_clone_id_allocated_bytes": 128409600,
+              "distinct_content_sha256_count": 5977,
+              "distinct_content_logical_bytes": 115081704,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 3,
+                "11": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6410
+              }
+            },
+            "anton_other": {
+              "files": 3,
+              "directories": 1,
+              "logical_bytes": 205,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 3,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 2,
+              "distinct_content_logical_bytes": 205,
+              "file_clone_refcounts": {
+                "1": 1,
+                "0": 2
+              },
+              "xattrs": {
+                "com.apple.provenance": 4
+              }
+            },
+            "profile_other": {
+              "files": 24,
+              "directories": 12,
+              "logical_bytes": 3793155,
+              "file_allocated_bytes": 3866624,
+              "apfs_private_bytes": 3866624,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 24,
+              "distinct_clone_id_allocated_bytes": 3866624,
+              "distinct_content_sha256_count": 24,
+              "distinct_content_logical_bytes": 3793155,
+              "file_clone_refcounts": {
+                "1": 23,
+                "0": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 36
+              }
+            },
+            "home_codex": {
+              "files": 5571,
+              "directories": 2437,
+              "logical_bytes": 87452844,
+              "file_allocated_bytes": 101179392,
+              "apfs_private_bytes": 101179392,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 5571,
+              "distinct_clone_id_allocated_bytes": 101179392,
+              "distinct_content_sha256_count": 5199,
+              "distinct_content_logical_bytes": 84780635,
+              "file_clone_refcounts": {
+                "1": 5567,
+                "0": 4
+              },
+              "xattrs": {
+                "com.apple.provenance": 8008
+              }
+            },
+            "home_npm": {
+              "files": 6,
+              "directories": 11,
+              "logical_bytes": 5843424,
+              "file_allocated_bytes": 5857280,
+              "apfs_private_bytes": 5857280,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6,
+              "distinct_clone_id_allocated_bytes": 5857280,
+              "distinct_content_sha256_count": 6,
+              "distinct_content_logical_bytes": 5843424,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 5
+              },
+              "xattrs": {
+                "com.apple.provenance": 17
+              }
+            },
+            "home_other": {
+              "files": 1,
+              "directories": 1,
+              "logical_bytes": 154,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 1,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 1,
+              "distinct_content_logical_bytes": 154,
+              "file_clone_refcounts": {
+                "1": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 2
+              }
+            }
+          }
+        },
+        "after_linked_indexes_unlinked": {
+          "occupied_container_bytes": 347619328,
+          "inventory": {
+            "checkout_trees": {
+              "files": 60020,
+              "directories": 4000,
+              "logical_bytes": 1143551070,
+              "file_allocated_bytes": 1276723200,
+              "apfs_private_bytes": 40960,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6011,
+              "distinct_clone_id_allocated_bytes": 127709184,
+              "distinct_content_sha256_count": 5983,
+              "distinct_content_logical_bytes": 114353254,
+              "file_clone_refcounts": {
+                "11": 60010,
+                "1": 10
+              },
+              "xattrs": {
+                "com.apple.provenance": 64020
+              }
+            },
+            "linked_git_admin": {
+              "files": 50,
+              "directories": 31,
+              "logical_bytes": 5440,
+              "file_allocated_bytes": 204800,
+              "apfs_private_bytes": 204800,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 50,
+              "distinct_clone_id_allocated_bytes": 204800,
+              "distinct_content_sha256_count": 32,
+              "distinct_content_logical_bytes": 5017,
+              "file_clone_refcounts": {
+                "1": 50
+              },
+              "xattrs": {
+                "com.apple.provenance": 81
+              }
+            },
+            "source_git": {
+              "files": 48,
+              "directories": 16,
+              "logical_bytes": 31927532,
+              "file_allocated_bytes": 32096256,
+              "apfs_private_bytes": 32096256,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 48,
+              "distinct_clone_id_allocated_bytes": 32096256,
+              "distinct_content_sha256_count": 36,
+              "distinct_content_logical_bytes": 31926702,
+              "file_clone_refcounts": {
+                "1": 48
+              },
+              "xattrs": {
+                "com.apple.provenance": 64
+              }
+            },
+            "source_payload": {
+              "files": 6001,
+              "directories": 400,
+              "logical_bytes": 114354961,
+              "file_allocated_bytes": 127668224,
+              "apfs_private_bytes": 127668224,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6001,
+              "distinct_clone_id_allocated_bytes": 127668224,
+              "distinct_content_sha256_count": 5973,
+              "distinct_content_logical_bytes": 114351794,
+              "file_clone_refcounts": {
+                "1": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6401
+              }
+            },
+            "cache": {
+              "files": 6005,
+              "directories": 405,
+              "logical_bytes": 115084871,
+              "file_allocated_bytes": 128409600,
+              "apfs_private_bytes": 741376,
+              "immutable_entries": 6401,
+              "distinct_clone_ids": 6005,
+              "distinct_clone_id_allocated_bytes": 128409600,
+              "distinct_content_sha256_count": 5977,
+              "distinct_content_logical_bytes": 115081704,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 3,
+                "11": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6410
+              }
+            },
+            "anton_other": {
+              "files": 3,
+              "directories": 1,
+              "logical_bytes": 205,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 3,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 2,
+              "distinct_content_logical_bytes": 205,
+              "file_clone_refcounts": {
+                "1": 1,
+                "0": 2
+              },
+              "xattrs": {
+                "com.apple.provenance": 4
+              }
+            },
+            "profile_other": {
+              "files": 24,
+              "directories": 12,
+              "logical_bytes": 3793155,
+              "file_allocated_bytes": 3866624,
+              "apfs_private_bytes": 3866624,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 24,
+              "distinct_clone_id_allocated_bytes": 3866624,
+              "distinct_content_sha256_count": 24,
+              "distinct_content_logical_bytes": 3793155,
+              "file_clone_refcounts": {
+                "1": 23,
+                "0": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 36
+              }
+            },
+            "home_codex": {
+              "files": 5571,
+              "directories": 2437,
+              "logical_bytes": 87452844,
+              "file_allocated_bytes": 101179392,
+              "apfs_private_bytes": 101179392,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 5571,
+              "distinct_clone_id_allocated_bytes": 101179392,
+              "distinct_content_sha256_count": 5199,
+              "distinct_content_logical_bytes": 84780635,
+              "file_clone_refcounts": {
+                "1": 5567,
+                "0": 4
+              },
+              "xattrs": {
+                "com.apple.provenance": 8008
+              }
+            },
+            "home_npm": {
+              "files": 6,
+              "directories": 11,
+              "logical_bytes": 5843424,
+              "file_allocated_bytes": 5857280,
+              "apfs_private_bytes": 5857280,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6,
+              "distinct_clone_id_allocated_bytes": 5857280,
+              "distinct_content_sha256_count": 6,
+              "distinct_content_logical_bytes": 5843424,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 5
+              },
+              "xattrs": {
+                "com.apple.provenance": 17
+              }
+            },
+            "home_other": {
+              "files": 1,
+              "directories": 1,
+              "logical_bytes": 154,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 1,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 1,
+              "distinct_content_logical_bytes": 154,
+              "file_clone_refcounts": {
+                "1": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 2
+              }
+            }
+          }
+        },
+        "after_checkout_directories_removed": {
+          "occupied_container_bytes": 324935680,
+          "inventory": {
+            "checkout_trees": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "linked_git_admin": {
+              "files": 50,
+              "directories": 31,
+              "logical_bytes": 5440,
+              "file_allocated_bytes": 204800,
+              "apfs_private_bytes": 204800,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 50,
+              "distinct_clone_id_allocated_bytes": 204800,
+              "distinct_content_sha256_count": 32,
+              "distinct_content_logical_bytes": 5017,
+              "file_clone_refcounts": {
+                "1": 50
+              },
+              "xattrs": {
+                "com.apple.provenance": 81
+              }
+            },
+            "source_git": {
+              "files": 48,
+              "directories": 16,
+              "logical_bytes": 31927532,
+              "file_allocated_bytes": 32096256,
+              "apfs_private_bytes": 32096256,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 48,
+              "distinct_clone_id_allocated_bytes": 32096256,
+              "distinct_content_sha256_count": 36,
+              "distinct_content_logical_bytes": 31926702,
+              "file_clone_refcounts": {
+                "1": 48
+              },
+              "xattrs": {
+                "com.apple.provenance": 64
+              }
+            },
+            "source_payload": {
+              "files": 6001,
+              "directories": 400,
+              "logical_bytes": 114354961,
+              "file_allocated_bytes": 127668224,
+              "apfs_private_bytes": 127668224,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6001,
+              "distinct_clone_id_allocated_bytes": 127668224,
+              "distinct_content_sha256_count": 5973,
+              "distinct_content_logical_bytes": 114351794,
+              "file_clone_refcounts": {
+                "1": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6401
+              }
+            },
+            "cache": {
+              "files": 6005,
+              "directories": 405,
+              "logical_bytes": 115084871,
+              "file_allocated_bytes": 128409600,
+              "apfs_private_bytes": 128409600,
+              "immutable_entries": 6401,
+              "distinct_clone_ids": 6005,
+              "distinct_clone_id_allocated_bytes": 128409600,
+              "distinct_content_sha256_count": 5977,
+              "distinct_content_logical_bytes": 115081704,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 6004
+              },
+              "xattrs": {
+                "com.apple.provenance": 6410
+              }
+            },
+            "anton_other": {
+              "files": 3,
+              "directories": 1,
+              "logical_bytes": 205,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 3,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 2,
+              "distinct_content_logical_bytes": 205,
+              "file_clone_refcounts": {
+                "1": 1,
+                "0": 2
+              },
+              "xattrs": {
+                "com.apple.provenance": 4
+              }
+            },
+            "profile_other": {
+              "files": 24,
+              "directories": 12,
+              "logical_bytes": 3793155,
+              "file_allocated_bytes": 3866624,
+              "apfs_private_bytes": 3866624,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 24,
+              "distinct_clone_id_allocated_bytes": 3866624,
+              "distinct_content_sha256_count": 24,
+              "distinct_content_logical_bytes": 3793155,
+              "file_clone_refcounts": {
+                "1": 23,
+                "0": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 36
+              }
+            },
+            "home_codex": {
+              "files": 5571,
+              "directories": 2437,
+              "logical_bytes": 87452844,
+              "file_allocated_bytes": 101179392,
+              "apfs_private_bytes": 101179392,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 5571,
+              "distinct_clone_id_allocated_bytes": 101179392,
+              "distinct_content_sha256_count": 5199,
+              "distinct_content_logical_bytes": 84780635,
+              "file_clone_refcounts": {
+                "1": 5567,
+                "0": 4
+              },
+              "xattrs": {
+                "com.apple.provenance": 8008
+              }
+            },
+            "home_npm": {
+              "files": 6,
+              "directories": 11,
+              "logical_bytes": 5843424,
+              "file_allocated_bytes": 5857280,
+              "apfs_private_bytes": 5857280,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6,
+              "distinct_clone_id_allocated_bytes": 5857280,
+              "distinct_content_sha256_count": 6,
+              "distinct_content_logical_bytes": 5843424,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 5
+              },
+              "xattrs": {
+                "com.apple.provenance": 17
+              }
+            },
+            "home_other": {
+              "files": 1,
+              "directories": 1,
+              "logical_bytes": 154,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 1,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 1,
+              "distinct_content_logical_bytes": 154,
+              "file_clone_refcounts": {
+                "1": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 2
+              }
+            }
+          }
+        },
+        "after_git_admin_and_branch_cleanup": {
+          "occupied_container_bytes": 324608000,
+          "inventory": {
+            "checkout_trees": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "linked_git_admin": {
+              "files": 0,
+              "directories": 0,
+              "logical_bytes": 0,
+              "file_allocated_bytes": 0,
+              "apfs_private_bytes": 0,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 0,
+              "distinct_clone_id_allocated_bytes": 0,
+              "distinct_content_sha256_count": 0,
+              "distinct_content_logical_bytes": 0,
+              "file_clone_refcounts": {},
+              "xattrs": {}
+            },
+            "source_git": {
+              "files": 28,
+              "directories": 16,
+              "logical_bytes": 31925342,
+              "file_allocated_bytes": 32014336,
+              "apfs_private_bytes": 32014336,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 28,
+              "distinct_clone_id_allocated_bytes": 32014336,
+              "distinct_content_sha256_count": 26,
+              "distinct_content_logical_bytes": 31924922,
+              "file_clone_refcounts": {
+                "1": 28
+              },
+              "xattrs": {
+                "com.apple.provenance": 44
+              }
+            },
+            "source_payload": {
+              "files": 6001,
+              "directories": 400,
+              "logical_bytes": 114354961,
+              "file_allocated_bytes": 127668224,
+              "apfs_private_bytes": 127668224,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6001,
+              "distinct_clone_id_allocated_bytes": 127668224,
+              "distinct_content_sha256_count": 5973,
+              "distinct_content_logical_bytes": 114351794,
+              "file_clone_refcounts": {
+                "1": 6001
+              },
+              "xattrs": {
+                "com.apple.provenance": 6401
+              }
+            },
+            "cache": {
+              "files": 6005,
+              "directories": 405,
+              "logical_bytes": 115084871,
+              "file_allocated_bytes": 128409600,
+              "apfs_private_bytes": 128409600,
+              "immutable_entries": 6401,
+              "distinct_clone_ids": 6005,
+              "distinct_clone_id_allocated_bytes": 128409600,
+              "distinct_content_sha256_count": 5977,
+              "distinct_content_logical_bytes": 115081704,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 6004
+              },
+              "xattrs": {
+                "com.apple.provenance": 6410
+              }
+            },
+            "anton_other": {
+              "files": 3,
+              "directories": 1,
+              "logical_bytes": 205,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 3,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 2,
+              "distinct_content_logical_bytes": 205,
+              "file_clone_refcounts": {
+                "1": 1,
+                "0": 2
+              },
+              "xattrs": {
+                "com.apple.provenance": 4
+              }
+            },
+            "profile_other": {
+              "files": 24,
+              "directories": 12,
+              "logical_bytes": 3793155,
+              "file_allocated_bytes": 3866624,
+              "apfs_private_bytes": 3866624,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 24,
+              "distinct_clone_id_allocated_bytes": 3866624,
+              "distinct_content_sha256_count": 24,
+              "distinct_content_logical_bytes": 3793155,
+              "file_clone_refcounts": {
+                "1": 23,
+                "0": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 36
+              }
+            },
+            "home_codex": {
+              "files": 5571,
+              "directories": 2437,
+              "logical_bytes": 87452844,
+              "file_allocated_bytes": 101179392,
+              "apfs_private_bytes": 101179392,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 5571,
+              "distinct_clone_id_allocated_bytes": 101179392,
+              "distinct_content_sha256_count": 5199,
+              "distinct_content_logical_bytes": 84780635,
+              "file_clone_refcounts": {
+                "1": 5567,
+                "0": 4
+              },
+              "xattrs": {
+                "com.apple.provenance": 8008
+              }
+            },
+            "home_npm": {
+              "files": 6,
+              "directories": 11,
+              "logical_bytes": 5843424,
+              "file_allocated_bytes": 5857280,
+              "apfs_private_bytes": 5857280,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 6,
+              "distinct_clone_id_allocated_bytes": 5857280,
+              "distinct_content_sha256_count": 6,
+              "distinct_content_logical_bytes": 5843424,
+              "file_clone_refcounts": {
+                "0": 1,
+                "1": 5
+              },
+              "xattrs": {
+                "com.apple.provenance": 17
+              }
+            },
+            "home_other": {
+              "files": 1,
+              "directories": 1,
+              "logical_bytes": 154,
+              "file_allocated_bytes": 4096,
+              "apfs_private_bytes": 4096,
+              "immutable_entries": 0,
+              "distinct_clone_ids": 1,
+              "distinct_clone_id_allocated_bytes": 4096,
+              "distinct_content_sha256_count": 1,
+              "distinct_content_logical_bytes": 154,
+              "file_clone_refcounts": {
+                "1": 1
+              },
+              "xattrs": {
+                "com.apple.provenance": 2
+              }
+            }
+          }
+        }
+      },
+      "completed_10_container_bytes": 354951168,
+      "increment_over_source_profile_bytes": 163938304,
+      "total_above_empty_bytes": 328552448,
+      "net_priming_bytes": 132136960,
+      "growth_after_priming_bytes": 31801344,
+      "cache_all_regular_file_logical_bytes": 115084871
+    }
+  ]
+}

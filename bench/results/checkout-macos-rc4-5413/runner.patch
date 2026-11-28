@@ -1,0 +1,106 @@
+--- checkout-macos-rc3/run.py
++++ checkout-macos-rc4-5413/run.py
+@@ -1,10 +1,11 @@
+ #!/usr/bin/env python3
+-"""Measure packaged T3 stock, built-in cache and packaged Anton on APFS."""
++"""Qualify T3 nightly .5413 with Anton RC4 on APFS."""
+ import argparse
+ import os
+ from pathlib import Path
+ import platform
+ import shutil
++import subprocess
+ import sys
+ import tempfile
+ import json
+@@ -13,18 +14,18 @@
+ sys.path.insert(0, str(HERE.parents[1]))
+ import t3_builtin_cache as bench
+ 
+-T3_COMMIT = "c48413adf9ccba9aace252012155bdc8e99b9e5a"
+-ANTON_COMMIT = "fcdc3b4bad3c1e19dba365cf57b0c9ef2d58df7e"
++T3_COMMIT = "e5e6ac0e2c6d464db7280af67f343e10c6b621d7"
++ANTON_COMMIT = "ca43300bcec8f8c72829fcc3ee4c5fbdb619318e"
+ FIXTURE_TREE = "b9fd7825cf27b09c946322d8f54d52884813154b"
+ FIXTURE_MANIFEST = "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+ FIXTURE_BUNDLE = "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8"
+ FILES = 6001
+ BYTES = 114354961
+ SHA256 = {
+-    "t3": "c0a7f5fa268a350a65d36f3cba97ed61172cc99181db3ead77aae4c03c958cf8",
+-    "t3_archive": "a57423b6c711648fa0abb3f2defd599e403d8e64e4c97e0143d07b4e910a333c",
+-    "anton": "1805918c8ddfb1c59bb1ed1e228c82eceb47b4242e1d60f66a5bfbe605472110",
+-    "anton_archive": "78cbf281f33e09ba388c9adfcaf7e5bd098bf9681b6f19a8b676173b8a080e24",
++    "t3": "d87544dd9f34ec6337c74e01a684a2dd97de10f75b37e9d8f8d4d7aca5c2a1fe",
++    "t3_archive": "7de6e07724b864e2f0f25df27adb819c54f371041e04ad4fa3672e0fb4969331",
++    "anton": "22dca8542d31aa27200da43ebf8d9c86d46fe1bb5d81511460a401b9a7dea4f1",
++    "anton_archive": "309e9aaa1a172ab88b8b5c26e559b32a77699cfc4198368895f0e984e603b27d",
+ }
+ 
+ 
+@@ -50,6 +51,39 @@
+         assert row["warm_command_output"] == [{"requested_warm": True}, {"warm": True}]
+ 
+ 
++def check_edit(git, folder, path):
++    """Edit a repeated checkout and verify all siblings and the source independently."""
++    repo = folder / "fixture"
++    env = {"HOME": str(folder / "home"), "PATH": path, "GIT_CONFIG_NOSYSTEM": "1",
++           "GIT_CONFIG_GLOBAL": os.devnull, "LANG": "C"}
++
++    def native(root, *args):
++        return subprocess.check_output([git, "-C", root, *args], env=env)
++
++    trees = {
++        native(p, "branch", "--show-current").decode().strip(): p
++        for p in (folder / "profile/worktrees/fixture").iterdir() if p.is_dir()
++    }
++    assert set(trees) == {f"bench-{i}" for i in range(4)}
++    edited = trees.pop("bench-3")
++    paths = native(repo, "ls-files", "-z").decode().split("\0")
++    rel = next(name for name in paths if name.startswith("apps/server/src/") and name.endswith(".ts"))
++    sample = edited / rel
++    original = sample.read_bytes()
++    patch = b"\n// Disposable checkout verification.\n"
++    with sample.open("ab") as stream:
++        stream.write(patch)
++    assert sample.read_bytes() == original + patch
++    assert native(edited, "status", "--porcelain=v1") == f" M {rel}\n".encode()
++    for peer in (repo, *trees.values()):
++        assert (peer / rel).read_bytes() == original
++        assert native(peer, "status", "--porcelain=v1") == b""
++    native(edited, "restore", "--", rel)
++    assert native(edited, "status", "--porcelain=v1") == b""
++    assert bench.manifest(edited) == FIXTURE_MANIFEST
++    return dict(branch="bench-3", file=rel, peers_unchanged=4, restored_manifest=FIXTURE_MANIFEST)
++
++
+ def main():
+     p = argparse.ArgumentParser(description=__doc__)
+     for name in ("t3", "anton", "scratch", "fixture", "output", "t3-archive", "anton-archive"):
+@@ -61,7 +95,7 @@
+     for name in ("t3", "anton", "scratch", "fixture", "t3_archive", "anton_archive"):
+         setattr(a, name, getattr(a, name).resolve(strict=True))
+     a.rust, a.fixture_repo = a.anton, a.fixture
+-    a.mixed, a.skip_browser, a.sample_mtime, a.repeats = False, True, True, 4
++    a.mixed, a.skip_browser, a.sample_mtime, a.repeats = False, True, False, 4
+     assert platform.system() == "Darwin" and platform.machine() == "arm64"
+     device = bench.output("/bin/df", "-P", a.scratch).splitlines()[-1].split()[0]
+     assert "APFS" in bench.output("/usr/sbin/diskutil", "info", device)
+@@ -79,7 +113,7 @@
+     assert len(paths) == FILES and all(path.is_file() and not path.is_symlink() for path in paths)
+     assert sum(path.stat().st_size for path in paths) == BYTES
+     versions = {key: bench.output(getattr(a, key), "--version") for key in ("t3", "anton")}
+-    assert versions == {"t3": "t3 v0.1.14-nightly.20261128.5399", "anton": "strata-worktrees 0.2.0-rc.3"}
++    assert versions == {"t3": "t3 v0.1.14-nightly.20261128.5413", "anton": "strata-worktrees 0.2.0-rc.4"}
+     orders = [("stock", "builtin", "anton"), ("anton", "builtin", "stock")]
+     result = dict(status="RUNNING", host_architecture=platform.machine(),
+                   macos=bench.output("/usr/bin/sw_vers", "-productVersion"), filesystem="APFS",
+@@ -101,6 +135,7 @@
+                 started_load = os.getloadavg()
+                 row = bench.trial(a, Path(folder), arm, None)
+                 validate(row, arm, head)
++                row["edit_control"] = check_edit(git, Path(folder), a.path)
+                 row.update(profile="fresh isolated profile", block=block, position=position,
+                            loadavg_start=started_load, loadavg_end=os.getloadavg())
+                 result["trials"].append(row)

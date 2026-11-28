@@ -4,6 +4,8 @@ In one matched pair, the snapshot and native index-refresh experiment retained *
 
 ![Whole-volume storage and checkout CPU on public T3 source](comparison.png)
 
+Two reversed pairs on an equally compressed Btrfs volume retained 890 MB with ordinary Git and 316 MB with source-shared snapshots. [Matched zstd results and device I/O](zstd/README.md)
+
 ## Retained capacity and checkout cost
 
 | Measured quantity, one trial per arm | Stock Git | Snapshot + native index refresh |
