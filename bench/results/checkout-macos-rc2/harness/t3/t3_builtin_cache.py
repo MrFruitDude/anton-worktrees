@@ -458,6 +458,8 @@ def trial(a, root, arm, capacity):
     final_volume = capacity() if capacity else None
     warm = []
     cold = []
+    if getattr(a, "browser_trial", None):
+        cold, warm = a.browser_trial(command, env, url, repo, profile, db, trees)
     if arm == "anton":
         output(a.rust, "clear-seeds", env=env)
     return {

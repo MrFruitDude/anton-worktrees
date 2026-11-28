@@ -1,5 +1,7 @@
 # Native compression in T3's Mac checkout cache
 
+See the [latest corrected checkout and browser results](current/README.md) for T3 `.5399`.
+
 On all 1,615 TypeScript files in the pinned public T3 server source, streaming the private cache directly into APFS compressed files reduced retained space **15.5%**, device read bytes **37.0%**, and device write bytes **22.4%**. Cache preparation took longer and used more CPU. This implementation is an experiment for specific verified fixtures.
 
 ![Storage and device I/O for four T3 worktrees](t3-storage-io.png)

@@ -1,0 +1,2754 @@
+{
+  "status": "COMPLETE",
+  "purpose": "latest packaged T3 versus Anton preview, repeated exact hits",
+  "host": "Apple Silicon MacBook Pro",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "source_fixture": "private extracted Git bundle checkout; 6,001 tracked files",
+  "source_fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "source_fixture_manifest_sha256": "6ede7e74caa20a3ad37a2b0b3161f74092bf094089d22c538a3719d8a1f5a555",
+  "t3_archive_sha256": "a57423b6c711648fa0abb3f2defd599e403d8e64e4c97e0143d07b4e910a333c",
+  "t3_binary_sha256": "c0a7f5fa268a350a65d36f3cba97ed61172cc99181db3ead77aae4c03c958cf8",
+  "t3_version": "t3 v0.1.14-nightly.20261128.5399",
+  "anton_head": "a3d59080e504cd199a517067a4365d8399906b05",
+  "anton_binary_sha256": "855b61ac69af1472d20b6594a75404706afb8d7938b511510df2f889c51c0876",
+  "anton_version": "strata-worktrees 0.3.0-alpha.1",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "node": "v25.2.1",
+  "orders": [
+    [
+      "builtin",
+      "anton"
+    ],
+    [
+      "anton",
+      "builtin"
+    ]
+  ],
+  "trials": [
+    {
+      "arm": "builtin",
+      "profile": "fresh isolated profile",
+      "default_setting": false,
+      "readback_setting": true,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261128.5399",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 36.187667,
+          "cache_wait_after_status_ms": 0.351584,
+          "ms": 1260.538875,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 128425984,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897155472705384,
+              "worktree_mtime_ns": 1795897158518284817,
+              "payload_mtime_ns": 1795897158998030096,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897155472855635,
+              "worktree_mtime_ns": 1795897158518408443,
+              "payload_mtime_ns": 1795897158998138805,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897155472918719,
+              "worktree_mtime_ns": 1795897158518489568,
+              "payload_mtime_ns": 1795897158998217181,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897155473079178,
+              "worktree_mtime_ns": 1795897158518607486,
+              "payload_mtime_ns": 1795897158998339431,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897155473138262,
+              "worktree_mtime_ns": 1795897158518687695,
+              "payload_mtime_ns": 1795897158998412765,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897155473212262,
+              "worktree_mtime_ns": 1795897158518785153,
+              "payload_mtime_ns": 1795897158998516016,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897155473299013,
+              "worktree_mtime_ns": 1795897158518912071,
+              "payload_mtime_ns": 1795897158998650600,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897155473393305,
+              "worktree_mtime_ns": 1795897158519049613,
+              "payload_mtime_ns": 1795897158998793684,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 25.630167,
+          "cache_wait_after_status_ms": null,
+          "ms": 290.745042,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897155472705384,
+              "worktree_mtime_ns": 1795897158998030096,
+              "payload_mtime_ns": 1795897158998030096,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897155472855635,
+              "worktree_mtime_ns": 1795897158998138805,
+              "payload_mtime_ns": 1795897158998138805,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897155472918719,
+              "worktree_mtime_ns": 1795897158998217181,
+              "payload_mtime_ns": 1795897158998217181,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897155473079178,
+              "worktree_mtime_ns": 1795897158998339431,
+              "payload_mtime_ns": 1795897158998339431,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897155473138262,
+              "worktree_mtime_ns": 1795897158998412765,
+              "payload_mtime_ns": 1795897158998412765,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897155473212262,
+              "worktree_mtime_ns": 1795897158998516016,
+              "payload_mtime_ns": 1795897158998516016,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897155473299013,
+              "worktree_mtime_ns": 1795897158998650600,
+              "payload_mtime_ns": 1795897158998650600,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897155473393305,
+              "worktree_mtime_ns": 1795897158998793684,
+              "payload_mtime_ns": 1795897158998793684,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 24.920084,
+          "cache_wait_after_status_ms": null,
+          "ms": 298.372208,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897155472705384,
+              "worktree_mtime_ns": 1795897158998030096,
+              "payload_mtime_ns": 1795897158998030096,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897155472855635,
+              "worktree_mtime_ns": 1795897158998138805,
+              "payload_mtime_ns": 1795897158998138805,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897155472918719,
+              "worktree_mtime_ns": 1795897158998217181,
+              "payload_mtime_ns": 1795897158998217181,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897155473079178,
+              "worktree_mtime_ns": 1795897158998339431,
+              "payload_mtime_ns": 1795897158998339431,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897155473138262,
+              "worktree_mtime_ns": 1795897158998412765,
+              "payload_mtime_ns": 1795897158998412765,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897155473212262,
+              "worktree_mtime_ns": 1795897158998516016,
+              "payload_mtime_ns": 1795897158998516016,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897155473299013,
+              "worktree_mtime_ns": 1795897158998650600,
+              "payload_mtime_ns": 1795897158998650600,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897155473393305,
+              "worktree_mtime_ns": 1795897158998793684,
+              "payload_mtime_ns": 1795897158998793684,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 29.259625,
+          "cache_wait_after_status_ms": null,
+          "ms": 293.262083,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897155472705384,
+              "worktree_mtime_ns": 1795897158998030096,
+              "payload_mtime_ns": 1795897158998030096,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897155472855635,
+              "worktree_mtime_ns": 1795897158998138805,
+              "payload_mtime_ns": 1795897158998138805,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897155472918719,
+              "worktree_mtime_ns": 1795897158998217181,
+              "payload_mtime_ns": 1795897158998217181,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897155473079178,
+              "worktree_mtime_ns": 1795897158998339431,
+              "payload_mtime_ns": 1795897158998339431,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897155473138262,
+              "worktree_mtime_ns": 1795897158998412765,
+              "payload_mtime_ns": 1795897158998412765,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897155473212262,
+              "worktree_mtime_ns": 1795897158998516016,
+              "payload_mtime_ns": 1795897158998516016,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897155473299013,
+              "worktree_mtime_ns": 1795897158998650600,
+              "payload_mtime_ns": 1795897158998650600,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897155473393305,
+              "worktree_mtime_ns": 1795897158998793684,
+              "payload_mtime_ns": 1795897158998793684,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 4,
+          "ref": "main",
+          "branch": "bench-4",
+          "cache_entries": 1,
+          "first_status_ms": 25.205125,
+          "cache_wait_after_status_ms": null,
+          "ms": 280.852916,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897155472705384,
+              "worktree_mtime_ns": 1795897158998030096,
+              "payload_mtime_ns": 1795897158998030096,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897155472855635,
+              "worktree_mtime_ns": 1795897158998138805,
+              "payload_mtime_ns": 1795897158998138805,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897155472918719,
+              "worktree_mtime_ns": 1795897158998217181,
+              "payload_mtime_ns": 1795897158998217181,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897155473079178,
+              "worktree_mtime_ns": 1795897158998339431,
+              "payload_mtime_ns": 1795897158998339431,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897155473138262,
+              "worktree_mtime_ns": 1795897158998412765,
+              "payload_mtime_ns": 1795897158998412765,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897155473212262,
+              "worktree_mtime_ns": 1795897158998516016,
+              "payload_mtime_ns": 1795897158998516016,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897155473299013,
+              "worktree_mtime_ns": 1795897158998650600,
+              "payload_mtime_ns": 1795897158998650600,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897155473393305,
+              "worktree_mtime_ns": 1795897158998793684,
+              "payload_mtime_ns": 1795897158998793684,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 5,
+          "ref": "main",
+          "branch": "bench-5",
+          "cache_entries": 1,
+          "first_status_ms": 26.105583,
+          "cache_wait_after_status_ms": null,
+          "ms": 273.012416,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897155472705384,
+              "worktree_mtime_ns": 1795897158998030096,
+              "payload_mtime_ns": 1795897158998030096,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897155472855635,
+              "worktree_mtime_ns": 1795897158998138805,
+              "payload_mtime_ns": 1795897158998138805,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897155472918719,
+              "worktree_mtime_ns": 1795897158998217181,
+              "payload_mtime_ns": 1795897158998217181,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897155473079178,
+              "worktree_mtime_ns": 1795897158998339431,
+              "payload_mtime_ns": 1795897158998339431,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897155473138262,
+              "worktree_mtime_ns": 1795897158998412765,
+              "payload_mtime_ns": 1795897158998412765,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897155473212262,
+              "worktree_mtime_ns": 1795897158998516016,
+              "payload_mtime_ns": 1795897158998516016,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897155473299013,
+              "worktree_mtime_ns": 1795897158998650600,
+              "payload_mtime_ns": 1795897158998650600,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897155473393305,
+              "worktree_mtime_ns": 1795897158998793684,
+              "payload_mtime_ns": 1795897158998793684,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 6,
+          "ref": "main",
+          "branch": "bench-6",
+          "cache_entries": 1,
+          "first_status_ms": 28.857791,
+          "cache_wait_after_status_ms": null,
+          "ms": 321.84925,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897155472705384,
+              "worktree_mtime_ns": 1795897158998030096,
+              "payload_mtime_ns": 1795897158998030096,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897155472855635,
+              "worktree_mtime_ns": 1795897158998138805,
+              "payload_mtime_ns": 1795897158998138805,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897155472918719,
+              "worktree_mtime_ns": 1795897158998217181,
+              "payload_mtime_ns": 1795897158998217181,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897155473079178,
+              "worktree_mtime_ns": 1795897158998339431,
+              "payload_mtime_ns": 1795897158998339431,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897155473138262,
+              "worktree_mtime_ns": 1795897158998412765,
+              "payload_mtime_ns": 1795897158998412765,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897155473212262,
+              "worktree_mtime_ns": 1795897158998516016,
+              "payload_mtime_ns": 1795897158998516016,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897155473299013,
+              "worktree_mtime_ns": 1795897158998650600,
+              "payload_mtime_ns": 1795897158998650600,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897155473393305,
+              "worktree_mtime_ns": 1795897158998793684,
+              "payload_mtime_ns": 1795897158998793684,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 36.677542,
+      "warm_command_output": null,
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "block": 1,
+      "position": 1
+    },
+    {
+      "arm": "anton",
+      "profile": "fresh isolated profile",
+      "default_setting": false,
+      "readback_setting": false,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261128.5399",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 26.560875,
+          "cache_wait_after_status_ms": 1083.132916,
+          "ms": 1190.844458,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 128405504,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897175297292743,
+              "worktree_mtime_ns": 1795897178054950282,
+              "payload_mtime_ns": 1795897179138056493,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897175297424410,
+              "worktree_mtime_ns": 1795897178055074908,
+              "payload_mtime_ns": 1795897179138212077,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897175297482827,
+              "worktree_mtime_ns": 1795897178055142825,
+              "payload_mtime_ns": 1795897179138279244,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897175297627703,
+              "worktree_mtime_ns": 1795897178055261326,
+              "payload_mtime_ns": 1795897179138447995,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897175297681411,
+              "worktree_mtime_ns": 1795897178055435785,
+              "payload_mtime_ns": 1795897179138511537,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897175297751995,
+              "worktree_mtime_ns": 1795897178055568327,
+              "payload_mtime_ns": 1795897179138595621,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897175297842579,
+              "worktree_mtime_ns": 1795897178055775162,
+              "payload_mtime_ns": 1795897179138696788,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897175297928163,
+              "worktree_mtime_ns": 1795897178056054705,
+              "payload_mtime_ns": 1795897179138892831,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 28.271041,
+          "cache_wait_after_status_ms": null,
+          "ms": 1583.185584,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897175297292743,
+              "worktree_mtime_ns": 1795897180999564000,
+              "payload_mtime_ns": 1795897179138056493,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897175297424410,
+              "worktree_mtime_ns": 1795897180999564000,
+              "payload_mtime_ns": 1795897179138212077,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897175297482827,
+              "worktree_mtime_ns": 1795897180999564000,
+              "payload_mtime_ns": 1795897179138279244,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897175297627703,
+              "worktree_mtime_ns": 1795897180999564000,
+              "payload_mtime_ns": 1795897179138447995,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897175297681411,
+              "worktree_mtime_ns": 1795897180999564000,
+              "payload_mtime_ns": 1795897179138511537,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897175297751995,
+              "worktree_mtime_ns": 1795897180999564000,
+              "payload_mtime_ns": 1795897179138595621,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897175297842579,
+              "worktree_mtime_ns": 1795897180999564000,
+              "payload_mtime_ns": 1795897179138696788,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897175297928163,
+              "worktree_mtime_ns": 1795897180999564000,
+              "payload_mtime_ns": 1795897179138892831,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 25.893417,
+          "cache_wait_after_status_ms": null,
+          "ms": 1787.685042,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897175297292743,
+              "worktree_mtime_ns": 1795897183422908000,
+              "payload_mtime_ns": 1795897179138056493,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897175297424410,
+              "worktree_mtime_ns": 1795897183422908000,
+              "payload_mtime_ns": 1795897179138212077,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897175297482827,
+              "worktree_mtime_ns": 1795897183422908000,
+              "payload_mtime_ns": 1795897179138279244,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897175297627703,
+              "worktree_mtime_ns": 1795897183422908000,
+              "payload_mtime_ns": 1795897179138447995,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897175297681411,
+              "worktree_mtime_ns": 1795897183422908000,
+              "payload_mtime_ns": 1795897179138511537,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897175297751995,
+              "worktree_mtime_ns": 1795897183422908000,
+              "payload_mtime_ns": 1795897179138595621,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897175297842579,
+              "worktree_mtime_ns": 1795897183422908000,
+              "payload_mtime_ns": 1795897179138696788,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897175297928163,
+              "worktree_mtime_ns": 1795897183422908000,
+              "payload_mtime_ns": 1795897179138892831,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 26.970292,
+          "cache_wait_after_status_ms": null,
+          "ms": 1755.921125,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897175297292743,
+              "worktree_mtime_ns": 1795897186092187000,
+              "payload_mtime_ns": 1795897179138056493,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897175297424410,
+              "worktree_mtime_ns": 1795897186092187000,
+              "payload_mtime_ns": 1795897179138212077,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897175297482827,
+              "worktree_mtime_ns": 1795897186092187000,
+              "payload_mtime_ns": 1795897179138279244,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897175297627703,
+              "worktree_mtime_ns": 1795897186092187000,
+              "payload_mtime_ns": 1795897179138447995,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897175297681411,
+              "worktree_mtime_ns": 1795897186092187000,
+              "payload_mtime_ns": 1795897179138511537,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897175297751995,
+              "worktree_mtime_ns": 1795897186092187000,
+              "payload_mtime_ns": 1795897179138595621,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897175297842579,
+              "worktree_mtime_ns": 1795897186092187000,
+              "payload_mtime_ns": 1795897179138696788,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897175297928163,
+              "worktree_mtime_ns": 1795897186092187000,
+              "payload_mtime_ns": 1795897179138892831,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 4,
+          "ref": "main",
+          "branch": "bench-4",
+          "cache_entries": 1,
+          "first_status_ms": 25.616125,
+          "cache_wait_after_status_ms": 30072.174208,
+          "ms": 1683.078708,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897175297292743,
+              "worktree_mtime_ns": 1795897188759142000,
+              "payload_mtime_ns": 1795897179138056493,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897175297424410,
+              "worktree_mtime_ns": 1795897188759142000,
+              "payload_mtime_ns": 1795897179138212077,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897175297482827,
+              "worktree_mtime_ns": 1795897188759142000,
+              "payload_mtime_ns": 1795897179138279244,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897175297627703,
+              "worktree_mtime_ns": 1795897188759142000,
+              "payload_mtime_ns": 1795897179138447995,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897175297681411,
+              "worktree_mtime_ns": 1795897188759142000,
+              "payload_mtime_ns": 1795897179138511537,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897175297751995,
+              "worktree_mtime_ns": 1795897188759142000,
+              "payload_mtime_ns": 1795897179138595621,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897175297842579,
+              "worktree_mtime_ns": 1795897188759142000,
+              "payload_mtime_ns": 1795897179138696788,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897175297928163,
+              "worktree_mtime_ns": 1795897188759142000,
+              "payload_mtime_ns": 1795897179138892831,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 5,
+          "ref": "main",
+          "branch": "bench-5",
+          "cache_entries": 1,
+          "first_status_ms": 25.370125,
+          "cache_wait_after_status_ms": null,
+          "ms": 1608.2975,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897175297292743,
+              "worktree_mtime_ns": 1795897221852205000,
+              "payload_mtime_ns": 1795897179138056493,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897175297424410,
+              "worktree_mtime_ns": 1795897221852205000,
+              "payload_mtime_ns": 1795897179138212077,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897175297482827,
+              "worktree_mtime_ns": 1795897221852205000,
+              "payload_mtime_ns": 1795897179138279244,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897175297627703,
+              "worktree_mtime_ns": 1795897221852205000,
+              "payload_mtime_ns": 1795897179138447995,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897175297681411,
+              "worktree_mtime_ns": 1795897221852205000,
+              "payload_mtime_ns": 1795897179138511537,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897175297751995,
+              "worktree_mtime_ns": 1795897221852205000,
+              "payload_mtime_ns": 1795897179138595621,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897175297842579,
+              "worktree_mtime_ns": 1795897221852205000,
+              "payload_mtime_ns": 1795897179138696788,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897175297928163,
+              "worktree_mtime_ns": 1795897221852205000,
+              "payload_mtime_ns": 1795897179138892831,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 6,
+          "ref": "main",
+          "branch": "bench-6",
+          "cache_entries": 1,
+          "first_status_ms": 25.590458,
+          "cache_wait_after_status_ms": 30035.171292,
+          "ms": 1718.365709,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897175297292743,
+              "worktree_mtime_ns": 1795897224387238000,
+              "payload_mtime_ns": 1795897179138056493,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897175297424410,
+              "worktree_mtime_ns": 1795897224387238000,
+              "payload_mtime_ns": 1795897179138212077,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897175297482827,
+              "worktree_mtime_ns": 1795897224387238000,
+              "payload_mtime_ns": 1795897179138279244,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897175297627703,
+              "worktree_mtime_ns": 1795897224387238000,
+              "payload_mtime_ns": 1795897179138447995,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897175297681411,
+              "worktree_mtime_ns": 1795897224387238000,
+              "payload_mtime_ns": 1795897179138511537,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897175297751995,
+              "worktree_mtime_ns": 1795897224387238000,
+              "payload_mtime_ns": 1795897179138595621,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897175297842579,
+              "worktree_mtime_ns": 1795897224387238000,
+              "payload_mtime_ns": 1795897179138696788,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897175297928163,
+              "worktree_mtime_ns": 1795897224387238000,
+              "payload_mtime_ns": 1795897179138892831,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 1109.831542,
+      "warm_command_output": [
+        {
+          "warm": true
+        }
+      ],
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "block": 1,
+      "position": 2
+    },
+    {
+      "arm": "anton",
+      "profile": "fresh isolated profile",
+      "default_setting": false,
+      "readback_setting": false,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261128.5399",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 297.260583,
+          "cache_wait_after_status_ms": 1107.227333,
+          "ms": 888.467,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 128405504,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897260801325272,
+              "worktree_mtime_ns": 1795897263806936494,
+              "payload_mtime_ns": 1795897264849702616,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897260801470481,
+              "worktree_mtime_ns": 1795897263807105452,
+              "payload_mtime_ns": 1795897264849951659,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897260801536356,
+              "worktree_mtime_ns": 1795897263807224619,
+              "payload_mtime_ns": 1795897264850049909,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897260801681649,
+              "worktree_mtime_ns": 1795897263807383787,
+              "payload_mtime_ns": 1795897264850234910,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897260801735107,
+              "worktree_mtime_ns": 1795897263807488912,
+              "payload_mtime_ns": 1795897264850303661,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897260801821441,
+              "worktree_mtime_ns": 1795897263807600788,
+              "payload_mtime_ns": 1795897264850398578,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897260801924108,
+              "worktree_mtime_ns": 1795897263807764122,
+              "payload_mtime_ns": 1795897264850496620,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897260802011859,
+              "worktree_mtime_ns": 1795897263807919415,
+              "payload_mtime_ns": 1795897264850678205,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 25.116834,
+          "cache_wait_after_status_ms": null,
+          "ms": 1695.401042,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897260801325272,
+              "worktree_mtime_ns": 1795897266766837000,
+              "payload_mtime_ns": 1795897264849702616,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897260801470481,
+              "worktree_mtime_ns": 1795897266766837000,
+              "payload_mtime_ns": 1795897264849951659,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897260801536356,
+              "worktree_mtime_ns": 1795897266766837000,
+              "payload_mtime_ns": 1795897264850049909,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897260801681649,
+              "worktree_mtime_ns": 1795897266766837000,
+              "payload_mtime_ns": 1795897264850234910,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897260801735107,
+              "worktree_mtime_ns": 1795897266766837000,
+              "payload_mtime_ns": 1795897264850303661,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897260801821441,
+              "worktree_mtime_ns": 1795897266766837000,
+              "payload_mtime_ns": 1795897264850398578,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897260801924108,
+              "worktree_mtime_ns": 1795897266766837000,
+              "payload_mtime_ns": 1795897264850496620,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897260802011859,
+              "worktree_mtime_ns": 1795897266766837000,
+              "payload_mtime_ns": 1795897264850678205,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 25.585625,
+          "cache_wait_after_status_ms": null,
+          "ms": 1597.927,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897260801325272,
+              "worktree_mtime_ns": 1795897269194792000,
+              "payload_mtime_ns": 1795897264849702616,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897260801470481,
+              "worktree_mtime_ns": 1795897269194792000,
+              "payload_mtime_ns": 1795897264849951659,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897260801536356,
+              "worktree_mtime_ns": 1795897269194792000,
+              "payload_mtime_ns": 1795897264850049909,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897260801681649,
+              "worktree_mtime_ns": 1795897269194792000,
+              "payload_mtime_ns": 1795897264850234910,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897260801735107,
+              "worktree_mtime_ns": 1795897269194792000,
+              "payload_mtime_ns": 1795897264850303661,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897260801821441,
+              "worktree_mtime_ns": 1795897269194792000,
+              "payload_mtime_ns": 1795897264850398578,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897260801924108,
+              "worktree_mtime_ns": 1795897269194792000,
+              "payload_mtime_ns": 1795897264850496620,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897260802011859,
+              "worktree_mtime_ns": 1795897269194792000,
+              "payload_mtime_ns": 1795897264850678205,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 26.434959,
+          "cache_wait_after_status_ms": null,
+          "ms": 1573.439,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897260801325272,
+              "worktree_mtime_ns": 1795897271564596000,
+              "payload_mtime_ns": 1795897264849702616,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897260801470481,
+              "worktree_mtime_ns": 1795897271564596000,
+              "payload_mtime_ns": 1795897264849951659,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897260801536356,
+              "worktree_mtime_ns": 1795897271564596000,
+              "payload_mtime_ns": 1795897264850049909,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897260801681649,
+              "worktree_mtime_ns": 1795897271564596000,
+              "payload_mtime_ns": 1795897264850234910,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897260801735107,
+              "worktree_mtime_ns": 1795897271564596000,
+              "payload_mtime_ns": 1795897264850303661,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897260801821441,
+              "worktree_mtime_ns": 1795897271564596000,
+              "payload_mtime_ns": 1795897264850398578,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897260801924108,
+              "worktree_mtime_ns": 1795897271564596000,
+              "payload_mtime_ns": 1795897264850496620,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897260802011859,
+              "worktree_mtime_ns": 1795897271564596000,
+              "payload_mtime_ns": 1795897264850678205,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 4,
+          "ref": "main",
+          "branch": "bench-4",
+          "cache_entries": 1,
+          "first_status_ms": 24.659083,
+          "cache_wait_after_status_ms": 30030.115833,
+          "ms": 1511.660542,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897260801325272,
+              "worktree_mtime_ns": 1795897273985917000,
+              "payload_mtime_ns": 1795897264849702616,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897260801470481,
+              "worktree_mtime_ns": 1795897273985917000,
+              "payload_mtime_ns": 1795897264849951659,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897260801536356,
+              "worktree_mtime_ns": 1795897273985917000,
+              "payload_mtime_ns": 1795897264850049909,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897260801681649,
+              "worktree_mtime_ns": 1795897273985917000,
+              "payload_mtime_ns": 1795897264850234910,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897260801735107,
+              "worktree_mtime_ns": 1795897273985917000,
+              "payload_mtime_ns": 1795897264850303661,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897260801821441,
+              "worktree_mtime_ns": 1795897273985917000,
+              "payload_mtime_ns": 1795897264850398578,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897260801924108,
+              "worktree_mtime_ns": 1795897273985917000,
+              "payload_mtime_ns": 1795897264850496620,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897260802011859,
+              "worktree_mtime_ns": 1795897273985917000,
+              "payload_mtime_ns": 1795897264850678205,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 5,
+          "ref": "main",
+          "branch": "bench-5",
+          "cache_entries": 1,
+          "first_status_ms": 25.415334,
+          "cache_wait_after_status_ms": null,
+          "ms": 1556.968042,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897260801325272,
+              "worktree_mtime_ns": 1795897306866301000,
+              "payload_mtime_ns": 1795897264849702616,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897260801470481,
+              "worktree_mtime_ns": 1795897306866301000,
+              "payload_mtime_ns": 1795897264849951659,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897260801536356,
+              "worktree_mtime_ns": 1795897306866301000,
+              "payload_mtime_ns": 1795897264850049909,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897260801681649,
+              "worktree_mtime_ns": 1795897306866301000,
+              "payload_mtime_ns": 1795897264850234910,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897260801735107,
+              "worktree_mtime_ns": 1795897306866301000,
+              "payload_mtime_ns": 1795897264850303661,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897260801821441,
+              "worktree_mtime_ns": 1795897306866301000,
+              "payload_mtime_ns": 1795897264850398578,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897260801924108,
+              "worktree_mtime_ns": 1795897306866301000,
+              "payload_mtime_ns": 1795897264850496620,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897260802011859,
+              "worktree_mtime_ns": 1795897306866301000,
+              "payload_mtime_ns": 1795897264850678205,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 6,
+          "ref": "main",
+          "branch": "bench-6",
+          "cache_entries": 1,
+          "first_status_ms": 25.477584,
+          "cache_wait_after_status_ms": 30048.359667,
+          "ms": 1559.929,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6004,
+            "cache_allocated_bytes": 128405504,
+            "cache_private_file_bytes": 737280,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383741952,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897260801325272,
+              "worktree_mtime_ns": 1795897309381797000,
+              "payload_mtime_ns": 1795897264849702616,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897260801470481,
+              "worktree_mtime_ns": 1795897309381797000,
+              "payload_mtime_ns": 1795897264849951659,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897260801536356,
+              "worktree_mtime_ns": 1795897309381797000,
+              "payload_mtime_ns": 1795897264850049909,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897260801681649,
+              "worktree_mtime_ns": 1795897309381797000,
+              "payload_mtime_ns": 1795897264850234910,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897260801735107,
+              "worktree_mtime_ns": 1795897309381797000,
+              "payload_mtime_ns": 1795897264850303661,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897260801821441,
+              "worktree_mtime_ns": 1795897309381797000,
+              "payload_mtime_ns": 1795897264850398578,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897260801924108,
+              "worktree_mtime_ns": 1795897309381797000,
+              "payload_mtime_ns": 1795897264850496620,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897260802011859,
+              "worktree_mtime_ns": 1795897309381797000,
+              "payload_mtime_ns": 1795897264850678205,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 1404.602958,
+      "warm_command_output": [
+        {
+          "warm": true
+        }
+      ],
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "block": 2,
+      "position": 1
+    },
+    {
+      "arm": "builtin",
+      "profile": "fresh isolated profile",
+      "default_setting": false,
+      "readback_setting": true,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261128.5399",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 262.817959,
+          "cache_wait_after_status_ms": 0.253292,
+          "ms": 886.653333,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 128425984,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897345967863937,
+              "worktree_mtime_ns": 1795897348753241665,
+              "payload_mtime_ns": 1795897349218443576,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897345967992229,
+              "worktree_mtime_ns": 1795897348753402666,
+              "payload_mtime_ns": 1795897349218580201,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897345968051146,
+              "worktree_mtime_ns": 1795897348753512166,
+              "payload_mtime_ns": 1795897349218649952,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897345968208605,
+              "worktree_mtime_ns": 1795897348753660334,
+              "payload_mtime_ns": 1795897349218767161,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897345968265231,
+              "worktree_mtime_ns": 1795897348753768543,
+              "payload_mtime_ns": 1795897349218848703,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897345968346564,
+              "worktree_mtime_ns": 1795897348753902793,
+              "payload_mtime_ns": 1795897349218955245,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897345968433731,
+              "worktree_mtime_ns": 1795897348754072669,
+              "payload_mtime_ns": 1795897349219073537,
+              "matches_payload": false,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897345968516482,
+              "worktree_mtime_ns": 1795897348754234670,
+              "payload_mtime_ns": 1795897349219222330,
+              "matches_payload": false,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 25.61225,
+          "cache_wait_after_status_ms": null,
+          "ms": 267.339166,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897345967863937,
+              "worktree_mtime_ns": 1795897349218443576,
+              "payload_mtime_ns": 1795897349218443576,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897345967992229,
+              "worktree_mtime_ns": 1795897349218580201,
+              "payload_mtime_ns": 1795897349218580201,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897345968051146,
+              "worktree_mtime_ns": 1795897349218649952,
+              "payload_mtime_ns": 1795897349218649952,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897345968208605,
+              "worktree_mtime_ns": 1795897349218767161,
+              "payload_mtime_ns": 1795897349218767161,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897345968265231,
+              "worktree_mtime_ns": 1795897349218848703,
+              "payload_mtime_ns": 1795897349218848703,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897345968346564,
+              "worktree_mtime_ns": 1795897349218955245,
+              "payload_mtime_ns": 1795897349218955245,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897345968433731,
+              "worktree_mtime_ns": 1795897349219073537,
+              "payload_mtime_ns": 1795897349219073537,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897345968516482,
+              "worktree_mtime_ns": 1795897349219222330,
+              "payload_mtime_ns": 1795897349219222330,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 31.548125,
+          "cache_wait_after_status_ms": null,
+          "ms": 315.310667,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897345967863937,
+              "worktree_mtime_ns": 1795897349218443576,
+              "payload_mtime_ns": 1795897349218443576,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897345967992229,
+              "worktree_mtime_ns": 1795897349218580201,
+              "payload_mtime_ns": 1795897349218580201,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897345968051146,
+              "worktree_mtime_ns": 1795897349218649952,
+              "payload_mtime_ns": 1795897349218649952,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897345968208605,
+              "worktree_mtime_ns": 1795897349218767161,
+              "payload_mtime_ns": 1795897349218767161,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897345968265231,
+              "worktree_mtime_ns": 1795897349218848703,
+              "payload_mtime_ns": 1795897349218848703,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897345968346564,
+              "worktree_mtime_ns": 1795897349218955245,
+              "payload_mtime_ns": 1795897349218955245,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897345968433731,
+              "worktree_mtime_ns": 1795897349219073537,
+              "payload_mtime_ns": 1795897349219073537,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897345968516482,
+              "worktree_mtime_ns": 1795897349219222330,
+              "payload_mtime_ns": 1795897349219222330,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 25.970167,
+          "cache_wait_after_status_ms": null,
+          "ms": 276.197041,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897345967863937,
+              "worktree_mtime_ns": 1795897349218443576,
+              "payload_mtime_ns": 1795897349218443576,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897345967992229,
+              "worktree_mtime_ns": 1795897349218580201,
+              "payload_mtime_ns": 1795897349218580201,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897345968051146,
+              "worktree_mtime_ns": 1795897349218649952,
+              "payload_mtime_ns": 1795897349218649952,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897345968208605,
+              "worktree_mtime_ns": 1795897349218767161,
+              "payload_mtime_ns": 1795897349218767161,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897345968265231,
+              "worktree_mtime_ns": 1795897349218848703,
+              "payload_mtime_ns": 1795897349218848703,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897345968346564,
+              "worktree_mtime_ns": 1795897349218955245,
+              "payload_mtime_ns": 1795897349218955245,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897345968433731,
+              "worktree_mtime_ns": 1795897349219073537,
+              "payload_mtime_ns": 1795897349219073537,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897345968516482,
+              "worktree_mtime_ns": 1795897349219222330,
+              "payload_mtime_ns": 1795897349219222330,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 4,
+          "ref": "main",
+          "branch": "bench-4",
+          "cache_entries": 1,
+          "first_status_ms": 25.646708,
+          "cache_wait_after_status_ms": null,
+          "ms": 259.354291,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897345967863937,
+              "worktree_mtime_ns": 1795897349218443576,
+              "payload_mtime_ns": 1795897349218443576,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897345967992229,
+              "worktree_mtime_ns": 1795897349218580201,
+              "payload_mtime_ns": 1795897349218580201,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897345968051146,
+              "worktree_mtime_ns": 1795897349218649952,
+              "payload_mtime_ns": 1795897349218649952,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897345968208605,
+              "worktree_mtime_ns": 1795897349218767161,
+              "payload_mtime_ns": 1795897349218767161,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897345968265231,
+              "worktree_mtime_ns": 1795897349218848703,
+              "payload_mtime_ns": 1795897349218848703,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897345968346564,
+              "worktree_mtime_ns": 1795897349218955245,
+              "payload_mtime_ns": 1795897349218955245,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897345968433731,
+              "worktree_mtime_ns": 1795897349219073537,
+              "payload_mtime_ns": 1795897349219073537,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897345968516482,
+              "worktree_mtime_ns": 1795897349219222330,
+              "payload_mtime_ns": 1795897349219222330,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 5,
+          "ref": "main",
+          "branch": "bench-5",
+          "cache_entries": 1,
+          "first_status_ms": 26.097709,
+          "cache_wait_after_status_ms": null,
+          "ms": 261.725375,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897345967863937,
+              "worktree_mtime_ns": 1795897349218443576,
+              "payload_mtime_ns": 1795897349218443576,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897345967992229,
+              "worktree_mtime_ns": 1795897349218580201,
+              "payload_mtime_ns": 1795897349218580201,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897345968051146,
+              "worktree_mtime_ns": 1795897349218649952,
+              "payload_mtime_ns": 1795897349218649952,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897345968208605,
+              "worktree_mtime_ns": 1795897349218767161,
+              "payload_mtime_ns": 1795897349218767161,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897345968265231,
+              "worktree_mtime_ns": 1795897349218848703,
+              "payload_mtime_ns": 1795897349218848703,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897345968346564,
+              "worktree_mtime_ns": 1795897349218955245,
+              "payload_mtime_ns": 1795897349218955245,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897345968433731,
+              "worktree_mtime_ns": 1795897349219073537,
+              "payload_mtime_ns": 1795897349219073537,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897345968516482,
+              "worktree_mtime_ns": 1795897349219222330,
+              "payload_mtime_ns": 1795897349219222330,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "index": 6,
+          "ref": "main",
+          "branch": "bench-6",
+          "cache_entries": 1,
+          "first_status_ms": 26.2225,
+          "cache_wait_after_status_ms": null,
+          "ms": 272.176666,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "mtime_samples": [
+            {
+              "path": ".gitattributes",
+              "source_mtime_ns": 1795897345967863937,
+              "worktree_mtime_ns": 1795897349218443576,
+              "payload_mtime_ns": 1795897349218443576,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/gt.config.json",
+              "source_mtime_ns": 1795897345967992229,
+              "worktree_mtime_ns": 1795897349218580201,
+              "payload_mtime_ns": 1795897349218580201,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/package.json",
+              "source_mtime_ns": 1795897345968051146,
+              "worktree_mtime_ns": 1795897349218649952,
+              "payload_mtime_ns": 1795897349218649952,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+              "source_mtime_ns": 1795897345968208605,
+              "worktree_mtime_ns": 1795897349218767161,
+              "payload_mtime_ns": 1795897349218767161,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/CodexAuthCallback.ts",
+              "source_mtime_ns": 1795897345968265231,
+              "worktree_mtime_ns": 1795897349218848703,
+              "payload_mtime_ns": 1795897349218848703,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.test.ts",
+              "source_mtime_ns": 1795897345968346564,
+              "worktree_mtime_ns": 1795897349218955245,
+              "payload_mtime_ns": 1795897349218955245,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopApp.ts",
+              "source_mtime_ns": 1795897345968433731,
+              "worktree_mtime_ns": 1795897349219073537,
+              "payload_mtime_ns": 1795897349219073537,
+              "matches_payload": true,
+              "matches_source": false
+            },
+            {
+              "path": "apps/desktop/src/app/DesktopAppActivation.test.ts",
+              "source_mtime_ns": 1795897345968516482,
+              "worktree_mtime_ns": 1795897349219222330,
+              "payload_mtime_ns": 1795897349219222330,
+              "matches_payload": true,
+              "matches_source": false
+            }
+          ],
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 263.421667,
+      "warm_command_output": null,
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "block": 2,
+      "position": 2
+    }
+  ],
+  "source_fixture_bundle_sha256": "8a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8"
+}

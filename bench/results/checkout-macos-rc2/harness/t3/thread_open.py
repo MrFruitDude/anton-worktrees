@@ -107,7 +107,7 @@ def browser(args, root, env, url, token, rounds):
             for index in range(rounds + 4):
                 thread = index % 4
                 result = http(endpoint + "/execute/async", {
-                    "script": (BENCH / "thread_open.js").read_text(),
+                    "script": getattr(args, "browser_script", BENCH / "thread_open.js").read_text(),
                     "args": [f"Synthetic thread {thread}", marker(thread, args.messages - 1)],
                 })["value"]
                 if "ms" not in result:
