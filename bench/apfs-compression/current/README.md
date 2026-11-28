@@ -57,3 +57,5 @@ python3 bench/apfs-compression/t3_compression.py \
 Render the figure with `python3 chart.py` from this directory. Warm timings use a median within each profile and then across profiles. The JSON retains sample measurements and sharing counts with transient clone IDs removed.
 
 A further six profiles measured ordinary reads on the same worktrees. Full scans after remount were faster, while warm reads and small slices were slower with direct compression. [Per-file read latency and CPU](reads.md)
+
+A Rust alternative reused the compressed streams already present in Git’s pack. Its matched packaged T3 trial saved 8.4% of disk with lower read and write bytes and higher preparation CPU. [Rust cache experiment](../pack/t3/README.md)

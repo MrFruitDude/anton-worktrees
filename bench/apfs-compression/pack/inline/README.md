@@ -18,6 +18,8 @@ Raw pack used **44.4% less materialization CPU than direct tar**, **22.5% more t
 
 ## Preparation costs
 
+Git keeps its original pack. The writer copies the compressed bytes into each eligible APFS file, avoiding a second encoding pass. The pack and file still occupy separate disk blocks. Subsequent APFS checkout clones can share the cached file's data. [Git pack format](https://git-scm.com/docs/gitformat-pack)
+
 On the Mac, parsing and verifying every complete zlib stream against SHA-256 and the Git SHA-1 blob OID took 16.760 ms CPU. Preparing the plain and tar control inputs took another 21.121 ms CPU. A separate Linux Python extraction pass against the actual pack files measured 362.068 ms CPU for index scans and lookup, 56.072 ms for record reads, CRC and headers, 51.369 ms for checking inline records, and 157.468 ms for checking larger full blobs. The pass took 929.380 ms total CPU with fixture manifest loading, output and bookkeeping. These costs were measured on different hosts and stay separate from the Mac materialization table. [Raw trials](results.json) · [Extraction timings](extraction-timings.json)
 
 The result applies to eligible regular blobs in this pack layout. Git can choose different delta bases or compression streams on repack. The benchmark did not run T3, its cache validation, or native checkout transforms. It measures a way to lower compressed materialization CPU relative to re-compression, with separate verification and lookup costs.

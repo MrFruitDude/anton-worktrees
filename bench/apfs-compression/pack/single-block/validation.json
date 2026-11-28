@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "host": "Apple Silicon Mac mini",
+  "macos": "27.0.1",
+  "filesystem": "APFS",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "rustc": "rustc 1.93.0 (254b59607 2026-01-19)",
+  "source_commit": "c48413adf9ccba9aace252012155bdc8e99b9e5a",
+  "source_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "manifest": "strata-worktrees/bench/results/t3-source-corpus-linux-btrfs.json.gz",
+  "manifest_sha256": "13e9f9e0a16651f906555044e59392745db309322a08bd25a2ef39b10d2d7501",
+  "corpus": {
+    "tracked_paths": 1615,
+    "distinct_blobs": 1615,
+    "full_objects": 1548,
+    "inline_eligible": 1112,
+    "exceed_inline_capacity": 436,
+    "single_chunk_resource_fork_eligible": 354,
+    "eligible_logical_bytes": 10460517,
+    "eligible_original_git_zlib_bytes": 2405864,
+    "too_large_for_one_64k_chunk": 82,
+    "delta_objects_skipped": 67,
+    "compressed_payload_not_smaller_than_plain": 0
+  },
+  "checks": {
+    "transparent_readback_sha256_and_git_blob_sha1": "354/354 passed",
+    "mode_matches_manifest": "354/354 passed",
+    "decmpfs_type4_header_and_resource_fork_block_table": "354/354 passed",
+    "stored_resource_fork_payload_exactly_matches_original_git_zlib_stream": "354/354 passed",
+    "copy_on_write_clone_readback_and_edit_isolation": "passed on one sample",
+    "stock_git_add_commit_linked_worktree_and_clean_status": "passed",
+    "linked_worktree_hashes_and_modes": "354/354 passed"
+  },
+  "materializer_source_sha256": "fcc7f9fd61ceac8de4f009a5c3e0bccf7197d4a7daf441025489808beae5efe6",
+  "materializer_binary_sha256": "2e445f5564a8477ca9da3dcb7af02ac33f9d84a805eb6243a78e488b6bf35693",
+  "candidate_bundle_sha256": "90dfba886006d5db39f0f7a581262fc31fbbbc2f971df05b4aae249f9d8c295f",
+  "limitations": [
+    "APFS only",
+    "full undeltaed Git blob objects only",
+    "logical size at most 65536 bytes",
+    "original zlib stream must be shorter than logical bytes and exceed the inline-xattr payload limit",
+    "multi-block files, delta objects, path transformations, symlinks, ACLs, and arbitrary xattrs were not included",
+    "no timing or plain-versus-compressed allocation comparison was run"
+  ]
+}
