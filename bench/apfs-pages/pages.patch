@@ -1,0 +1,235 @@
+--- a/src/seed.rs
++++ b/src/seed.rs
+@@ -4,6 +4,8 @@
+ #[cfg(target_os = "linux")]
+ mod donor;
+ mod native;
++#[cfg(target_os = "macos")]
++mod pages;
+ 
+ use anyhow::{ensure, Context, Result};
+ use sha2::{Digest, Sha256};
+@@ -543,12 +545,16 @@
+         );
+         if adjacent {
+             ensure!(cfg!(target_os = "macos"), "APFS proof only");
+-            let resolved = checked(private_git(git, repo).args([
+-                "rev-parse",
+-                "--verify",
+-                &format!("{}^1", checkout.commit),
+-            ]))?;
+-            let oid = resolved.strip_suffix(b"\n").context("missing parent")?;
++            let base_rev = match std::env::var("QUALIFY_BASE_COMMIT") {
++                Ok(oid) => {
++                    ensure!(hex(oid.as_bytes()), "invalid requested donor");
++                    oid
++                }
++                Err(_) => format!("{}^1", checkout.commit),
++            };
++            let resolved =
++                checked(private_git(git, repo).args(["rev-parse", "--verify", &base_rev]))?;
++            let oid = resolved.strip_suffix(b"\n").context("missing donor")?;
+             ensure!(hex(oid), "invalid parent");
+             let parent = inspect(git, repo, std::str::from_utf8(oid)?, mode, &attributes)?;
+             let base = directory.join(&parent.key);
+@@ -575,6 +581,12 @@
+             } else {
+                 Vec::new()
+             };
++            #[cfg(target_os = "macos")]
++            let reserve = if std::env::var_os("QUALIFY_PAGES").is_some() {
++                pages::reserve(&root, building.path(), &old_tree, &tree)?
++            } else {
++                Vec::new()
++            };
+             // Reset only the private clone. The source index has zero stat entries.
+             // In two-tree mode Git preserves identical entries and replaces changed ones.
+             checked(command().env("GIT_INDEX_FILE", &movement).args([
+@@ -584,6 +596,10 @@
+                 &parent.tree,
+                 &checkout.tree,
+             ]))?;
++            #[cfg(target_os = "macos")]
++            if !reserve.is_empty() {
++                pages::finish(reserve)?;
++            }
+             for (path, before) in &witnesses {
+                 let after = path.symlink_metadata()?;
+                 ensure!(
+--- a/src/seed/native.rs
++++ b/src/seed/native.rs
+@@ -205,7 +205,7 @@
+ }
+ 
+ #[cfg(target_os = "macos")]
+-fn fresh_clone_times(path: &Path, now: libc::timespec) -> Result<()> {
++pub(super) fn set_clone_times(path: &Path, mut values: [libc::timespec; 3]) -> Result<()> {
+     let mut attrs = libc::attrlist {
+         bitmapcount: libc::ATTR_BIT_MAP_COUNT,
+         reserved: 0,
+@@ -215,7 +215,6 @@
+         fileattr: 0,
+         forkattr: 0,
+     };
+-    let mut values = [now; 3];
+     check(unsafe {
+         libc::setattrlist(
+             c(path)?.as_ptr(),
+@@ -246,7 +245,7 @@
+             check(unsafe { libc::lchflags(c(path)?.as_ptr(), updated) })?;
+         }
+         if fresh {
+-            fresh_clone_times(path, now)?;
++            set_clone_times(path, [now; 3])?;
+         } else if preparing_clone {
+             stamp(path, metadata)?;
+         }
+--- /dev/null
++++ b/src/seed/pages.rs
+@@ -0,0 +1,146 @@
++// Private qualification only. Git first materializes the complete new file.
++// Keep that file on every miss. No operation opens a public worktree for write.
++use super::{native, Result};
++use anyhow::ensure;
++use std::{
++    collections::HashMap,
++    fs,
++    os::{
++        macos::fs::MetadataExt as Mac,
++        unix::{
++            ffi::OsStrExt,
++            fs::{FileExt, MetadataExt},
++        },
++    },
++    path::{Path, PathBuf},
++};
++
++pub(super) struct Candidate {
++    oracle: PathBuf,
++    staged: PathBuf,
++}
++
++fn blobs(tree: &[u8]) -> impl Iterator<Item = (&[u8], &[u8])> {
++    tree.split(|b| *b == 0).filter_map(|row| {
++        let (head, name) = row.split_at(row.iter().position(|b| *b == b'\t')?);
++        (head.starts_with(b"100644 blob ") || head.starts_with(b"100755 blob "))
++            .then_some((&name[1..], head))
++    })
++}
++
++pub(super) fn reserve(root: &Path, stage: &Path, old: &[u8], new: &[u8]) -> Result<Vec<Candidate>> {
++    let old: HashMap<_, _> = blobs(old).collect();
++    let mut reserved = Vec::new();
++    let mut budget = 64 << 20;
++    // portable_pair has already checked every path and prefix in both trees.
++    for (name, head) in blobs(new) {
++        let Some(previous) = old.get(name) else {
++            continue;
++        };
++        if *previous == head || previous[..6] != head[..6] || reserved.len() == 8 {
++            continue;
++        }
++        let oracle = root.join(std::ffi::OsStr::from_bytes(name));
++        let m = oracle.symlink_metadata()?;
++        if !m.is_file() || !(256 * 1024..=16 << 20).contains(&m.len()) || m.len() > budget {
++            continue;
++        }
++        let staged = stage.join(format!("page-file-{}", reserved.len()));
++        native::copy_index_file(&oracle, &staged)?;
++        budget -= m.len();
++        reserved.push(Candidate { oracle, staged });
++    }
++    Ok(reserved)
++}
++
++fn simple(path: &Path, m: &fs::Metadata) -> Result<bool> {
++    let p = std::ffi::CString::new(path.as_os_str().as_bytes())?;
++    Ok(m.is_file()
++        && m.nlink() == 1
++        && m.st_flags() == 0
++        && m.mode() & 0o7000 == 0
++        && m.blocks() * 512 >= m.len()
++        && unsafe { libc::listxattr(p.as_ptr(), std::ptr::null_mut(), 0, libc::XATTR_NOFOLLOW) }
++            == 0
++        && native::no_acl(path).is_ok())
++}
++
++fn shape(m: &fs::Metadata) -> (u32, u32, u32, u64) {
++    (m.mode(), m.uid(), m.gid(), m.len())
++}
++
++fn times(m: &fs::Metadata) -> [(i64, i64); 3] {
++    [
++        (m.st_birthtime(), m.st_birthtime_nsec()),
++        (m.mtime(), m.mtime_nsec()),
++        (m.atime(), m.atime_nsec()),
++    ]
++}
++
++fn patch(c: &Candidate) -> Result<Option<(usize, usize, usize)>> {
++    let git_meta = c.oracle.symlink_metadata()?;
++    let m = c.staged.symlink_metadata()?;
++    if shape(&m) != shape(&git_meta) || !simple(&c.oracle, &git_meta)? || !simple(&c.staged, &m)? {
++        return Ok(None);
++    }
++    let want = fs::read(&c.oracle)?;
++    let previous = fs::read(&c.staged)?;
++    let page = 4096;
++    let ranges: Vec<_> = previous
++        .chunks(page)
++        .zip(want.chunks(page))
++        .enumerate()
++        .filter(|(_, (a, b))| a != b)
++        .map(|(idx, (_, b))| (idx * page, idx * page + b.len()))
++        .collect();
++    let changed: usize = ranges.iter().map(|(a, b)| b - a).sum();
++    if changed == 0 || changed > want.len() / 4 {
++        return Ok(None);
++    }
++    let mut runs: Vec<(usize, usize)> = Vec::new();
++    for (lo, hi) in ranges {
++        if let Some(last) = runs.last_mut() {
++            if last.1 == lo {
++                last.1 = hi;
++                continue;
++            }
++        }
++        runs.push((lo, hi));
++    }
++    let out = fs::OpenOptions::new().write(true).open(&c.staged)?;
++    for &(lo, hi) in &runs {
++        out.write_all_at(&want[lo..hi], lo as u64)?;
++    }
++    drop(out);
++    ensure!(fs::read(&c.staged)? == want, "page verification failed");
++    let t = times(&git_meta).map(|(s, n)| libc::timespec {
++        tv_sec: s,
++        tv_nsec: n,
++    });
++    native::set_clone_times(&c.staged, t)?;
++    let final_meta = c.staged.symlink_metadata()?;
++    ensure!(
++        shape(&final_meta) == shape(&git_meta)
++            && times(&final_meta) == times(&git_meta)
++            && simple(&c.staged, &final_meta)?,
++        "page metadata differs from Git"
++    );
++    fs::rename(&c.staged, &c.oracle)?;
++    Ok(Some((want.len(), changed, runs.len())))
++}
++
++pub(super) fn finish(list: Vec<Candidate>) -> Result<()> {
++    let (mut files, mut bytes, mut written, mut runs) = (0, 0, 0, 0);
++    for c in list {
++        if let Some((n, w, r)) = patch(&c)? {
++            files += 1;
++            bytes += n;
++            written += w;
++            runs += r;
++        } else {
++            fs::remove_file(c.staged)?;
++        }
++    }
++    println!("page_files={files} git_oracle_bytes={bytes} page_bytes={written} runs={runs}");
++    Ok(())
++}

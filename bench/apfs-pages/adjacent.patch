@@ -1,0 +1,300 @@
+--- a/src/seed.rs
++++ b/src/seed.rs
+@@ -397,6 +397,17 @@
+ 
+ fn read_index(bundle: &Path) -> Result<(Vec<u8>, u32)> {
+     private(bundle)?;
++    #[cfg(target_os = "macos")]
++    if std::env::var_os("QUALIFY_NATIVE_TIMES").is_some() {
++        let snapshot = stage(bundle.parent().context("missing bucket")?)?;
++        for name in ["index", "index.sha256"] {
++            native::copy_index_file(&bundle.join(name), &snapshot.path().join(name))?;
++        }
++        return read_private_index(snapshot.path());
++    }
++    read_private_index(bundle)
++}
++fn read_private_index(bundle: &Path) -> Result<(Vec<u8>, u32)> {
+     let path = bundle.join("index");
+     let info = path.symlink_metadata()?;
+     ensure!(
+@@ -421,7 +432,68 @@
+         .tempdir_in(parent)?)
+ }
+ 
++// Qualification-only. The public warm path below remains the exact materializer.
++fn portable_pair(old: &[u8], new: &[u8]) -> Result<()> {
++    use std::collections::HashMap;
++    let mut prefixes = HashMap::new();
++    for row in [old, new]
++        .into_iter()
++        .flat_map(|tree| tree.split(|b| *b == 0))
++        .filter(|r| !r.is_empty())
++    {
++        ensure!(
++            [b"100644 blob ".as_slice(), b"100755 blob ", b"120000 blob "]
++                .iter()
++                .any(|p| row.starts_with(p)),
++            "unsupported mode"
++        );
++        let name = row
++            .splitn(2, |b| *b == b'\t')
++            .nth(1)
++            .context("invalid tree entry")?;
++        let name = std::str::from_utf8(name)?;
++        let mut end = 0;
++        for component in name.split('/') {
++            ensure!(
++                !component.is_empty()
++                    && component != "."
++                    && component != ".."
++                    && !component.eq_ignore_ascii_case(".git")
++                    && !component.eq_ignore_ascii_case(".gitattributes")
++                    && component
++                        .bytes()
++                        .all(|c| c.is_ascii_alphanumeric() || b"._- ".contains(&c)),
++                "unsupported pathname or attributes"
++            );
++            end += component.len();
++            let prefix = &name[..end];
++            if let Some(previous) = prefixes.insert(prefix.to_ascii_lowercase(), prefix) {
++                ensure!(previous == prefix, "case alias");
++            }
++            end += 1;
++        }
++    }
++    Ok(())
++}
++pub fn qualify_adjacent(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result<()> {
++    create_seed_mode(
++        git,
++        &repo.canonicalize()?,
++        &std::path::absolute(cache)?,
++        reference,
++        true,
++    )
++}
+ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result<()> {
++    create_seed_mode(git, repo, cache, reference, false)
++}
++fn create_seed_mode(
++    git: &Path,
++    repo: &Path,
++    cache: &Path,
++    reference: &str,
++    adjacent: bool,
++) -> Result<()> {
+     if absent(cache) {
+         DirBuilder::new()
+             .recursive(true)
+@@ -446,8 +518,6 @@
+     let root = building.path().join("tree");
+     let index = building.path().join("index");
+     let build = (|| -> Result<()> {
+-        native::create(&root)?;
+-        fs::set_permissions(&root, fs::Permissions::from_mode(mode))?;
+         let command = || {
+             let mut command = private_git(git, repo);
+             command
+@@ -455,7 +525,15 @@
+                 .env("GIT_WORK_TREE", &root);
+             command
+         };
+-        let tree = checked(command().args(["ls-tree", "-rz", &checkout.tree]))?;
++        if !adjacent {
++            native::create(&root)?;
++            fs::set_permissions(&root, fs::Permissions::from_mode(mode))?;
++        }
++        let tree = if adjacent {
++            checked(private_git(git, repo).args(["ls-tree", "-rz", &checkout.tree]))?
++        } else {
++            checked(command().args(["ls-tree", "-rz", &checkout.tree]))?
++        };
+         // Gitlinks get native creation, including all submodule behavior.
+         ensure!(
+             !tree
+@@ -463,9 +541,79 @@
+                 .any(|row| row.starts_with(b"160000 commit ")),
+             "submodule"
+         );
+-        checked(command().args(["read-tree", &checkout.tree]))?;
+-        // Keep read-tree's empty stat data so Git verifies the cloned files.
+-        checked(command().args(["checkout-index", "--all"]))?;
++        if adjacent {
++            ensure!(cfg!(target_os = "macos"), "APFS proof only");
++            let resolved = checked(private_git(git, repo).args([
++                "rev-parse",
++                "--verify",
++                &format!("{}^1", checkout.commit),
++            ]))?;
++            let oid = resolved.strip_suffix(b"\n").context("missing parent")?;
++            ensure!(hex(oid), "invalid parent");
++            let parent = inspect(git, repo, std::str::from_utf8(oid)?, mode, &attributes)?;
++            let base = directory.join(&parent.key);
++            let (bytes, entries) = read_index(&base)?;
++            let old_tree = checked(private_git(git, repo).args(["ls-tree", "-rz", &parent.tree]))?;
++            portable_pair(&old_tree, &tree)?;
++            native::clone(&base.join("tree"), &root, entries)?;
++            let movement = building.path().join("movement-index");
++            write_new(&movement, &bytes)?;
++            let witnesses = if std::env::var_os("QUALIFY_INODE_PROBE").is_some() {
++                use std::collections::HashSet;
++                let old: HashSet<_> = old_tree.split(|b| *b == 0).collect();
++                tree.split(|b| *b == 0)
++                    .filter(|r| !r.is_empty() && old.contains(r))
++                    .map(|row| {
++                        let name = row
++                            .splitn(2, |b| *b == b'\t')
++                            .nth(1)
++                            .context("missing name")?;
++                        let path = root.join(OsStr::from_bytes(name));
++                        Ok((path.clone(), path.symlink_metadata()?))
++                    })
++                    .collect::<Result<Vec<_>>>()?
++            } else {
++                Vec::new()
++            };
++            // Reset only the private clone. The source index has zero stat entries.
++            // In two-tree mode Git preserves identical entries and replaces changed ones.
++            checked(command().env("GIT_INDEX_FILE", &movement).args([
++                "read-tree",
++                "--reset",
++                "-u",
++                &parent.tree,
++                &checkout.tree,
++            ]))?;
++            for (path, before) in &witnesses {
++                let after = path.symlink_metadata()?;
++                ensure!(
++                    (
++                        before.ino(),
++                        before.mtime(),
++                        before.mtime_nsec(),
++                        before.ctime(),
++                        before.ctime_nsec()
++                    ) == (
++                        after.ino(),
++                        after.mtime(),
++                        after.mtime_nsec(),
++                        after.ctime(),
++                        after.ctime_nsec()
++                    ),
++                    "unchanged entry rewritten: {}",
++                    path.display()
++                );
++            }
++            if !witnesses.is_empty() {
++                println!("unchanged_entries_verified={}", witnesses.len());
++            }
++            fs::remove_file(movement)?;
++            // Generate the public index afresh, with the same blank stat data as exact.
++            checked(command().args(["read-tree", &checkout.tree]))?;
++        } else {
++            checked(command().args(["read-tree", &checkout.tree]))?;
++            checked(command().args(["checkout-index", "--all"]))?;
++        }
+         #[cfg(target_os = "linux")]
+         let _ = donor::share(repo, &root, &tree);
+         ensure!(
+--- a/src/seed/native.rs
++++ b/src/seed/native.rs
+@@ -191,9 +191,53 @@
+     }
+ }
+ 
++// Copy small bundle files before reading so even their source access times
++// remain untouched on a normal APFS mount.
++#[cfg(target_os = "macos")]
++pub(super) fn copy_index_file(source: &Path, target: &Path) -> Result<()> {
++    use std::os::unix::fs::MetadataExt;
++    let m = fs::symlink_metadata(source)?;
++    ensure!(
++        m.is_file() && m.uid() == unsafe { libc::getuid() },
++        "unsafe index metadata"
++    );
++    check(unsafe { libc::clonefile(c(source)?.as_ptr(), c(target)?.as_ptr(), 3) })
++}
++
++#[cfg(target_os = "macos")]
++fn fresh_clone_times(path: &Path, now: libc::timespec) -> Result<()> {
++    let mut attrs = libc::attrlist {
++        bitmapcount: libc::ATTR_BIT_MAP_COUNT,
++        reserved: 0,
++        commonattr: libc::ATTR_CMN_CRTIME | libc::ATTR_CMN_MODTIME | libc::ATTR_CMN_ACCTIME,
++        volattr: 0,
++        dirattr: 0,
++        fileattr: 0,
++        forkattr: 0,
++    };
++    let mut values = [now; 3];
++    check(unsafe {
++        libc::setattrlist(
++            c(path)?.as_ptr(),
++            (&raw mut attrs).cast(),
++            values.as_mut_ptr().cast(),
++            std::mem::size_of_val(&values),
++            libc::FSOPT_NOFOLLOW,
++        )
++    })
++}
++
+ #[cfg(target_os = "macos")]
+ fn mac_flags(path: &Path, seal: bool, preparing_clone: bool) -> Result<()> {
+     use std::os::macos::fs::MetadataExt as MacMetadataExt;
++    let mut now = libc::timespec {
++        tv_sec: 0,
++        tv_nsec: 0,
++    };
++    let fresh = preparing_clone && std::env::var_os("QUALIFY_NATIVE_TIMES").is_some();
++    if fresh {
++        check(unsafe { libc::clock_gettime(libc::CLOCK_REALTIME, &mut now) })?;
++    }
+     let change = |path: &Path, metadata: &fs::Metadata| {
+         let flags = metadata.st_flags();
+         ensure!(!preparing_clone || flags & 2 != 0, "unsealed APFS entry");
+@@ -201,7 +245,9 @@
+         if updated != flags {
+             check(unsafe { libc::lchflags(c(path)?.as_ptr(), updated) })?;
+         }
+-        if preparing_clone {
++        if fresh {
++            fresh_clone_times(path, now)?;
++        } else if preparing_clone {
+             stamp(path, metadata)?;
+         }
+         Ok(())
+--- /dev/null
++++ b/src/bin/qualify.rs
+@@ -0,0 +1,32 @@
++use anyhow::{ensure, Context, Result};
++use std::{env, path::Path};
++use strata_worktrees::seed::{self, AddOptions};
++
++fn main() -> Result<()> {
++    let args: Vec<_> = env::args_os().skip(1).collect();
++    ensure!(args.len() >= 5, "operation git repo cache commit [target]");
++    let mode = args[0].to_str().context("operation")?;
++    let git = Path::new(&args[1]);
++    let repo = Path::new(&args[2]);
++    let cache = Path::new(&args[3]);
++    let reference = args[4].to_str().context("commit")?;
++    match mode {
++        "exact" => ensure!(seed::warm(git, repo, cache, reference)?, "exact warm miss"),
++        "adjacent" => seed::qualify_adjacent(git, repo, cache, reference)?,
++        "add" => {
++            ensure!(args.len() == 6, "target missing");
++            let opts = AddOptions {
++                detach: true,
++                locked: false,
++                reason: None,
++                checkout_workers: false,
++            };
++            ensure!(
++                seed::try_add(git, repo, Path::new(&args[5]), reference, cache, opts)? == Some(0),
++                "seed miss"
++            );
++        }
++        _ => anyhow::bail!("unknown operation"),
++    }
++    Ok(())
++}
