@@ -583,7 +583,8 @@ fn mappings(file: &File, size: u64) -> Option<Vec<Mapping>> {
         if extent.length == 0
             || extent.physical == 0
             || extent.logical != cursor
-            || end > size
+            || extent.logical >= size
+            || (end > size && !is_last)
             || extent.flags & !FIEMAP_SAFE_FLAGS != 0
             || is_last != (index + 1 == count)
         {
@@ -592,10 +593,12 @@ fn mappings(file: &File, size: u64) -> Option<Vec<Mapping>> {
         result.push(Mapping {
             logical: extent.logical,
             physical: extent.physical,
-            length: extent.length,
+            // FIEMAP describes allocated blocks. A final block may extend
+            // beyond EOF even when the entire file has a simple dense map.
+            length: end.min(size) - extent.logical,
             shared: extent.flags & FIEMAP_EXTENT_SHARED != 0,
         });
-        cursor = end;
+        cursor = end.min(size);
     }
     (cursor == size).then_some(result)
 }
@@ -626,7 +629,11 @@ fn shared_ranges(source: &File, dest: &File, size: u64, block: u64) -> Vec<(u64,
             else {
                 continue;
             };
-            let aligned_end = end / block * block;
+            let aligned_end = if end == size {
+                size
+            } else {
+                end / block * block
+            };
             if aligned_start < aligned_end {
                 if let Some(last) = ranges
                     .last_mut()
@@ -695,7 +702,12 @@ fn process(
             continue;
         }
         let stamp = format!("{}:{}", identity(&src), identity(&dst));
-        let mut offset = if job.donor == Some(id) { job.offset } else { 0 };
+        let mut offset = if job.donor == Some(id) {
+            // Older workers could pause an already shared span mid-block.
+            job.offset / block * block
+        } else {
+            0
+        };
         if offset != 0 && job.stamp.as_deref() != Some(&stamp) {
             offset = 0;
         }
@@ -722,12 +734,16 @@ fn process(
                 && shared[shared_index].0 <= offset
                 && offset < shared[shared_index].0 + shared[shared_index].1
             {
-                let length = (shared[shared_index].0 + shared[shared_index].1 - offset)
-                    .min(CHUNK)
-                    .min(remaining_budget);
-                report.bytes_skipped_mapped_shared += length;
-                offset += length;
-                continue;
+                let span = shared[shared_index].0 + shared[shared_index].1 - offset;
+                let mut length = span.min(CHUNK).min(remaining_budget);
+                if length < span {
+                    length -= length % block;
+                }
+                if length > 0 {
+                    report.bytes_skipped_mapped_shared += length;
+                    offset += length;
+                    continue;
+                }
             }
             let remaining = dst.size() - offset;
             let until_shared = shared

@@ -180,6 +180,94 @@ fn native_btrfs_index_and_byte_budgets_resume() {
 }
 
 #[test]
+fn a_shared_partial_final_block_needs_no_kernel_comparison() {
+    let base = tempfile::tempdir_in(
+        std::env::var_os("READY_TEST_TMP")
+            .or_else(|| std::env::var_os("HOME"))
+            .unwrap(),
+    )
+    .unwrap();
+    let repo = base.path().join("repo");
+    let linked = base.path().join("linked");
+    let state = base.path().join("state");
+    fs::create_dir(&repo).unwrap();
+    git(&repo, &["init", "-q"]);
+    let pass = || scan(Path::new("git"), &repo, &state, 8, 8193, 2).unwrap();
+    let initial = pass();
+    if initial["status"]
+        .as_str()
+        .unwrap()
+        .starts_with("unsupported")
+    {
+        assert!(
+            std::env::var_os("STRATA_REQUIRE_NATIVE").is_none(),
+            "{initial}"
+        );
+        return;
+    }
+
+    let payload: Vec<_> = (0u32..16385)
+        .flat_map(|i| i.wrapping_mul(2_654_435_761).to_le_bytes())
+        .collect();
+    let source = repo.join("asset");
+    fs::write(&source, &payload).unwrap();
+    git(&repo, &["add", "."]);
+    git(
+        &repo,
+        &[
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "commit",
+            "-qm",
+            "asset",
+        ],
+    );
+    git(
+        &repo,
+        &[
+            "worktree",
+            "add",
+            "-q",
+            "--detach",
+            linked.to_str().unwrap(),
+        ],
+    );
+    let destination = linked.join("asset");
+    assert!(Command::new("cp")
+        .arg("--reflink=always")
+        .arg(&source)
+        .arg(&destination)
+        .status()
+        .unwrap()
+        .success());
+    fs::File::open(&destination).unwrap().sync_all().unwrap();
+    let mut skipped = 0;
+    for _ in 0..16 {
+        let report = pass();
+        assert_eq!(report["bytes_submitted"], 0);
+        assert_eq!(report["bytes_accepted"], 0);
+        let bytes = report["bytes_skipped_mapped_shared"].as_u64().unwrap();
+        assert!(bytes <= 8193);
+        skipped += bytes;
+        if report["status"] == "complete" {
+            break;
+        }
+    }
+    assert_eq!(skipped, payload.len() as u64);
+    let writer = fs::OpenOptions::new()
+        .write(true)
+        .open(&destination)
+        .unwrap();
+    writer
+        .write_all_at(b"edit", payload.len() as u64 - 4)
+        .unwrap();
+    assert_eq!(fs::read(source).unwrap(), payload);
+    assert_eq!(git(&linked, &["status", "--porcelain"]), b" M asset\n");
+}
+
+#[test]
 fn sparse_worker_indexes_present_entries_and_skips_skip_worktree_paths() {
     let base = tempfile::tempdir_in(
         std::env::var_os("READY_TEST_TMP")
