@@ -180,7 +180,11 @@ pub fn common(git: &Path, repo: &Path) -> Result<PathBuf> {
         repo,
         &["rev-parse", "--path-format=absolute", "--git-common-dir"],
     )?;
-    let line = bytes.strip_suffix(b"\n").unwrap_or(&bytes);
+    owned_common(&bytes)
+}
+
+fn owned_common(bytes: &[u8]) -> Result<PathBuf> {
+    let line = bytes.strip_suffix(b"\n").unwrap_or(bytes);
     let path = PathBuf::from(OsStr::from_bytes(line));
     let path = fs::canonicalize(path)?;
     anyhow::ensure!(
@@ -193,6 +197,17 @@ pub fn common(git: &Path, repo: &Path) -> Result<PathBuf> {
         "repository is not owned by current user"
     );
     Ok(path)
+}
+
+#[cfg(target_os = "linux")]
+fn worktree_location(git: &Path, repo: &Path) -> Result<(PathBuf, bool)> {
+    let bytes = run(git, repo, crate::linux_worker::LOCATION_ARGS)?;
+    let (inside, common) = bytes
+        .strip_prefix(b"true\n")
+        .map(|rest| (true, rest))
+        .or_else(|| bytes.strip_prefix(b"false\n").map(|rest| (false, rest)))
+        .context("invalid Git worktree location")?;
+    Ok((owned_common(common)?, inside))
 }
 pub fn cache(state: &Path, common: &Path) -> PathBuf {
     let mut hash = Sha256::new();
@@ -428,13 +443,28 @@ fn maintenance(warm_only: bool, git: &Path, state: &Path) -> Result<()> {
         let common_path = PathBuf::from(&common_text);
         let root = PathBuf::from(repo);
         let result = (|| -> Result<()> {
-            if common(git, &root)? != common_path {
+            #[cfg(target_os = "linux")]
+            let identity = (!warm_only)
+                .then(|| crate::linux_worker::CheckoutIdentity::read(&root))
+                .flatten();
+            #[cfg(target_os = "linux")]
+            let (observed_common, inside_worktree) = if identity.is_some() {
+                worktree_location(git, &root)?
+            } else {
+                (common(git, &root)?, false)
+            };
+            #[cfg(not(target_os = "linux"))]
+            let observed_common = common(git, &root)?;
+            if observed_common != common_path {
                 return Ok(());
             }
             let cache = cache(state, &common_path);
             private_dir(&state.join("seeds"))?;
             private_dir(&cache)?;
-            if let Some((reference, requested_git)) = take_request(&cache)? {
+            let request = take_request(&cache)?;
+            #[cfg(target_os = "linux")]
+            let identity = identity.filter(|_| request.is_none());
+            if let Some((reference, requested_git)) = request {
                 if let Some(selected) = trusted_git(git, &requested_git) {
                     let warmed = crate::seed::warm(&selected, &root, &cache, &reference)?;
                     println!("{}", json!({"requested_warm": warmed}));
@@ -452,13 +482,21 @@ fn maintenance(warm_only: bool, git: &Path, state: &Path) -> Result<()> {
                     println!("{}", json!({"warm":ok}));
                 }
                 if !warm_only {
-                    let r = crate::linux_worker::scan(
+                    let r = crate::linux_worker::scan_with_location(
                         git,
                         &root,
                         &cache.join("dedup"),
                         2048,
                         128 << 20,
                         2,
+                        identity
+                            .as_ref()
+                            .map(|checkout| crate::linux_worker::WorktreeLocation {
+                                checkout,
+                                root: &root,
+                                common: &observed_common,
+                                inside_worktree,
+                            }),
                     )?;
                     println!("{r}");
                 }

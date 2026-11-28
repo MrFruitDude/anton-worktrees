@@ -44,6 +44,12 @@ const INSERT: &str = "INSERT INTO files(root,path,mode,blob,pending)
     VALUES (?1,?2,?3,?4,EXISTS (SELECT 1 FROM files WHERE path=?2 AND mode=?3 AND blob=?4))";
 const DONE: &str = "UPDATE files SET pending=0,donor=NULL,offset=0,stamp=NULL";
 const CHUNK: u64 = 8 * 1024 * 1024;
+pub(crate) const LOCATION_ARGS: &[&str] = &[
+    "rev-parse",
+    "--is-inside-work-tree",
+    "--path-format=absolute",
+    "--git-common-dir",
+];
 
 #[derive(Serialize)]
 struct Report {
@@ -238,6 +244,41 @@ fn root_dir(path: &Path) -> io::Result<File> {
         libc::O_PATH | libc::O_DIRECTORY,
         NO_SYMLINKS,
     )
+}
+
+pub(crate) struct CheckoutIdentity {
+    directory: File,
+    marker: String,
+}
+
+impl CheckoutIdentity {
+    pub(crate) fn read(root: &Path) -> Option<Self> {
+        let directory = root_dir(root).ok()?;
+        let marker = Self::marker(&directory).ok()?;
+        Some(Self { directory, marker })
+    }
+
+    fn marker(directory: &File) -> Result<String> {
+        let marker = open_path(
+            directory.as_raw_fd(),
+            Path::new(".git"),
+            libc::O_PATH,
+            WITHIN_MOUNT,
+        )?;
+        Ok(identity(&marker.metadata()?))
+    }
+
+    fn matches(&self, directory: &File, current: &Stamp) -> bool {
+        stamp(&self.directory).is_ok_and(|original| original == *current)
+            && Self::marker(directory).is_ok_and(|marker| marker == self.marker)
+    }
+}
+
+pub(crate) struct WorktreeLocation<'a> {
+    pub checkout: &'a CheckoutIdentity,
+    pub root: &'a Path,
+    pub common: &'a Path,
+    pub inside_worktree: bool,
 }
 
 fn reopen(path: &File) -> io::Result<File> {
@@ -808,6 +849,26 @@ pub fn scan(
     max_bytes: u64,
     max_indexes: usize,
 ) -> Result<serde_json::Value> {
+    scan_with_location(
+        git,
+        repo,
+        state_dir,
+        max_files,
+        max_bytes,
+        max_indexes,
+        None,
+    )
+}
+
+pub(crate) fn scan_with_location(
+    git: &Path,
+    repo: &Path,
+    state_dir: &Path,
+    max_files: usize,
+    max_bytes: u64,
+    max_indexes: usize,
+    location: Option<WorktreeLocation<'_>>,
+) -> Result<serde_json::Value> {
     if max_files == 0 || max_bytes == 0 || max_indexes == 0 {
         bail!("worker budgets must be positive");
     }
@@ -856,20 +917,23 @@ pub fn scan(
     if block == 0 || max_bytes < block {
         bail!("byte budget must be at least the filesystem block size ({block})");
     }
-    let location = git_output(
-        git,
-        &repo,
-        &[
-            "rev-parse",
-            "--is-inside-work-tree",
-            "--path-format=absolute",
-            "--git-common-dir",
-        ],
-    )?;
-    let common = location
-        .strip_prefix(b"true\n")
-        .context("path is not inside a Git worktree")?;
-    let common = path(common.strip_suffix(b"\n").unwrap_or(common)).canonicalize()?;
+    // Reuse only the current maintenance tick's Git query on the same checkout.
+    // Git still enumerates worktrees every tick, including single-root entries.
+    let common = if let Some(location) = location.filter(|location| {
+        location.root == repo && location.checkout.matches(&directory, &reference)
+    }) {
+        anyhow::ensure!(
+            location.inside_worktree,
+            "path is not inside a Git worktree"
+        );
+        location.common.to_owned()
+    } else {
+        let location = git_output(git, &repo, LOCATION_ARGS)?;
+        let common = location
+            .strip_prefix(b"true\n")
+            .context("path is not inside a Git worktree")?;
+        path(common.strip_suffix(b"\n").unwrap_or(common)).canonicalize()?
+    };
     let listing = git_output(git, &repo, &["worktree", "list", "--porcelain", "-z"])?;
     let mut roots = Roots::new();
     let mut order = Vec::new();
@@ -1056,5 +1120,18 @@ mod stamp_tests {
             assert!(stamp(fd).unwrap() == proc_stamp(fd).unwrap());
         }
         assert!(stamp(&old).unwrap() != stamp(&new).unwrap());
+    }
+
+    #[test]
+    fn maintenance_identity_expires_if_the_git_pointer_changes() {
+        let temp = tempfile::tempdir().unwrap();
+        let marker = temp.path().join(".git");
+        fs::write(&marker, "gitdir: a\n").unwrap();
+        let snapshot = CheckoutIdentity::read(temp.path()).unwrap();
+        let directory = root_dir(temp.path()).unwrap();
+        let current = stamp(&directory).unwrap();
+        assert!(snapshot.matches(&directory, &current));
+        fs::write(marker, "gitdir: another\n").unwrap();
+        assert!(!snapshot.matches(&directory, &current));
     }
 }
