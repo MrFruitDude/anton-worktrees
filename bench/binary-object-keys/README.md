@@ -39,3 +39,5 @@ Downgrade costs space and rebuild work. The exact V4 control ignored a V5-only q
 - Final raw run SHA-256: `fd1ce9823901550ca8323d6491ce75f3d5547a5c65c47cb6889a5e7b902b59d2`.
 
 Raw records: [`results-final-btrfs.json`](results-final-btrfs.json). The runner is [`run.py`](run.py). The earlier `results-btrfs.json` covers a preliminary build.
+
+On the initial plain-Btrfs CI run, V4 had already shared the fixture used to assert new V5 sharing. The corrected test writes an independent inode before exercising V5. The six native builds then passed. [Test fix](https://github.com/MrFruitDude/anton-worktrees/commit/0e5832c31641584754492dd3f86f6aa96cf82907) · [CI](https://github.com/MrFruitDude/anton-worktrees/actions/runs/46193003426)

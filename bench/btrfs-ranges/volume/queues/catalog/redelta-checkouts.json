@@ -1,0 +1,88 @@
+{
+  "git": "git version 2.56.0",
+  "options": [
+    "-c",
+    "pack.threads=1",
+    "-c",
+    "pack.windowMemory=96m",
+    "repack",
+    "-a",
+    "-d",
+    "-l",
+    "--no-write-bitmap-index",
+    "-f",
+    "--window=50",
+    "--depth=50"
+  ],
+  "before": {
+    "objects": 407105,
+    "inventory_sha256": "f2ea74cbc92b2ff54d0433de7efb2f374fe9406675d081667cf3d8b9f56316c0",
+    "refs_sha256": "8eb395710de0640950331f6b5e575e3623379a2fa2944f74ee900574cb2ad66f",
+    "object_directory_bytes": 157396284,
+    "pack_file_bytes": 140614008,
+    "index_file_bytes": 11408588,
+    "promisor_packs": 9
+  },
+  "after": {
+    "objects": 407105,
+    "inventory_sha256": "f2ea74cbc92b2ff54d0433de7efb2f374fe9406675d081667cf3d8b9f56316c0",
+    "refs_sha256": "8eb395710de0640950331f6b5e575e3623379a2fa2944f74ee900574cb2ad66f",
+    "object_directory_bytes": 127803836,
+    "pack_file_bytes": 111968997,
+    "index_file_bytes": 11400012,
+    "promisor_packs": 1
+  },
+  "elapsed_s": 131.478271089989,
+  "cpu_s": 117.280786,
+  "repack_input_block_units": 27424,
+  "repack_output_block_units": 246016,
+  "all_new_packs_verified": true,
+  "network_disabled": true,
+  "byte_scope": "logical regular files in the Git object directory",
+  "checkout_and_first_status": [
+    {
+      "pair": 0,
+      "arm": "original",
+      "wall_s": 2.5689652930013835,
+      "user_s": 0.40049700000000144,
+      "system_s": 0.717848,
+      "input_block_units": 138096,
+      "output_block_units": 272904,
+      "files_verified": 6022,
+      "manifest": "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b"
+    },
+    {
+      "pair": 0,
+      "arm": "repacked",
+      "wall_s": 1.3010815540037584,
+      "user_s": 0.38095900000000427,
+      "system_s": 0.7027579999999998,
+      "input_block_units": 0,
+      "output_block_units": 273256,
+      "files_verified": 6022,
+      "manifest": "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b"
+    },
+    {
+      "pair": 1,
+      "arm": "repacked",
+      "wall_s": 2.8437996940047015,
+      "user_s": 0.4174639999999954,
+      "system_s": 0.45676799999999984,
+      "input_block_units": 1456,
+      "output_block_units": 273496,
+      "files_verified": 6022,
+      "manifest": "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b"
+    },
+    {
+      "pair": 1,
+      "arm": "original",
+      "wall_s": 1.13849611900514,
+      "user_s": 0.5056490000000053,
+      "system_s": 0.3142370000000003,
+      "input_block_units": 440,
+      "output_block_units": 272984,
+      "files_verified": 6022,
+      "manifest": "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b"
+    }
+  ]
+}
