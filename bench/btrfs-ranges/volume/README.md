@@ -24,6 +24,8 @@ After each phase the guest synchronized, unmounted and remounted the fixture. Th
 | Maintenance device reads | 1,745 MB | 677 MB |
 | Maintenance device writes | 356 MB | 319 MB |
 
+In the zstd plus Anton arm, filesystem metadata occupied about 158 MB above the empty volume. The Git catalog's data blocks added another 157 MB. Together these two observed components already exceeded the 195 MB budget for a whole-volume 10× reduction on this fixture. Further sharing of ordinary file data alone cannot close that gap with those components fixed.
+
 The zstd arm used filesystem-wide compression at level 3 from the first write, including the catalog and database. Real device counters come from the guest's dedicated virtual disk. The guest cleared its page cache before maintenance. The checkout phase includes Git registration and sparse configuration. The experiment used two virtual CPUs and measured no browser actions. It provides no estimate of physical SSD wear or of changing the mount options on an existing installation.
 
 Run the host script with paths to the experimental worker, the public bare Git catalog, the kernel, QEMU executable, BIOS directory and output JSON. The two arms alternate in reversed order. No host mount changes are required. [Host runner](volume.py) · [Guest measurement](guest_volume.py) · [Raw device counters](results.json) · [Chart script](chart.py)
