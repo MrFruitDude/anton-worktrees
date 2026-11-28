@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 from unittest.mock import patch
 
 BENCH = Path(__file__).resolve().parents[1]
@@ -20,9 +21,9 @@ qualification = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(qualification)
 
 
-def trial(root, t3, binary, mode):
+def trial(root, t3, binary, mode, policy_comparison=False):
     observation = {"mode": mode}
-    def measure(args, directory, env, url, token, rounds):
+    def setup(env):
         workspace = root / "backlog"
         workspace.mkdir()
         repo = workspace / "repo"
@@ -34,7 +35,18 @@ def trial(root, t3, binary, mode):
             paths.append(path)
         state_env = env | {"STRATA_HOME": str(root / "backlog-state")}
         output(binary, "register", repo, env=state_env)
-        baseline = manifest(repo)
+        return paths, state_env, manifest(repo)
+
+    # The pairing credential should not spend its lifetime building the extra
+    # worktrees on a busy machine. Keep the first comparison reproducible.
+    pending = None
+    if policy_comparison:
+        private_home = root / "backlog-home"
+        private_home.mkdir()
+        pending = setup(dict(PATH="/usr/bin:/bin", HOME=str(private_home), LC_ALL="C",
+                             GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="/dev/null"))
+    def measure(args, directory, env, url, token, rounds):
+        paths, state_env, baseline = pending if pending else setup(env)
         proc = None
         clicks = []
         policies = set()
@@ -47,6 +59,16 @@ def trial(root, t3, binary, mode):
                 return original_http(endpoint, data, method)
             step = counter
             counter += 1
+            if step == -4 and policy_comparison:
+                ready = endpoint.removesuffix("/async") + "/sync"
+                start = time.monotonic()
+                while not original_http(ready, {"script": "return document.body.innerText.includes('Synthetic thread 0')",
+                                                "args": []})["value"]:
+                    if time.monotonic()-start > 75:
+                        raise RuntimeError("T3 sidebar did not become ready before the first click")
+                    time.sleep(.25)
+                observation["sidebar_ready_wait_s"] = time.monotonic()-start
+                observation["load_at_first_open"] = list(os.getloadavg())
             if step == 0 and mode != "stock":
                 options = ["--backlog"] if mode in ("backlog", "idle-cpu") else []
                 policy = ["chrt", "--idle", "0"] if mode == "idle-cpu" else []
@@ -117,7 +139,7 @@ if __name__ == "__main__":
                 continue
             assert qualification.sha(args.binary) == digests["binary"]
             with tempfile.TemporaryDirectory(prefix="backlog-ui-", dir=args.scratch) as tmp:
-                row = trial(Path(tmp).resolve(), args.t3.resolve(), args.binary.resolve(), mode)
+                row = trial(Path(tmp).resolve(), args.t3.resolve(), args.binary.resolve(), mode, args.policy_compare)
             assert qualification.sha(args.binary) == digests["binary"]
             result["trials"].append(row | {"block": block+1})
             checkpoint = args.output.with_suffix(".tmp")

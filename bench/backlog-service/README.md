@@ -35,6 +35,20 @@ The backlog worker started three slices in the first profile and one in each lat
 
 On four isolated virtual devices, backlog used five timer activations where single-pass used seven. Both modes read about 50.8 MB and reached the same physical allocation. Backlog wrote 32,768 and 163,840 more bytes in the two pairs. All twenty post-completion checks generated zero device I/O. The faster drain time changed arms between the pairs. [Device counters and controls](device/README.md)
 
+## Linux idle CPU policy
+
+A second nine-profile rotation compared stock T3, the backlog worker at nice 15 and the backlog worker under Linux `SCHED_IDLE`. All managed profiles used idle I/O priority. The browser verified the kernel scheduling policy from the running worker PID. Each arm supplied 72 warm clicks.
+
+| Linux scheduling arm | Pooled median / p95 | Profile medians, in execution order |
+| --- | ---: | ---: |
+| Stock T3 | 110 / 343 ms | 235 / 97 / 92 ms |
+| Backlog, nice 15 | 97 / 304 ms | 155 / 70 / 97 ms |
+| Backlog, idle CPU | 85 / 129 ms | 69 / 86 / 105 ms |
+
+The idle CPU policy had the lowest pooled p95. It beat nice 15 on median in the first block and took longer in the other two. Host one-minute load averages at first open ranged from 12.4 to 23.4. Both worker policies ran one slice in their first two profiles and six in their last. The operating system applied the requested policy and the extra passes overlapped thread navigation. The per-profile results vary too much to establish faster T3 thread opens.
+
+Two preliminary policy test launches ended during setup with a CLI JSON error and a missing sidebar. For the completed series the harness pinned a separate copy of the worker executable, prepared the backlog before issuing the pairing credential, and waited for the sidebar before timing clicks. The initial scheduling study above uses its original setup. [All policy samples and process checks](cpu-policy.json)
+
 ## Reproduction
 
 Use a scratch directory on Btrfs. The runner sets the no-compression flag only on its new disposable fixture. A private home isolates Git configuration and worker enrollment.
@@ -44,6 +58,7 @@ cargo build --release --locked
 python3 bench/backlog-service/run.py --binary "$ANTON" --scratch "$SCRATCH" --output "$RESULTS" --pairs 4
 python3 bench/backlog-service/run.py --binary "$ANTON" --scratch "$SCRATCH" --output "$SYSTEMD" --systemd-smoke
 python3 bench/backlog-service/browser.py --binary "$ANTON" --t3 "$T3" --scratch "$SCRATCH" --output "$UI_RESULTS"
+python3 bench/backlog-service/browser.py --policy-compare --binary "$ANTON" --t3 "$T3" --scratch "$SCRATCH" --output "$POLICY_RESULTS"
 ```
 
 Build the binary from the linked experiment revision and run the scripts from the checkout containing this report.
