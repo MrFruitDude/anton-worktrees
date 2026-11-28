@@ -1,0 +1,2432 @@
+{
+  "source": {
+    "head": "08b7c4b0855b68649fd5de959baa0b37c2fc6570",
+    "branch": "main",
+    "source_sha256": "c32c24626fd85d690cfa844886780b0315da6268bc48e6b3c4e57c75c91c4407",
+    "source_manifest": {
+      "Cargo.lock": "9f78d63dcffc076afab3bb67f17f04d24c75828d4f4c66d1824c68f98579dbe5",
+      "Cargo.toml": "a5b32dd2cce151c22b14a9bfb0854a87a89b0bbfe5e4fd8af1b23f88ad61b8f8",
+      "src/discovery.rs": "9cee846f75c43429ddd3303933df772624b5cab96a25e30c2806509f93c0f750",
+      "src/install.rs": "c85281a930ac570e12dca5a4380a64b0cefe7863e3d6f7f5b37a5165c827e7e6",
+      "src/lib.rs": "641376854826f5878c774d8ce67d9db64fd9e24ccb0602e68277fd80add781b3",
+      "src/linux_worker.rs": "03a40be3ba08e7026f906e48eb7f48b58af433ab03443eff8cde05b8f6758f20",
+      "src/main.rs": "164017364cde51cd50b491991817d3daa39688bf24f3ed1ea949ba84724531bf",
+      "src/registry.rs": "db7e56e54199650d6a3c1ba363b86a00b960d98eb11a34f50825104317015ae5",
+      "src/seed/donor.rs": "ec551a859dc6e8a67b22e4c2febb7bb91a0ae3704948ca61edfb2d77b4c1f84b",
+      "src/seed/native.rs": "4d9b170a611dd7f232e0b328cc01ae16fd5cf43916bdef30fff2a1bd41c02998",
+      "src/seed.rs": "3252a4e1ebc497e57f85934457820274ef3980e801c3fff0742717504bde38fd"
+    },
+    "runner_dependencies": {
+      "bench/thread_open.py": "94da0cef72b4e713d721456360484fb2b772d3e2f425e96aeb84190752637e68",
+      "bench/thread_open.js": "8b99d0bcd638c95596619e8f712f19b62765c6117550432fb060030bc290ae1b",
+      "bench/t3_rpc.py": "d9c2375e4c1eb5f7e2e6dc3d312507c886e2d6f5fa4b8ae7fbba773b4f4049f2",
+      "bench/rpc.mjs": "5f6dfc257be30cf867a4a0d67e87c532b74a890752bb2f577a2e08e189d63253"
+    },
+    "source_patch_sha256": "65fdeeb6a53e6ca968f078e1e18ce202df57eaaf3c13216a9e8db73ea5d74e5e",
+    "source_patch_scope": [
+      " M Cargo.lock",
+      " M Cargo.toml",
+      " M src/linux_worker.rs",
+      " M src/main.rs",
+      " M src/seed.rs",
+      "D  src/seed/index.rs",
+      " M src/seed/native.rs",
+      "?? src/seed/donor.rs"
+    ],
+    "build": "cargo build --release --locked --offline",
+    "remote": "https://github.com/MrFruitDude/anton-worktrees.git"
+  },
+  "host": "Simons-MacBook-Pro.local",
+  "system": "Darwin",
+  "kernel": "27.2.0",
+  "machine": "arm64",
+  "filesystem": "apfs",
+  "git": "git version 2.55.0",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: aarch64-apple-darwin\nrelease: 1.99.0\nLLVM version: 23.1.1",
+  "candidate_version": "strata-worktrees 0.2.0-rc.1",
+  "chromium": "Google Chrome for Testing 158.0.8127.88",
+  "driver": "ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+  "binaries_sha256": {
+    "rust": "1b7ab39ce19d1d329c058a74148a1020fc14137ae870c242251966cc4d1c9398",
+    "t3": "eff9499d525851a752da4cae75ddea507166ddc93c01b4536f6151a6d40851dd",
+    "chromedriver": "0fdec8a94ed89c08e9cbe3e89fda1bd3c489eb0a2f777b7613d983f8ded174e6",
+    "node": "bb58c2a105f2ffd1bb80daa85231aad0d9e8ffdaef067bd32f5677ab4b98924f"
+  },
+  "runner_sha256": "a607d7e4b6451888fd97595b5b8329921ee8bf30802c51952241af609a5e5f0a",
+  "seed": 31947,
+  "orders": [
+    [
+      "stock",
+      "candidate"
+    ],
+    [
+      "stock",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "stock"
+    ],
+    [
+      "candidate",
+      "stock"
+    ]
+  ],
+  "rounds": 40,
+  "messages_per_thread": 80,
+  "trials": [
+    {
+      "arm": "stock",
+      "profile_id": "holdout-1-1-stock-9lagjnjb",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 194.418083,
+          "start_ns": 951634671926000,
+          "end_ns": 951634866344083,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-466b035c967ff9dd",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 191.306459,
+          "start_ns": 951634866553041,
+          "end_ns": 951635057859500,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-4e341116eeb58ba0",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 189.586458,
+          "start_ns": 951635058091000,
+          "end_ns": 951635247677458,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-4bba13962e065baa",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 183.30525,
+          "start_ns": 951635247889375,
+          "end_ns": 951635431194625,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-ac14a2b3337ac7e9",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/opt/homebrew/bin/git",
+      "path": "/opt/homebrew/bin:/usr/bin:/bin",
+      "startup_ms": 701.703,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 296.7999999523163,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 384,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 652.6000000238419,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 59.200000047683716,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 81.19999992847443,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 30.200000047683716,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 29.899999976158142,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 29.600000023841858,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 28.100000023841858,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.699999928474426,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26.899999976158142,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.799999952316284,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31.600000023841858,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26.899999976158142,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26.600000023841858,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 25.200000047683716,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31.200000047683716,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.199999928474426,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 26.200000047683716,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 26,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 25.600000023841858,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 31.399999976158142,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.399999976158142,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 25.799999952316284,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26.700000047683716,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26.299999952316284,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 27.300000071525574,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.299999952316284,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 26.59999990463257,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30.100000023841858,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29.899999976158142,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 30.600000023841858,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 27.299999952316284,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26.699999928474426,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 25.899999976158142,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.100000023841858,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 27.5,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26.5,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 25.800000071525574,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.40000009536743,
+          "href": "http://127.0.0.1:49446/46a33172-0f48-4873-9778-897149f6fe7e/fixture-3"
+        }
+      ],
+      "browser_started_ns": 951636958519833,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": null,
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "pair": 1,
+      "position": 1
+    },
+    {
+      "arm": "candidate",
+      "profile_id": "holdout-1-2-candidate-6y760v92",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 277.404042,
+          "start_ns": 951644172754208,
+          "end_ns": 951644450158250,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-6abfe817dbbf4c05",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 263.969416,
+          "start_ns": 951644450433000,
+          "end_ns": 951644714402416,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-45432945622e6e76",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 262.756125,
+          "start_ns": 951644714672791,
+          "end_ns": 951644977428916,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-e27aac30334e625a",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 262.887459,
+          "start_ns": 951644977709791,
+          "end_ns": 951645240597250,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-c4f53227bb721644",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/opt/homebrew/bin/git",
+      "path": "<trial>/shim:/opt/homebrew/bin:/usr/bin:/bin",
+      "startup_ms": 755.218708,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 221.30000007152557,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 105,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 124.20000004768372,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 59.299999952316284,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 39.59999990463257,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29.699999928474426,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 39.199999928474426,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 35.199999928474426,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 28,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.399999976158142,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.299999952316284,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.5,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 28.200000047683716,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.199999928474426,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 26.09999990463257,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.399999976158142,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.200000047683716,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.699999928474426,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 26.399999976158142,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 25.800000071525574,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 30.100000023841858,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.699999928474426,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 27.299999952316284,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26.5,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26.100000023841858,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 26.09999990463257,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30.399999976158142,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.299999952316284,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.700000047683716,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 25.799999952316284,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 30.700000047683716,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 31.100000023841858,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.399999976158142,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 26.90000009536743,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 30.699999928474426,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.399999976158142,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 26.59999990463257,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26.399999976158142,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 25.399999976158142,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 26.300000071525574,
+          "href": "http://127.0.0.1:49655/66b44be1-6491-42c8-a6aa-19170d19ec68/fixture-3"
+        }
+      ],
+      "browser_started_ns": 951646808342125,
+      "maintenance": [],
+      "seed_hits": 4,
+      "extent_evidence": null,
+      "accepted_bytes": 0,
+      "product_verified": true,
+      "pair": 1,
+      "position": 2
+    },
+    {
+      "arm": "stock",
+      "profile_id": "holdout-2-1-stock-egftzv1h",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 199.764959,
+          "start_ns": 951652847281791,
+          "end_ns": 951653047046750,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-1b1e690a35c89925",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 188.732542,
+          "start_ns": 951653047234458,
+          "end_ns": 951653235967000,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-c3dae506b464844c",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 197.83425,
+          "start_ns": 951653236214916,
+          "end_ns": 951653434049166,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-cab2194f40d8374f",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 202.572292,
+          "start_ns": 951653434267333,
+          "end_ns": 951653636839625,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-3376ccb59d16aaf9",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/opt/homebrew/bin/git",
+      "path": "/opt/homebrew/bin:/usr/bin:/bin",
+      "startup_ms": 758.074458,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 253.19999992847443,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.70000004768372,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 61.299999952316284,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 78.39999997615814,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 41.800000071525574,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 32.09999990463257,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 30.5,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 32,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 28.899999976158142,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29.399999976158142,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.899999976158142,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 26,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31.700000047683716,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 28.300000071525574,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 25.899999976158142,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.399999976158142,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 32.200000047683716,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.299999952316284,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.399999976158142,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30.800000071525574,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 32,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.600000023841858,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 25.700000047683716,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 32.199999928474426,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.5,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26.699999928474426,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 30.600000023841858,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 31.100000023841858,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 33,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 27.100000023841858,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 25.899999976158142,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.399999976158142,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.199999928474426,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 25.699999928474426,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26.100000023841858,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 30.199999928474426,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.899999976158142,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 27.899999976158142,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26.200000047683716,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 25.299999952316284,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.59999990463257,
+          "href": "http://127.0.0.1:49803/e40a9e68-68db-4607-af2e-612eaebd9ff5/fixture-3"
+        }
+      ],
+      "browser_started_ns": 951655236736916,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": null,
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "pair": 2,
+      "position": 1
+    },
+    {
+      "arm": "candidate",
+      "profile_id": "holdout-2-2-candidate-mv66j7z_",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 277.961166,
+          "start_ns": 951660756419625,
+          "end_ns": 951661034380791,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-7770d83f53516536",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 284.499166,
+          "start_ns": 951661034643125,
+          "end_ns": 951661319142291,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-52b46641639663ce",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 273.36175,
+          "start_ns": 951661319421958,
+          "end_ns": 951661592783708,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-be7979bb2717470d",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 270.56825,
+          "start_ns": 951661593066583,
+          "end_ns": 951661863634833,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-45b8daca160e9c67",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/opt/homebrew/bin/git",
+      "path": "<trial>/shim:/opt/homebrew/bin:/usr/bin:/bin",
+      "startup_ms": 766.588375,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 246.39999997615814,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 77.60000002384186,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 65.69999992847443,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 62.299999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 39.700000047683716,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 36.299999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 31,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.899999976158142,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 27.899999976158142,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.600000023841858,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.5,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30.399999976158142,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 28.600000023841858,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 33.60000002384186,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.399999976158142,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 27.5,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 25.700000047683716,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 25.799999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.600000023841858,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 26.600000023841858,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26.299999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 25.799999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 26.299999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31.200000047683716,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.09999990463257,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.100000023841858,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 25.5,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 25.799999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 24.90000009536743,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 29.799999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.600000023841858,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30.700000047683716,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.299999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 25.700000047683716,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 25.5,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 25.799999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 30.399999976158142,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 29.700000047683716,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.899999976158142,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 26.90000009536743,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 26.300000071525574,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 25.799999952316284,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.100000023841858,
+          "href": "http://127.0.0.1:49949/4d50fd02-fb87-40e1-9ce6-f3acf37078b0/fixture-3"
+        }
+      ],
+      "browser_started_ns": 951663464930125,
+      "maintenance": [],
+      "seed_hits": 4,
+      "extent_evidence": null,
+      "accepted_bytes": 0,
+      "product_verified": true,
+      "pair": 2,
+      "position": 2
+    },
+    {
+      "arm": "candidate",
+      "profile_id": "holdout-3-1-candidate-c3iia4ej",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 251.96,
+          "start_ns": 951669386255625,
+          "end_ns": 951669638215625,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-fc1d53d519e4cfa4",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 249.73475,
+          "start_ns": 951669638483750,
+          "end_ns": 951669888218500,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-e560a2c9e8b9a35d",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 257.316833,
+          "start_ns": 951669888494875,
+          "end_ns": 951670145811708,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-fa1326c95ac1e5d0",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 252.974,
+          "start_ns": 951670146107083,
+          "end_ns": 951670399081083,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-2fc6b2bde4f290e7",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/opt/homebrew/bin/git",
+      "path": "<trial>/shim:/opt/homebrew/bin:/usr/bin:/bin",
+      "startup_ms": 700.530417,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 286.7000000476837,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 77.40000009536743,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 69.39999997615814,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 66.89999997615814,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 36.199999928474426,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.600000023841858,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 32.700000047683716,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 37.199999928474426,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 35.60000002384186,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 28.699999928474426,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 32.89999997615814,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 28.59999990463257,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 32.60000002384186,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.800000071525574,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 28,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.799999952316284,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 32.60000002384186,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.299999952316284,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26.200000047683716,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.699999928474426,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 27.800000071525574,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29.399999976158142,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 32.799999952316284,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 32.300000071525574,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 26.5,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.5,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 31.700000047683716,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 25.799999952316284,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 31.09999990463257,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.200000047683716,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 28,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30.699999928474426,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.40000009536743,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26.799999952316284,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 25.700000047683716,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.200000047683716,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.200000047683716,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 26.40000009536743,
+          "href": "http://127.0.0.1:50099/d4b20596-1d60-44ee-ab4c-601ae3ddeec5/fixture-3"
+        }
+      ],
+      "browser_started_ns": 951671892101666,
+      "maintenance": [],
+      "seed_hits": 4,
+      "extent_evidence": null,
+      "accepted_bytes": 0,
+      "product_verified": true,
+      "pair": 3,
+      "position": 1
+    },
+    {
+      "arm": "stock",
+      "profile_id": "holdout-3-2-stock-wdh8v2pj",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 198.797958,
+          "start_ns": 951677473730208,
+          "end_ns": 951677672528166,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-72638fcb61574bda",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 190.866458,
+          "start_ns": 951677672728333,
+          "end_ns": 951677863594791,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-1671943f5fc46ed0",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 194.922209,
+          "start_ns": 951677863793416,
+          "end_ns": 951678058715625,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-ead770317d396af5",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 188.654875,
+          "start_ns": 951678058925791,
+          "end_ns": 951678247580666,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-46d13653540d4373",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/opt/homebrew/bin/git",
+      "path": "/opt/homebrew/bin:/usr/bin:/bin",
+      "startup_ms": 755.451792,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 257,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 82.10000002384186,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 66.10000002384186,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 60.299999952316284,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 33.39999997615814,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29.5,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 45.09999990463257,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.399999976158142,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31.199999928474426,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 31.700000047683716,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 28.100000023841858,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 26.600000023841858,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.800000071525574,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 28.399999976158142,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.700000047683716,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 32.60000002384186,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.699999928474426,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 31,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.5,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31.200000047683716,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 28.399999976158142,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 29,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 26.700000047683716,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31.700000047683716,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 28,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 26.399999976158142,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 26.700000047683716,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31.699999928474426,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 30.5,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 28.399999976158142,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.300000071525574,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31.100000023841858,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.300000071525574,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.59999990463257,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.100000023841858,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 31.200000047683716,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.600000023841858,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.199999928474426,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 28.399999976158142,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 26.200000047683716,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 30.600000023841858,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 30.799999952316284,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 29.399999976158142,
+          "href": "http://127.0.0.1:50238/79490f98-d524-4c23-92cb-932292499bd3/fixture-3"
+        }
+      ],
+      "browser_started_ns": 951679826672125,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": null,
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "pair": 3,
+      "position": 2
+    },
+    {
+      "arm": "candidate",
+      "profile_id": "holdout-4-1-candidate-ni3ijvz_",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 259.429,
+          "start_ns": 951685429879791,
+          "end_ns": 951685689308791,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-fb3b8d799993e61a",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 255.938042,
+          "start_ns": 951685689570083,
+          "end_ns": 951685945508125,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-1961b4ede57dac13",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 277.149958,
+          "start_ns": 951685945767333,
+          "end_ns": 951686222917291,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-6874b2b6008ac2f6",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 257.685042,
+          "start_ns": 951686223218458,
+          "end_ns": 951686480903500,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-4e7a70a63a833c13",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 1,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/opt/homebrew/bin/git",
+      "path": "<trial>/shim:/opt/homebrew/bin:/usr/bin:/bin",
+      "startup_ms": 771.7755,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 224.79999995231628,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 89.5,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 62.10000002384186,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 61.799999952316284,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 35.300000071525574,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 33,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 39.200000047683716,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 36.39999997615814,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 29.800000071525574,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29.100000023841858,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.5,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 28.100000023841858,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 29.200000047683716,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 35.799999952316284,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 28,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 28.300000071525574,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 34.60000002384186,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29.5,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 33.89999997615814,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.799999952316284,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 33.799999952316284,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29.600000023841858,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 29.90000009536743,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 29.100000023841858,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30.399999976158142,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 34.199999928474426,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 30.199999928474426,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.799999952316284,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 29.5,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 28.799999952316284,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.199999928474426,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 34.09999990463257,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30.90000009536743,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 28.100000023841858,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 27.700000047683716,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 34.5,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 27.299999952316284,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 33.700000047683716,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 28,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 27.600000023841858,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 27.299999952316284,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 34,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 29.600000023841858,
+          "href": "http://127.0.0.1:50378/ca102b14-c953-4480-aff4-ddeb3236c81e/fixture-3"
+        }
+      ],
+      "browser_started_ns": 951688086636666,
+      "maintenance": [],
+      "seed_hits": 4,
+      "extent_evidence": null,
+      "accepted_bytes": 0,
+      "product_verified": true,
+      "pair": 4,
+      "position": 1
+    },
+    {
+      "arm": "stock",
+      "profile_id": "holdout-4-2-stock-hkrtxs7b",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 206.855542,
+          "start_ns": 951693874948458,
+          "end_ns": 951694081804000,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-b4053ba86d9acede",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 186.617375,
+          "start_ns": 951694082022333,
+          "end_ns": 951694268639708,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-6b3bb73d125e06f7",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 198.411667,
+          "start_ns": 951694268866041,
+          "end_ns": 951694467277708,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-fadb82133273cf21",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 198.962416,
+          "start_ns": 951694467519375,
+          "end_ns": 951694666481791,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-6ce965a2d4eb9485",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/opt/homebrew/bin/git",
+      "path": "/opt/homebrew/bin:/usr/bin:/bin",
+      "startup_ms": 792.880125,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 259.6999999284744,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 76.70000004768372,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 84.10000002384186,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 67.10000002384186,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 41.09999990463257,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.300000071525574,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 31.600000023841858,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 31.200000047683716,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30.40000009536743,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 28.600000023841858,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 28.5,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.899999976158142,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 33.200000047683716,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.199999928474426,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 32.799999952316284,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 29.5,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 28.199999928474426,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 35.5,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 29.299999952316284,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 34.299999952316284,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 32,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 33.799999952316284,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 30.199999928474426,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 30.399999976158142,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 28.899999976158142,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 30.299999952316284,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 29.5,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 33.5,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 30.399999976158142,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 33.5,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 34.300000071525574,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 29.700000047683716,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 34.89999997615814,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 29.799999952316284,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 28.899999976158142,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 29.399999976158142,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 29.800000071525574,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 30.600000023841858,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 28.300000071525574,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 35.300000071525574,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 31.40000009536743,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 33.200000047683716,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 29,
+          "href": "http://127.0.0.1:50521/5f674585-5967-4353-bc84-af03837d25e0/fixture-3"
+        }
+      ],
+      "browser_started_ns": 951696317585125,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": null,
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "pair": 4,
+      "position": 2
+    }
+  ],
+  "status": "PASS"
+}

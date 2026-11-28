@@ -10,4 +10,6 @@ The first Mac run stopped because the default browser viewport hid the sidebar. 
 
 The macOS run recorded three seed hits per four creates in each Rust trial and failed the runner's all-four-hit assertion. The fallback create identity and exact reason were not instrumented. Checkout parity and transcript render checks passed for every trial.
 
+A subsequent trace located the miss on the first RPC in a fresh profile. Its destination parent did not exist. Anton now stages under the nearest existing directory and publishes the missing path and completed worktree together. Three fresh macOS T3 profiles subsequently recorded four hits each. All 12 checkouts passed branch, HEAD, status, content and symlink checks. These RPC trials measured creation coverage only.
+
 On Linux, one comparable attempt recorded a restart timeout and a teardown failure. The recovery restored the original Linux shell setting and added forced termination and product seed cleanup before directory teardown. An additional Linux run enrolls after creation to isolate background dedup from seed warming. The runner checks product evidence after writing the results so a qualification failure preserves the latency observations.

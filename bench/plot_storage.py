@@ -61,5 +61,43 @@ def render():
     plt.close(fig)
 
 
+def render_rust():
+    fixtures = [
+        ("Btrfs · 16 files · 8 MiB", "rust-40-btrfs-shared-seed.json"),
+        ("APFS · 16 files · 8 MiB", "rust-40-apfs.json"),
+        ("APFS · 16 files · 32 MiB", "rust-40-apfs-32mib.json"),
+        ("APFS · 128 files · 16 MiB", "rust-40-apfs-128-files.json"),
+    ]
+    fig, ax = plt.subplots(figsize=(8.5, 4.65))
+    fig.subplots_adjust(left=.29, right=.95, top=.75, bottom=.19)
+    fig.text(.04, .94, "Space used by 40 edited worktrees", fontsize=19, weight="bold")
+    fig.text(.04, .86, "Allocated MiB, median of four paired trials per fixture", fontsize=10)
+    ticks = []
+    for index, (_, filename) in enumerate(fixtures):
+        rows = json.loads((DATA / filename).read_text())["runs"]
+        stock, anton = [
+            median(row["allocated"]["final"] for row in rows if row["arm"] == arm) / 2**20
+            for arm in ("git", "strata")
+        ]
+        y = len(fixtures) - index
+        ticks.append(y)
+        ax.barh(y, 100, color="#dbe2e5", height=.50)
+        ax.barh(y, 100 * anton / stock, color="#00796e", height=.50)
+        ax.text(17, y, f"{anton:,.1f} MiB Anton", va="center", color="#10433d", fontsize=10)
+        ax.text(98, y, f"{stock:,.1f} MiB Git", va="center", ha="right",
+                fontsize=10, color="#30414a")
+    ax.set(yticks=ticks, yticklabels=[label for label, _ in fixtures],
+           xticks=[0, 25, 50, 75, 100], xlim=(0, 100), ylim=(.5, 4.5))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}%"))
+    ax.tick_params(length=0, pad=8)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    fig.text(.04, .035, "Btrfs counts unique data extents. APFS counts the whole private volume.",
+             fontsize=9, color="#475c66")
+    fig.savefig(ROOT / "figures" / "rust-worktree-storage.png", dpi=180)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     render()
+    render_rust()
