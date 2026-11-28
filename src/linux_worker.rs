@@ -19,6 +19,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
+mod bun;
 mod partial;
 
 const SCHEMA: &str = "
@@ -56,6 +57,8 @@ struct Report {
     bytes_accepted: u64,
     bytes_skipped_mapped_shared: u64,
     partial: partial::Report,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    bun_outputs: Option<bun::Report>,
     limited: bool,
     status: &'static str,
 }
@@ -870,6 +873,7 @@ pub fn scan(
         bytes_accepted: 0,
         bytes_skipped_mapped_shared: 0,
         partial: partial::Report::default(),
+        bun_outputs: None,
         limited: false,
         status: "idle",
     };
@@ -1126,23 +1130,30 @@ pub fn scan(
         tx.execute(&format!("{DONE} WHERE id=?"), [job.id])?;
     }
     report.limited |= jobs.len() > max_files;
+    let exact_bytes = report.bytes_submitted + report.bytes_skipped_mapped_shared;
+    let mut remaining_bytes = max_bytes.saturating_sub(exact_bytes);
+    let mut remaining_files = max_files.saturating_sub(report.files_checked);
+    if std::env::var_os("STRATA_BUN_OUTPUTS").as_deref() == Some(OsStr::new("1")) {
+        let bun = bun::scan(&tx, &roots, remaining_files, remaining_bytes, block)?;
+        remaining_bytes -= bun.bytes_used();
+        remaining_files -= bun.files_checked;
+        report.bun_outputs = Some(bun);
+    }
     if !report.limited {
-        let exact_bytes = report
-            .bytes_submitted
-            .saturating_add(report.bytes_skipped_mapped_shared);
-        report.partial = partial::scan(
-            &tx,
-            &roots,
-            max_files.saturating_sub(report.files_checked),
-            max_bytes.saturating_sub(exact_bytes),
-            block,
-        )?;
+        report.partial = partial::scan(&tx, &roots, remaining_files, remaining_bytes, block)?;
         report.limited |= report.partial.limited;
     }
+    report.limited |= report.bun_outputs.as_ref().is_some_and(|bun| bun.limited);
     tx.commit()?;
     let status = if report.limited {
         "limited"
-    } else if jobs.is_empty() && report.partial.files_checked == 0 {
+    } else if jobs.is_empty()
+        && report.partial.files_checked == 0
+        && report
+            .bun_outputs
+            .as_ref()
+            .is_none_or(|bun| bun.files_checked == 0)
+    {
         "idle"
     } else {
         "complete"
