@@ -126,7 +126,7 @@ fn native_locale() -> bool {
 }
 
 fn accelerated(git: &Path, add: Add<'_>) -> Result<Option<i32>> {
-    if !native_locale() {
+    if !native_locale() || !seed::supported_environment() {
         return Ok(None);
     }
     // All enrollment failures precede publication and can safely defer to Git.

@@ -1,7 +1,8 @@
 //! Private filesystem seeds for Git worktrees. A miss is safe to replay only
 //! before registration, or after Git has removed the temporary registration.
 
-mod index;
+#[cfg(target_os = "linux")]
+mod donor;
 mod native;
 
 use anyhow::{ensure, Context, Result};
@@ -18,7 +19,7 @@ use std::{
         },
     },
     path::{Path, PathBuf},
-    process::{Command, Output},
+    process::{Command, Output, Stdio},
 };
 use tempfile::TempDir;
 
@@ -89,7 +90,7 @@ fn digest(data: &[u8]) -> String {
     format!("{:x}", Sha256::digest(data))
 }
 
-fn supported_environment() -> bool {
+pub fn supported_environment() -> bool {
     let count = std::env::var("GIT_CONFIG_COUNT").unwrap_or_else(|_| "0".into());
     if count.len() != 1 || !count.as_bytes()[0].is_ascii_digit() {
         return false;
@@ -137,8 +138,30 @@ fn supported_environment() -> bool {
     })
 }
 
-fn inspect(git: &Path, repo: &Path, reference: &str, mode: u32) -> Result<Checkout> {
+fn attribute_paths(git: &Path, repo: &Path) -> Result<[PathBuf; 2]> {
     ensure!(supported_environment(), "unsupported Git environment");
+    let vars = checked(git_command(git, repo).args(["var", "-l"]))?;
+    let read_path = |key: &[u8]| {
+        let mut matches = vars
+            .split(|b| *b == b'\n')
+            .filter_map(|row| row.strip_prefix(key));
+        let path = matches.next().context("unknown attributes path")?;
+        ensure!(matches.next().is_none(), "ambiguous attributes path");
+        absolute(path)
+    };
+    Ok([
+        read_path(b"GIT_ATTR_SYSTEM=")?,
+        read_path(b"GIT_ATTR_GLOBAL=")?,
+    ])
+}
+
+fn inspect(
+    git: &Path,
+    repo: &Path,
+    reference: &str,
+    mode: u32,
+    attributes: &[PathBuf; 2],
+) -> Result<Checkout> {
     ensure!(
         reference
             .as_bytes()
@@ -149,17 +172,40 @@ fn inspect(git: &Path, repo: &Path, reference: &str, mode: u32) -> Result<Checko
                 .all(|b| b.is_ascii_alphanumeric() || b"_./-".contains(&b)),
         "unsupported ref"
     );
-    let paths = checked(git_command(git, repo).args([
-        "rev-parse",
-        "--path-format=absolute",
-        "--git-common-dir",
-        "--git-path",
-        "hooks",
-        "--git-path",
-        "info/attributes",
-        &format!("{reference}^{{commit}}"),
-        &format!("{reference}^{{tree}}"),
-    ]))?;
+    let revision = format!("{reference}^{{commit}}");
+    let tree = format!("{reference}^{{tree}}");
+    let queries: [&[&str]; 2] = [
+        &[
+            "rev-parse",
+            "--path-format=absolute",
+            "--git-common-dir",
+            "--git-path",
+            "hooks",
+            "--git-path",
+            "info/attributes",
+            &revision,
+            &tree,
+        ],
+        &["config", "--null", "--list"],
+    ];
+    // Start both read-only Git queries before waiting, and reap both children.
+    let children = queries.map(|args| {
+        git_command(git, repo)
+            .args(args)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+    });
+    let [paths, config] = children.map(|child| -> Result<Vec<u8>> {
+        let output = child?.wait_with_output()?;
+        ensure!(
+            output.status.success() && output.stderr.is_empty(),
+            "Git checkout query failed"
+        );
+        Ok(output.stdout)
+    });
+    let (paths, config) = (paths?, config?);
     let rows: Vec<_> = paths
         .strip_suffix(b"\n")
         .unwrap_or(&paths)
@@ -195,14 +241,12 @@ fn inspect(git: &Path, repo: &Path, reference: &str, mode: u32) -> Result<Checko
             "packed replacements"
         );
     }
-    let vars = checked(git_command(git, repo).args(["var", "-l"]))?;
     ensure!(absent(&absolute(rows[2])?), "local attributes");
-    for key in [b"GIT_ATTR_SYSTEM=".as_slice(), b"GIT_ATTR_GLOBAL="] {
-        let path = vars
-            .split(|b| *b == b'\n')
-            .find_map(|row| row.strip_prefix(key))
-            .context("unknown attributes path")?;
-        ensure!(absent(&absolute(path)?), "external attributes");
+    // core.attributesFile overrides are rejected below. With the same Git
+    // executable and process environment, the default paths stay the same.
+    // Check for newly created files again immediately before publication.
+    for path in attributes {
+        ensure!(absent(path), "external attributes");
     }
 
     let executable = if git.components().count() > 1 || git.is_absolute() {
@@ -238,9 +282,11 @@ fn inspect(git: &Path, repo: &Path, reference: &str, mode: u32) -> Result<Checko
         identity.update(b"\0");
         identity.update(item);
     }
-    let config = checked(git_command(git, repo).args(["config", "--null", "--list"]))?;
     for record in config.split(|b| *b == 0).filter(|row| !row.is_empty()) {
-        let key = record.split(|b| *b == b'\n').next().unwrap();
+        let mut fields = record.split(|b| *b == b'\n');
+        let key = fields.next().unwrap_or_default();
+        let _value = fields.next();
+        ensure!(fields.next().is_none(), "multiline Git configuration");
         ensure!(
             ![b"hook.".as_slice(), b"includeif.", b"filter.", b"remote."]
                 .iter()
@@ -387,7 +433,8 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
     let mode_probe = probe.path().join("mode");
     fs::create_dir(&mode_probe)?;
     let mode = mode_probe.metadata()?.mode() & 0o777;
-    let checkout = inspect(git, repo, reference, mode)?;
+    let attributes = attribute_paths(git, repo)?;
+    let checkout = inspect(git, repo, reference, mode, &attributes)?;
     let directory = cache_directory(cache, &checkout.common, true)?;
     let _lock = lock(&directory)?;
     let bundle = directory.join(&checkout.key);
@@ -419,8 +466,10 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
         checked(command().args(["read-tree", &checkout.tree]))?;
         // Keep read-tree's empty stat data so Git verifies the cloned files.
         checked(command().args(["checkout-index", "--all"]))?;
+        #[cfg(target_os = "linux")]
+        let _ = donor::share(repo, &root, &tree);
         ensure!(
-            inspect(git, repo, reference, mode)? == checkout,
+            inspect(git, repo, reference, mode, &attributes)? == checkout,
             "checkout inputs changed"
         );
         fs::set_permissions(&index, fs::Permissions::from_mode(0o400))?;
@@ -542,6 +591,82 @@ fn gitfile_path(path: &Path) -> Vec<u8> {
     bytes
 }
 
+// Keep a missing directory chain private until the entire checkout can be
+// published with one exclusive rename.
+struct MissingParents {
+    anchor: PathBuf,
+    directory: File,
+    suffix: PathBuf,
+}
+
+impl MissingParents {
+    fn resolve(parent: &Path) -> Result<(PathBuf, Option<Self>)> {
+        let mut existing = parent;
+        let mut missing = Vec::new();
+        let anchor = loop {
+            match existing.canonicalize() {
+                Ok(path) => break path,
+                Err(error) if error.kind() == io::ErrorKind::NotFound && absent(existing) => {
+                    let name = existing.file_name().context("ambiguous missing parent")?;
+                    ensure!(
+                        existing
+                            .as_os_str()
+                            .as_bytes()
+                            .rsplit(|byte| *byte == b'/')
+                            .find(|part| !part.is_empty())
+                            == Some(name.as_bytes()),
+                        "ambiguous missing parent"
+                    );
+                    missing.push(name);
+                    existing = existing.parent().context("missing parent anchor")?;
+                }
+                Err(error) => return Err(error.into()),
+            }
+        };
+        if missing.is_empty() {
+            return Ok((anchor, None));
+        }
+        let directory = OpenOptions::new()
+            .read(true)
+            .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW)
+            .open(&anchor)?;
+        let suffix = missing.into_iter().rev().collect::<PathBuf>();
+        let parent = anchor.join(&suffix);
+        Ok((
+            parent,
+            Some(Self {
+                anchor,
+                directory,
+                suffix,
+            }),
+        ))
+    }
+
+    fn publish(&self, stage: &Path, cloned: &Path, target: &Path) -> Result<()> {
+        let container = stage.join("publish");
+        fs::create_dir(&container)?;
+        let mut parent = container.clone();
+        for component in self.suffix.iter() {
+            parent.push(component);
+            fs::create_dir(&parent)?;
+        }
+        let first = self
+            .suffix
+            .iter()
+            .next()
+            .context("missing publish directory")?;
+        let name = target.file_name().context("missing target name")?;
+        native::rename(cloned, &parent.join(name))?;
+        let info = self.anchor.symlink_metadata()?;
+        let original = self.directory.metadata()?;
+        ensure!(
+            info.is_dir() && info.dev() == original.dev() && info.ino() == original.ino(),
+            "target anchor changed"
+        );
+        native::rename_into(&container.join(first), self.directory.as_raw_fd(), first)
+    }
+}
+
 struct Prepared {
     registration: PathBuf,
     cloned: PathBuf,
@@ -550,6 +675,7 @@ struct Prepared {
     index: Vec<u8>,
     attached: Option<String>,
     stage: TempDir,
+    missing: Option<MissingParents>,
 }
 
 impl Prepared {
@@ -568,27 +694,32 @@ impl Prepared {
             .find(|part| !part.is_empty());
         ensure!(!matches!(terminal, Some(b"." | b"..")), "ambiguous target");
         let name = target.file_name().context("missing target name")?;
-        let parent = target
-            .parent()
-            .filter(|path| !path.as_os_str().is_empty())
-            .unwrap_or(Path::new("."))
-            .canonicalize()?;
+        let (parent, missing) = MissingParents::resolve(
+            target
+                .parent()
+                .filter(|path| !path.as_os_str().is_empty())
+                .unwrap_or(Path::new(".")),
+        )?;
         let target = parent.join(name);
         ensure!(
             !target.as_os_str().as_bytes().contains(&b'\n') && absent(&target),
             "existing or ambiguous target"
         );
+        let stage_parent = missing
+            .as_ref()
+            .map_or(parent.as_path(), |chain| chain.anchor.as_path());
         ensure!(
-            parent.metadata()?.mode() & 0o2000 == 0,
+            stage_parent.metadata()?.mode() & 0o2000 == 0,
             "setgid target parent"
         );
-        native::no_acl(&parent)?;
-        let stage = stage(&parent)?;
+        native::no_acl(stage_parent)?;
+        let stage = stage(stage_parent)?;
         let registration_parent = stage.path().join("registration");
         fs::create_dir(&registration_parent)?;
         let registration_info = registration_parent.metadata()?;
         let mode = registration_info.mode() & 0o777;
-        let checkout = inspect(git, repo, reference, mode)?;
+        let attributes = attribute_paths(git, repo)?;
+        let checkout = inspect(git, repo, reference, mode, &attributes)?;
         let attached = if !detach && reference != "HEAD" {
             let branch = format!("refs/heads/{reference}");
             let symbolic = checked(git_command(git, repo).args([
@@ -620,7 +751,7 @@ impl Prepared {
             ensure!(
                 absent(&target)
                     && !listed(git, repo, &target)?
-                    && inspect(git, repo, reference, mode)? == checkout,
+                    && inspect(git, repo, reference, mode, &attributes)? == checkout,
                 "checkout inputs changed"
             );
             Ok(())
@@ -637,6 +768,7 @@ impl Prepared {
             index,
             attached,
             stage,
+            missing,
         })
     }
 
@@ -664,17 +796,9 @@ impl Prepared {
         );
         ensure!(head == self.checkout.commit.as_bytes(), "branch moved");
         write_new(&self.cloned.join(".git"), gitfile)?;
-        // The marker, cloned files and native index must share a filesystem clock
-        // for Git's racy-timestamp rules. Other layouts keep read-tree's blank stats.
-        let refreshed = if admin.metadata()?.dev() == self.cloned.metadata()?.dev() {
-            index::refreshed(&self.index, &self.cloned, self.checkout.commit.len() / 2)
-        } else {
-            None
-        };
-        write_new(
-            &admin.join("index"),
-            refreshed.as_deref().unwrap_or(&self.index),
-        )?;
+        // Git fills its own stat cache on first inspection. Prepopulating it
+        // here can hide a same-size edit if a later caller disables ctime checks.
+        write_new(&admin.join("index"), &self.index)?;
         checked(private_git(git, &self.registration).args([
             "update-ref",
             "--no-deref",
@@ -693,7 +817,11 @@ impl Prepared {
                 &self.checkout.commit,
             ]))?;
         }
-        native::rename(&self.cloned, &self.target)?;
+        if let Some(missing) = &self.missing {
+            missing.publish(self.stage.path(), &self.cloned, &self.target)?;
+        } else {
+            native::rename(&self.cloned, &self.target)?;
+        }
         Ok(summary[1..].to_owned())
     }
 }
@@ -832,4 +960,30 @@ fn add_registered(
     stdout.write_all(b"HEAD is now at ")?;
     stdout.write_all(&summary)?;
     Ok(Some(0))
+}
+
+#[cfg(test)]
+mod publication_tests {
+    use super::*;
+
+    #[test]
+    fn a_concurrently_created_parent_keeps_its_contents() {
+        let root = tempfile::tempdir().unwrap();
+        let base = root.path().canonicalize().unwrap();
+        let (parent, missing) = MissingParents::resolve(&base.join("project/threads")).unwrap();
+        let private = stage(&base).unwrap();
+        let cloned = private.path().join("clone");
+        fs::create_dir(&cloned).unwrap();
+        fs::create_dir(base.join("project")).unwrap();
+        fs::write(base.join("project/user-file"), b"retained").unwrap();
+        assert!(missing
+            .unwrap()
+            .publish(private.path(), &cloned, &parent.join("first"))
+            .is_err());
+        assert_eq!(
+            fs::read(base.join("project/user-file")).unwrap(),
+            b"retained"
+        );
+        assert!(!parent.exists());
+    }
 }

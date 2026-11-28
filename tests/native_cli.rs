@@ -94,7 +94,7 @@ fn plain_git_forwards_bytes_status_and_environment_without_touching_home() {
 fn registered_checkouts_work_with_native_git_and_keep_independent_bytes() {
     let f = Fixture::new();
     let repo = f.temp.path().join("main");
-    let target = f.temp.path().join("linked");
+    let target = f.temp.path().join("new-worktree-root/project/linked");
     let git = |dir: &Path| {
         let mut command = f.cmd(&f.shim);
         command.arg("-C").arg(dir);
@@ -268,4 +268,66 @@ fn periodic_maintenance_discovers_an_existing_worktree_without_the_git_shim() {
             "{list}"
         );
     }
+}
+
+#[test]
+fn native_publication_keeps_blank_stats_for_later_git_overrides() {
+    use std::fs::{FileTimes, OpenOptions};
+    use std::io::Write;
+
+    let f = Fixture::new();
+    let repo = f.temp.path().join("source");
+    let target = f.temp.path().join("managed");
+    let git = |dir: &Path| {
+        let mut command = f.cmd(&f.shim);
+        command.arg("-C").arg(dir).env("GIT_OPTIONAL_LOCKS", "0");
+        command
+    };
+    ok(f.cmd(&f.shim).args(["init", "-q", "-b", "main"]).arg(&repo));
+    fs::write(repo.join("watched"), b"unchanged").unwrap();
+    fs::write(repo.join("unrelated"), b"original").unwrap();
+    symlink("watched", repo.join("sym")).unwrap();
+    ok(git(&repo).args(["add", "."]));
+    ok(git(&repo).args([
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=a@example.invalid",
+        "commit",
+        "-qm",
+        "fixture",
+    ]));
+    ok(f.cmd(BINARY).arg("register").arg(&repo));
+    let warm = ok(f.cmd(BINARY).arg("warm"));
+    let ready = String::from_utf8(warm.stdout).unwrap().contains("true");
+    if !ready && std::env::var_os("STRATA_REQUIRE_NATIVE").is_none() {
+        return;
+    }
+    assert!(ready, "expected filesystem acceleration");
+    ok(git(&repo)
+        .args(["worktree", "add", "--detach", "--"])
+        .arg(&target)
+        .arg("HEAD"));
+    assert_eq!(fs::read(f.home.join("hits")).unwrap(), b"seed-hit\n");
+
+    let debug = ok(git(&target).args(["ls-files", "--debug", "--", "watched"]));
+    let entry = String::from_utf8(debug.stdout).unwrap();
+    assert!(entry.contains("ctime: 0:0\n"));
+    assert!(entry.contains("mtime: 0:0\n"));
+
+    fs::write(target.join("unrelated"), b"staged change").unwrap();
+    ok(git(&target).args(["-c", "core.checkStat=minimal", "add", "--", "unrelated"]));
+    let path = target.join("watched");
+    let mtime = fs::metadata(&path).unwrap().modified().unwrap();
+    let mut watched = OpenOptions::new().write(true).open(&path).unwrap();
+    watched.write_all(b"X").unwrap();
+    watched
+        .set_times(FileTimes::new().set_modified(mtime))
+        .unwrap();
+    assert_eq!(fs::metadata(&path).unwrap().modified().unwrap(), mtime);
+    for config in ["core.trustctime=false", "core.checkStat=minimal"] {
+        let status = ok(git(&target).args(["-c", config, "status", "--porcelain"]));
+        assert_eq!(status.stdout, b"M  unrelated\n M watched\n");
+    }
+    ok(f.cmd(BINARY).arg("clear-seeds"));
 }

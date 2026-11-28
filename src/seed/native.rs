@@ -15,21 +15,35 @@ fn check(status: libc::c_int) -> Result<()> {
 }
 
 pub(super) fn rename(source: &Path, target: &Path) -> Result<()> {
+    rename_into(source, libc::AT_FDCWD, target.as_os_str())
+}
+
+pub(super) fn rename_into(
+    source: &Path,
+    directory: libc::c_int,
+    name: &std::ffi::OsStr,
+) -> Result<()> {
     let source = c(source)?;
-    let target = c(target)?;
+    let target = CString::new(name.as_bytes())?;
     #[cfg(target_os = "linux")]
     unsafe {
         check(libc::renameat2(
             libc::AT_FDCWD,
             source.as_ptr(),
-            libc::AT_FDCWD,
+            directory,
             target.as_ptr(),
             1,
         ))
     }
     #[cfg(target_os = "macos")]
     unsafe {
-        check(libc::renamex_np(source.as_ptr(), target.as_ptr(), 4))
+        check(libc::renameatx_np(
+            libc::AT_FDCWD,
+            source.as_ptr(),
+            directory,
+            target.as_ptr(),
+            4,
+        ))
     }
 }
 

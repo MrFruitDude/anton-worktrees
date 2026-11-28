@@ -4,7 +4,24 @@ Anton Worktrees installs one Rust executable under both `anton-worktrees` and th
 
 ## Install or upgrade
 
-From the source checkout, run these commands as your own user.
+Download the archive and its matching `.sha256` file for your operating system and processor from [GitHub Releases](https://github.com/MrFruitDude/anton-worktrees/releases). The release candidate includes four native builds.
+
+| System | Archive target |
+| --- | --- |
+| Apple Silicon Mac | `aarch64-apple-darwin` |
+| Intel Mac | `x86_64-apple-darwin` |
+| Linux x86-64 with glibc | `x86_64-unknown-linux-gnu` |
+| Linux ARM64 with glibc | `aarch64-unknown-linux-gnu` |
+
+In a directory containing the downloaded pair, verify and install as your own user.
+
+```sh
+shasum -a 256 -c anton-worktrees-*.tar.gz.sha256 &&
+tar -xzf anton-worktrees-*.tar.gz &&
+./anton-worktrees install
+```
+
+To build from the source checkout, use Cargo.
 
 ```sh
 cargo build --release --locked
@@ -12,7 +29,7 @@ cargo build --release --locked
 "$HOME/.local/bin/anton-worktrees" --version
 ```
 
-For a binary release, run the extracted `./strata-worktrees install`. Both routes install the user command at `~/.local/bin/anton-worktrees`. Maintenance starts on install and runs every 15 minutes.
+Both routes install the user command at `~/.local/bin/anton-worktrees`. Maintenance starts on install and runs every 15 minutes.
 
 The default state directory is `~/.local/share/strata-worktrees`. To use another directory, set `STRATA_HOME` for installation and subsequent commands. An existing state directory must be private and owned by you.
 

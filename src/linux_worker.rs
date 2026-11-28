@@ -72,6 +72,56 @@ struct Stamp {
     uid: u32,
 }
 
+/// A pinned, owner-checked worktree root for other native operations that
+/// need the worker's no-symlink, no-mount-crossing file resolver.
+pub(crate) struct PinnedWorktree {
+    directory: File,
+    stamp: Stamp,
+}
+
+pub(crate) fn pin_worktree(root: &Path) -> Result<Option<PinnedWorktree>> {
+    let Some(directory) = optional(root_dir(root))? else {
+        return Ok(None);
+    };
+    let metadata = directory.metadata()?;
+    if !metadata.is_dir() || metadata.uid() != uid() {
+        return Ok(None);
+    }
+    let stamp = stamp(&directory)?;
+    Ok(Some(PinnedWorktree { directory, stamp }))
+}
+
+impl PinnedWorktree {
+    pub(crate) fn open_file(&self, relative: &Path) -> Result<Option<File>> {
+        open_in_pinned(&self.directory, &self.stamp, relative)
+    }
+}
+
+pub(crate) fn btrfs_pair(source: &PinnedWorktree, destination: &PinnedWorktree) -> Result<bool> {
+    let mut source_fs = std::mem::MaybeUninit::<libc::statfs>::uninit();
+    let mut destination_fs = std::mem::MaybeUninit::<libc::statfs>::uninit();
+    if unsafe { libc::fstatfs(source.directory.as_raw_fd(), source_fs.as_mut_ptr()) } != 0
+        || unsafe {
+            libc::fstatfs(
+                destination.directory.as_raw_fd(),
+                destination_fs.as_mut_ptr(),
+            )
+        } != 0
+    {
+        return Ok(false);
+    }
+    let (source_fs, destination_fs) =
+        unsafe { (source_fs.assume_init(), destination_fs.assume_init()) };
+    const BTRFS_SUPER_MAGIC: libc::c_long = 0x9123_683e;
+    if source_fs.f_type != BTRFS_SUPER_MAGIC || destination_fs.f_type != BTRFS_SUPER_MAGIC {
+        return Ok(false);
+    }
+
+    // Device IDs can differ between Btrfs subvolumes. The kernel dedupe ioctl
+    // below is the final authority for same-volume compatibility.
+    Ok(true)
+}
+
 struct Root {
     stamp: Stamp,
     index: PathBuf,
@@ -184,6 +234,10 @@ fn open_workfile(root: &Path, expected: &Stamp, relative: &Path) -> Result<Optio
     if stamp(&dir)? != *expected {
         return Ok(None);
     }
+    open_in_pinned(&dir, expected, relative)
+}
+
+fn open_in_pinned(dir: &File, expected: &Stamp, relative: &Path) -> Result<Option<File>> {
     let Some(path) = optional(open_path(
         dir.as_raw_fd(),
         relative,
@@ -194,7 +248,12 @@ fn open_workfile(root: &Path, expected: &Stamp, relative: &Path) -> Result<Optio
         return Ok(None);
     };
     let info = path.metadata()?;
-    if !info.is_file() || info.uid() != uid() || info.dev() != expected.dev || info.nlink() != 1 {
+    if !info.is_file()
+        || info.uid() != uid()
+        || info.dev() != expected.dev
+        || info.nlink() != 1
+        || info.mode() & 0o7000 != 0
+    {
         return Ok(None);
     }
     Ok(optional(reopen(&path))?)
@@ -390,6 +449,10 @@ struct DedupeRange {
     reserved3: u32,
 }
 
+pub(crate) fn dedupe_file(source: &File, dest: &File, length: u64) -> io::Result<u64> {
+    dedupe(source, dest, 0, length)
+}
+
 fn dedupe(source: &File, dest: &File, offset: u64, length: u64) -> io::Result<u64> {
     let mut request = DedupeRange {
         source_offset: offset,
@@ -488,16 +551,6 @@ fn mappings(file: &File, size: u64) -> Option<Vec<Mapping>> {
     let mut result = Vec::with_capacity(count);
     let mut cursor = 0_u64;
     for (index, extent) in request.extents[..count].iter().enumerate() {
-        if false {
-            eprintln!(
-                "fiemap fd={} index={index} logical={} physical={} length={} flags={:#x}",
-                file.as_raw_fd(),
-                extent.logical,
-                extent.physical,
-                extent.length,
-                extent.flags
-            );
-        }
         let end = extent.logical.checked_add(extent.length)?;
         extent.physical.checked_add(extent.length)?;
         let is_last = extent.flags & FIEMAP_EXTENT_LAST != 0;
@@ -750,15 +803,20 @@ pub fn scan(
     if block == 0 || max_bytes < block {
         bail!("byte budget must be at least the filesystem block size ({block})");
     }
-    if git_output(git, &repo, &["rev-parse", "--is-inside-work-tree"])? != b"true\n" {
-        bail!("path is not inside a Git worktree");
-    }
-    let common = git_output(
+    let location = git_output(
         git,
         &repo,
-        &["rev-parse", "--path-format=absolute", "--git-common-dir"],
+        &[
+            "rev-parse",
+            "--is-inside-work-tree",
+            "--path-format=absolute",
+            "--git-common-dir",
+        ],
     )?;
-    let common = path(common.strip_suffix(b"\n").unwrap_or(&common)).canonicalize()?;
+    let common = location
+        .strip_prefix(b"true\n")
+        .context("path is not inside a Git worktree")?;
+    let common = path(common.strip_suffix(b"\n").unwrap_or(common)).canonicalize()?;
     let listing = git_output(git, &repo, &["worktree", "list", "--porcelain", "-z"])?;
     let mut roots = Roots::new();
     let mut order = Vec::new();
