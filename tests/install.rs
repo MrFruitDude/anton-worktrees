@@ -527,9 +527,20 @@ fn installed_git_gives_all_checkout_entries_fresh_apfs_times() {
     write(&outside, b"keep this inode");
     let held = fs::File::open(&outside).unwrap();
     let shim = s.state.join("bin/git");
+    // Use the same native Git search order as the public CLI qualification.
+    // Older Apple Git cannot report its system and global attribute paths.
+    let path = std::env::join_paths([
+        s.stubs.as_path(),
+        Path::new("/opt/homebrew/bin"),
+        Path::new("/usr/local/bin"),
+        Path::new("/usr/bin"),
+        Path::new("/bin"),
+    ])
+    .unwrap();
     let command = |exe: &Path| {
         let mut cmd = s.command(exe);
-        cmd.env("GIT_CONFIG_NOSYSTEM", "1")
+        cmd.env("PATH", &path)
+            .env("GIT_CONFIG_NOSYSTEM", "1")
             .env("GIT_CONFIG_GLOBAL", "/dev/null")
             .env("STRATA_TRACE", s.home.join("hits"));
         cmd
