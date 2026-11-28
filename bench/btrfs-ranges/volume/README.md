@@ -29,3 +29,5 @@ In the zstd plus Anton arm, filesystem metadata occupied about 158 MB above the 
 The zstd arm used filesystem-wide compression at level 3 from the first write, including the catalog and database. Real device counters come from the guest's dedicated virtual disk. The guest cleared its page cache before maintenance. The checkout phase includes Git registration and sparse configuration. The experiment used two virtual CPUs and measured no browser actions. It provides no estimate of physical SSD wear or of changing the mount options on an existing installation.
 
 Run the host script with paths to the experimental worker, the public bare Git catalog, the kernel, QEMU executable, BIOS directory and output JSON. The two arms alternate in reversed order. No host mount changes are required. [Host runner](volume.py) · [Guest measurement](guest_volume.py) · [Raw device counters](results.json) · [Chart script](chart.py)
+
+Eight more plain-volume trials compared four worker indexes. Storing repeated paths once reduced the worker database from 27.77 to 15.54 MB and maintenance writes by 23.5% on average. [Whole-volume queue comparison](queues/README.md)

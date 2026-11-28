@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import sqlite3
 import time
 
 import device_io
@@ -31,7 +32,7 @@ def measure():
 
     mount()
     control = counters.counter_control()
-    row = dict(arm=arm, pair=int(args["pair"]), control=control, allocation={}, phases={})
+    row = dict(arm=arm, variant=args["variant"], pair=int(args["pair"]), control=control, allocation={}, phases={})
     row["allocation"]["empty"] = settle()
     row["mount"] = next(l for l in Path("/proc/mounts").read_text().splitlines() if " /fixture " in l)
     assert ("compress=zstd" in row["mount"]) == (arm=="zstd")
@@ -80,16 +81,24 @@ def measure():
     assert sum(n for _,n in before)==78259
     # Reset page cache in this isolated guest before each measured storage pass.
     Path("/proc/sys/vm/drop_caches").write_text("3\n")
+    worker = "/usr/bin/worker-" + args["variant"]
     def maintain():
         state.mkdir(mode=0o700)
-        cmd("worker","watch",root)
+        cmd(worker,"watch",root)
         for count in range(1,201):
-            reports=[json.loads(line) for line in cmd("worker","maintain").splitlines()]
+            reports=[json.loads(line) for line in cmd(worker,"maintain").splitlines()]
             if reports and all(not r["limited"] for r in reports):
                 return count
         raise RuntimeError("queue did not drain")
     row["passes"]=phase("maintain",maintain)
     row["allocation"]["managed"] = settle()
+    queue, = state.rglob("*.sqlite3")
+    with sqlite3.connect("file:" + str(queue) + "?mode=ro", uri=True) as db:
+        assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
+        row["queue"] = dict(version=db.execute("PRAGMA user_version").fetchone()[0],
+                            rows=db.execute("SELECT count(*) FROM files").fetchone()[0],
+                            logical_bytes=queue.stat().st_size)
+    assert row["queue"]["rows"] == 78259
     assert phase("managed_verify",verify)==before
     name=".coderabbit.config.ts"
     peer=(repo/name).read_bytes()

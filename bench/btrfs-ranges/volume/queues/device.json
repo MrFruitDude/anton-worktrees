@@ -1,0 +1,1252 @@
+{
+  "worker_sha256": "04c9a856c7299521d972892adbf41edc28ce8dd1ab8a1f0ccd2593d81221374b",
+  "kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "runs": [
+    {
+      "arm": "plain",
+      "variant": "baseline",
+      "pair": 0,
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "catalog": {
+          "data": 157925376,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "stock": {
+          "data": 1794211840,
+          "metadata": 160268288,
+          "system": 32768
+        },
+        "managed": {
+          "data": 422715392,
+          "metadata": 154796032,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "catalog": {
+          "wall": 1.240230843,
+          "guest_cpu": 0.3899999999999999,
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 159408128,
+            "write_ops": 146
+          }
+        },
+        "checkout": {
+          "wall": 32.076507459,
+          "guest_cpu": 16.349999999999998,
+          "io": {
+            "read_bytes": 105512960,
+            "read_ops": 99,
+            "write_bytes": 1800175616,
+            "write_ops": 67544
+          }
+        },
+        "stock_verify": {
+          "wall": 74.81247866300001,
+          "guest_cpu": 37.230000000000004,
+          "io": {
+            "read_bytes": 2043416576,
+            "read_ops": 66444,
+            "write_bytes": 64172032,
+            "write_ops": 299
+          }
+        },
+        "maintain": {
+          "wall": 351.269463404,
+          "guest_cpu": 130.13,
+          "io": {
+            "read_bytes": 1742229504,
+            "read_ops": 388021,
+            "write_bytes": 396247040,
+            "write_ops": 27698
+          }
+        },
+        "managed_verify": {
+          "wall": 48.438516012000036,
+          "guest_cpu": 30.94999999999999,
+          "io": {
+            "read_bytes": 1753772032,
+            "read_ops": 62575,
+            "write_bytes": 2629632,
+            "write_ops": 163
+          }
+        }
+      },
+      "mount": "/dev/vdb /fixture btrfs rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0",
+      "passes": 75,
+      "queue": {
+        "version": 2,
+        "rows": 78259,
+        "logical_bytes": 27766784
+      },
+      "verified": true,
+      "manifests": [
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "efd5a6805f50963d27e6b1e9e9503bc403b883b870e5cdfad5129fbaf40b1090",
+          6021
+        ],
+        [
+          "9e4164ef2f79b5adb2d190a3c32a2a77dd7f8df1ddc06e72aeb234b216fea240",
+          6021
+        ],
+        [
+          "92d358b63027bc46e0856b1dca43a51710b4d61fe0b1d45a7bbe941d2350b150",
+          6021
+        ],
+        [
+          "1d4b11f50c424930d656ad404a482202545b0c2c9809ea1331a07bd928e6be0c",
+          6021
+        ],
+        [
+          "d688e1c96f637e953df9870f4b8a852edb834af1a6c7fb6f5030ec0394e5f2b3",
+          6021
+        ],
+        [
+          "e587045ee816355854af7da22deaf9f78f2e15d8354e18641839a4c8b40a3caf",
+          6021
+        ],
+        [
+          "48d32df5322ccecc6b2f00598e0332a732005903c15ca0e4a23b43fabed36218",
+          6019
+        ],
+        [
+          "97ab863184c2494acbc8465b01640935900e1a85b4f7b3b2577230650ecad765",
+          6019
+        ],
+        [
+          "a360d14646e44685bce616804b940d999c4a73f292813cdfaeecea07e0445993",
+          6019
+        ],
+        [
+          "5568bd71adfbf2f5eced7ef4539e0a121342fef2576a05b7126de7260989f640",
+          6019
+        ],
+        [
+          "391f3486d6c5f023f439e646d8204dc284a1a7dc7e1cf8fb651fac0121bd8248",
+          6013
+        ]
+      ]
+    },
+    {
+      "arm": "plain",
+      "variant": "compact",
+      "pair": 0,
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "catalog": {
+          "data": 157925376,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "stock": {
+          "data": 1794211840,
+          "metadata": 162856960,
+          "system": 32768
+        },
+        "managed": {
+          "data": 422686720,
+          "metadata": 156434432,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "catalog": {
+          "wall": 2.1604158300000003,
+          "guest_cpu": 0.44999999999999996,
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 159244288,
+            "write_ops": 136
+          }
+        },
+        "checkout": {
+          "wall": 21.446036035,
+          "guest_cpu": 14.709999999999999,
+          "io": {
+            "read_bytes": 105496576,
+            "read_ops": 91,
+            "write_bytes": 1800396800,
+            "write_ops": 67589
+          }
+        },
+        "stock_verify": {
+          "wall": 96.555529366,
+          "guest_cpu": 37.94,
+          "io": {
+            "read_bytes": 2158231552,
+            "read_ops": 73352,
+            "write_bytes": 64073728,
+            "write_ops": 293
+          }
+        },
+        "maintain": {
+          "wall": 331.432408151,
+          "guest_cpu": 122.45000000000002,
+          "io": {
+            "read_bytes": 1749327872,
+            "read_ops": 389003,
+            "write_bytes": 396673024,
+            "write_ops": 27671
+          }
+        },
+        "managed_verify": {
+          "wall": 166.705933195,
+          "guest_cpu": 51.26999999999998,
+          "io": {
+            "read_bytes": 1759154176,
+            "read_ops": 62629,
+            "write_bytes": 2662400,
+            "write_ops": 165
+          }
+        }
+      },
+      "mount": "/dev/vdb /fixture btrfs rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0",
+      "passes": 75,
+      "queue": {
+        "version": 3,
+        "rows": 78259,
+        "logical_bytes": 27729920
+      },
+      "verified": true,
+      "manifests": [
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "efd5a6805f50963d27e6b1e9e9503bc403b883b870e5cdfad5129fbaf40b1090",
+          6021
+        ],
+        [
+          "9e4164ef2f79b5adb2d190a3c32a2a77dd7f8df1ddc06e72aeb234b216fea240",
+          6021
+        ],
+        [
+          "92d358b63027bc46e0856b1dca43a51710b4d61fe0b1d45a7bbe941d2350b150",
+          6021
+        ],
+        [
+          "1d4b11f50c424930d656ad404a482202545b0c2c9809ea1331a07bd928e6be0c",
+          6021
+        ],
+        [
+          "d688e1c96f637e953df9870f4b8a852edb834af1a6c7fb6f5030ec0394e5f2b3",
+          6021
+        ],
+        [
+          "e587045ee816355854af7da22deaf9f78f2e15d8354e18641839a4c8b40a3caf",
+          6021
+        ],
+        [
+          "48d32df5322ccecc6b2f00598e0332a732005903c15ca0e4a23b43fabed36218",
+          6019
+        ],
+        [
+          "97ab863184c2494acbc8465b01640935900e1a85b4f7b3b2577230650ecad765",
+          6019
+        ],
+        [
+          "a360d14646e44685bce616804b940d999c4a73f292813cdfaeecea07e0445993",
+          6019
+        ],
+        [
+          "5568bd71adfbf2f5eced7ef4539e0a121342fef2576a05b7126de7260989f640",
+          6019
+        ],
+        [
+          "391f3486d6c5f023f439e646d8204dc284a1a7dc7e1cf8fb651fac0121bd8248",
+          6013
+        ]
+      ]
+    },
+    {
+      "arm": "plain",
+      "variant": "interned",
+      "pair": 0,
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "catalog": {
+          "data": 157925376,
+          "metadata": 720896,
+          "system": 32768
+        },
+        "stock": {
+          "data": 1794211840,
+          "metadata": 162693120,
+          "system": 32768
+        },
+        "managed": {
+          "data": 402518016,
+          "metadata": 155746304,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "catalog": {
+          "wall": 3.033835888,
+          "guest_cpu": 0.6399999999999999,
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 159178752,
+            "write_ops": 132
+          }
+        },
+        "checkout": {
+          "wall": 31.363638164999998,
+          "guest_cpu": 17.180000000000003,
+          "io": {
+            "read_bytes": 105496576,
+            "read_ops": 103,
+            "write_bytes": 1799086080,
+            "write_ops": 67523
+          }
+        },
+        "stock_verify": {
+          "wall": 107.965454244,
+          "guest_cpu": 41.459999999999994,
+          "io": {
+            "read_bytes": 2011054080,
+            "read_ops": 66578,
+            "write_bytes": 64139264,
+            "write_ops": 297
+          }
+        },
+        "maintain": {
+          "wall": 198.51220816900002,
+          "guest_cpu": 68.24000000000001,
+          "io": {
+            "read_bytes": 1741017088,
+            "read_ops": 387594,
+            "write_bytes": 297537536,
+            "write_ops": 19558
+          }
+        },
+        "managed_verify": {
+          "wall": 47.77770989099997,
+          "guest_cpu": 23.610000000000014,
+          "io": {
+            "read_bytes": 1759350784,
+            "read_ops": 62617,
+            "write_bytes": 2662400,
+            "write_ops": 165
+          }
+        }
+      },
+      "mount": "/dev/vdb /fixture btrfs rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0",
+      "passes": 75,
+      "queue": {
+        "version": 4,
+        "rows": 78259,
+        "logical_bytes": 15544320
+      },
+      "verified": true,
+      "manifests": [
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "efd5a6805f50963d27e6b1e9e9503bc403b883b870e5cdfad5129fbaf40b1090",
+          6021
+        ],
+        [
+          "9e4164ef2f79b5adb2d190a3c32a2a77dd7f8df1ddc06e72aeb234b216fea240",
+          6021
+        ],
+        [
+          "92d358b63027bc46e0856b1dca43a51710b4d61fe0b1d45a7bbe941d2350b150",
+          6021
+        ],
+        [
+          "1d4b11f50c424930d656ad404a482202545b0c2c9809ea1331a07bd928e6be0c",
+          6021
+        ],
+        [
+          "d688e1c96f637e953df9870f4b8a852edb834af1a6c7fb6f5030ec0394e5f2b3",
+          6021
+        ],
+        [
+          "e587045ee816355854af7da22deaf9f78f2e15d8354e18641839a4c8b40a3caf",
+          6021
+        ],
+        [
+          "48d32df5322ccecc6b2f00598e0332a732005903c15ca0e4a23b43fabed36218",
+          6019
+        ],
+        [
+          "97ab863184c2494acbc8465b01640935900e1a85b4f7b3b2577230650ecad765",
+          6019
+        ],
+        [
+          "a360d14646e44685bce616804b940d999c4a73f292813cdfaeecea07e0445993",
+          6019
+        ],
+        [
+          "5568bd71adfbf2f5eced7ef4539e0a121342fef2576a05b7126de7260989f640",
+          6019
+        ],
+        [
+          "391f3486d6c5f023f439e646d8204dc284a1a7dc7e1cf8fb651fac0121bd8248",
+          6013
+        ]
+      ]
+    },
+    {
+      "arm": "plain",
+      "variant": "window",
+      "pair": 0,
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "catalog": {
+          "data": 157925376,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "stock": {
+          "data": 1794211840,
+          "metadata": 162594816,
+          "system": 32768
+        },
+        "managed": {
+          "data": 422051840,
+          "metadata": 156008448,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "catalog": {
+          "wall": 1.744243232,
+          "guest_cpu": 0.32000000000000006,
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 159244288,
+            "write_ops": 136
+          }
+        },
+        "checkout": {
+          "wall": 28.223558312,
+          "guest_cpu": 18.259999999999998,
+          "io": {
+            "read_bytes": 105512960,
+            "read_ops": 101,
+            "write_bytes": 1800167424,
+            "write_ops": 67569
+          }
+        },
+        "stock_verify": {
+          "wall": 95.289318923,
+          "guest_cpu": 35.99,
+          "io": {
+            "read_bytes": 2176929792,
+            "read_ops": 72601,
+            "write_bytes": 59510784,
+            "write_ops": 293
+          }
+        },
+        "maintain": {
+          "wall": 443.254438488,
+          "guest_cpu": 133.78,
+          "io": {
+            "read_bytes": 1749405696,
+            "read_ops": 389006,
+            "write_bytes": 393224192,
+            "write_ops": 27386
+          }
+        },
+        "managed_verify": {
+          "wall": 64.24754507099999,
+          "guest_cpu": 30.20999999999998,
+          "io": {
+            "read_bytes": 1760632832,
+            "read_ops": 62615,
+            "write_bytes": 2629632,
+            "write_ops": 163
+          }
+        }
+      },
+      "mount": "/dev/vdb /fixture btrfs rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0",
+      "passes": 53,
+      "queue": {
+        "version": 2,
+        "rows": 78259,
+        "logical_bytes": 27766784
+      },
+      "verified": true,
+      "manifests": [
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "efd5a6805f50963d27e6b1e9e9503bc403b883b870e5cdfad5129fbaf40b1090",
+          6021
+        ],
+        [
+          "9e4164ef2f79b5adb2d190a3c32a2a77dd7f8df1ddc06e72aeb234b216fea240",
+          6021
+        ],
+        [
+          "92d358b63027bc46e0856b1dca43a51710b4d61fe0b1d45a7bbe941d2350b150",
+          6021
+        ],
+        [
+          "1d4b11f50c424930d656ad404a482202545b0c2c9809ea1331a07bd928e6be0c",
+          6021
+        ],
+        [
+          "d688e1c96f637e953df9870f4b8a852edb834af1a6c7fb6f5030ec0394e5f2b3",
+          6021
+        ],
+        [
+          "e587045ee816355854af7da22deaf9f78f2e15d8354e18641839a4c8b40a3caf",
+          6021
+        ],
+        [
+          "48d32df5322ccecc6b2f00598e0332a732005903c15ca0e4a23b43fabed36218",
+          6019
+        ],
+        [
+          "97ab863184c2494acbc8465b01640935900e1a85b4f7b3b2577230650ecad765",
+          6019
+        ],
+        [
+          "a360d14646e44685bce616804b940d999c4a73f292813cdfaeecea07e0445993",
+          6019
+        ],
+        [
+          "5568bd71adfbf2f5eced7ef4539e0a121342fef2576a05b7126de7260989f640",
+          6019
+        ],
+        [
+          "391f3486d6c5f023f439e646d8204dc284a1a7dc7e1cf8fb651fac0121bd8248",
+          6013
+        ]
+      ]
+    },
+    {
+      "arm": "plain",
+      "variant": "window",
+      "pair": 1,
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "catalog": {
+          "data": 157925376,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "stock": {
+          "data": 1794211840,
+          "metadata": 162922496,
+          "system": 32768
+        },
+        "managed": {
+          "data": 422850560,
+          "metadata": 156532736,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "catalog": {
+          "wall": 2.5160401270000006,
+          "guest_cpu": 0.6399999999999999,
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 159309824,
+            "write_ops": 140
+          }
+        },
+        "checkout": {
+          "wall": 31.431892348,
+          "guest_cpu": 17.84,
+          "io": {
+            "read_bytes": 105512960,
+            "read_ops": 102,
+            "write_bytes": 1800470528,
+            "write_ops": 67603
+          }
+        },
+        "stock_verify": {
+          "wall": 240.58662497699999,
+          "guest_cpu": 74.44,
+          "io": {
+            "read_bytes": 2111225856,
+            "read_ops": 70208,
+            "write_bytes": 59412480,
+            "write_ops": 287
+          }
+        },
+        "maintain": {
+          "wall": 362.97038284099995,
+          "guest_cpu": 116.33,
+          "io": {
+            "read_bytes": 1749778432,
+            "read_ops": 389019,
+            "write_bytes": 381157376,
+            "write_ops": 26626
+          }
+        },
+        "managed_verify": {
+          "wall": 154.926271992,
+          "guest_cpu": 54.23999999999998,
+          "io": {
+            "read_bytes": 1759100928,
+            "read_ops": 62646,
+            "write_bytes": 2662400,
+            "write_ops": 165
+          }
+        }
+      },
+      "mount": "/dev/vdb /fixture btrfs rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0",
+      "passes": 53,
+      "queue": {
+        "version": 2,
+        "rows": 78259,
+        "logical_bytes": 27766784
+      },
+      "verified": true,
+      "manifests": [
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "efd5a6805f50963d27e6b1e9e9503bc403b883b870e5cdfad5129fbaf40b1090",
+          6021
+        ],
+        [
+          "9e4164ef2f79b5adb2d190a3c32a2a77dd7f8df1ddc06e72aeb234b216fea240",
+          6021
+        ],
+        [
+          "92d358b63027bc46e0856b1dca43a51710b4d61fe0b1d45a7bbe941d2350b150",
+          6021
+        ],
+        [
+          "1d4b11f50c424930d656ad404a482202545b0c2c9809ea1331a07bd928e6be0c",
+          6021
+        ],
+        [
+          "d688e1c96f637e953df9870f4b8a852edb834af1a6c7fb6f5030ec0394e5f2b3",
+          6021
+        ],
+        [
+          "e587045ee816355854af7da22deaf9f78f2e15d8354e18641839a4c8b40a3caf",
+          6021
+        ],
+        [
+          "48d32df5322ccecc6b2f00598e0332a732005903c15ca0e4a23b43fabed36218",
+          6019
+        ],
+        [
+          "97ab863184c2494acbc8465b01640935900e1a85b4f7b3b2577230650ecad765",
+          6019
+        ],
+        [
+          "a360d14646e44685bce616804b940d999c4a73f292813cdfaeecea07e0445993",
+          6019
+        ],
+        [
+          "5568bd71adfbf2f5eced7ef4539e0a121342fef2576a05b7126de7260989f640",
+          6019
+        ],
+        [
+          "391f3486d6c5f023f439e646d8204dc284a1a7dc7e1cf8fb651fac0121bd8248",
+          6013
+        ]
+      ]
+    },
+    {
+      "arm": "plain",
+      "variant": "interned",
+      "pair": 1,
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "catalog": {
+          "data": 157925376,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "stock": {
+          "data": 1794211840,
+          "metadata": 162332672,
+          "system": 32768
+        },
+        "managed": {
+          "data": 402452480,
+          "metadata": 155287552,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "catalog": {
+          "wall": 6.3154707970000015,
+          "guest_cpu": 1.2600000000000002,
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 159244288,
+            "write_ops": 136
+          }
+        },
+        "checkout": {
+          "wall": 78.367168316,
+          "guest_cpu": 29.53,
+          "io": {
+            "read_bytes": 105512960,
+            "read_ops": 105,
+            "write_bytes": 1804836864,
+            "write_ops": 67833
+          }
+        },
+        "stock_verify": {
+          "wall": 113.20272963400001,
+          "guest_cpu": 43.31,
+          "io": {
+            "read_bytes": 1867325440,
+            "read_ops": 63438,
+            "write_bytes": 59543552,
+            "write_ops": 295
+          }
+        },
+        "maintain": {
+          "wall": 153.322219408,
+          "guest_cpu": 50.76000000000002,
+          "io": {
+            "read_bytes": 1740374016,
+            "read_ops": 387842,
+            "write_bytes": 287076352,
+            "write_ops": 18614
+          }
+        },
+        "managed_verify": {
+          "wall": 171.41267764300005,
+          "guest_cpu": 67.99000000000001,
+          "io": {
+            "read_bytes": 1754509312,
+            "read_ops": 62611,
+            "write_bytes": 2629632,
+            "write_ops": 163
+          }
+        }
+      },
+      "mount": "/dev/vdb /fixture btrfs rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0",
+      "passes": 75,
+      "queue": {
+        "version": 4,
+        "rows": 78259,
+        "logical_bytes": 15544320
+      },
+      "verified": true,
+      "manifests": [
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "efd5a6805f50963d27e6b1e9e9503bc403b883b870e5cdfad5129fbaf40b1090",
+          6021
+        ],
+        [
+          "9e4164ef2f79b5adb2d190a3c32a2a77dd7f8df1ddc06e72aeb234b216fea240",
+          6021
+        ],
+        [
+          "92d358b63027bc46e0856b1dca43a51710b4d61fe0b1d45a7bbe941d2350b150",
+          6021
+        ],
+        [
+          "1d4b11f50c424930d656ad404a482202545b0c2c9809ea1331a07bd928e6be0c",
+          6021
+        ],
+        [
+          "d688e1c96f637e953df9870f4b8a852edb834af1a6c7fb6f5030ec0394e5f2b3",
+          6021
+        ],
+        [
+          "e587045ee816355854af7da22deaf9f78f2e15d8354e18641839a4c8b40a3caf",
+          6021
+        ],
+        [
+          "48d32df5322ccecc6b2f00598e0332a732005903c15ca0e4a23b43fabed36218",
+          6019
+        ],
+        [
+          "97ab863184c2494acbc8465b01640935900e1a85b4f7b3b2577230650ecad765",
+          6019
+        ],
+        [
+          "a360d14646e44685bce616804b940d999c4a73f292813cdfaeecea07e0445993",
+          6019
+        ],
+        [
+          "5568bd71adfbf2f5eced7ef4539e0a121342fef2576a05b7126de7260989f640",
+          6019
+        ],
+        [
+          "391f3486d6c5f023f439e646d8204dc284a1a7dc7e1cf8fb651fac0121bd8248",
+          6013
+        ]
+      ]
+    },
+    {
+      "arm": "plain",
+      "variant": "compact",
+      "pair": 1,
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "catalog": {
+          "data": 157925376,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "stock": {
+          "data": 1794211840,
+          "metadata": 162922496,
+          "system": 32768
+        },
+        "managed": {
+          "data": 422825984,
+          "metadata": 156860416,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "catalog": {
+          "wall": 1.608290623,
+          "guest_cpu": 0.3699999999999999,
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 159244288,
+            "write_ops": 136
+          }
+        },
+        "checkout": {
+          "wall": 17.272164309,
+          "guest_cpu": 12.77,
+          "io": {
+            "read_bytes": 105512960,
+            "read_ops": 98,
+            "write_bytes": 1800626176,
+            "write_ops": 67563
+          }
+        },
+        "stock_verify": {
+          "wall": 66.813358965,
+          "guest_cpu": 33.22,
+          "io": {
+            "read_bytes": 2595475456,
+            "read_ops": 90824,
+            "write_bytes": 59478016,
+            "write_ops": 291
+          }
+        },
+        "maintain": {
+          "wall": 105.51640095,
+          "guest_cpu": 34.54,
+          "io": {
+            "read_bytes": 1750003712,
+            "read_ops": 389047,
+            "write_bytes": 371683328,
+            "write_ops": 26553
+          }
+        },
+        "managed_verify": {
+          "wall": 108.05706502400002,
+          "guest_cpu": 37.13000000000001,
+          "io": {
+            "read_bytes": 1763983360,
+            "read_ops": 62649,
+            "write_bytes": 2629632,
+            "write_ops": 163
+          }
+        }
+      },
+      "mount": "/dev/vdb /fixture btrfs rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0",
+      "passes": 75,
+      "queue": {
+        "version": 3,
+        "rows": 78259,
+        "logical_bytes": 27729920
+      },
+      "verified": true,
+      "manifests": [
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "efd5a6805f50963d27e6b1e9e9503bc403b883b870e5cdfad5129fbaf40b1090",
+          6021
+        ],
+        [
+          "9e4164ef2f79b5adb2d190a3c32a2a77dd7f8df1ddc06e72aeb234b216fea240",
+          6021
+        ],
+        [
+          "92d358b63027bc46e0856b1dca43a51710b4d61fe0b1d45a7bbe941d2350b150",
+          6021
+        ],
+        [
+          "1d4b11f50c424930d656ad404a482202545b0c2c9809ea1331a07bd928e6be0c",
+          6021
+        ],
+        [
+          "d688e1c96f637e953df9870f4b8a852edb834af1a6c7fb6f5030ec0394e5f2b3",
+          6021
+        ],
+        [
+          "e587045ee816355854af7da22deaf9f78f2e15d8354e18641839a4c8b40a3caf",
+          6021
+        ],
+        [
+          "48d32df5322ccecc6b2f00598e0332a732005903c15ca0e4a23b43fabed36218",
+          6019
+        ],
+        [
+          "97ab863184c2494acbc8465b01640935900e1a85b4f7b3b2577230650ecad765",
+          6019
+        ],
+        [
+          "a360d14646e44685bce616804b940d999c4a73f292813cdfaeecea07e0445993",
+          6019
+        ],
+        [
+          "5568bd71adfbf2f5eced7ef4539e0a121342fef2576a05b7126de7260989f640",
+          6019
+        ],
+        [
+          "391f3486d6c5f023f439e646d8204dc284a1a7dc7e1cf8fb651fac0121bd8248",
+          6013
+        ]
+      ]
+    },
+    {
+      "arm": "plain",
+      "variant": "baseline",
+      "pair": 1,
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "catalog": {
+          "data": 157925376,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "stock": {
+          "data": 1794211840,
+          "metadata": 162889728,
+          "system": 32768
+        },
+        "managed": {
+          "data": 422830080,
+          "metadata": 156499968,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "catalog": {
+          "wall": 1.078246745,
+          "guest_cpu": 0.3400000000000001,
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 159244288,
+            "write_ops": 136
+          }
+        },
+        "checkout": {
+          "wall": 16.621699662,
+          "guest_cpu": 12.49,
+          "io": {
+            "read_bytes": 105512960,
+            "read_ops": 93,
+            "write_bytes": 1800462336,
+            "write_ops": 67593
+          }
+        },
+        "stock_verify": {
+          "wall": 60.042399372000006,
+          "guest_cpu": 30.630000000000003,
+          "io": {
+            "read_bytes": 2731298816,
+            "read_ops": 95704,
+            "write_bytes": 64008192,
+            "write_ops": 289
+          }
+        },
+        "maintain": {
+          "wall": 114.45785379000002,
+          "guest_cpu": 35.730000000000004,
+          "io": {
+            "read_bytes": 1746853888,
+            "read_ops": 388638,
+            "write_bytes": 367890432,
+            "write_ops": 26335
+          }
+        },
+        "managed_verify": {
+          "wall": 87.87638475999998,
+          "guest_cpu": 37.39999999999999,
+          "io": {
+            "read_bytes": 1763717120,
+            "read_ops": 62641,
+            "write_bytes": 2629632,
+            "write_ops": 163
+          }
+        }
+      },
+      "mount": "/dev/vdb /fixture btrfs rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/ 0 0",
+      "passes": 75,
+      "queue": {
+        "version": 2,
+        "rows": 78259,
+        "logical_bytes": 27766784
+      },
+      "verified": true,
+      "manifests": [
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "6c1f6c3ae79685c118c5afac3e0016b2ecbadf8935070f7904d8ad83eca10c0b",
+          6022
+        ],
+        [
+          "efd5a6805f50963d27e6b1e9e9503bc403b883b870e5cdfad5129fbaf40b1090",
+          6021
+        ],
+        [
+          "9e4164ef2f79b5adb2d190a3c32a2a77dd7f8df1ddc06e72aeb234b216fea240",
+          6021
+        ],
+        [
+          "92d358b63027bc46e0856b1dca43a51710b4d61fe0b1d45a7bbe941d2350b150",
+          6021
+        ],
+        [
+          "1d4b11f50c424930d656ad404a482202545b0c2c9809ea1331a07bd928e6be0c",
+          6021
+        ],
+        [
+          "d688e1c96f637e953df9870f4b8a852edb834af1a6c7fb6f5030ec0394e5f2b3",
+          6021
+        ],
+        [
+          "e587045ee816355854af7da22deaf9f78f2e15d8354e18641839a4c8b40a3caf",
+          6021
+        ],
+        [
+          "48d32df5322ccecc6b2f00598e0332a732005903c15ca0e4a23b43fabed36218",
+          6019
+        ],
+        [
+          "97ab863184c2494acbc8465b01640935900e1a85b4f7b3b2577230650ecad765",
+          6019
+        ],
+        [
+          "a360d14646e44685bce616804b940d999c4a73f292813cdfaeecea07e0445993",
+          6019
+        ],
+        [
+          "5568bd71adfbf2f5eced7ef4539e0a121342fef2576a05b7126de7260989f640",
+          6019
+        ],
+        [
+          "391f3486d6c5f023f439e646d8204dc284a1a7dc7e1cf8fb651fac0121bd8248",
+          6013
+        ]
+      ]
+    }
+  ],
+  "workers": {
+    "baseline": "04c9a856c7299521d972892adbf41edc28ce8dd1ab8a1f0ccd2593d81221374b",
+    "compact": "0b565f04301bd47a4c8aaba70715a75abaee2c4a6bd00a6eb7436fadd4924385",
+    "interned": "463bf537f2003d5c8a7ca10853434751a50ba60e91a91ee6d62ee1ef1cc077d1",
+    "window": "778a0bbf26bdb625a188310c37efb7f4cfd629783e66f34dc2d8291c850ef510"
+  }
+}
