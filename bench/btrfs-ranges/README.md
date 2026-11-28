@@ -12,6 +12,8 @@ The installed worker shared equal ranges inside different versions of the same p
 
 The [buffered worker](buffered/README.md) reached the same storage result in 75 passes across two additional trials.
 
+The [remounted whole-volume comparison](volume/README.md) includes the Git catalog and filesystem metadata on plain and zstd-compressed devices.
+
 ## Packaged T3 browser
 
 Across three rotated blocks of 36 clicks each, stock, busy and idle warm-open medians were 74.9, 72.9 and 74.1 ms. Their p95 values were 118.4, 103.1 and 97.8 ms. Only three busy clicks contained a complete successful partial-range kernel comparison. This small overlap sample leaves the latency effect unresolved. The browser used an offline fixture. [Raw UI trials](ui/observations.json) · [Runner](ui/overlap.py)
