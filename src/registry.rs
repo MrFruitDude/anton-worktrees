@@ -4,7 +4,7 @@ use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, HashSet};
 use std::ffi::{OsStr, OsString};
 use std::fs::{self, OpenOptions};
-use std::io::Write;
+use std::io::{self, BufReader, Write};
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
@@ -461,15 +461,11 @@ fn maintenance(warm_only: bool, git: &Path, state: &Path) -> Result<()> {
             let cache = cache(state, &common_path);
             private_dir(&state.join("seeds"))?;
             private_dir(&cache)?;
-            let request = take_request(&cache)?;
+            let handled_request = warm_requested(git, &root, &cache)?;
             #[cfg(target_os = "linux")]
-            let identity = identity.filter(|_| request.is_none());
-            if let Some((reference, requested_git)) = request {
-                if let Some(selected) = trusted_git(git, &requested_git) {
-                    let warmed = crate::seed::warm(&selected, &root, &cache, &reference)?;
-                    println!("{}", json!({"requested_warm": warmed}));
-                }
-            }
+            let identity = identity.filter(|_| !handled_request);
+            #[cfg(not(target_os = "linux"))]
+            let _ = handled_request;
             #[cfg(any(target_os = "macos", not(target_os = "linux")))]
             {
                 let ok = crate::seed::warm(git, &root, &cache, "HEAD")?;
@@ -540,32 +536,44 @@ fn trusted_git(default: &Path, requested: &Path) -> Option<PathBuf> {
         .find(|path| same_file(path, requested))
 }
 
-fn take_request(cache: &Path) -> Result<Option<(String, PathBuf)>> {
-    let request = cache.join("requested.json");
-    if !request.exists() {
-        return Ok(None);
-    }
-    let temp = tempfile::NamedTempFile::new_in(cache)?;
-    let parked = temp.path().to_path_buf();
-    drop(temp);
-    match fs::rename(&request, &parked) {
+fn warm_requested(git: &Path, repo: &Path, cache: &Path) -> Result<bool> {
+    let claimed = cache.join("requested.in-flight.json");
+    // Maintenance holds its exclusive lock. Replace an interrupted claim with
+    // any newer request, then acknowledge only the claim that was processed.
+    match fs::rename(cache.join("requested.json"), &claimed) {
         Ok(()) => {}
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => {}
         Err(error) => return Err(error.into()),
     }
-    let result = (|| -> Result<_> {
-        let value: Value = serde_json::from_slice(&fs::read(&parked)?)?;
+    let file = match OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+        .open(&claimed)
+    {
+        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(false),
+        result => result,
+    };
+    let result = (|| -> Result<Option<bool>> {
+        let file = file?;
+        anyhow::ensure!(file.metadata()?.is_file(), "invalid queued request file");
+        let value: Value = serde_json::from_reader(BufReader::new(file))?;
         let reference = value
             .get("ref")
             .and_then(Value::as_str)
             .context("invalid queued ref")?;
-        let git = value
+        let requested_git = value
             .get("git")
             .and_then(Value::as_str)
             .context("invalid queued Git path")?;
         anyhow::ensure!(safe_reference(reference), "unsafe queued Git reference");
-        Ok(Some((reference.to_owned(), PathBuf::from(git))))
+        let Some(selected) = trusted_git(git, Path::new(requested_git)) else {
+            return Ok(None);
+        };
+        Ok(Some(crate::seed::warm(&selected, repo, cache, reference)?))
     })();
-    let _ = fs::remove_file(parked);
-    result
+    fs::remove_file(claimed)?;
+    if let Some(warmed) = result? {
+        println!("{}", json!({"requested_warm": warmed}));
+    }
+    Ok(true)
 }

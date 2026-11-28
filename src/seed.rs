@@ -10,7 +10,7 @@ use sha2::{Digest, Sha256};
 use std::{
     ffi::OsStr,
     fs::{self, DirBuilder, File, OpenOptions},
-    io::{self, Write},
+    io::{self, Read, Write},
     os::{
         fd::AsRawFd,
         unix::{
@@ -433,6 +433,76 @@ fn stage(parent: &Path) -> Result<TempDir> {
         .tempdir_in(parent)?)
 }
 
+const WARM_STAGE_PREFIX: &str = ".warm-building-";
+const WARM_STAGE_ID_LEN: usize = 32;
+const WARM_STAGE_MARKER: &str = ".anton-warm-attempt";
+const WARM_STAGE_SIGNATURE: &[u8] = b"anton-warm-stage-v1\n";
+
+fn warm_stage(directory: &Path) -> Result<TempDir> {
+    // A Git child can outlive its worker. Give every attempt an exclusive,
+    // unpredictable path so a delayed child cannot reach a later attempt.
+    let attempt = tempfile::Builder::new()
+        .prefix(WARM_STAGE_PREFIX)
+        .rand_bytes(WARM_STAGE_ID_LEN)
+        .permissions(fs::Permissions::from_mode(0o700))
+        .tempdir_in(directory)?;
+    OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(attempt.path().join(WARM_STAGE_MARKER))?
+        .write_all(WARM_STAGE_SIGNATURE)?;
+    Ok(attempt)
+}
+
+// The caller holds the lock of this owner-checked Rust seed cache.
+fn reclaim_warm_stage(entry: &fs::DirEntry) -> Result<bool> {
+    if !entry
+        .file_name()
+        .as_bytes()
+        .strip_prefix(WARM_STAGE_PREFIX.as_bytes())
+        .is_some_and(|id| id.len() == WARM_STAGE_ID_LEN && id.iter().all(u8::is_ascii_alphanumeric))
+        || !entry.file_type()?.is_dir()
+    {
+        return Ok(false);
+    }
+    let path = entry.path();
+    if private(&path).is_err() {
+        return Ok(false);
+    }
+    let Ok(mut marker) = OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+        .open(path.join(WARM_STAGE_MARKER))
+    else {
+        return Ok(false);
+    };
+    let info = marker.metadata()?;
+    if !info.is_file()
+        || info.uid() != unsafe { libc::getuid() }
+        || info.mode() & 0o077 != 0
+        || info.len() != WARM_STAGE_SIGNATURE.len() as u64
+    {
+        return Ok(false);
+    }
+    let mut signature = [0; WARM_STAGE_SIGNATURE.len()];
+    marker.read_exact(&mut signature)?;
+    if signature != WARM_STAGE_SIGNATURE {
+        return Ok(false);
+    }
+    let tree = path.join("tree");
+    if tree
+        .symlink_metadata()
+        .is_ok_and(|info| info.file_type().is_symlink())
+    {
+        fs::remove_file(tree)?;
+    } else {
+        native::discard(&tree)?;
+    }
+    fs::remove_dir_all(path)?;
+    Ok(true)
+}
+
 fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result<()> {
     if absent(cache) {
         DirBuilder::new()
@@ -445,16 +515,20 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
     let mode_probe = probe.path().join("mode");
     fs::create_dir(&mode_probe)?;
     let mode = mode_probe.metadata()?.mode() & 0o777;
+    probe.close()?;
     let mut attributes = None;
     let checkout = inspect(git, repo, reference, mode, &mut attributes, None)?;
     let directory = cache_directory(cache, &checkout.common, true)?;
     let _lock = lock(&directory)?;
+    for entry in fs::read_dir(&directory)? {
+        reclaim_warm_stage(&entry?)?;
+    }
     let bundle = directory.join(&checkout.key);
     if !absent(&bundle) {
         read_index(&bundle)?;
         return Ok(());
     }
-    let building = stage(&directory)?;
+    let building = warm_stage(&directory)?;
     let root = building.path().join("tree");
     let index = building.path().join("index");
     let build = (|| -> Result<()> {
@@ -524,9 +598,7 @@ pub fn warm(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result<bo
     .is_ok())
 }
 
-/// Reclaim complete seed bundles. Both cache formats use a private directory,
-/// a per-repository lock and a checksum-protected Git index. Leave other
-/// entries (including interrupted builds and deduplication state) alone.
+/// Reclaim complete seed bundles and marked warm attempts under the per-repository lock.
 pub fn clear(state: &Path) -> Result<usize> {
     private(state)?;
     let seeds = state.join("seeds");
@@ -559,8 +631,12 @@ pub fn clear(state: &Path) -> Result<usize> {
             }
             private(&directory)?;
             let _guard = lock(&directory)?;
+            let rust_cache = directory.starts_with(&rust);
             for item in fs::read_dir(&directory)? {
                 let item = item?;
+                if rust_cache && reclaim_warm_stage(&item)? {
+                    continue;
+                }
                 let name = item.file_name();
                 if name.as_bytes().len() != 64
                     || !hex(name.as_bytes())
