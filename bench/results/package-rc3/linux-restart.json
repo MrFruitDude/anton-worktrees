@@ -1,0 +1,138 @@
+{
+  "filesystem": "btrfs",
+  "os": "linux",
+  "binaries": {
+    "candidate": "038a224cfed695017573915b34e91d93dfdcedededf02a7211858637af2a7d84"
+  },
+  "candidate_restart": {
+    "killed_signal": "SIGKILL",
+    "claim_survived": true,
+    "requested_warm_after_restart": true,
+    "native_seed_hit": true,
+    "isolated_edit": true,
+    "outside_and_unknown_preserved": true,
+    "seed_inventory": {
+      "after_kill": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 1,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 137,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 0,
+        "completed_sealed": 0
+      },
+      "after_retry": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 0,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 0,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 2,
+        "completed_sealed": 2
+      },
+      "after_clear": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 0,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 0,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 0,
+        "completed_sealed": 0
+      }
+    }
+  },
+  "candidate_restart_after_payload": {
+    "killed_signal": "SIGKILL",
+    "claim_survived": true,
+    "requested_warm_after_restart": true,
+    "native_seed_hit": true,
+    "isolated_edit": true,
+    "outside_and_unknown_preserved": true,
+    "seed_inventory": {
+      "after_kill": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 1,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 137,
+        "abandoned_payload_files": 1,
+        "abandoned_payload_bytes": 131072,
+        "completed_seeds": 0,
+        "completed_sealed": 0
+      },
+      "after_retry": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 0,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 0,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 2,
+        "completed_sealed": 2
+      },
+      "after_clear": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 0,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 0,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 0,
+        "completed_sealed": 0
+      }
+    }
+  },
+  "clear_before_retry": {
+    "claim_survived_clear": true,
+    "outside_and_unknown_preserved": true,
+    "native_seed_hit": true,
+    "before_clear": {
+      "abandoned_probes": 0,
+      "abandoned_builds": 1,
+      "abandoned_sealed": 0,
+      "abandoned_index_bytes": 137,
+      "abandoned_payload_files": 1,
+      "abandoned_payload_bytes": 131072,
+      "completed_seeds": 0,
+      "completed_sealed": 0
+    },
+    "after_clear": {
+      "abandoned_probes": 0,
+      "abandoned_builds": 0,
+      "abandoned_sealed": 0,
+      "abandoned_index_bytes": 0,
+      "abandoned_payload_files": 0,
+      "abandoned_payload_bytes": 0,
+      "completed_seeds": 0,
+      "completed_sealed": 0
+    }
+  },
+  "live_orphan": {
+    "worker_only_killed": true,
+    "late_native_checkout_rejected": true,
+    "attempt_paths_distinct": true,
+    "native_seed_hit": true
+  },
+  "latest_while_warming_then_finish": {
+    "newer_request_survived": true,
+    "latest_seed_hit": true,
+    "old_seed_hit": true,
+    "old_worker_killed": false
+  },
+  "latest_while_warming_then_kill": {
+    "newer_request_survived": true,
+    "latest_seed_hit": true,
+    "old_seed_hit": false,
+    "old_worker_killed": true
+  },
+  "invalid_and_legacy": {
+    "missing_revision_discarded": true,
+    "untrusted_executable_discarded": true,
+    "unsafe_ref_discarded": true,
+    "malformed_json_discarded": true,
+    "symlink_discarded": true,
+    "legacy_request_seed_hit": true
+  }
+}
