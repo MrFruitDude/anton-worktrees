@@ -627,3 +627,70 @@ fn sparse_queue_migration_reuses_the_index_budget_and_legacy_signatures() {
     assert_eq!(run_worker(2)["status"], "unsupported_state_version");
     assert_eq!(fs::read(&database).unwrap(), state_before);
 }
+
+#[test]
+fn one_block_budget_finishes_changed_blob_and_preserves_writes() {
+    let parent = std::env::var_os("READY_TEST_TMP")
+        .or_else(|| std::env::var_os("HOME"))
+        .unwrap();
+    let base = tempfile::tempdir_in(parent).unwrap();
+    let repo = base.path().join("repo");
+    let peer = base.path().join("peer");
+    let state = base.path().join("state");
+    fs::create_dir(&repo).unwrap();
+    git(&repo, &["init", "-q"]);
+    let pass = || scan(Path::new("git"), &repo, &state, 1, 4096, 2).unwrap();
+    let first = pass();
+    if first["status"].as_str().unwrap().starts_with("unsupported") {
+        assert!(
+            std::env::var_os("STRATA_REQUIRE_NATIVE").is_none(),
+            "{first}"
+        );
+        return;
+    }
+    let original = vec![0x53; 9 * 4096];
+    fs::write(repo.join("asset"), &original).unwrap();
+    git(&repo, &["add", "asset"]);
+    git(
+        &repo,
+        &[
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "commit",
+            "-qm",
+            "base",
+        ],
+    );
+    git(
+        &repo,
+        &["worktree", "add", "-q", "--detach", peer.to_str().unwrap()],
+    );
+    let mut edited = original.clone();
+    edited[0] ^= 0xff;
+    fs::write(peer.join("asset"), &edited).unwrap();
+    git(&peer, &["add", "asset"]);
+    let mut accepted = 0;
+    let mut drained = false;
+    for _ in 0..18 {
+        let report = pass();
+        let partial = &report["partial"];
+        let submitted = partial["bytes_submitted"].as_u64().unwrap();
+        assert!(submitted + partial["comparison_read_bytes"].as_u64().unwrap() <= 4096);
+        accepted += partial["bytes_accepted"].as_u64().unwrap();
+        if report["limited"] == false {
+            drained = true;
+            break;
+        }
+    }
+    assert!(drained, "one-block budget never drained");
+    assert_eq!(accepted, 8 * 4096);
+    assert_eq!(fs::read(peer.join("asset")).unwrap(), edited);
+    let output = fs::OpenOptions::new()
+        .write(true)
+        .open(peer.join("asset"))
+        .unwrap();
+    output.write_all_at(&[1], 4096).unwrap();
+    assert_eq!(fs::read(repo.join("asset")).unwrap(), original);
+}

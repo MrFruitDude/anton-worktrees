@@ -113,6 +113,40 @@ fn compare_ranges(
     progress: &mut Progress,
     report: &mut Report,
 ) -> bool {
+    // A buffered block needs two reads plus a kernel comparison. With a smaller
+    // allowance the kernel can still check one block directly and advance.
+    if budget.bytes < 3 * budget.block {
+        while progress.offset < end {
+            if budget.bytes - report.bytes_submitted < budget.block
+                || report.ioctl_calls >= MAX_IOCTLS
+            {
+                return false;
+            }
+            report.ioctl_calls += 1;
+            report.bytes_submitted += budget.block;
+            match dedupe_outcome(source, dest, progress.offset, budget.block) {
+                Ok(DedupeOutcome::Accepted(bytes)) if bytes == budget.block => {
+                    report.bytes_accepted += bytes;
+                    progress.accepted = true;
+                }
+                Ok(DedupeOutcome::Differs) => {
+                    if !progress.accepted {
+                        progress.misses += 1;
+                        if progress.misses == NEGATIVE_LEAVES {
+                            report.bailed_pairs += 1;
+                            return true;
+                        }
+                    }
+                }
+                _ => {
+                    report.unavailable_pairs += 1;
+                    return true;
+                }
+            }
+            progress.offset += budget.block;
+        }
+        return true;
+    }
     let block = budget.block as usize;
     let capacity = (256 * 1024 / block).max(1) * block;
     let mut left = vec![0; capacity];
@@ -313,7 +347,12 @@ pub(super) fn scan(
             continue;
         }
         if report.files_checked == file_budget
-            || budget.bytes - report.bytes_submitted - report.comparison_read_bytes < block * 3
+            || budget.bytes - report.bytes_submitted - report.comparison_read_bytes
+                < if budget.bytes < block * 3 {
+                    block
+                } else {
+                    block * 3
+                }
             || report.ioctl_calls >= MAX_IOCTLS
         {
             report.limited = true;
