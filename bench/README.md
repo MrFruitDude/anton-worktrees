@@ -27,7 +27,7 @@ The packaged T3 benchmark runs a local server with a disposable profile and repo
 
 ```sh
 python3 bench/t3_rpc.py --t3 /absolute/path/to/t3 \
-  --shim "$HOME/.local/share/strata-worktrees/bin" \
+  --git /usr/bin/git --shim "$HOME/.local/share/strata-worktrees/bin" \
   --scratch /path/on/test/filesystem --output trial.json \
   --files 512 --bytes 131072 --rounds 5
 ```

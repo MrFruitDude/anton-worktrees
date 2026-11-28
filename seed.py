@@ -259,11 +259,14 @@ def _mac_flags(root, seal):
     for folder, directories, files in os.walk(root, followlinks=False):
         paths.extend(Path(folder) / name for name in directories + files)
     for path in reversed(paths) if seal else paths[1:]:
-        flags = path.lstat().st_flags
+        info = path.lstat()
+        flags = info.st_flags
         if not seal and not flags & IMMUTABLE:
             raise Ineligible("unsealed APFS checkout entry")
         new_flags = flags | IMMUTABLE if seal else flags & ~IMMUTABLE
         os.chflags(path, new_flags, follow_symlinks=False)
+        if not seal and (stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode)):
+            os.utime(path, follow_symlinks=False)
 
 
 def _discard(root):
@@ -279,11 +282,24 @@ def _discard(root):
         try:
             _create_subvolume(root, delete=True)
             return
-        except PermissionError:
-            # The mount may omit user_subvol_rm_allowed. An owner can still
-            # empty their snapshot and remove it with normal rmdir.
-            if _btrfs_flags(root) & BTRFS_READ_ONLY:
+        except OSError as error:
+            if error.errno not in (errno.EACCES, errno.EPERM, errno.EROFS):
+                raise
+            sealed = _btrfs_flags(root) & BTRFS_READ_ONLY
+            if error.errno == errno.EROFS and not sealed:
+                raise
+            if sealed:
                 _btrfs_flags(root, readonly=False)
+            if error.errno == errno.EROFS:
+                # Some kernels require write access to the subvolume root
+                # even on mounts that allow unprivileged snapshot deletion.
+                try:
+                    _create_subvolume(root, delete=True)
+                    return
+                except PermissionError:
+                    pass
+            # Mounts without user_subvol_rm_allowed still let the owner empty
+            # the writable subvolume and remove it with normal rmdir.
     shutil.rmtree(root)
 
 
@@ -316,6 +332,16 @@ def _native_clone(source, destination, entries):
                            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         else:
             _create_subvolume(destination, source)
+        # Checkout files should be newer than builds made after the seed was
+        # prepared. Restamp only the clone and never follow a tracked symlink.
+        pending = [destination]
+        while pending:
+            with os.scandir(pending.pop()) as children:
+                for child in children:
+                    if child.is_dir(follow_symlinks=False):
+                        pending.append(child.path)
+                    elif child.is_symlink() or child.is_file(follow_symlinks=False):
+                        os.utime(child.path, follow_symlinks=False)
 
 
 def _listed(git, repo, target):

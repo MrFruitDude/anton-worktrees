@@ -88,8 +88,12 @@ def arm(work, repo, a, managed):
         version_command = [env["SHELL"], "-lc", "git --version"]
     else:
         version_command = ["git", "--version"]
-    native_version = subprocess.check_output([a.git, "--version"], env=env, text=True).strip()
-    selected_version = subprocess.check_output(version_command, env=env, text=True).strip()
+    native_version = subprocess.check_output(
+        [a.git, "--version"], env=env, text=True
+    ).strip()
+    selected_version = subprocess.check_output(
+        version_command, env=env, text=True
+    ).strip()
     if selected_version != native_version:
         raise RuntimeError("T3 login environment selects a different native Git than seed preparation")
     with socket.socket() as sock:
@@ -168,6 +172,8 @@ def arm(work, repo, a, managed):
         remove = []
         statuses = []
         reads = []
+        trace_hits = 0
+        trial_hits = []
         for i in range(a.rounds + 1):
             ref = f"bench-{'managed' if managed else 'stock'}-{i}"
             start = time.perf_counter()
@@ -181,6 +187,13 @@ def arm(work, repo, a, managed):
             if res["_tag"] != "Success":
                 raise RuntimeError(str(res))
             times.append(time.perf_counter() - start)
+            current_hits = (
+                trace.read_text().splitlines().count("seed-hit") if trace.exists() else 0
+            )
+            if current_hits not in (trace_hits, trace_hits + 1):
+                raise RuntimeError("unexpected number of seed hits for one T3 request")
+            trial_hits.append(current_hits > trace_hits)
+            trace_hits = current_hits
             wt = Path(res["value"]["worktree"]["path"]).resolve()
             assert profile.resolve() in wt.parents
             start = time.perf_counter()
@@ -231,7 +244,9 @@ def arm(work, repo, a, managed):
             remove_seconds=remove[1:],
             first_status_seconds=statuses[1:],
             open_and_read_4k_seconds=reads[1:],
-            seed_hits=trace.read_text().count("seed-hit") if trace.exists() else 0,
+            seed_hits=trace_hits,
+            first_seed_hit=trial_hits[0],
+            measured_seed_hits=trial_hits[1:],
         )
     finally:
         if proc.poll() is None:
@@ -255,7 +270,10 @@ def main():
     p.add_argument("--t3", required=True, type=Path)
     p.add_argument("--node", default=shutil.which("node"))
     p.add_argument("--shim", required=True, type=Path)
-    p.add_argument("--git", type=Path, help="path to the native git executable used by both arms")
+    p.add_argument(
+        "--git", required=True, type=Path,
+        help="path to the native git executable used by both arms",
+    )
     p.add_argument("--rounds", type=int, default=3)
     p.add_argument("--files", type=int, default=512)
     p.add_argument("--bytes", type=int, default=131072)
@@ -264,12 +282,11 @@ def main():
     a = p.parse_args()
     shim = a.shim.resolve()
     path = [entry for entry in os.get_exec_path() if Path(entry or ".").resolve() != shim]
-    native = a.git or shutil.which("git", path=os.pathsep.join(path))
-    if native is None:
-        p.error("native Git is missing; pass --git")
-    a.git = Path(native).absolute()
-    if (a.git.name != "git" or not a.git.is_file() or not os.access(a.git, os.X_OK)
-            or (shim / "git").is_file() and a.git.samefile(shim / "git")):
+    a.git = a.git.absolute()
+    if (
+        a.git.name != "git" or not a.git.is_file() or not os.access(a.git, os.X_OK)
+        or (shim / "git").is_file() and a.git.samefile(shim / "git")
+    ):
         p.error("--git must identify a native git executable outside --shim")
     a.path = os.pathsep.join([str(a.git.parent), *path])
     with tempfile.TemporaryDirectory(dir=a.scratch) as tmp:
@@ -299,7 +316,7 @@ def main():
             + "\n"
         )
         print(a.output.read_text())
-        if results["managed"]["seed_hits"] < a.rounds:
+        if not all(results["managed"]["measured_seed_hits"]):
             raise RuntimeError("T3 used native fallback in at least one managed trial")
 
 

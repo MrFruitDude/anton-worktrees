@@ -141,7 +141,7 @@ class SeedTests(unittest.TestCase):
         before = path.stat()
         if seed.LINUX:
             self.assertEqual(before.st_ino, source.st_ino)
-        self.assertEqual(before.st_mtime_ns, source.st_mtime_ns)
+        self.assertGreater(before.st_mtime_ns, source.st_mtime_ns)
         debug = self.git("ls-files", "--debug", "--", "regular", cwd=target).stdout
         self.assertIn(b"ctime: 0:0\n", debug)
         self.assertIn(b"mtime: 0:0\n", debug)
@@ -266,6 +266,25 @@ class SeedTests(unittest.TestCase):
         index.chmod(0o400)
         self.assertFalse(self.fast("unusable"))
         self.assertFalse((self.root / "unusable").exists())
+
+    @unittest.skipUnless(seed.LINUX, "requires Btrfs")
+    def test_discard_retries_after_readonly_subvolume_refusal(self):
+        tree = next(self.cache.glob("*/*/tree"))
+        subvolume_delete = seed._create_subvolume
+        attempts = []
+
+        def reject_sealed(path, *, delete=False):
+            self.assertTrue(delete)
+            sealed = bool(seed._btrfs_flags(path) & seed.BTRFS_READ_ONLY)
+            attempts.append(sealed)
+            if sealed:
+                raise OSError(errno.EROFS, os.strerror(errno.EROFS))
+            return subvolume_delete(path, delete=True)
+
+        with patch.object(seed, "_create_subvolume", side_effect=reject_sealed):
+            seed._discard(tree)
+        self.assertEqual(attempts, [True, False])
+        self.assertFalse(tree.exists())
 
 
 if __name__ == "__main__":

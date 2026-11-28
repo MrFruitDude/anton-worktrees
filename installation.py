@@ -1,11 +1,13 @@
 """Install a versioned user service and an optional Git PATH adapter."""
 
+import fcntl
 import hashlib
 import os
 from pathlib import Path
 import plistlib
 import shlex
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -281,13 +283,27 @@ def shell_setup(state, enable):
             path.exists() and (path.stat().st_uid != os.getuid() or not path.is_file())
         ):
             raise ValueError("configure PATH manually in " + str(path))
-        old = path.read_text() if path.exists() else ""
-        if marker in old and section not in old:
-            raise ValueError("custom strata-worktrees PATH block in " + str(path))
-        new = old + section if enable and section not in old else old
-        if not enable:
-            new = old.replace(section, "")
-        if new != old:
-            mode = path.stat().st_mode & 0o777 if path.exists() else 0o600
-            atomic(path, new.encode())
-            os.chmod(path, mode)
+        # Keep the profile's inode, ACLs, extended attributes and other metadata.
+        fd = os.open(
+            path, os.O_RDWR | os.O_NOFOLLOW | (os.O_CREAT if enable else 0), 0o600
+        )
+        with os.fdopen(fd, "r+b") as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            info = os.fstat(stream.fileno())
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid():
+                raise ValueError("configure PATH manually in " + str(path))
+            old = stream.read()
+            block = section.encode()
+            if marker.encode() in old and block not in old:
+                raise ValueError("custom strata-worktrees PATH block in " + str(path))
+            if enable and block not in old:
+                stream.write(block)
+            elif not enable and block in old:
+                offset = old.index(block)
+                stream.seek(offset)
+                stream.write(old[offset + len(block) :])
+                stream.truncate()
+            else:
+                continue
+            stream.flush()
+            os.fsync(stream.fileno())
