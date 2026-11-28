@@ -28,6 +28,8 @@ Maintenance required 198 stock passes and 36 sparse-aware passes. The host had s
 
 ## Raw results
 
+The 6,288 distinct Git blobs also provide an independent check on how much duplication remains after identical-file sharing. Using a model that charges a full 4 KiB block for each file tail, identical files at the same path need 164,212,736 bytes. Sharing equal blocks at the same path and offset across revisions lowers that to 146,071,552 bytes. Allowing reuse across all paths and offsets saves just 135,168 more bytes in this model. The largest opportunities are locale JSON files that changed between commits. Real Btrfs allocation also depends on inline files, extent layout and metadata. [Block counts and ten largest opportunities](t3-corpus-block-reuse.json) · [Recompute from the verified public blobs](../corpus_block_reuse.py)
+
 - [RC1 raw JSON, deterministic gzip](t3-source-corpus-linux-btrfs.json.gz)
 - [Sparse-aware raw JSON, deterministic gzip](t3-source-corpus-linux-btrfs-sparse-aware.json.gz)
 - [Aggregate JSON](t3-source-corpus-summary.json)
