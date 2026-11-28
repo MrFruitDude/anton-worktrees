@@ -20,6 +20,8 @@ use std::{
 };
 
 mod bun;
+#[cfg(test)]
+mod encoded_tests;
 mod partial;
 
 const SCHEMA: &str = "
@@ -614,6 +616,8 @@ struct Mapping {
 /// Return a complete, simple FIEMAP map. Unknown, compressed, inline,
 /// unwritten, delayed, sparse, or truncated maps deliberately disable the
 /// shortcut and leave comparison to FIDEDUPERANGE.
+/// Btrfs reports the backing address for compressed extents without the
+/// offset into the decoded data. Different slices can have identical maps.
 fn mappings(file: &File, size: u64) -> Option<Vec<Mapping>> {
     if size == 0 {
         return Some(Vec::new());
