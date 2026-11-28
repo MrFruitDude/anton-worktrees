@@ -1,0 +1,51 @@
+--- a/src/seed.rs
++++ b/src/seed.rs
+@@ -684,7 +684,7 @@
+     cloned: PathBuf,
+     target: PathBuf,
+     checkout: Checkout,
+-    index: Vec<u8>,
++    native_index: PathBuf,
+     attached: Option<String>,
+     stage: TempDir,
+     missing: Option<MissingParents>,
+@@ -755,8 +755,17 @@
+             "group differs"
+         );
+         let cloned = stage.path().join("prepared");
++        let native_index = stage.path().join("checkout.index");
+         let ready = (|| -> Result<()> {
+-            native::clone(&tree, &cloned, entries)?;
++            ensure!(entries > 0, "empty seed");
++            fs::create_dir(&cloned)?;
++            write_new(&native_index, &index)?;
++            let helper = Path::new(env!("ANTON_LAB_GIT"));
++            checked(private_git(helper, repo)
++                .env("GIT_INDEX_FILE", &native_index)
++                .env("GIT_WORK_TREE", &cloned)
++                .args(["-c", "checkout.workers=1", "checkout-index", "-a", "-u", "--lab-sealed-source"])
++                .arg(&tree))?;
+             // Both queries start after cloning. All checks finish before registration.
+             std::thread::scope(|scope| -> Result<()> {
+                 let listing = std::thread::Builder::new()
+@@ -789,7 +798,7 @@
+             cloned,
+             target,
+             checkout,
+-            index,
++            native_index,
+             attached,
+             stage,
+             missing,
+@@ -819,9 +828,8 @@
+         );
+         ensure!(head == self.checkout.commit.as_bytes(), "branch moved");
+         write_new(&self.cloned.join(".git"), gitfile)?;
+-        // Git fills its own stat cache on first inspection. Prepopulating it
+-        // here can hide a same-size edit if a later caller disables ctime checks.
+-        write_new(&admin.join("index"), &self.index)?;
++        // Preserve the actual index inode and its timestamp written by Git.
++        native::rename(&self.native_index, &admin.join("index"))?;
+         // Finish the private ref write before touching the registered branch.
+         checked(private_git(git, &self.registration).args([
+             "update-ref",

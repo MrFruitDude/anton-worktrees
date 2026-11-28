@@ -4,13 +4,14 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 import json
-import sys
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
 from pathlib import Path
 import re
+import sys
 import tempfile
 import time
 from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import thread_open
 import thread_open_holdout as holdout

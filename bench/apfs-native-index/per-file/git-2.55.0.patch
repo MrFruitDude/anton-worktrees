@@ -1,0 +1,148 @@
+--- a/builtin/checkout-index.c
++++ b/builtin/checkout-index.c
+@@ -222,9 +222,16 @@
+ 	int prefix_length;
+ 	int force = 0, quiet = 0, not_new = 0;
+ 	int index_opt = 0;
++#ifdef __APPLE__
++	const char *sealed = NULL;
++#endif
+ 	int err = 0;
+ 	int pc_workers, pc_threshold;
+ 	struct option builtin_checkout_index_options[] = {
++#ifdef __APPLE__
++        OPT_STRING(0, "lab-sealed-source", &sealed, N_("directory"),
++                   N_("private APFS checkout from a validated sealed seed")),
++#endif
+ 		OPT_BOOL('a', "all", &all,
+ 			N_("check out all files in the index")),
+ 		OPT_BOOL(0, "ignore-skip-worktree-bits", &ignore_skip_worktree,
+@@ -291,6 +298,14 @@
+ 	}
+ 
+ 	get_parallel_checkout_configs(&pc_workers, &pc_threshold);
++#ifdef __APPLE__
++    if (sealed) {
++        if (!all || !index_opt || argc || read_from_stdin || force || not_new ||
++            to_tempfile || state.base_dir_len || prefix_length || pc_workers > 1 ||
++            enable_lab_clone_checkout(sealed))
++            die("unsupported private clone checkout");
++    }
++#endif
+ 	if (pc_workers > 1)
+ 		init_parallel_checkout();
+ 
+--- a/entry.c
++++ b/entry.c
+@@ -15,6 +15,83 @@
+ #include "fsmonitor.h"
+ #include "entry.h"
+ #include "parallel-checkout.h"
++
++#ifdef __APPLE__
++#include <sys/attr.h>
++#include <sys/clonefile.h>
++
++/* Scratch-only checkout-index mode. The caller holds the Anton seed lock and
++ * supplies its verified index and sealed donor from the same cache bundle. */
++static int sealed_root = -1;
++
++static int sealed_directory(int fd)
++{
++    struct stat info;
++    return fd >= 0 && !fstat(fd, &info) && S_ISDIR(info.st_mode) &&
++           info.st_uid == geteuid() && (info.st_flags & UF_IMMUTABLE);
++}
++
++int enable_lab_clone_checkout(const char *path)
++{
++    sealed_root = open(path, O_RDONLY | O_NOFOLLOW | O_DIRECTORY | O_CLOEXEC);
++    if (!sealed_directory(sealed_root))
++        return error("expected the sealed native checkout directory");
++    return 0;
++}
++
++/* Walk by descriptor, never traversing an intermediate symlink. */
++static int clone_sealed_entry(const struct cache_entry *ce, const char *target,
++                              struct stat *result)
++{
++    char *name = xstrdup(ce->name), *part = name, *slash;
++    int parent = dup(sealed_root), ret = -1;
++    struct stat donor;
++    struct attrlist list = { .bitmapcount = ATTR_BIT_MAP_COUNT,
++        .commonattr = ATTR_CMN_CRTIME | ATTR_CMN_MODTIME | ATTR_CMN_ACCTIME | ATTR_CMN_FLAGS };
++    struct __attribute__((packed, aligned(4))) {
++        struct timespec created, modified, accessed;
++        uint32_t flags;
++    } values;
++    struct timespec now;
++
++    if (parent < 0)
++        goto out;
++    while ((slash = strchr(part, '/'))) {
++        int next;
++        *slash = 0;
++        if (!*part || !strcmp(part, ".") || !strcmp(part, ".."))
++            goto out;
++        next = openat(parent, part, O_RDONLY | O_NOFOLLOW | O_DIRECTORY | O_CLOEXEC);
++        close(parent);
++        parent = next;
++        if (!sealed_directory(parent))
++            goto out;
++        part = slash + 1;
++    }
++    if (!*part || !strcmp(part, ".") || !strcmp(part, "..") ||
++        fstatat(parent, part, &donor, AT_SYMLINK_NOFOLLOW) ||
++        !(donor.st_flags & UF_IMMUTABLE) || donor.st_uid != geteuid() ||
++        (donor.st_mode & S_IFMT) != (ce->ce_mode & S_IFMT) ||
++        (S_ISREG(donor.st_mode) && ((donor.st_mode ^ ce->ce_mode) & 0100)) ||
++        !(S_ISREG(ce->ce_mode) || (S_ISLNK(ce->ce_mode) && has_symlinks)))
++        goto out;
++    if (clonefileat(parent, part, AT_FDCWD, target, CLONE_NOFOLLOW | CLONE_NOOWNERCOPY) ||
++        lstat(target, result) || !(result->st_flags & UF_IMMUTABLE) ||
++        (result->st_mode & S_IFMT) != (donor.st_mode & S_IFMT) ||
++        result->st_size != donor.st_size || clock_gettime(CLOCK_REALTIME, &now))
++        goto out;
++    values.created = values.modified = values.accessed = now;
++    values.flags = result->st_flags & ~UF_IMMUTABLE;
++    if (setattrlist(target, &list, &values, sizeof(values), FSOPT_NOFOLLOW) || lstat(target, result))
++        goto out;
++    ret = 0;
++out:
++    if (parent >= 0)
++        close(parent);
++    free(name);
++    return ret;
++}
++#endif
+ 
+ static void create_directories(const char *path, int path_len,
+ 			       const struct checkout *state)
+@@ -297,6 +374,14 @@
+ 	struct checkout_metadata meta;
+ 	static int scratch_nr_checkouts;
+ 
++#ifdef __APPLE__
++    if (sealed_root >= 0) {
++        if (to_tempfile || !state->refresh_cache || clone_sealed_entry(ce, path, &st))
++            return error("failed private native checkout of %s", ce->name);
++        fstat_done = 1;
++        goto finish;
++    }
++#endif
+ 	clone_checkout_metadata(&meta, &state->meta, &ce->oid);
+ 
+ 	if (ce_mode_s_ifmt == S_IFREG) {
+--- a/entry.h
++++ b/entry.h
+@@ -5,6 +5,10 @@
+ 
+ struct cache_entry;
+ struct index_state;
++
++#ifdef __APPLE__
++int enable_lab_clone_checkout(const char *path);
++#endif
+ 
+ struct checkout {
+ 	struct index_state *istate;

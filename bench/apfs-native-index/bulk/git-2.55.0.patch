@@ -1,0 +1,80 @@
+--- a/builtin/checkout-index.c
++++ b/builtin/checkout-index.c
+@@ -222,9 +222,16 @@
+ 	int prefix_length;
+ 	int force = 0, quiet = 0, not_new = 0;
+ 	int index_opt = 0;
++#ifdef __APPLE__
++	int private_clone = 0;
++#endif
+ 	int err = 0;
+ 	int pc_workers, pc_threshold;
+ 	struct option builtin_checkout_index_options[] = {
++#ifdef __APPLE__
++        OPT_BOOL(0, "lab-record-private-clone", &private_clone,
++                 N_("record the newly materialized inodes of an isolated validated APFS clone")),
++#endif
+ 		OPT_BOOL('a', "all", &all,
+ 			N_("check out all files in the index")),
+ 		OPT_BOOL(0, "ignore-skip-worktree-bits", &ignore_skip_worktree,
+@@ -291,6 +298,18 @@
+ 	}
+ 
+ 	get_parallel_checkout_configs(&pc_workers, &pc_threshold);
++#ifdef __APPLE__
++    if (private_clone) {
++        struct stat parent, root;
++        if (!all || !index_opt || argc || read_from_stdin || force || not_new ||
++            to_tempfile || state.base_dir_len || prefix_length || pc_workers > 1 ||
++            lstat(".", &root) || !S_ISDIR(root.st_mode) || root.st_uid != geteuid() ||
++            lstat("..", &parent) || !S_ISDIR(parent.st_mode) || parent.st_uid != geteuid() ||
++            (parent.st_mode & 077) || !lstat(".git", &root) || errno != ENOENT)
++            die("unsupported private APFS clone");
++        state.record_private_clone = 1;
++    }
++#endif
+ 	if (pc_workers > 1)
+ 		init_parallel_checkout();
+ 
+--- a/entry.c
++++ b/entry.c
+@@ -509,6 +509,27 @@
+ 	strbuf_add(&path, state->base_dir, state->base_dir_len);
+ 	strbuf_add(&path, ce->name, ce_namelen(ce));
+ 
++#ifdef __APPLE__
++    /* The isolated caller owns this unpublished APFS clone, holds the seed
++     * lock and has verified and stamped every inode. Capture actual inode
++     * stats with Git's normal post-write path. Missing or unexpected entries
++     * abort the operation rather than mixing two materializations. */
++    if (state->record_private_clone) {
++        if (topath || !state->refresh_cache || ce_stage(ce) ||
++            (ce->ce_flags & (CE_VALID | CE_SKIP_WORKTREE)) ||
++            check_path(path.buf, path.len, &st, state->base_dir_len) ||
++            st.st_uid != geteuid() || st.st_nlink != 1 ||
++            (st.st_flags & UF_IMMUTABLE) ||
++            (st.st_mode & S_IFMT) != (ce->ce_mode & S_IFMT) ||
++            (S_ISREG(ce->ce_mode) && ((st.st_mode ^ ce->ce_mode) & 0100)) ||
++            !(S_ISREG(ce->ce_mode) || (S_ISLNK(ce->ce_mode) && has_symlinks)))
++            return error("unexpected private cloned entry %s", ce->name);
++        update_ce_after_write(state, ce, &st);
++        if (nr_checkouts)
++            (*nr_checkouts)++;
++        return 0;
++    }
++#endif
+ 	if (!check_path(path.buf, path.len, &st, state->base_dir_len)) {
+ 		const struct submodule *sub;
+ 		unsigned changed = ie_match_stat(state->istate, ce, &st,
+--- a/entry.h
++++ b/entry.h
+@@ -7,6 +7,9 @@
+ struct index_state;
+ 
+ struct checkout {
++#ifdef __APPLE__
++	unsigned record_private_clone:1;
++#endif
+ 	struct index_state *istate;
+ 	const char *base_dir;
+ 	int base_dir_len;
