@@ -1,20 +1,12 @@
-# Anton Worktrees
+# Anton Worktrees (`v0.3.0-alpha.1` preview)
 
-Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS. Files stay in their normal format with no decompression on open. Editors, compilers, and Git read them directly, and editing one copy allocates private blocks only for that file. This README covers the Rust release candidate (`0.2.0-rc.1`).
+<!-- Written by Gemini 4 Neon (High). -->
 
-![Space used by 40 edited worktrees](bench/figures/rust-worktree-storage.png)
-
-## Benchmarks
-
-Across four paired trials of 40 edited worktrees, the shared-seed Btrfs fixture used 17.12 MiB with Anton versus 336.81 MiB with stock Git (19.67× on file-data extents, excluding filesystem metadata). APFS fixtures measured 7.52× to 10.49× on whole private volumes including metadata. Savings depend on shared tracked content and edits. [Storage measurements](bench/results/rust-40.md)
-
-Seeded checkouts wrote fewer bytes and read more during first status. Background-only Btrfs maintenance also used more CPU and wrote more bytes. [Device I/O](bench/results/device-io-rc.md) · [Background maintenance](bench/results/device-io-background.md)
-
-On T3's own Mac server-source fixture, median warm creation took 413 ms with stock Git, 481 ms with T3's built-in cache, and 979 ms with Anton RC1. Warm browser opens took 31 to 32 ms in all three arms. [T3 cache comparison](bench/results/t3-builtin-cache.md) · [Working ledger](WORKING-LEDGER.md)
+Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS without decompressing on open. Installing this preview also enables bounded sharing of equal blocks in different revisions of tracked paths on Btrfs. Only the Bun scan needs the environment switch. For the standard release candidate, see [v0.2.0-rc.2](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.2).
 
 ## Install
 
-Download the archive and its matching checksum for your system, then run these commands in that directory. [GitHub Releases](https://github.com/MrFruitDude/anton-worktrees/releases)
+Download an archive and `.sha256` from [v0.3.0-alpha.1](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.3.0-alpha.1), or build from source with `cargo build --release --locked && ./target/release/strata-worktrees install`.
 
 ```sh
 shasum -a 256 -c anton-worktrees-*.tar.gz.sha256 &&
@@ -22,29 +14,23 @@ tar -xzf anton-worktrees-*.tar.gz &&
 ./anton-worktrees install
 ```
 
-Or build from source with `cargo build --release --locked && ./target/release/strata-worktrees install`. This installs `~/.local/bin/anton-worktrees` and schedules user-level maintenance every 15 minutes. The installation guide covers system requirements, upgrades and `STRATA_HOME`. [Installation guide](docs/native-install.md)
+Your 15-minute user service and Git workflows stay usable. [Install](docs/native-install.md)
 
-## Quick start
+## Opt-in Btrfs Bun worker
+
+Enable the Bun scan with `STRATA_BUN_OUTPUTS=1`.
 
 ```sh
-anton-worktrees watch "$HOME/Projects"
 anton-worktrees register /path/to/repository
+STRATA_BUN_OUTPUTS=1 anton-worktrees maintain
 ```
 
-On Linux (Btrfs), the systemd timer scans watched roots and deduplicates existing worktrees with `FIDEDUPERANGE`, even when apps call Git by absolute path. The shell adapter is optional. On macOS (APFS), sharing applies only to new checkouts through the Git PATH adapter from a warmed seed, and `watch` enrolls eligible repositories when the adapter runs. After registering your repository, run the following commands and open a new shell.
+Default Bun hardlinks share one inode and gain zero. Only independent equal copies under `node_modules/.bun` (64 KiB to 4 MiB, kernel byte-verified) are eligible as tested. Eight-pair Btrfs rescans avoided 8.45 MB of repeated comparisons and cut warm CPU 12.73 to 9.79 ms, with no machine-wide claim. [Bun worker](docs/experimental-bun.md) · [Rescans](bench/results/bun-verified-sweeps-linux.md)
 
-```sh
-anton-worktrees enable-shell
-anton-worktrees warm
-```
+## Compatibility, rollback, and limits
 
-## Compatibility and uninstall
+Git owns branches, refs, indexes, and registration. Stock Git handles misses, hooks, `-b`, submodules, sparse seeded checkouts, filters, attributes, and unsupported settings (`STRATA_BYPASS=1` forces Git), and seeded indexes start blank. Removing `STRATA_BUN_OUTPUTS=1`, uninstalling, or rolling back to RC2 keeps worktrees usable. The worker prefers `v2`, then `v3` caches before creating `v4`, so rollback can leave a `v2` file that later runs prefer alongside newer caches. [Partial ranges](docs/experimental-partial-ranges.md)
 
-Git owns branches, refs, indexes, and registration. Stock Git handles cache misses, checkout-related hooks, custom hook paths, `-b` creation, submodules, sparse checkouts, external attributes, filters and unsupported settings. Set `STRATA_BYPASS=1` to force stock Git. Seeded indexes start with blank stats so first status verifies content. Ignored outputs, untracked files, and separate clones are out of scope.
+Separate Mac APFS compression research outside this binary saved 15.5% space on T3 TypeScript files and cut reads 37.0% and writes 22.4% at higher CPU. T3 integration stays speed-gated, with RC2 warm create 1,756 ms vs stock Git 1,016 ms and T3's cache 224 ms. [Mac compression](bench/apfs-compression/README.md) · [RC2 APFS](bench/results/checkout-macos-rc2.md)
 
-```sh
-anton-worktrees clear-seeds
-anton-worktrees uninstall
-```
-
-Existing worktrees stay usable. [MIT](LICENSE)
+[MIT](LICENSE)

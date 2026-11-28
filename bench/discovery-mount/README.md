@@ -1,0 +1,7 @@
+# Linux background discovery cost
+
+Across ten paired scans, median child CPU fell from 205 to 23 ms. Each arm visited the same tree of 16 project directories, each containing 16 empty prospective worktree directories. Both finished in five ordinary maintenance invocations. Median wall time fell from 1.37 to 0.46 s on a busy host.
+
+Discovery previously read the process mount table and descriptor information for each root check. It now asks the kernel for the filesystem type of the already open directory. Owner, directory identity, no-symlink and no-mount-crossing checks still apply. The existing Linux seed and background worker now use the same filesystem test.
+
+The baseline is the release build of d68d6e5. The same host and Rust toolchain built both arms. The host had 59 mount records. Ten fresh-state pairs alternated arm order, and times include starting the worker for each pass. CPU is child user plus system time. Wall time includes subprocess waits and reading the private discovery cursor. No repository was eligible in this timed fixture. In a separate positive control, both binaries automatically discovered a real Btrfs linked worktree, verified 64 KiB and left Git status clean. On tmpfs both skipped automatic enrollment and explicitly reported an unsupported filesystem after manual registration. [Paired trials](results.json) · [Filesystem checks](filesystems.json) · [Runner](measure.py)

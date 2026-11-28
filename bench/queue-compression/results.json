@@ -1,0 +1,4062 @@
+{
+  "snapshot": {
+    "source_sha256": "3f8e1604a08e4664359c0d9e52a0c21203d5124001c8309317fee53cb88b2c14",
+    "bytes": 52920320,
+    "backup_sha256": "c13ee9f62da2daf668ea7604373206d600f48122992bd3f600a23d3ac08dde19",
+    "source_name": "ae88baf8ce15db3903ec1cf4f53f221106496408c1152f4a95b99d73831c9216-v2.sqlite3",
+    "source_sidecars": [],
+    "expected": {
+      "initial": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+      "query": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+      "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+    },
+    "files": 78259,
+    "roots": 13,
+    "user_version": 2,
+    "page_size": 4096,
+    "journal": "delete",
+    "synchronous": 2
+  },
+  "kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "harness_sha256": {
+    "run.py": "6bbe6b503b46b532b6ee5c0184c7a27bd738726c286bb888041cd8240e0b0473",
+    "workload.py": "05de94015ca7b5320daf9d4ba5cf7a1bbc94c371e73be83cf84e04191a15a42d",
+    "guest.py": "3291f2b4dc67778d27a780cc7563267a0eac4166a85c54e80bf14d60a02a1d1e",
+    "device_io.py": "708ea1214d5d9e9e653862d062eb41e3abe2124ea55ebdb382168b7348372f0b",
+    "worktree_io.py": "c8e80686be4b470599de4c1d1214896f1a965e54456eebf4a8952f1a1d6cfe1e"
+  },
+  "sqlite_shell": "3.54.0 2026-10-09 15:46:58 be8d059e9a49089ab2dce5ed26dd87aaf598fdc5fbe0b107c0dd758464bcalt1 (64-bit)",
+  "runs": [
+    {
+      "pair": 0,
+      "property": "default",
+      "volume": "plain",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 54071296,
+            "write_ops": 97
+          },
+          "seconds": 0.35840522799999985,
+          "flushed_seconds": 0.360182032,
+          "guest_cpu": 0.16000000000000003,
+          "process_cpu": 0.3509359999999999
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.007724912000000028,
+          "flushed_seconds": 0.0077267389999999825,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.006290000000000129
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 52985856,
+            "read_ops": 40,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.40202958,
+          "flushed_seconds": 0.40213704699999986,
+          "guest_cpu": 0.3799999999999999,
+          "process_cpu": 0.39785499999999985
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 135168,
+            "read_ops": 10,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.004713949000000106,
+          "flushed_seconds": 0.004782814999999996,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.003843000000000263
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0033649599999998614,
+          "flushed_seconds": 0.003420710999999965,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.0034640000000001336
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 5283840,
+            "read_ops": 1257,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.081576345,
+          "flushed_seconds": 0.08166705399999996,
+          "guest_cpu": 0.050000000000000044,
+          "process_cpu": 0.030982000000000065
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.012472841000000123,
+          "flushed_seconds": 0.012552513000000154,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.012585000000000068
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 2232320,
+            "read_ops": 521,
+            "write_bytes": 8818688,
+            "write_ops": 776
+          },
+          "seconds": 0.07857695599999981,
+          "flushed_seconds": 0.07868411600000003,
+          "guest_cpu": 0.040000000000000036,
+          "process_cpu": 0.026949999999999807
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0036080259999997644,
+          "flushed_seconds": 0.003608852999999801,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.001798999999999884
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 52072448,
+            "read_ops": 889,
+            "write_bytes": 4022272,
+            "write_ops": 522
+          },
+          "seconds": 0.07037785800000007,
+          "flushed_seconds": 0.07288277699999979,
+          "guest_cpu": 0.050000000000000044,
+          "process_cpu": 0.036448999999999954
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.007931228999999984,
+          "flushed_seconds": 0.007932468999999998,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.0062109999999999665
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 53067776,
+            "read_ops": 1043,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.374583812,
+          "flushed_seconds": 0.37468157700000004,
+          "guest_cpu": 0.3699999999999999,
+          "process_cpu": 0.362978
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 2756608,
+            "read_ops": 576,
+            "write_bytes": 10104832,
+            "write_ops": 503
+          },
+          "seconds": 0.0804245400000001,
+          "flushed_seconds": 0.08265049100000033,
+          "guest_cpu": 0.04999999999999982,
+          "process_cpu": 0.03349800000000025
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0031909190000001253,
+          "flushed_seconds": 0.0031915580000001498,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.001666999999999863
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 53084160,
+            "read_ops": 1178,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3671802790000003,
+          "flushed_seconds": 0.36728358399999994,
+          "guest_cpu": 0.3700000000000001,
+          "process_cpu": 0.35966299999999984
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 53182464,
+            "read_ops": 3597,
+            "write_bytes": 75632640,
+            "write_ops": 7488
+          },
+          "seconds": 0.4621466810000001,
+          "flushed_seconds": 0.46611481200000027,
+          "guest_cpu": 0.3799999999999999,
+          "process_cpu": 0.17939099999999986
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008454647999999843,
+          "flushed_seconds": 0.008455848999999738,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.0066229999999998235
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 53559296,
+            "read_ops": 6230,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.42674997700000006,
+          "flushed_seconds": 0.4268482689999997,
+          "guest_cpu": 0.40000000000000036,
+          "process_cpu": 0.3808999999999996
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 52789248,
+            "read_ops": 5975,
+            "write_bytes": 54992896,
+            "write_ops": 316
+          },
+          "seconds": 0.4567182339999998,
+          "flushed_seconds": 0.4593560929999998,
+          "guest_cpu": 0.3999999999999999,
+          "process_cpu": 0.3965430000000003
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00834129600000022,
+          "flushed_seconds": 0.008342220999999483,
+          "guest_cpu": 0.010000000000000231,
+          "process_cpu": 0.0067949999999998845
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 52391936,
+            "read_ops": 59,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.36078946499999986,
+          "flushed_seconds": 0.36088429600000005,
+          "guest_cpu": 0.3599999999999999,
+          "process_cpu": 0.3559329999999994
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 52920320,
+          "metadata": 425984,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 57217024,
+          "metadata": 786432,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 55005184,
+          "metadata": 786432,
+          "system": 32768
+        },
+        "updated": {
+          "data": 55312384,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 68546560,
+          "metadata": 2359296,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 52326400,
+          "metadata": 425984,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 0,
+      "property_before_sqlite": {
+        "property": null
+      },
+      "db_inode_flags_before_backup": 0,
+      "property_after_remount": {
+        "materialized": null,
+        "crashed": null,
+        "recovered": null,
+        "updated": null,
+        "reindexed": null,
+        "rebuilt": null
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400,
+      "ext4_fallback": {
+        "fallback_errno": 95,
+        "verified": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342"
+      }
+    },
+    {
+      "pair": 0,
+      "property": "zstd",
+      "volume": "plain",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 8687616,
+            "write_ops": 494
+          },
+          "seconds": 0.34024599200000005,
+          "flushed_seconds": 0.34242963800000004,
+          "guest_cpu": 0.30999999999999994,
+          "process_cpu": 0.24235800000000007
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008833704999999803,
+          "flushed_seconds": 0.008834872999999854,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.007223999999999897
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 7495680,
+            "read_ops": 23,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.42517144799999995,
+          "flushed_seconds": 0.42526888400000007,
+          "guest_cpu": 0.43000000000000016,
+          "process_cpu": 0.4103180000000002
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 180224,
+            "read_ops": 6,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0051019939999998876,
+          "flushed_seconds": 0.005171999000000094,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.004208999999999907
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0033843870000000997,
+          "flushed_seconds": 0.0034364310000001286,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.003485999999999878
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 11304960,
+            "read_ops": 627,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.11067538399999988,
+          "flushed_seconds": 0.11077609999999982,
+          "guest_cpu": 0.07000000000000006,
+          "process_cpu": 0.03371000000000013
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.012779077999999888,
+          "flushed_seconds": 0.012873548999999818,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.012929999999999886
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 7430144,
+            "read_ops": 402,
+            "write_bytes": 9711616,
+            "write_ops": 839
+          },
+          "seconds": 0.10914968700000016,
+          "flushed_seconds": 0.10926030600000014,
+          "guest_cpu": 0.06000000000000005,
+          "process_cpu": 0.030624000000000207
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005588603000000081,
+          "flushed_seconds": 0.005589537000000089,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.003975000000000062
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 18419712,
+            "read_ops": 683,
+            "write_bytes": 4337664,
+            "write_ops": 545
+          },
+          "seconds": 0.104017099,
+          "flushed_seconds": 0.10718064799999993,
+          "guest_cpu": 0.11999999999999988,
+          "process_cpu": 0.0402349999999998
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.012154730999999863,
+          "flushed_seconds": 0.012155807000000074,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.006898000000000071
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 18366464,
+            "read_ops": 1035,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.37703303499999974,
+          "flushed_seconds": 0.37712911999999976,
+          "guest_cpu": 0.42999999999999994,
+          "process_cpu": 0.3629730000000002
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 3743744,
+            "read_ops": 583,
+            "write_bytes": 10428416,
+            "write_ops": 557
+          },
+          "seconds": 0.07951055200000035,
+          "flushed_seconds": 0.0822561580000003,
+          "guest_cpu": 0.06000000000000005,
+          "process_cpu": 0.03435200000000016
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00324758600000008,
+          "flushed_seconds": 0.003248310000000032,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.0019100000000000783
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 19836928,
+            "read_ops": 1175,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.37356016300000006,
+          "flushed_seconds": 0.3736608389999998,
+          "guest_cpu": 0.43000000000000016,
+          "process_cpu": 0.3643679999999998
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 24375296,
+            "read_ops": 1551,
+            "write_bytes": 71020544,
+            "write_ops": 7562
+          },
+          "seconds": 0.486878398,
+          "flushed_seconds": 0.4893097519999996,
+          "guest_cpu": 0.45999999999999996,
+          "process_cpu": 0.1656660000000003
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00803821700000018,
+          "flushed_seconds": 0.00803918399999981,
+          "guest_cpu": 0.010000000000000231,
+          "process_cpu": 0.0061789999999999345
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 68096000,
+            "read_ops": 6270,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.588755071,
+          "flushed_seconds": 0.5888559299999998,
+          "guest_cpu": 0.5899999999999999,
+          "process_cpu": 0.4090499999999997
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 61919232,
+            "read_ops": 5479,
+            "write_bytes": 9494528,
+            "write_ops": 632
+          },
+          "seconds": 0.6896801339999996,
+          "flushed_seconds": 0.6908473049999992,
+          "guest_cpu": 0.7500000000000004,
+          "process_cpu": 0.42245100000000013
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008751246999999296,
+          "flushed_seconds": 0.008752278999999419,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.00726799999999983
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 6803456,
+            "read_ops": 128,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3755874179999994,
+          "flushed_seconds": 0.3756826929999999,
+          "guest_cpu": 0.3899999999999997,
+          "process_cpu": 0.3664179999999999
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 7438336,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 11714560,
+          "metadata": 851968,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 9506816,
+          "metadata": 720896,
+          "system": 32768
+        },
+        "updated": {
+          "data": 9793536,
+          "metadata": 917504,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 21012480,
+          "metadata": 2326528,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 6713344,
+          "metadata": 491520,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 0,
+      "property_before_sqlite": {
+        "property": "zstd"
+      },
+      "db_inode_flags_before_backup": 4,
+      "property_after_remount": {
+        "materialized": "zstd",
+        "crashed": "zstd",
+        "recovered": "zstd",
+        "updated": "zstd",
+        "reindexed": "zstd",
+        "rebuilt": "zstd"
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    },
+    {
+      "pair": 0,
+      "property": "zstd",
+      "volume": "zstd",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 8687616,
+            "write_ops": 494
+          },
+          "seconds": 0.34427186,
+          "flushed_seconds": 0.3465623910000001,
+          "guest_cpu": 0.31999999999999995,
+          "process_cpu": 0.27587400000000006
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00866462400000012,
+          "flushed_seconds": 0.00866600399999995,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.006749000000000116
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 7495680,
+            "read_ops": 23,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.44695804400000005,
+          "flushed_seconds": 0.44705339600000005,
+          "guest_cpu": 0.42000000000000015,
+          "process_cpu": 0.43751300000000004
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 180224,
+            "read_ops": 6,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005363854000000057,
+          "flushed_seconds": 0.005463702000000126,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.004264999999999963
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0034216799999999825,
+          "flushed_seconds": 0.0034899150000000656,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.003570000000000295
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 11304960,
+            "read_ops": 627,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.11039099099999983,
+          "flushed_seconds": 0.11047796599999993,
+          "guest_cpu": 0.06999999999999984,
+          "process_cpu": 0.03653799999999996
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.01249824399999988,
+          "flushed_seconds": 0.012595073999999817,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.012646000000000157
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 7430144,
+            "read_ops": 402,
+            "write_bytes": 7495680,
+            "write_ops": 812
+          },
+          "seconds": 0.11802185500000006,
+          "flushed_seconds": 0.11813057299999996,
+          "guest_cpu": 0.08000000000000007,
+          "process_cpu": 0.03229700000000002
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005664909000000051,
+          "flushed_seconds": 0.0056659470000002266,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.004106000000000165
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 16883712,
+            "read_ops": 653,
+            "write_bytes": 4403200,
+            "write_ops": 574
+          },
+          "seconds": 0.09354846600000011,
+          "flushed_seconds": 0.09679786400000001,
+          "guest_cpu": 0.10000000000000009,
+          "process_cpu": 0.037838999999999956
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0075110540000000725,
+          "flushed_seconds": 0.007511924000000114,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.006200000000000205
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 18382848,
+            "read_ops": 1037,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.38179335000000014,
+          "flushed_seconds": 0.3818888789999999,
+          "guest_cpu": 0.41999999999999993,
+          "process_cpu": 0.3647659999999999
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 3760128,
+            "read_ops": 583,
+            "write_bytes": 8404992,
+            "write_ops": 554
+          },
+          "seconds": 0.09348751500000008,
+          "flushed_seconds": 0.09645062199999987,
+          "guest_cpu": 0.06000000000000005,
+          "process_cpu": 0.03569099999999992
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0035877549999998593,
+          "flushed_seconds": 0.003588652999999997,
+          "guest_cpu": 0.010000000000000231,
+          "process_cpu": 0.0018780000000000463
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 19820544,
+            "read_ops": 1170,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3718219999999999,
+          "flushed_seconds": 0.371924661,
+          "guest_cpu": 0.41999999999999993,
+          "process_cpu": 0.364363
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 24342528,
+            "read_ops": 1546,
+            "write_bytes": 61513728,
+            "write_ops": 7681
+          },
+          "seconds": 0.5179488189999999,
+          "flushed_seconds": 0.5231094519999999,
+          "guest_cpu": 0.48999999999999977,
+          "process_cpu": 0.2070470000000002
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008184438999999877,
+          "flushed_seconds": 0.008185510000000118,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.006295999999999857
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 68153344,
+            "read_ops": 6262,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.597021883,
+          "flushed_seconds": 0.5971185600000002,
+          "guest_cpu": 0.6200000000000001,
+          "process_cpu": 0.419343
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 62156800,
+            "read_ops": 5512,
+            "write_bytes": 9474048,
+            "write_ops": 631
+          },
+          "seconds": 0.7552971909999995,
+          "flushed_seconds": 0.7572633049999995,
+          "guest_cpu": 0.79,
+          "process_cpu": 0.43774299999999977
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.009565584999999821,
+          "flushed_seconds": 0.009566590000000375,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.007698999999999678
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 6803456,
+            "read_ops": 127,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.37281361199999985,
+          "flushed_seconds": 0.3729102400000004,
+          "guest_cpu": 0.3899999999999997,
+          "process_cpu": 0.36581399999999986
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 7438336,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 9957376,
+          "metadata": 786432,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 9506816,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "updated": {
+          "data": 9793536,
+          "metadata": 851968,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 21004288,
+          "metadata": 2523136,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 6713344,
+          "metadata": 491520,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,compress=zstd:3,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 0,
+      "property_before_sqlite": {
+        "property": "zstd"
+      },
+      "db_inode_flags_before_backup": 4,
+      "property_after_remount": {
+        "materialized": "zstd",
+        "crashed": "zstd",
+        "recovered": "zstd",
+        "updated": "zstd",
+        "reindexed": "zstd",
+        "rebuilt": "zstd"
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    },
+    {
+      "pair": 0,
+      "property": "default",
+      "volume": "zstd",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 8654848,
+            "write_ops": 492
+          },
+          "seconds": 0.31971286500000007,
+          "flushed_seconds": 0.322058505,
+          "guest_cpu": 0.31999999999999995,
+          "process_cpu": 0.25114899999999996
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.007970586000000113,
+          "flushed_seconds": 0.007971947000000146,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.006175999999999959
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 7495680,
+            "read_ops": 23,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.44863113599999993,
+          "flushed_seconds": 0.4487374759999998,
+          "guest_cpu": 0.4500000000000002,
+          "process_cpu": 0.42918900000000004
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 180224,
+            "read_ops": 6,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005453277000000201,
+          "flushed_seconds": 0.005544423999999992,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.004145000000000065
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.003429212000000126,
+          "flushed_seconds": 0.00348438299999998,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.0035330000000000084
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 11304960,
+            "read_ops": 627,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.12530658299999997,
+          "flushed_seconds": 0.12540006800000003,
+          "guest_cpu": 0.09000000000000008,
+          "process_cpu": 0.041914999999999925
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.012519237999999877,
+          "flushed_seconds": 0.012601808999999964,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.012666999999999984
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 7430144,
+            "read_ops": 402,
+            "write_bytes": 7495680,
+            "write_ops": 812
+          },
+          "seconds": 0.12303369800000019,
+          "flushed_seconds": 0.1231587999999999,
+          "guest_cpu": 0.10000000000000009,
+          "process_cpu": 0.03144400000000003
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00572801700000003,
+          "flushed_seconds": 0.0057288679999998315,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.004026000000000085
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 16867328,
+            "read_ops": 652,
+            "write_bytes": 4206592,
+            "write_ops": 562
+          },
+          "seconds": 0.09350697200000013,
+          "flushed_seconds": 0.09659412300000003,
+          "guest_cpu": 0.10999999999999988,
+          "process_cpu": 0.03670899999999966
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.007848792999999965,
+          "flushed_seconds": 0.007849683999999968,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.006051000000000251
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 18382848,
+            "read_ops": 1037,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.37680504599999987,
+          "flushed_seconds": 0.3769193500000001,
+          "guest_cpu": 0.41999999999999993,
+          "process_cpu": 0.369872
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 3760128,
+            "read_ops": 586,
+            "write_bytes": 8335360,
+            "write_ops": 552
+          },
+          "seconds": 0.10445034700000022,
+          "flushed_seconds": 0.10760894100000007,
+          "guest_cpu": 0.08000000000000007,
+          "process_cpu": 0.03809299999999993
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0033872000000001456,
+          "flushed_seconds": 0.0033886230000002016,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.002022999999999886
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 19820544,
+            "read_ops": 1169,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.381494456,
+          "flushed_seconds": 0.3815984480000001,
+          "guest_cpu": 0.43000000000000016,
+          "process_cpu": 0.36443800000000026
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 24342528,
+            "read_ops": 1545,
+            "write_bytes": 61468672,
+            "write_ops": 7679
+          },
+          "seconds": 0.49581411,
+          "flushed_seconds": 0.5012845810000002,
+          "guest_cpu": 0.5,
+          "process_cpu": 0.16633699999999996
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008919756000000056,
+          "flushed_seconds": 0.00892118200000036,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.006708000000000158
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 68104192,
+            "read_ops": 6262,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.5913281609999999,
+          "flushed_seconds": 0.5914328600000003,
+          "guest_cpu": 0.6099999999999999,
+          "process_cpu": 0.40543200000000024
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 62091264,
+            "read_ops": 5512,
+            "write_bytes": 9441280,
+            "write_ops": 629
+          },
+          "seconds": 0.6298062619999998,
+          "flushed_seconds": 0.6314452560000001,
+          "guest_cpu": 0.7300000000000004,
+          "process_cpu": 0.4096979999999997
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008588679999999904,
+          "flushed_seconds": 0.008589216999999927,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.006845000000000212
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 6803456,
+            "read_ops": 127,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3635249829999996,
+          "flushed_seconds": 0.3636192789999999,
+          "guest_cpu": 0.3799999999999999,
+          "process_cpu": 0.35847399999999974
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 7438336,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 9957376,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 9506816,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "updated": {
+          "data": 9793536,
+          "metadata": 851968,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 21004288,
+          "metadata": 2392064,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 6713344,
+          "metadata": 491520,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,compress=zstd:3,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 0,
+      "property_before_sqlite": {
+        "property": null
+      },
+      "db_inode_flags_before_backup": 0,
+      "property_after_remount": {
+        "materialized": null,
+        "crashed": null,
+        "recovered": null,
+        "updated": null,
+        "reindexed": null,
+        "rebuilt": null
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    },
+    {
+      "pair": 0,
+      "property": "default",
+      "volume": "zstd_parent_m",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 54071296,
+            "write_ops": 97
+          },
+          "seconds": 0.19310364599999996,
+          "flushed_seconds": 0.19408991499999995,
+          "guest_cpu": 0.17000000000000004,
+          "process_cpu": 0.18322000000000005
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0076129289999999905,
+          "flushed_seconds": 0.007614138999999964,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.005978000000000039
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 52985856,
+            "read_ops": 40,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.4067859679999999,
+          "flushed_seconds": 0.4068808719999999,
+          "guest_cpu": 0.3899999999999999,
+          "process_cpu": 0.403073
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 135168,
+            "read_ops": 10,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.004575082000000119,
+          "flushed_seconds": 0.004640023999999965,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.003912999999999833
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0035368179999999416,
+          "flushed_seconds": 0.0037100859999998903,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.003657999999999939
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 5283840,
+            "read_ops": 1257,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.09286778000000018,
+          "flushed_seconds": 0.0929553740000002,
+          "guest_cpu": 0.040000000000000036,
+          "process_cpu": 0.03658499999999987
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.012642239000000055,
+          "flushed_seconds": 0.012726642999999926,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.012790000000000079
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 2232320,
+            "read_ops": 521,
+            "write_bytes": 8818688,
+            "write_ops": 776
+          },
+          "seconds": 0.08299024300000002,
+          "flushed_seconds": 0.08310006199999997,
+          "guest_cpu": 0.05999999999999983,
+          "process_cpu": 0.027805999999999775
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.004082509999999928,
+          "flushed_seconds": 0.004084066999999969,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.002054999999999918
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 52072448,
+            "read_ops": 889,
+            "write_bytes": 4055040,
+            "write_ops": 523
+          },
+          "seconds": 0.07664808699999992,
+          "flushed_seconds": 0.07913611500000006,
+          "guest_cpu": 0.050000000000000044,
+          "process_cpu": 0.03637000000000001
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.009161058999999971,
+          "flushed_seconds": 0.009162091999999955,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.006099999999999994
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 53084160,
+            "read_ops": 1043,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.37469818600000004,
+          "flushed_seconds": 0.3748036229999998,
+          "guest_cpu": 0.3800000000000001,
+          "process_cpu": 0.3671550000000001
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 2772992,
+            "read_ops": 576,
+            "write_bytes": 10072064,
+            "write_ops": 502
+          },
+          "seconds": 0.07441322099999992,
+          "flushed_seconds": 0.07680145000000005,
+          "guest_cpu": 0.06000000000000005,
+          "process_cpu": 0.034127999999999936
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0031802280000001737,
+          "flushed_seconds": 0.003181193000000082,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.0017489999999997785
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 53084160,
+            "read_ops": 1177,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.37196176900000033,
+          "flushed_seconds": 0.3720547070000002,
+          "guest_cpu": 0.3599999999999999,
+          "process_cpu": 0.36593300000000006
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 53182464,
+            "read_ops": 3597,
+            "write_bytes": 75862016,
+            "write_ops": 7501
+          },
+          "seconds": 0.43683786699999994,
+          "flushed_seconds": 0.4411166799999999,
+          "guest_cpu": 0.3900000000000001,
+          "process_cpu": 0.17703599999999975
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00841257399999984,
+          "flushed_seconds": 0.008413698999999664,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.006709000000000298
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 53608448,
+            "read_ops": 6225,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.433364482,
+          "flushed_seconds": 0.433459837,
+          "guest_cpu": 0.41999999999999993,
+          "process_cpu": 0.38803199999999993
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 52822016,
+            "read_ops": 5969,
+            "write_bytes": 54927360,
+            "write_ops": 314
+          },
+          "seconds": 0.46351820399999966,
+          "flushed_seconds": 0.46441609800000005,
+          "guest_cpu": 0.4200000000000004,
+          "process_cpu": 0.40535299999999985
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0077918139999999525,
+          "flushed_seconds": 0.007792891000000246,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.006366000000000316
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 52391936,
+            "read_ops": 59,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3680227440000001,
+          "flushed_seconds": 0.36811657699999945,
+          "guest_cpu": 0.3599999999999999,
+          "process_cpu": 0.35988700000000007
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 52920320,
+          "metadata": 425984,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 57217024,
+          "metadata": 786432,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 55005184,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "updated": {
+          "data": 55312384,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 68546560,
+          "metadata": 2424832,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 52326400,
+          "metadata": 425984,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,compress=zstd:3,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 1024,
+      "inherited_control_inode_flags": 1024,
+      "property_before_sqlite": {
+        "property": null
+      },
+      "db_inode_flags_before_backup": 1024,
+      "property_after_remount": {
+        "materialized": null,
+        "crashed": null,
+        "recovered": null,
+        "updated": null,
+        "reindexed": null,
+        "rebuilt": null
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    },
+    {
+      "pair": 0,
+      "property": "zstd",
+      "volume": "zstd_parent_m",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 8687616,
+            "write_ops": 494
+          },
+          "seconds": 0.2579088519999999,
+          "flushed_seconds": 0.26007392400000007,
+          "guest_cpu": 0.2899999999999999,
+          "process_cpu": 0.19219299999999995
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0089864959999999,
+          "flushed_seconds": 0.008987889999999998,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.0068350000000000355
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 7495680,
+            "read_ops": 23,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.410644381,
+          "flushed_seconds": 0.41075567999999985,
+          "guest_cpu": 0.43000000000000016,
+          "process_cpu": 0.40458099999999986
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 180224,
+            "read_ops": 6,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0052729680000001,
+          "flushed_seconds": 0.005335679999999954,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.003909999999999858
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0032442210000001026,
+          "flushed_seconds": 0.003296155000000134,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.0033530000000001614
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 11304960,
+            "read_ops": 627,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.10997373500000007,
+          "flushed_seconds": 0.11006352400000008,
+          "guest_cpu": 0.06999999999999984,
+          "process_cpu": 0.029054000000000135
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.012369086999999945,
+          "flushed_seconds": 0.012451218000000042,
+          "guest_cpu": 0.020000000000000018,
+          "process_cpu": 0.012494999999999923
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 7430144,
+            "read_ops": 402,
+            "write_bytes": 10465280,
+            "write_ops": 885
+          },
+          "seconds": 0.11373707199999994,
+          "flushed_seconds": 0.11383829800000012,
+          "guest_cpu": 0.07000000000000006,
+          "process_cpu": 0.03087799999999996
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005958815000000062,
+          "flushed_seconds": 0.00595959800000001,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.004056999999999977
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 18419712,
+            "read_ops": 683,
+            "write_bytes": 4370432,
+            "write_ops": 546
+          },
+          "seconds": 0.09918462799999994,
+          "flushed_seconds": 0.1022725550000001,
+          "guest_cpu": 0.10999999999999988,
+          "process_cpu": 0.037958999999999854
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008179778000000137,
+          "flushed_seconds": 0.008181035000000225,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.006372000000000266
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 18382848,
+            "read_ops": 1037,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3700247499999998,
+          "flushed_seconds": 0.37013517799999995,
+          "guest_cpu": 0.42999999999999994,
+          "process_cpu": 0.363599
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 3760128,
+            "read_ops": 584,
+            "write_bytes": 10493952,
+            "write_ops": 564
+          },
+          "seconds": 0.08909645399999988,
+          "flushed_seconds": 0.09204202000000006,
+          "guest_cpu": 0.06000000000000005,
+          "process_cpu": 0.035479999999999956
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0036718219999998247,
+          "flushed_seconds": 0.003672372000000035,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.001899000000000095
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 19820544,
+            "read_ops": 1172,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.38231168700000007,
+          "flushed_seconds": 0.3824110620000001,
+          "guest_cpu": 0.43999999999999995,
+          "process_cpu": 0.37547399999999964
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 24358912,
+            "read_ops": 1549,
+            "write_bytes": 70807552,
+            "write_ops": 7547
+          },
+          "seconds": 0.47414676499999997,
+          "flushed_seconds": 0.47623417599999973,
+          "guest_cpu": 0.4700000000000002,
+          "process_cpu": 0.16435000000000022
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0079094620000002,
+          "flushed_seconds": 0.00791059900000013,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.006009999999999849
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 68120576,
+            "read_ops": 6271,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.5663757930000002,
+          "flushed_seconds": 0.566472358,
+          "guest_cpu": 0.56,
+          "process_cpu": 0.4029160000000003
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 61939712,
+            "read_ops": 5479,
+            "write_bytes": 9494528,
+            "write_ops": 632
+          },
+          "seconds": 0.7209111319999999,
+          "flushed_seconds": 0.7221565169999997,
+          "guest_cpu": 0.77,
+          "process_cpu": 0.4334539999999998
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.01632037700000044,
+          "flushed_seconds": 0.016321628000000032,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.007480999999999849
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 6803456,
+            "read_ops": 124,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.4002858549999999,
+          "flushed_seconds": 0.4003927979999995,
+          "guest_cpu": 0.40000000000000036,
+          "process_cpu": 0.3737079999999997
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 7438336,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 11714560,
+          "metadata": 851968,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 9506816,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "updated": {
+          "data": 9793536,
+          "metadata": 884736,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 21008384,
+          "metadata": 2359296,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 6713344,
+          "metadata": 491520,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,compress=zstd:3,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 1024,
+      "inherited_control_inode_flags": 1024,
+      "property_before_sqlite": {
+        "property": "zstd"
+      },
+      "db_inode_flags_before_backup": 4,
+      "property_after_remount": {
+        "materialized": "zstd",
+        "crashed": "zstd",
+        "recovered": "zstd",
+        "updated": "zstd",
+        "reindexed": "zstd",
+        "rebuilt": "zstd"
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    },
+    {
+      "pair": 1,
+      "property": "zstd",
+      "volume": "zstd_parent_m",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 8687616,
+            "write_ops": 494
+          },
+          "seconds": 0.244792126,
+          "flushed_seconds": 0.247009197,
+          "guest_cpu": 0.29999999999999993,
+          "process_cpu": 0.17620099999999994
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008412738999999947,
+          "flushed_seconds": 0.00841460000000005,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.006469999999999976
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 7495680,
+            "read_ops": 23,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.41461503,
+          "flushed_seconds": 0.4147257,
+          "guest_cpu": 0.42000000000000015,
+          "process_cpu": 0.40837199999999985
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 180224,
+            "read_ops": 6,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005348902000000155,
+          "flushed_seconds": 0.005424973,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.004126000000000074
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.003397019000000112,
+          "flushed_seconds": 0.0034603090000000503,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.0035240000000000826
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 11304960,
+            "read_ops": 627,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.11617995800000003,
+          "flushed_seconds": 0.11627395699999998,
+          "guest_cpu": 0.07999999999999985,
+          "process_cpu": 0.03229499999999996
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.01244392900000002,
+          "flushed_seconds": 0.012530093000000075,
+          "guest_cpu": 0.020000000000000018,
+          "process_cpu": 0.012579000000000118
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 7430144,
+            "read_ops": 402,
+            "write_bytes": 9252864,
+            "write_ops": 811
+          },
+          "seconds": 0.11327163000000007,
+          "flushed_seconds": 0.11339822099999997,
+          "guest_cpu": 0.07000000000000006,
+          "process_cpu": 0.030696000000000057
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005822912999999819,
+          "flushed_seconds": 0.005823591999999822,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.003953999999999791
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 18403328,
+            "read_ops": 682,
+            "write_bytes": 4272128,
+            "write_ops": 541
+          },
+          "seconds": 0.09197308600000009,
+          "flushed_seconds": 0.09504477500000008,
+          "guest_cpu": 0.10999999999999988,
+          "process_cpu": 0.03592800000000018
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008011043999999856,
+          "flushed_seconds": 0.00801197500000006,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.0060789999999997235
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 18366464,
+            "read_ops": 1036,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3712220660000001,
+          "flushed_seconds": 0.37132201500000006,
+          "guest_cpu": 0.42000000000000015,
+          "process_cpu": 0.36428899999999986
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 3743744,
+            "read_ops": 583,
+            "write_bytes": 10461184,
+            "write_ops": 562
+          },
+          "seconds": 0.0854682229999999,
+          "flushed_seconds": 0.08851854700000006,
+          "guest_cpu": 0.06000000000000005,
+          "process_cpu": 0.03473899999999985
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.004025174000000131,
+          "flushed_seconds": 0.004025903000000053,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.001988000000000101
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 19804160,
+            "read_ops": 1171,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.39810600299999965,
+          "flushed_seconds": 0.39821286099999975,
+          "guest_cpu": 0.43999999999999995,
+          "process_cpu": 0.3788149999999999
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 24342528,
+            "read_ops": 1548,
+            "write_bytes": 70582272,
+            "write_ops": 7537
+          },
+          "seconds": 0.5086367890000001,
+          "flushed_seconds": 0.5111291260000002,
+          "guest_cpu": 0.4700000000000002,
+          "process_cpu": 0.17135800000000012
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.007909184000000291,
+          "flushed_seconds": 0.00791012999999996,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.006211999999999662
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 68157440,
+            "read_ops": 6268,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.545005728,
+          "flushed_seconds": 0.545102344,
+          "guest_cpu": 0.5800000000000001,
+          "process_cpu": 0.3992429999999998
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 61960192,
+            "read_ops": 5475,
+            "write_bytes": 9461760,
+            "write_ops": 630
+          },
+          "seconds": 0.6551131689999998,
+          "flushed_seconds": 0.6565569729999998,
+          "guest_cpu": 0.7499999999999996,
+          "process_cpu": 0.41681199999999974
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008934595000000378,
+          "flushed_seconds": 0.00893569499999991,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.007301999999999698
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 6803456,
+            "read_ops": 126,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.38547699999999985,
+          "flushed_seconds": 0.38562972699999953,
+          "guest_cpu": 0.40000000000000036,
+          "process_cpu": 0.3735170000000001
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 7438336,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 11714560,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 9506816,
+          "metadata": 720896,
+          "system": 32768
+        },
+        "updated": {
+          "data": 9793536,
+          "metadata": 851968,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 21012480,
+          "metadata": 2392064,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 6713344,
+          "metadata": 491520,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,compress=zstd:3,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 1024,
+      "inherited_control_inode_flags": 1024,
+      "property_before_sqlite": {
+        "property": "zstd"
+      },
+      "db_inode_flags_before_backup": 4,
+      "property_after_remount": {
+        "materialized": "zstd",
+        "crashed": "zstd",
+        "recovered": "zstd",
+        "updated": "zstd",
+        "reindexed": "zstd",
+        "rebuilt": "zstd"
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    },
+    {
+      "pair": 1,
+      "property": "default",
+      "volume": "zstd_parent_m",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 54071296,
+            "write_ops": 97
+          },
+          "seconds": 0.2195191620000001,
+          "flushed_seconds": 0.22055810800000009,
+          "guest_cpu": 0.19000000000000006,
+          "process_cpu": 0.20885600000000015
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008221671999999902,
+          "flushed_seconds": 0.008223307999999818,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.006312999999999791
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 52985856,
+            "read_ops": 40,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.4207889,
+          "flushed_seconds": 0.42088058799999994,
+          "guest_cpu": 0.3999999999999999,
+          "process_cpu": 0.4169640000000001
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 135168,
+            "read_ops": 10,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.004808283999999885,
+          "flushed_seconds": 0.004872280999999923,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.004210000000000047
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.003664708000000072,
+          "flushed_seconds": 0.003721872999999931,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.003783000000000092
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 5283840,
+            "read_ops": 1257,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0879703329999999,
+          "flushed_seconds": 0.0880586619999999,
+          "guest_cpu": 0.040000000000000036,
+          "process_cpu": 0.03585899999999986
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.01247681299999992,
+          "flushed_seconds": 0.012549005999999974,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.012599000000000027
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 2232320,
+            "read_ops": 521,
+            "write_bytes": 8851456,
+            "write_ops": 778
+          },
+          "seconds": 0.079265468,
+          "flushed_seconds": 0.07940817,
+          "guest_cpu": 0.040000000000000036,
+          "process_cpu": 0.02728699999999984
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0033738250000001635,
+          "flushed_seconds": 0.0033747630000000584,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.0018209999999998505
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 52088832,
+            "read_ops": 890,
+            "write_bytes": 4120576,
+            "write_ops": 527
+          },
+          "seconds": 0.07062007599999998,
+          "flushed_seconds": 0.0729609109999998,
+          "guest_cpu": 0.05999999999999983,
+          "process_cpu": 0.03559000000000001
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.007811886999999906,
+          "flushed_seconds": 0.00781279200000018,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.006079000000000168
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 53084160,
+            "read_ops": 1043,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.370625177,
+          "flushed_seconds": 0.37075848199999983,
+          "guest_cpu": 0.3700000000000001,
+          "process_cpu": 0.364579
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 2772992,
+            "read_ops": 576,
+            "write_bytes": 10104832,
+            "write_ops": 503
+          },
+          "seconds": 0.09776754399999987,
+          "flushed_seconds": 0.1002801889999998,
+          "guest_cpu": 0.06000000000000005,
+          "process_cpu": 0.038786999999999905
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0060170890000001975,
+          "flushed_seconds": 0.006018477000000022,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.001971000000000167
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 53084160,
+            "read_ops": 1177,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.42887967400000004,
+          "flushed_seconds": 0.4289851050000002,
+          "guest_cpu": 0.41000000000000014,
+          "process_cpu": 0.39678999999999975
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 53182464,
+            "read_ops": 3597,
+            "write_bytes": 76124160,
+            "write_ops": 7518
+          },
+          "seconds": 0.6812841179999998,
+          "flushed_seconds": 0.6852282119999997,
+          "guest_cpu": 0.48,
+          "process_cpu": 0.205333
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00875425899999982,
+          "flushed_seconds": 0.00875542600000001,
+          "guest_cpu": 0.010000000000000231,
+          "process_cpu": 0.006588999999999956
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 53592064,
+            "read_ops": 6230,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.45778463500000033,
+          "flushed_seconds": 0.4578801370000001,
+          "guest_cpu": 0.41999999999999993,
+          "process_cpu": 0.3972450000000003
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 52822016,
+            "read_ops": 5975,
+            "write_bytes": 54927360,
+            "write_ops": 314
+          },
+          "seconds": 0.46748542500000045,
+          "flushed_seconds": 0.46828687500000044,
+          "guest_cpu": 0.43999999999999995,
+          "process_cpu": 0.40054299999999987
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00822236700000012,
+          "flushed_seconds": 0.008223313000000232,
+          "guest_cpu": 0.010000000000000231,
+          "process_cpu": 0.006706000000000323
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 52391936,
+            "read_ops": 59,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.39484664499999944,
+          "flushed_seconds": 0.3949903559999992,
+          "guest_cpu": 0.41000000000000014,
+          "process_cpu": 0.38925799999999944
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 52920320,
+          "metadata": 425984,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 57217024,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 55005184,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "updated": {
+          "data": 55312384,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 68546560,
+          "metadata": 2424832,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 52326400,
+          "metadata": 425984,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,compress=zstd:3,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 1024,
+      "inherited_control_inode_flags": 1024,
+      "property_before_sqlite": {
+        "property": null
+      },
+      "db_inode_flags_before_backup": 1024,
+      "property_after_remount": {
+        "materialized": null,
+        "crashed": null,
+        "recovered": null,
+        "updated": null,
+        "reindexed": null,
+        "rebuilt": null
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    },
+    {
+      "pair": 1,
+      "property": "default",
+      "volume": "zstd",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 8654848,
+            "write_ops": 492
+          },
+          "seconds": 0.30483515799999994,
+          "flushed_seconds": 0.30717957900000004,
+          "guest_cpu": 0.2899999999999999,
+          "process_cpu": 0.23929900000000004
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.06262723500000011,
+          "flushed_seconds": 0.0626288880000001,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.060979000000000116
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 7495680,
+            "read_ops": 23,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.43268805500000007,
+          "flushed_seconds": 0.43280184199999994,
+          "guest_cpu": 0.43000000000000016,
+          "process_cpu": 0.42710399999999993
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 180224,
+            "read_ops": 6,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.006654128000000092,
+          "flushed_seconds": 0.006731462999999938,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.004859999999999864
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0035197329999998583,
+          "flushed_seconds": 0.0035937059999999743,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.0036560000000001036
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 11304960,
+            "read_ops": 627,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.13118087099999975,
+          "flushed_seconds": 0.13128300300000006,
+          "guest_cpu": 0.08000000000000007,
+          "process_cpu": 0.04172800000000021
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.013305644999999977,
+          "flushed_seconds": 0.013398919999999759,
+          "guest_cpu": 0.020000000000000018,
+          "process_cpu": 0.012966000000000033
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 7430144,
+            "read_ops": 402,
+            "write_bytes": 7528448,
+            "write_ops": 814
+          },
+          "seconds": 0.12787511900000004,
+          "flushed_seconds": 0.12800534500000005,
+          "guest_cpu": 0.07000000000000006,
+          "process_cpu": 0.03281199999999984
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005673847999999815,
+          "flushed_seconds": 0.005674796999999732,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.003937999999999775
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 16867328,
+            "read_ops": 652,
+            "write_bytes": 4304896,
+            "write_ops": 572
+          },
+          "seconds": 0.09477182500000003,
+          "flushed_seconds": 0.09780225799999975,
+          "guest_cpu": 0.09999999999999987,
+          "process_cpu": 0.03806200000000004
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008151203999999801,
+          "flushed_seconds": 0.00815227599999968,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.006488000000000049
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 18366464,
+            "read_ops": 1038,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.38818138400000013,
+          "flushed_seconds": 0.3882908450000002,
+          "guest_cpu": 0.44000000000000017,
+          "process_cpu": 0.3728950000000002
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 3760128,
+            "read_ops": 585,
+            "write_bytes": 8404992,
+            "write_ops": 546
+          },
+          "seconds": 0.10611052500000007,
+          "flushed_seconds": 0.11075997499999968,
+          "guest_cpu": 0.06999999999999984,
+          "process_cpu": 0.038308999999999926
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00466552000000009,
+          "flushed_seconds": 0.004666557000000182,
+          "guest_cpu": 0.010000000000000231,
+          "process_cpu": 0.0022400000000000198
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 19804160,
+            "read_ops": 1171,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.4220070849999997,
+          "flushed_seconds": 0.42211535799999966,
+          "guest_cpu": 0.43999999999999995,
+          "process_cpu": 0.37685400000000024
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 24326144,
+            "read_ops": 1547,
+            "write_bytes": 61448192,
+            "write_ops": 7677
+          },
+          "seconds": 0.4892554600000003,
+          "flushed_seconds": 0.49415093,
+          "guest_cpu": 0.46999999999999975,
+          "process_cpu": 0.166728
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0077930809999999795,
+          "flushed_seconds": 0.007793997999999913,
+          "guest_cpu": 0.010000000000000231,
+          "process_cpu": 0.006240000000000023
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 68120576,
+            "read_ops": 6260,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.5433687390000004,
+          "flushed_seconds": 0.5434644780000002,
+          "guest_cpu": 0.5699999999999998,
+          "process_cpu": 0.3962279999999998
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 62124032,
+            "read_ops": 5511,
+            "write_bytes": 9441280,
+            "write_ops": 629
+          },
+          "seconds": 0.651619534,
+          "flushed_seconds": 0.6531179790000001,
+          "guest_cpu": 0.73,
+          "process_cpu": 0.42693000000000003
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008337942000000709,
+          "flushed_seconds": 0.00833929599999994,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.006785000000000263
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 6803456,
+            "read_ops": 130,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.37263593399999984,
+          "flushed_seconds": 0.37273996600000014,
+          "guest_cpu": 0.39000000000000057,
+          "process_cpu": 0.3661329999999996
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 7438336,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 9957376,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 9506816,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "updated": {
+          "data": 9793536,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 21004288,
+          "metadata": 2457600,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 6713344,
+          "metadata": 491520,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,compress=zstd:3,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 0,
+      "property_before_sqlite": {
+        "property": null
+      },
+      "db_inode_flags_before_backup": 0,
+      "property_after_remount": {
+        "materialized": null,
+        "crashed": null,
+        "recovered": null,
+        "updated": null,
+        "reindexed": null,
+        "rebuilt": null
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    },
+    {
+      "pair": 1,
+      "property": "zstd",
+      "volume": "zstd",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 8687616,
+            "write_ops": 494
+          },
+          "seconds": 0.2708073260000001,
+          "flushed_seconds": 0.2738282700000001,
+          "guest_cpu": 0.2799999999999999,
+          "process_cpu": 0.19145900000000005
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008165594000000054,
+          "flushed_seconds": 0.00816715400000012,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.0063830000000000275
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 7495680,
+            "read_ops": 23,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.4144025630000001,
+          "flushed_seconds": 0.41450232100000006,
+          "guest_cpu": 0.41000000000000014,
+          "process_cpu": 0.40433700000000006
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 180224,
+            "read_ops": 6,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005171013000000002,
+          "flushed_seconds": 0.005238893999999883,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.004020000000000135
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0033258820000001688,
+          "flushed_seconds": 0.003376813000000034,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.0034279999999999866
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 11304960,
+            "read_ops": 627,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.11258431599999996,
+          "flushed_seconds": 0.11267371400000004,
+          "guest_cpu": 0.06999999999999984,
+          "process_cpu": 0.03583599999999998
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.012768875999999985,
+          "flushed_seconds": 0.012844313999999857,
+          "guest_cpu": 0.020000000000000018,
+          "process_cpu": 0.012885000000000035
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 7430144,
+            "read_ops": 402,
+            "write_bytes": 7430144,
+            "write_ops": 808
+          },
+          "seconds": 0.1168800430000001,
+          "flushed_seconds": 0.1170154160000001,
+          "guest_cpu": 0.07000000000000006,
+          "process_cpu": 0.030904000000000265
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005754579999999843,
+          "flushed_seconds": 0.005755643999999949,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.004178000000000015
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 16867328,
+            "read_ops": 652,
+            "write_bytes": 4304896,
+            "write_ops": 571
+          },
+          "seconds": 0.12357186599999981,
+          "flushed_seconds": 0.12672569900000008,
+          "guest_cpu": 0.13000000000000012,
+          "process_cpu": 0.03965800000000019
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.009216245999999817,
+          "flushed_seconds": 0.009217361999999785,
+          "guest_cpu": 0.019999999999999796,
+          "process_cpu": 0.006780000000000008
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 18366464,
+            "read_ops": 1036,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.37892641199999977,
+          "flushed_seconds": 0.37902270799999993,
+          "guest_cpu": 0.42000000000000015,
+          "process_cpu": 0.36587100000000006
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 3760128,
+            "read_ops": 585,
+            "write_bytes": 8368128,
+            "write_ops": 548
+          },
+          "seconds": 0.0970124659999998,
+          "flushed_seconds": 0.09975799899999993,
+          "guest_cpu": 0.06000000000000005,
+          "process_cpu": 0.03580699999999992
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.003870655000000056,
+          "flushed_seconds": 0.003871773999999828,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.0020299999999999763
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 19787776,
+            "read_ops": 1171,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3752007329999998,
+          "flushed_seconds": 0.375301211,
+          "guest_cpu": 0.4299999999999997,
+          "process_cpu": 0.367019
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 24309760,
+            "read_ops": 1548,
+            "write_bytes": 61218816,
+            "write_ops": 7663
+          },
+          "seconds": 0.4794382289999999,
+          "flushed_seconds": 0.4841943350000002,
+          "guest_cpu": 0.5100000000000002,
+          "process_cpu": 0.16757100000000014
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008331373000000308,
+          "flushed_seconds": 0.008332615000000043,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.006385000000000307
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 68120576,
+            "read_ops": 6259,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.5637105100000004,
+          "flushed_seconds": 0.563841112,
+          "guest_cpu": 0.5800000000000001,
+          "process_cpu": 0.40171299999999954
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 62107648,
+            "read_ops": 5510,
+            "write_bytes": 9474048,
+            "write_ops": 631
+          },
+          "seconds": 0.6450050479999998,
+          "flushed_seconds": 0.6465042690000002,
+          "guest_cpu": 0.7399999999999998,
+          "process_cpu": 0.41958500000000054
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.008443306000000206,
+          "flushed_seconds": 0.008444156000000369,
+          "guest_cpu": 0.010000000000000675,
+          "process_cpu": 0.0067950000000003286
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 6787072,
+            "read_ops": 129,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3657170950000008,
+          "flushed_seconds": 0.36580955300000007,
+          "guest_cpu": 0.3899999999999997,
+          "process_cpu": 0.3587240000000005
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 7438336,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 9957376,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 9506816,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "updated": {
+          "data": 9793536,
+          "metadata": 786432,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 21004288,
+          "metadata": 2424832,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 6713344,
+          "metadata": 524288,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 2,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,compress=zstd:3,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 0,
+      "property_before_sqlite": {
+        "property": "zstd"
+      },
+      "db_inode_flags_before_backup": 4,
+      "property_after_remount": {
+        "materialized": "zstd",
+        "crashed": "zstd",
+        "recovered": "zstd",
+        "updated": "zstd",
+        "reindexed": "zstd",
+        "rebuilt": "zstd"
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    },
+    {
+      "pair": 1,
+      "property": "zstd",
+      "volume": "plain",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 8687616,
+            "write_ops": 494
+          },
+          "seconds": 0.30043137500000006,
+          "flushed_seconds": 0.3035736390000001,
+          "guest_cpu": 0.30000000000000004,
+          "process_cpu": 0.22363299999999997
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00885548699999994,
+          "flushed_seconds": 0.008857117000000025,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.006901000000000046
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 7495680,
+            "read_ops": 23,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.4183987630000001,
+          "flushed_seconds": 0.4185067659999999,
+          "guest_cpu": 0.4099999999999999,
+          "process_cpu": 0.41141499999999986
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 180224,
+            "read_ops": 6,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005119783999999905,
+          "flushed_seconds": 0.005190839999999808,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.003974000000000144
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0033803299999999314,
+          "flushed_seconds": 0.0034307760000000798,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.003489999999999993
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 11304960,
+            "read_ops": 627,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.11006001300000001,
+          "flushed_seconds": 0.11014646799999994,
+          "guest_cpu": 0.09000000000000008,
+          "process_cpu": 0.03040200000000004
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.01241780299999995,
+          "flushed_seconds": 0.012483974000000009,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.012540999999999913
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 7430144,
+            "read_ops": 402,
+            "write_bytes": 9416704,
+            "write_ops": 821
+          },
+          "seconds": 0.1135418800000001,
+          "flushed_seconds": 0.11365771000000002,
+          "guest_cpu": 0.07000000000000006,
+          "process_cpu": 0.03111200000000003
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.005978245999999743,
+          "flushed_seconds": 0.005979372000000094,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.004009000000000151
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 18403328,
+            "read_ops": 682,
+            "write_bytes": 4272128,
+            "write_ops": 541
+          },
+          "seconds": 0.10196744000000013,
+          "flushed_seconds": 0.10515447400000033,
+          "guest_cpu": 0.1100000000000001,
+          "process_cpu": 0.03788900000000006
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00958693799999999,
+          "flushed_seconds": 0.009587960000000173,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.006435000000000191
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 18366464,
+            "read_ops": 1035,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3816599690000002,
+          "flushed_seconds": 0.381760742,
+          "guest_cpu": 0.44000000000000017,
+          "process_cpu": 0.369723
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 3743744,
+            "read_ops": 583,
+            "write_bytes": 10330112,
+            "write_ops": 554
+          },
+          "seconds": 0.10186299700000001,
+          "flushed_seconds": 0.10501480699999988,
+          "guest_cpu": 0.06000000000000005,
+          "process_cpu": 0.03835199999999994
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.003503405000000015,
+          "flushed_seconds": 0.0035042939999998524,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.002134999999999998
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 19771392,
+            "read_ops": 1172,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.4802398069999998,
+          "flushed_seconds": 0.48035166799999995,
+          "guest_cpu": 0.4500000000000002,
+          "process_cpu": 0.3696929999999998
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 24309760,
+            "read_ops": 1548,
+            "write_bytes": 70209536,
+            "write_ops": 7517
+          },
+          "seconds": 0.5849434110000002,
+          "flushed_seconds": 0.5875305960000001,
+          "guest_cpu": 0.52,
+          "process_cpu": 0.17497500000000077
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00862927899999999,
+          "flushed_seconds": 0.008630278000000047,
+          "guest_cpu": 0.009999999999999787,
+          "process_cpu": 0.006272000000000055
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 68124672,
+            "read_ops": 6272,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.5587998140000003,
+          "flushed_seconds": 0.558908927,
+          "guest_cpu": 0.5799999999999996,
+          "process_cpu": 0.4007820000000004
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 61906944,
+            "read_ops": 5471,
+            "write_bytes": 9494528,
+            "write_ops": 631
+          },
+          "seconds": 0.6414019609999997,
+          "flushed_seconds": 0.6428014280000003,
+          "guest_cpu": 0.75,
+          "process_cpu": 0.4135170000000006
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00878669799999976,
+          "flushed_seconds": 0.008787701000000148,
+          "guest_cpu": 0.010000000000000675,
+          "process_cpu": 0.006732999999999656
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 6803456,
+            "read_ops": 129,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.3691360459999995,
+          "flushed_seconds": 0.3692385790000001,
+          "guest_cpu": 0.3700000000000001,
+          "process_cpu": 0.3606290000000003
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 7438336,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 11714560,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 9506816,
+          "metadata": 720896,
+          "system": 32768
+        },
+        "updated": {
+          "data": 9793536,
+          "metadata": 786432,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 21016576,
+          "metadata": 2326528,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 6713344,
+          "metadata": 491520,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 0,
+      "property_before_sqlite": {
+        "property": "zstd"
+      },
+      "db_inode_flags_before_backup": 4,
+      "property_after_remount": {
+        "materialized": "zstd",
+        "crashed": "zstd",
+        "recovered": "zstd",
+        "updated": "zstd",
+        "reindexed": "zstd",
+        "rebuilt": "zstd"
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    },
+    {
+      "pair": 1,
+      "property": "default",
+      "volume": "plain",
+      "phases": {
+        "materialize": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 54071296,
+            "write_ops": 113
+          },
+          "seconds": 0.20000962099999997,
+          "flushed_seconds": 0.20120544500000004,
+          "guest_cpu": 0.15000000000000002,
+          "process_cpu": 0.17893800000000004
+        },
+        "remount_materialized": {
+          "io": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00784774399999999,
+          "flushed_seconds": 0.00784898700000003,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.006025000000000058
+        },
+        "verify_materialized": {
+          "io": {
+            "read_bytes": 52985856,
+            "read_ops": 40,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.44093540500000006,
+          "flushed_seconds": 0.4410720650000002,
+          "guest_cpu": 0.4099999999999999,
+          "process_cpu": 0.43282799999999977
+        },
+        "cold_idle": {
+          "io": {
+            "read_bytes": 135168,
+            "read_ops": 10,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.004883226999999879,
+          "flushed_seconds": 0.004945475999999838,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.003994000000000053
+        },
+        "warm_idle": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0034048010000000684,
+          "flushed_seconds": 0.0034542269999999764,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.003490999999999911
+        },
+        "cold_query": {
+          "io": {
+            "read_bytes": 5283840,
+            "read_ops": 1257,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0851466059999999,
+          "flushed_seconds": 0.0852352569999999,
+          "guest_cpu": 0.040000000000000036,
+          "process_cpu": 0.034501000000000115
+        },
+        "warm_query": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.012620485000000015,
+          "flushed_seconds": 0.012692659999999911,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.012713999999999892
+        },
+        "crash_writer": {
+          "io": {
+            "read_bytes": 2232320,
+            "read_ops": 521,
+            "write_bytes": 8818688,
+            "write_ops": 776
+          },
+          "seconds": 0.08186255399999998,
+          "flushed_seconds": 0.08199669700000012,
+          "guest_cpu": 0.030000000000000027,
+          "process_cpu": 0.02717299999999989
+        },
+        "remount_crashed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.0033267770000000585,
+          "flushed_seconds": 0.003327542000000072,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.001834999999999809
+        },
+        "recover": {
+          "io": {
+            "read_bytes": 52072448,
+            "read_ops": 889,
+            "write_bytes": 4055040,
+            "write_ops": 523
+          },
+          "seconds": 0.070334479,
+          "flushed_seconds": 0.07259292100000003,
+          "guest_cpu": 0.05999999999999983,
+          "process_cpu": 0.03730399999999978
+        },
+        "remount_recovered": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00730320299999998,
+          "flushed_seconds": 0.007303985999999929,
+          "guest_cpu": 0.010000000000000009,
+          "process_cpu": 0.005850000000000133
+        },
+        "verify_recovered": {
+          "io": {
+            "read_bytes": 53084160,
+            "read_ops": 1043,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.36754219900000007,
+          "flushed_seconds": 0.36763770400000007,
+          "guest_cpu": 0.3600000000000001,
+          "process_cpu": 0.36180900000000027
+        },
+        "random_updates": {
+          "io": {
+            "read_bytes": 2772992,
+            "read_ops": 576,
+            "write_bytes": 10072064,
+            "write_ops": 502
+          },
+          "seconds": 0.07949549600000028,
+          "flushed_seconds": 0.08155991299999998,
+          "guest_cpu": 0.050000000000000266,
+          "process_cpu": 0.032652000000000125
+        },
+        "remount_updated": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.002981924000000191,
+          "flushed_seconds": 0.002983149000000296,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.0015970000000000706
+        },
+        "verify_updated": {
+          "io": {
+            "read_bytes": 53084160,
+            "read_ops": 1180,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.36826271600000027,
+          "flushed_seconds": 0.36836743799999994,
+          "guest_cpu": 0.3799999999999999,
+          "process_cpu": 0.36293700000000007
+        },
+        "main_root_reindex": {
+          "io": {
+            "read_bytes": 53182464,
+            "read_ops": 3599,
+            "write_bytes": 75763712,
+            "write_ops": 7496
+          },
+          "seconds": 0.4509767870000001,
+          "flushed_seconds": 0.4552844440000001,
+          "guest_cpu": 0.41999999999999993,
+          "process_cpu": 0.18140299999999954
+        },
+        "remount_reindexed": {
+          "io": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.00878018299999983,
+          "flushed_seconds": 0.008781680000000236,
+          "guest_cpu": 0.0,
+          "process_cpu": 0.006869000000000014
+        },
+        "verify_reindexed": {
+          "io": {
+            "read_bytes": 53559296,
+            "read_ops": 6233,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.434551291,
+          "flushed_seconds": 0.4346614129999997,
+          "guest_cpu": 0.3999999999999999,
+          "process_cpu": 0.391591
+        },
+        "full_rebuild": {
+          "io": {
+            "read_bytes": 52772864,
+            "read_ops": 5977,
+            "write_bytes": 54927360,
+            "write_ops": 314
+          },
+          "seconds": 0.552867462,
+          "flushed_seconds": 0.5564070230000002,
+          "guest_cpu": 0.48999999999999977,
+          "process_cpu": 0.4234270000000002
+        },
+        "remount_rebuilt": {
+          "io": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.016033097000000218,
+          "flushed_seconds": 0.016034652000000094,
+          "guest_cpu": 0.010000000000000231,
+          "process_cpu": 0.00828899999999999
+        },
+        "verify_rebuilt": {
+          "io": {
+            "read_bytes": 52391936,
+            "read_ops": 59,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "seconds": 0.5225708299999994,
+          "flushed_seconds": 0.5227021469999995,
+          "guest_cpu": 0.4200000000000004,
+          "process_cpu": 0.4082819999999998
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "materialized": {
+          "data": 52920320,
+          "metadata": 425984,
+          "system": 32768
+        },
+        "crashed": {
+          "data": 57217024,
+          "metadata": 786432,
+          "system": 32768
+        },
+        "recovered": {
+          "data": 55005184,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "updated": {
+          "data": 55312384,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "reindexed": {
+          "data": 68546560,
+          "metadata": 2326528,
+          "system": 32768
+        },
+        "rebuilt": {
+          "data": 52326400,
+          "metadata": 425984,
+          "system": 32768
+        }
+      },
+      "control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "hashes": {
+        "materialized": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "recovered": "93144D6F7FCCA00553767675D434850E798052DC2DA7E69AAE9AE482B211A342",
+        "updated": "F4DD0A5572739D8A85EDB694D6E791DC2EF5786F09B27596CC0017C7ABE27843",
+        "reindexed": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA",
+        "rebuilt": "2475E7B042CD2318C653B41DE93F5A35B5C86C6A17EAB9305BF6CF8D5BD775CA"
+      },
+      "sqlite_version": "3.54.0",
+      "mountinfo": "30 25 0:25 / /fixture rw,noatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "parent_inode_flags": 0,
+      "property_before_sqlite": {
+        "property": null
+      },
+      "db_inode_flags_before_backup": 0,
+      "property_after_remount": {
+        "materialized": null,
+        "crashed": null,
+        "recovered": null,
+        "updated": null,
+        "reindexed": null,
+        "rebuilt": null
+      },
+      "query_sha256": "b0802c188cbd4e3ad5dd81da1c066f57f36a9f5b1fb41943935c90e5fe9acecd",
+      "hot_journal_bytes": 2101808,
+      "logical_db_bytes": 52326400
+    }
+  ],
+  "source_sha256_after": "3f8e1604a08e4664359c0d9e52a0c21203d5124001c8309317fee53cb88b2c14",
+  "source_sidecars_after": []
+}

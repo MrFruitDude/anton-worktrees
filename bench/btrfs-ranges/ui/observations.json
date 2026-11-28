@@ -1,0 +1,4273 @@
+{
+  "status": "PASS",
+  "source": {
+    "commit": "2fbcb998a52fcfe2df34a89e78064d8d6439ddfb",
+    "binary_sha256": "1a955bccc4fa7e22d8dff33f9cdbf3205e8ace4381310f3d818935245d2c6544"
+  },
+  "orders": [
+    [
+      "stock",
+      "busy",
+      "idle"
+    ],
+    [
+      "busy",
+      "idle",
+      "stock"
+    ],
+    [
+      "idle",
+      "stock",
+      "busy"
+    ]
+  ],
+  "rounds": 36,
+  "blocks": [
+    {
+      "arm": "stock",
+      "profile_id": "overlap-jxk8p62f",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 302.694493,
+          "start_ns": 90209986625116,
+          "end_ns": 90210289319609,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-e90ce112a8776769",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 290.383879,
+          "start_ns": 90210289555447,
+          "end_ns": 90210579939326,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-9f641482e22c8532",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 302.991122,
+          "start_ns": 90210580165520,
+          "end_ns": 90210883156642,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-a2c31e816e8ffa12",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 513.586252,
+          "start_ns": 90210883346986,
+          "end_ns": 90211396933238,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-6644e03795a8b1cb",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/usr/bin/git",
+      "path": "/usr/bin:/bin",
+      "startup_ms": 2430.440223,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 622.2000000029802,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 260.40000000596046,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 256.29999999701977,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 182.5,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 96.5,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 95.5,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 87.8999999910593,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 85.80000001192093,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 75.09999999403954,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 74,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 69.3999999910593,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 71,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 75.20000000298023,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 71.40000000596046,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 76.3999999910593,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 74,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 71.5,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 71.40000000596046,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 77.5,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 82.5,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 71.1000000089407,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 69.5,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 71.59999999403954,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 71.19999998807907,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 74,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 69.8999999910593,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 69.59999999403954,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 78.90000000596046,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 70.09999999403954,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 78.8999999910593,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 72.5,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 74.70000000298023,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 71.6000000089407,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 69.5,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 75,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73.90000000596046,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 72.29999999701977,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70.70000000298023,
+          "href": "http://127.0.0.1:41919/392a20af-11f1-4326-a2e8-f716b5ae6ff2/fixture-3"
+        }
+      ],
+      "browser_started_ns": 90216637624113,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <trial>/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   13624166..  13624181:     16:             last,eof\n<trial>/fixture/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-0-e90ce112a8776769/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   16590952..  16590967:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-0-e90ce112a8776769/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-1-9f641482e22c8532/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   16609933..  16609948:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-1-9f641482e22c8532/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-2-a2c31e816e8ffa12/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   16639945..  16639960:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-2-a2c31e816e8ffa12/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-3-6644e03795a8b1cb/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-3-6644e03795a8b1cb/d0/f0: 1 extent found",
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "waves": [
+        {
+          "arm": "stock",
+          "wave": 0,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "trace": null
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "trace": {
+            "start_ns": 90245479619987,
+            "end_ns": 90245804541406,
+            "offset_bounds_ns": [
+              -1795799427197107328,
+              -1795799427197105867
+            ],
+            "uncertainty_ns": 1001461,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013648>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000016474>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "trace": {
+            "start_ns": 90245851121293,
+            "end_ns": 90245904852568,
+            "offset_bounds_ns": [
+              -1795799427197106736,
+              -1795799427197105924
+            ],
+            "uncertainty_ns": 1000812,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000015229>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010254>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "trace": {
+            "start_ns": 90246233183168,
+            "end_ns": 90246294463044,
+            "offset_bounds_ns": [
+              -1795799427197106981,
+              -1795799427197105944
+            ],
+            "uncertainty_ns": 1001037,
+            "successful_dedup": [
+              [
+                90246245412260,
+                90246245474406,
+                8192
+              ],
+              [
+                90246245623253,
+                90246245671387,
+                4096
+              ],
+              [
+                90246245700061,
+                90246245721785,
+                8192
+              ],
+              [
+                90246245749896,
+                90246245771479,
+                16384
+              ],
+              [
+                90246245798836,
+                90246245822916,
+                24576
+              ],
+              [
+                90246246093857,
+                90246246120141,
+                8192
+              ],
+              [
+                90246246249516,
+                90246246298548,
+                4096
+              ],
+              [
+                90246246326802,
+                90246246350607,
+                8192
+              ],
+              [
+                90246246378249,
+                90246246402625,
+                16384
+              ],
+              [
+                90246246429786,
+                90246246459354,
+                24576
+              ],
+              [
+                90246246715705,
+                90246246746889,
+                8192
+              ],
+              [
+                90246246876927,
+                90246246906705,
+                4096
+              ],
+              [
+                90246246934181,
+                90246246954391,
+                8192
+              ],
+              [
+                90246246981974,
+                90246247009011,
+                16384
+              ],
+              [
+                90246247037415,
+                90246247060087,
+                24576
+              ],
+              [
+                90246247291617,
+                90246247317382,
+                8192
+              ],
+              [
+                90246247447470,
+                90246247474838,
+                4096
+              ],
+              [
+                90246247506320,
+                90246247529715,
+                8192
+              ],
+              [
+                90246247560074,
+                90246247584398,
+                16384
+              ],
+              [
+                90246247612080,
+                90246247641440,
+                24576
+              ],
+              [
+                90246247872950,
+                90246247898092,
+                8192
+              ],
+              [
+                90246248043897,
+                90246248071158,
+                4096
+              ],
+              [
+                90246248098485,
+                90246248121231,
+                8192
+              ],
+              [
+                90246248148557,
+                90246248172417,
+                16384
+              ],
+              [
+                90246248199605,
+                90246248228390,
+                24576
+              ],
+              [
+                90246248455883,
+                90246248480976,
+                8192
+              ],
+              [
+                90246248617915,
+                90246248648026,
+                4096
+              ],
+              [
+                90246248675319,
+                90246248695429,
+                8192
+              ],
+              [
+                90246248722842,
+                90246248743777,
+                16384
+              ],
+              [
+                90246248770962,
+                90246248793533,
+                24576
+              ],
+              [
+                90246249027302,
+                90246249052895,
+                8192
+              ],
+              [
+                90246249182755,
+                90246249209417,
+                4096
+              ],
+              [
+                90246249236364,
+                90246249259961,
+                8192
+              ],
+              [
+                90246249287749,
+                90246249311724,
+                16384
+              ],
+              [
+                90246249339145,
+                90246249368387,
+                24576
+              ],
+              [
+                90246249603816,
+                90246249628594,
+                8192
+              ],
+              [
+                90246249757755,
+                90246249784565,
+                4096
+              ],
+              [
+                90246249811318,
+                90246249834061,
+                8192
+              ],
+              [
+                90246249861308,
+                90246249885084,
+                16384
+              ],
+              [
+                90246249912270,
+                90246249941677,
+                24576
+              ],
+              [
+                90246250174524,
+                90246250206476,
+                8192
+              ],
+              [
+                90246250343841,
+                90246250369879,
+                4096
+              ],
+              [
+                90246250396565,
+                90246250419001,
+                8192
+              ],
+              [
+                90246250446224,
+                90246250470353,
+                16384
+              ],
+              [
+                90246250497659,
+                90246250526301,
+                24576
+              ],
+              [
+                90246250754722,
+                90246250779594,
+                8192
+              ],
+              [
+                90246250908622,
+                90246250934547,
+                4096
+              ],
+              [
+                90246250961565,
+                90246250984319,
+                8192
+              ],
+              [
+                90246251023844,
+                90246251048069,
+                16384
+              ],
+              [
+                90246251076337,
+                90246251104780,
+                24576
+              ],
+              [
+                90246251353399,
+                90246251377849,
+                8192
+              ],
+              [
+                90246251507351,
+                90246251533305,
+                4096
+              ],
+              [
+                90246251560120,
+                90246251582406,
+                8192
+              ],
+              [
+                90246251609789,
+                90246251633567,
+                16384
+              ],
+              [
+                90246251660810,
+                90246251688646,
+                24576
+              ],
+              [
+                90246251922849,
+                90246251949943,
+                8192
+              ]
+            ],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 684032,
+                "bytes_submitted": 2404352,
+                "cached_pairs": 0,
+                "files_checked": 12,
+                "index_rows_examined": 140,
+                "ioctl_calls": 128,
+                "limited": true,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 1,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000014925>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000012517>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "trace": {
+            "start_ns": 90246599317358,
+            "end_ns": 90246605635510,
+            "offset_bounds_ns": [
+              -1795799427197106633,
+              -1795799427197105952
+            ],
+            "uncertainty_ns": 1000681,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013944>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000014818>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "trace": {
+            "start_ns": 90246982598014,
+            "end_ns": 90246988668735,
+            "offset_bounds_ns": [
+              -1795799427197106701,
+              -1795799427197105948
+            ],
+            "uncertainty_ns": 1000753,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013518>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000011114>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "trace": {
+            "start_ns": 90247349841049,
+            "end_ns": 90247356378639,
+            "offset_bounds_ns": [
+              -1795799427197106771,
+              -1795799427197105834
+            ],
+            "uncertainty_ns": 1000937,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000015508>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000016578>"
+            ]
+          }
+        }
+      ],
+      "clicks": [
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 0,
+          "ms": 96.5,
+          "http_ns": [
+            90244202449158,
+            90244341817653
+          ],
+          "inner_ns": [
+            90244246317653,
+            90244297949158
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 1,
+          "ms": 95.5,
+          "http_ns": [
+            90244341919261,
+            90244465382326
+          ],
+          "inner_ns": [
+            90244370882326,
+            90244436419261
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 2,
+          "ms": 87.8999999910593,
+          "http_ns": [
+            90244465515218,
+            90244578968138
+          ],
+          "inner_ns": [
+            90244492068139,
+            90244552415217
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 3,
+          "ms": 85.80000001192093,
+          "http_ns": [
+            90244579066316,
+            90244684997412
+          ],
+          "inner_ns": [
+            90244600197412,
+            90244663866316
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 0,
+          "ms": 75.09999999403954,
+          "http_ns": [
+            90244685222672,
+            90244790538763
+          ],
+          "inner_ns": [
+            90244716438764,
+            90244759322671
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 1,
+          "ms": 74,
+          "http_ns": [
+            90244790627047,
+            90244884111868
+          ],
+          "inner_ns": [
+            90244811111868,
+            90244863627047
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 2,
+          "ms": 69.3999999910593,
+          "http_ns": [
+            90244884198005,
+            90244968847420
+          ],
+          "inner_ns": [
+            90244900447421,
+            90244952598004
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 3,
+          "ms": 71,
+          "http_ns": [
+            90244968945901,
+            90245057258104
+          ],
+          "inner_ns": [
+            90244987258104,
+            90245038945901
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 0,
+          "ms": 75.20000000298023,
+          "http_ns": [
+            90245057362636,
+            90245161604877
+          ],
+          "inner_ns": [
+            90245087404877,
+            90245131562636
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 1,
+          "ms": 71.40000000596046,
+          "http_ns": [
+            90245161698454,
+            90245254808345
+          ],
+          "inner_ns": [
+            90245184408345,
+            90245232098454
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 2,
+          "ms": 76.3999999910593,
+          "http_ns": [
+            90245254899827,
+            90245344841257
+          ],
+          "inner_ns": [
+            90245269441258,
+            90245330299826
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 3,
+          "ms": 70,
+          "http_ns": [
+            90245344930993,
+            90245433188248
+          ],
+          "inner_ns": [
+            90245364188248,
+            90245413930993
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 0,
+          "ms": 74,
+          "http_ns": [
+            90245433566535,
+            90245530493723
+          ],
+          "inner_ns": [
+            90245457493723,
+            90245506566535
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 1,
+          "ms": 73,
+          "http_ns": [
+            90245530583116,
+            90245627982459
+          ],
+          "inner_ns": [
+            90245555982459,
+            90245602583116
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 2,
+          "ms": 71.5,
+          "http_ns": [
+            90245628197192,
+            90245719290151
+          ],
+          "inner_ns": [
+            90245648790151,
+            90245698697192
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 3,
+          "ms": 71.40000000596046,
+          "http_ns": [
+            90245719759362,
+            90245810921965
+          ],
+          "inner_ns": [
+            90245740521965,
+            90245790159362
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 0,
+          "ms": 77.5,
+          "http_ns": [
+            90245811343295,
+            90245913943085
+          ],
+          "inner_ns": [
+            90245837443085,
+            90245887843295
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 1,
+          "ms": 82.5,
+          "http_ns": [
+            90245914041748,
+            90246018771516
+          ],
+          "inner_ns": [
+            90245937271516,
+            90245995541748
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 2,
+          "ms": 71.1000000089407,
+          "http_ns": [
+            90246018866852,
+            90246107847541
+          ],
+          "inner_ns": [
+            90246037747541,
+            90246088966852
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 3,
+          "ms": 69.5,
+          "http_ns": [
+            90246107938518,
+            90246192721330
+          ],
+          "inner_ns": [
+            90246124221330,
+            90246176438518
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 0,
+          "ms": 71.59999999403954,
+          "http_ns": [
+            90246193112931,
+            90246291710948
+          ],
+          "inner_ns": [
+            90246221110949,
+            90246263712930
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 56
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 1,
+          "ms": 71.19999998807907,
+          "http_ns": [
+            90246291796730,
+            90246377711223
+          ],
+          "inner_ns": [
+            90246307511224,
+            90246361996729
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 2,
+          "ms": 74,
+          "http_ns": [
+            90246377803420,
+            90246472741796
+          ],
+          "inner_ns": [
+            90246399741796,
+            90246450803420
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 3,
+          "ms": 69.8999999910593,
+          "http_ns": [
+            90246472839287,
+            90246558953812
+          ],
+          "inner_ns": [
+            90246490053813,
+            90246541739286
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 0,
+          "ms": 69.59999999403954,
+          "http_ns": [
+            90246559214713,
+            90246654900267
+          ],
+          "inner_ns": [
+            90246586300268,
+            90246627814712
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 1,
+          "ms": 78.90000000596046,
+          "http_ns": [
+            90246654988945,
+            90246758045541
+          ],
+          "inner_ns": [
+            90246680145541,
+            90246732888945
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 2,
+          "ms": 70.09999999403954,
+          "http_ns": [
+            90246758171414,
+            90246843526700
+          ],
+          "inner_ns": [
+            90246774426701,
+            90246827271413
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 3,
+          "ms": 78.8999999910593,
+          "http_ns": [
+            90246843612665,
+            90246941238334
+          ],
+          "inner_ns": [
+            90246863338335,
+            90246921512664
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 0,
+          "ms": 72.5,
+          "http_ns": [
+            90246941394619,
+            90247036744435
+          ],
+          "inner_ns": [
+            90246965244435,
+            90247012894619
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 1,
+          "ms": 74.70000000298023,
+          "http_ns": [
+            90247036842196,
+            90247131327855
+          ],
+          "inner_ns": [
+            90247057627855,
+            90247110542196
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 2,
+          "ms": 71.6000000089407,
+          "http_ns": [
+            90247131413361,
+            90247223316097
+          ],
+          "inner_ns": [
+            90247152716097,
+            90247202013361
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 3,
+          "ms": 69.5,
+          "http_ns": [
+            90247223410259,
+            90247309863056
+          ],
+          "inner_ns": [
+            90247241363056,
+            90247291910259
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 0,
+          "ms": 75,
+          "http_ns": [
+            90247309993417,
+            90247408093268
+          ],
+          "inner_ns": [
+            90247334093268,
+            90247383993417
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 1,
+          "ms": 73.90000000596046,
+          "http_ns": [
+            90247408180600,
+            90247498663521
+          ],
+          "inner_ns": [
+            90247425763521,
+            90247481080600
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 2,
+          "ms": 72.29999999701977,
+          "http_ns": [
+            90247498749231,
+            90247583747424
+          ],
+          "inner_ns": [
+            90247512447425,
+            90247570049230
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 3,
+          "ms": 70.70000000298023,
+          "http_ns": [
+            90247583836045,
+            90247671360664
+          ],
+          "inner_ns": [
+            90247601660664,
+            90247653536045
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        }
+      ],
+      "backlog_checksums": {
+        "busy": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ],
+        "idle": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ]
+      },
+      "backlog_status": "clean",
+      "block": 1,
+      "order": [
+        "stock",
+        "busy",
+        "idle"
+      ]
+    },
+    {
+      "arm": "stock",
+      "profile_id": "overlap-bizwg8qa",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 279.734291,
+          "start_ns": 90256033137455,
+          "end_ns": 90256312871746,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-c5588bc92aafbb52",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 639.872879,
+          "start_ns": 90256313392897,
+          "end_ns": 90256953265776,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-ea59b8723258affe",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 275.246064,
+          "start_ns": 90256953445876,
+          "end_ns": 90257228691940,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-07b0113cbeafb161",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 387.973809,
+          "start_ns": 90257228880782,
+          "end_ns": 90257616854591,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-fbef0c4952c7e2cb",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/usr/bin/git",
+      "path": "/usr/bin:/bin",
+      "startup_ms": 1775.849811,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 753.7999999970198,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 321.29999999701977,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 213,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 238.70000000298023,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 103.09999999403954,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 83,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 80.5,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 75.5,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 78.20000000298023,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 76,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 90.29999999701977,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 117,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 83.90000000596046,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.70000000298023,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 75.1000000089407,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 71.5,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 72.70000000298023,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 74.09999999403954,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 74.8999999910593,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 72.8999999910593,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 74.79999999701977,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 71.29999999701977,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 72.69999998807907,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 75.40000000596046,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 74.19999998807907,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73.3999999910593,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 77.20000000298023,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 76.70000000298023,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 79.3999999910593,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 71.5,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 74.09999999403954,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 73.30000001192093,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 72.5,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 76.79999999701977,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 120.8999999910593,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 77.20000000298023,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 82.69999998807907,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 76.29999999701977,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 73.5,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 74.09999999403954,
+          "href": "http://127.0.0.1:43195/d3b06ad0-9c15-4b14-8d74-89713c3f8754/fixture-3"
+        }
+      ],
+      "browser_started_ns": 90260993060842,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <trial>/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   13447690..  13447705:     16:             last,eof\n<trial>/fixture/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-0-c5588bc92aafbb52/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   13623705..  13623720:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-0-c5588bc92aafbb52/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-1-ea59b8723258affe/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-1-ea59b8723258affe/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-2-07b0113cbeafb161/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-2-07b0113cbeafb161/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-3-fbef0c4952c7e2cb/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-3-fbef0c4952c7e2cb/d0/f0: 1 extent found",
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "waves": [
+        {
+          "arm": "busy",
+          "wave": 0,
+          "trace": {
+            "start_ns": 90283218492084,
+            "end_ns": 90283596418590,
+            "offset_bounds_ns": [
+              -1795799427197106680,
+              -1795799427197105903
+            ],
+            "uncertainty_ns": 1000777,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000015977>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000011945>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "trace": {
+            "start_ns": 90283694551737,
+            "end_ns": 90283750774198,
+            "offset_bounds_ns": [
+              -1795799427197106731,
+              -1795799427197105904
+            ],
+            "uncertainty_ns": 1000827,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013341>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010305>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "trace": {
+            "start_ns": 90284203360047,
+            "end_ns": 90285554227597,
+            "offset_bounds_ns": [
+              -1795799427197107400,
+              -1795799427197105954
+            ],
+            "uncertainty_ns": 1001446,
+            "successful_dedup": [
+              [
+                90284215753595,
+                90284215820980,
+                8192
+              ],
+              [
+                90284215968606,
+                90284216009419,
+                4096
+              ],
+              [
+                90284216038800,
+                90284216060363,
+                8192
+              ],
+              [
+                90284216088652,
+                90284216110356,
+                16384
+              ],
+              [
+                90284216137597,
+                90284216161619,
+                24576
+              ],
+              [
+                90284216426424,
+                90284216449572,
+                8192
+              ],
+              [
+                90284216580368,
+                90284216603102,
+                4096
+              ],
+              [
+                90284216630611,
+                90284216650724,
+                8192
+              ],
+              [
+                90284216678580,
+                90284216700258,
+                16384
+              ],
+              [
+                90284216727353,
+                90284216751403,
+                24576
+              ],
+              [
+                90284217024492,
+                90284217047932,
+                8192
+              ],
+              [
+                90284217198778,
+                90284217242376,
+                4096
+              ],
+              [
+                90284217281389,
+                90284217310476,
+                8192
+              ],
+              [
+                90284217351208,
+                90284217373310,
+                16384
+              ],
+              [
+                90284217402268,
+                90284217426731,
+                24576
+              ],
+              [
+                90284217688860,
+                90284217713018,
+                8192
+              ],
+              [
+                90284217843103,
+                90284217865181,
+                4096
+              ],
+              [
+                90284217897637,
+                90284217917946,
+                8192
+              ],
+              [
+                90284217948478,
+                90284217969640,
+                16384
+              ],
+              [
+                90284217996744,
+                90284218022752,
+                24576
+              ],
+              [
+                90284218280999,
+                90284218306915,
+                8192
+              ],
+              [
+                90284218435565,
+                90284218460708,
+                4096
+              ],
+              [
+                90284218487204,
+                90284218508766,
+                8192
+              ],
+              [
+                90284218535769,
+                90284218558732,
+                16384
+              ],
+              [
+                90284218585797,
+                90284218613002,
+                24576
+              ],
+              [
+                90284218851951,
+                90284218876018,
+                8192
+              ],
+              [
+                90284219022629,
+                90284219047184,
+                4096
+              ],
+              [
+                90284219074310,
+                90284219095956,
+                8192
+              ],
+              [
+                90284219124651,
+                90284219147550,
+                16384
+              ],
+              [
+                90284219174691,
+                90284219201498,
+                24576
+              ],
+              [
+                90284219443979,
+                90284219467917,
+                8192
+              ],
+              [
+                90284219597552,
+                90284219623404,
+                4096
+              ],
+              [
+                90284219650221,
+                90284219671686,
+                8192
+              ],
+              [
+                90284219698757,
+                90284219721345,
+                16384
+              ],
+              [
+                90284219748779,
+                90284219776357,
+                24576
+              ],
+              [
+                90284220050698,
+                90284220076415,
+                8192
+              ],
+              [
+                90284220206859,
+                90284220246231,
+                4096
+              ],
+              [
+                90284220273644,
+                90284220308335,
+                8192
+              ],
+              [
+                90284220337273,
+                90284220360187,
+                16384
+              ],
+              [
+                90284220387574,
+                90284220414603,
+                24576
+              ],
+              [
+                90284220661407,
+                90284220686508,
+                8192
+              ],
+              [
+                90284220826019,
+                90284220850921,
+                4096
+              ],
+              [
+                90284220878572,
+                90284220900313,
+                8192
+              ],
+              [
+                90284220927677,
+                90284220951659,
+                16384
+              ],
+              [
+                90284220978921,
+                90284221015378,
+                24576
+              ],
+              [
+                90284221261754,
+                90284221331426,
+                8192
+              ],
+              [
+                90284221472002,
+                90284221537434,
+                4096
+              ],
+              [
+                90284221565129,
+                90284221586424,
+                8192
+              ],
+              [
+                90284221611970,
+                90284221632408,
+                16384
+              ],
+              [
+                90284221657829,
+                90284221680719,
+                24576
+              ],
+              [
+                90284221985021,
+                90284222046887,
+                8192
+              ],
+              [
+                90284222229149,
+                90284222250592,
+                4096
+              ],
+              [
+                90284222277080,
+                90284222296291,
+                8192
+              ],
+              [
+                90284222321858,
+                90284222341729,
+                16384
+              ],
+              [
+                90284222367425,
+                90284222390522,
+                24576
+              ],
+              [
+                90284222627260,
+                90284222650173,
+                8192
+              ]
+            ],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 684032,
+                "bytes_submitted": 2404352,
+                "cached_pairs": 0,
+                "files_checked": 12,
+                "index_rows_examined": 140,
+                "ioctl_calls": 128,
+                "limited": true,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 1,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013489>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000096497>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "trace": {
+            "start_ns": 90285595251654,
+            "end_ns": 90285602037974,
+            "offset_bounds_ns": [
+              -1795799427197106799,
+              -1795799427197105944
+            ],
+            "uncertainty_ns": 1000855,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000019828>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000039363>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "trace": {
+            "start_ns": 90285966444608,
+            "end_ns": 90285973924974,
+            "offset_bounds_ns": [
+              -1795799427197106652,
+              -1795799427197105938
+            ],
+            "uncertainty_ns": 1000714,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000036852>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010970>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "trace": {
+            "start_ns": 90286348379421,
+            "end_ns": 90286355488352,
+            "offset_bounds_ns": [
+              -1795799427197106676,
+              -1795799427197105957
+            ],
+            "uncertainty_ns": 1000719,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013589>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010772>"
+            ]
+          }
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "trace": null
+        }
+      ],
+      "clicks": [
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 0,
+          "ms": 103.09999999403954,
+          "http_ns": [
+            90283174333680,
+            90283328472030
+          ],
+          "inner_ns": [
+            90283226372031,
+            90283276433679
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 1,
+          "ms": 83,
+          "http_ns": [
+            90283328561842,
+            90283447269007
+          ],
+          "inner_ns": [
+            90283365269007,
+            90283410561842
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 2,
+          "ms": 80.5,
+          "http_ns": [
+            90283447360560,
+            90283545281471
+          ],
+          "inner_ns": [
+            90283465781471,
+            90283526860560
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 3,
+          "ms": 75.5,
+          "http_ns": [
+            90283545365160,
+            90283650767324
+          ],
+          "inner_ns": [
+            90283576267324,
+            90283619865160
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 0,
+          "ms": 78.20000000298023,
+          "http_ns": [
+            90283651037493,
+            90283752934615
+          ],
+          "inner_ns": [
+            90283675734615,
+            90283728237493
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 1,
+          "ms": 76,
+          "http_ns": [
+            90283753049341,
+            90283860317179
+          ],
+          "inner_ns": [
+            90283785317179,
+            90283828049341
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 2,
+          "ms": 90.29999999701977,
+          "http_ns": [
+            90283860400606,
+            90283983594503
+          ],
+          "inner_ns": [
+            90283894294504,
+            90283949700605
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 3,
+          "ms": 117,
+          "http_ns": [
+            90283983675369,
+            90284150452993
+          ],
+          "inner_ns": [
+            90284034452993,
+            90284099675369
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 0,
+          "ms": 83.90000000596046,
+          "http_ns": [
+            90284150657461,
+            90284257485281
+          ],
+          "inner_ns": [
+            90284174585281,
+            90284233557461
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 56
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 1,
+          "ms": 70.70000000298023,
+          "http_ns": [
+            90284257587803,
+            90284350846061
+          ],
+          "inner_ns": [
+            90284281146061,
+            90284327287803
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 2,
+          "ms": 75.1000000089407,
+          "http_ns": [
+            90284350935753,
+            90284448469318
+          ],
+          "inner_ns": [
+            90284374369318,
+            90284425035753
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 3,
+          "ms": 71.5,
+          "http_ns": [
+            90284448771989,
+            90284541969833
+          ],
+          "inner_ns": [
+            90284471469833,
+            90284519271989
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 0,
+          "ms": 72.70000000298023,
+          "http_ns": [
+            90285555593290,
+            90285642286996
+          ],
+          "inner_ns": [
+            90285570586996,
+            90285627293290
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 1,
+          "ms": 74.09999999403954,
+          "http_ns": [
+            90285642369827,
+            90285735026858
+          ],
+          "inner_ns": [
+            90285661926859,
+            90285715469826
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 2,
+          "ms": 74.8999999910593,
+          "http_ns": [
+            90285735120282,
+            90285830031169
+          ],
+          "inner_ns": [
+            90285756131170,
+            90285809020281
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 3,
+          "ms": 72.8999999910593,
+          "http_ns": [
+            90285830143939,
+            90285925900122
+          ],
+          "inner_ns": [
+            90285854000123,
+            90285902043938
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 0,
+          "ms": 74.79999999701977,
+          "http_ns": [
+            90285926045260,
+            90286021085537
+          ],
+          "inner_ns": [
+            90285947285538,
+            90285999845259
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 1,
+          "ms": 71.29999999701977,
+          "http_ns": [
+            90286021171710,
+            90286112046797
+          ],
+          "inner_ns": [
+            90286041746798,
+            90286091471709
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 2,
+          "ms": 72.69999998807907,
+          "http_ns": [
+            90286112210363,
+            90286206095989
+          ],
+          "inner_ns": [
+            90286134395990,
+            90286183910362
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 3,
+          "ms": 75.40000000596046,
+          "http_ns": [
+            90286206177412,
+            90286308670510
+          ],
+          "inner_ns": [
+            90286234270510,
+            90286280577412
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 0,
+          "ms": 74.19999998807907,
+          "http_ns": [
+            90286308819013,
+            90286396818250
+          ],
+          "inner_ns": [
+            90286323618251,
+            90286382019012
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 1,
+          "ms": 73.3999999910593,
+          "http_ns": [
+            90286396915651,
+            90286489552272
+          ],
+          "inner_ns": [
+            90286417152273,
+            90286469315650
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 2,
+          "ms": 77.20000000298023,
+          "http_ns": [
+            90286489678954,
+            90286586018965
+          ],
+          "inner_ns": [
+            90286509818965,
+            90286565878954
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 3,
+          "ms": 76.70000000298023,
+          "http_ns": [
+            90286586125592,
+            90286690148168
+          ],
+          "inner_ns": [
+            90286614448168,
+            90286661825592
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 0,
+          "ms": 79.3999999910593,
+          "http_ns": [
+            90286690326147,
+            90286788455726
+          ],
+          "inner_ns": [
+            90286710055727,
+            90286768726146
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 1,
+          "ms": 71.5,
+          "http_ns": [
+            90286788556238,
+            90286878031877
+          ],
+          "inner_ns": [
+            90286807531877,
+            90286859056238
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 2,
+          "ms": 74.09999999403954,
+          "http_ns": [
+            90286878111301,
+            90286970665363
+          ],
+          "inner_ns": [
+            90286897565364,
+            90286951211300
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 3,
+          "ms": 73.30000001192093,
+          "http_ns": [
+            90286970750552,
+            90287067369338
+          ],
+          "inner_ns": [
+            90286995069338,
+            90287043050552
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 0,
+          "ms": 72.5,
+          "http_ns": [
+            90287067457875,
+            90287160732834
+          ],
+          "inner_ns": [
+            90287089232834,
+            90287138957875
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 1,
+          "ms": 76.79999999701977,
+          "http_ns": [
+            90287160829203,
+            90287264231796
+          ],
+          "inner_ns": [
+            90287188431797,
+            90287236629202
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 2,
+          "ms": 120.8999999910593,
+          "http_ns": [
+            90287264334739,
+            90287408786299
+          ],
+          "inner_ns": [
+            90287288886300,
+            90287384234738
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 3,
+          "ms": 77.20000000298023,
+          "http_ns": [
+            90287408876786,
+            90287514525057
+          ],
+          "inner_ns": [
+            90287438325057,
+            90287485076786
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 0,
+          "ms": 82.69999998807907,
+          "http_ns": [
+            90287514644114,
+            90287619644226
+          ],
+          "inner_ns": [
+            90287537944227,
+            90287596344113
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 1,
+          "ms": 76.29999999701977,
+          "http_ns": [
+            90287619727790,
+            90287712545718
+          ],
+          "inner_ns": [
+            90287637245719,
+            90287695027789
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 2,
+          "ms": 73.5,
+          "http_ns": [
+            90287712628216,
+            90287804776522
+          ],
+          "inner_ns": [
+            90287732276522,
+            90287785128216
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 3,
+          "ms": 74.09999999403954,
+          "http_ns": [
+            90287804864071,
+            90287902335301
+          ],
+          "inner_ns": [
+            90287829235302,
+            90287877964070
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        }
+      ],
+      "backlog_checksums": {
+        "busy": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ],
+        "idle": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ]
+      },
+      "backlog_status": "clean",
+      "block": 2,
+      "order": [
+        "busy",
+        "idle",
+        "stock"
+      ]
+    },
+    {
+      "arm": "stock",
+      "profile_id": "overlap-6vl5sk6i",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 312.387883,
+          "start_ns": 90292971159929,
+          "end_ns": 90293283547812,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-99c07ee1ea60f519",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 349.193392,
+          "start_ns": 90293283801323,
+          "end_ns": 90293632994715,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-b01ff834b7339258",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 306.73759,
+          "start_ns": 90293633204001,
+          "end_ns": 90293939941591,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-40af0d5267c4f1e5",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 260.785984,
+          "start_ns": 90293940161075,
+          "end_ns": 90294200947059,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-8ee6533068c97a8a",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/usr/bin/git",
+      "path": "/usr/bin:/bin",
+      "startup_ms": 1816.31977,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 645.4000000059605,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 237.29999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 183.3999999910593,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 195.29999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 110.29999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 87.29999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 85.8999999910593,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 91.5,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 85.70000000298023,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 97.79999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 78,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 73.90000000596046,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 74,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73.40000000596046,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 74.29999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70.29999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 74.69999998807907,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73.6000000089407,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 77.59999999403954,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 84.90000000596046,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 77.90000000596046,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 71.29999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 118.40000000596046,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 81.3999999910593,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 71.19999998807907,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 68.30000001192093,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 70.40000000596046,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70.5,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 68.79999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73.79999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 101.8999999910593,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 71.8999999910593,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 68.59999999403954,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 71.29999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 72.29999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70.29999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 79.30000001192093,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 72.79999999701977,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 71,
+          "href": "http://127.0.0.1:38963/66d35a55-8322-4206-b999-71981b0ba00f/fixture-3"
+        }
+      ],
+      "browser_started_ns": 90297736603758,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <trial>/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   13447439..  13447454:     16:             last,eof\n<trial>/fixture/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-0-99c07ee1ea60f519/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   16594542..  16594557:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-0-99c07ee1ea60f519/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-1-b01ff834b7339258/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   16636820..  16636835:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-1-b01ff834b7339258/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-2-40af0d5267c4f1e5/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   16639673..  16639688:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-2-40af0d5267c4f1e5/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-3-8ee6533068c97a8a/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-3-8ee6533068c97a8a/d0/f0: 1 extent found",
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "waves": [
+        {
+          "arm": "idle",
+          "wave": 0,
+          "trace": {
+            "start_ns": 90313560852398,
+            "end_ns": 90313568762820,
+            "offset_bounds_ns": [
+              -1795799427197107108,
+              -1795799427197105875
+            ],
+            "uncertainty_ns": 1001233,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000014251>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010681>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "trace": {
+            "start_ns": 90314049022954,
+            "end_ns": 90314060996223,
+            "offset_bounds_ns": [
+              -1795799427197106726,
+              -1795799427197105946
+            ],
+            "uncertainty_ns": 1000780,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000015538>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000011260>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "trace": {
+            "start_ns": 90314479962307,
+            "end_ns": 90314486147847,
+            "offset_bounds_ns": [
+              -1795799427197106714,
+              -1795799427197105950
+            ],
+            "uncertainty_ns": 1000764,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000049171>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010605>"
+            ]
+          }
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "trace": null
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "trace": {
+            "start_ns": 90316072707650,
+            "end_ns": 90316118730663,
+            "offset_bounds_ns": [
+              -1795799427197106666,
+              -1795799427197105915
+            ],
+            "uncertainty_ns": 1000751,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013734>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010700>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "trace": {
+            "start_ns": 90316495621815,
+            "end_ns": 90316514924013,
+            "offset_bounds_ns": [
+              -1795799427197106654,
+              -1795799427197105975
+            ],
+            "uncertainty_ns": 1000679,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013674>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000011551>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "trace": {
+            "start_ns": 90316859203465,
+            "end_ns": 90316885022043,
+            "offset_bounds_ns": [
+              -1795799427197106728,
+              -1795799427197105886
+            ],
+            "uncertainty_ns": 1000842,
+            "successful_dedup": [
+              [
+                90316870529829,
+                90316870603706,
+                8192
+              ],
+              [
+                90316870766895,
+                90316870793540,
+                4096
+              ],
+              [
+                90316870825251,
+                90316870844703,
+                8192
+              ],
+              [
+                90316870870587,
+                90316870918536,
+                16384
+              ],
+              [
+                90316870945472,
+                90316870967945,
+                24576
+              ],
+              [
+                90316871241120,
+                90316871264158,
+                8192
+              ],
+              [
+                90316871389904,
+                90316871409524,
+                4096
+              ],
+              [
+                90316871434354,
+                90316871452209,
+                8192
+              ],
+              [
+                90316871477347,
+                90316871502092,
+                16384
+              ],
+              [
+                90316871539789,
+                90316871572361,
+                24576
+              ],
+              [
+                90316871853407,
+                90316871876084,
+                8192
+              ],
+              [
+                90316872007511,
+                90316872028959,
+                4096
+              ],
+              [
+                90316872054690,
+                90316872072396,
+                8192
+              ],
+              [
+                90316872097131,
+                90316872117484,
+                16384
+              ],
+              [
+                90316872142895,
+                90316872164468,
+                24576
+              ],
+              [
+                90316872399413,
+                90316872421388,
+                8192
+              ],
+              [
+                90316872547614,
+                90316872573308,
+                4096
+              ],
+              [
+                90316872603458,
+                90316872622374,
+                8192
+              ],
+              [
+                90316872650264,
+                90316872669791,
+                16384
+              ],
+              [
+                90316872695584,
+                90316872717942,
+                24576
+              ],
+              [
+                90316872939856,
+                90316872962736,
+                8192
+              ],
+              [
+                90316873097894,
+                90316873117560,
+                4096
+              ],
+              [
+                90316873142235,
+                90316873161654,
+                8192
+              ],
+              [
+                90316873187163,
+                90316873206097,
+                16384
+              ],
+              [
+                90316873231861,
+                90316873254434,
+                24576
+              ],
+              [
+                90316873473451,
+                90316873495112,
+                8192
+              ],
+              [
+                90316873627230,
+                90316873646125,
+                4096
+              ],
+              [
+                90316873670850,
+                90316873688995,
+                8192
+              ],
+              [
+                90316873714153,
+                90316873733258,
+                16384
+              ],
+              [
+                90316873758790,
+                90316873780154,
+                24576
+              ],
+              [
+                90316873994122,
+                90316874016989,
+                8192
+              ],
+              [
+                90316874148615,
+                90316874167651,
+                4096
+              ],
+              [
+                90316874193142,
+                90316874212512,
+                8192
+              ],
+              [
+                90316874238539,
+                90316874257544,
+                16384
+              ],
+              [
+                90316874283336,
+                90316874311525,
+                24576
+              ],
+              [
+                90316874578727,
+                90316874604676,
+                8192
+              ],
+              [
+                90316874746178,
+                90316875757661,
+                4096
+              ],
+              [
+                90316875801505,
+                90316875831837,
+                8192
+              ],
+              [
+                90316875865596,
+                90316875889069,
+                16384
+              ],
+              [
+                90316875918139,
+                90316875943231,
+                24576
+              ],
+              [
+                90316876237096,
+                90316876265810,
+                8192
+              ],
+              [
+                90316876414196,
+                90316876470424,
+                4096
+              ],
+              [
+                90316876499637,
+                90316876525110,
+                8192
+              ],
+              [
+                90316876554078,
+                90316876580638,
+                16384
+              ],
+              [
+                90316876609000,
+                90316876640214,
+                24576
+              ],
+              [
+                90316876948256,
+                90316876980516,
+                8192
+              ],
+              [
+                90316877136506,
+                90316877162327,
+                4096
+              ],
+              [
+                90316877188429,
+                90316877209035,
+                8192
+              ],
+              [
+                90316877234858,
+                90316877265428,
+                16384
+              ],
+              [
+                90316877298361,
+                90316877329222,
+                24576
+              ],
+              [
+                90316877735560,
+                90316877773672,
+                8192
+              ],
+              [
+                90316877911418,
+                90316877941447,
+                4096
+              ],
+              [
+                90316877975559,
+                90316878007025,
+                8192
+              ],
+              [
+                90316878036126,
+                90316878062094,
+                16384
+              ],
+              [
+                90316878090255,
+                90316878120614,
+                24576
+              ],
+              [
+                90316878411806,
+                90316878518410,
+                8192
+              ]
+            ],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 684032,
+                "bytes_submitted": 2404352,
+                "cached_pairs": 0,
+                "files_checked": 12,
+                "index_rows_examined": 140,
+                "ioctl_calls": 128,
+                "limited": true,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 1,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000014151>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010659>"
+            ]
+          }
+        }
+      ],
+      "clicks": [
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 0,
+          "ms": 110.29999999701977,
+          "http_ns": [
+            90313518493129,
+            90313664717872
+          ],
+          "inner_ns": [
+            90313555417873,
+            90313627793128
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 1,
+          "ms": 87.29999999701977,
+          "http_ns": [
+            90313664799102,
+            90313783298244
+          ],
+          "inner_ns": [
+            90313696998245,
+            90313751099101
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 2,
+          "ms": 85.8999999910593,
+          "http_ns": [
+            90313783393172,
+            90313894400160
+          ],
+          "inner_ns": [
+            90313809500161,
+            90313868293171
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 3,
+          "ms": 91.5,
+          "http_ns": [
+            90313894489965,
+            90314008648832
+          ],
+          "inner_ns": [
+            90313918148832,
+            90313984989965
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 0,
+          "ms": 85.70000000298023,
+          "http_ns": [
+            90314008771576,
+            90314130232386
+          ],
+          "inner_ns": [
+            90314045532386,
+            90314093471576
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 1,
+          "ms": 97.79999999701977,
+          "http_ns": [
+            90314130318308,
+            90314259627465
+          ],
+          "inner_ns": [
+            90314162827466,
+            90314227118307
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 2,
+          "ms": 78,
+          "http_ns": [
+            90314259707722,
+            90314348585931
+          ],
+          "inner_ns": [
+            90314271585931,
+            90314336707722
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 3,
+          "ms": 73.90000000596046,
+          "http_ns": [
+            90314348675698,
+            90314439308345
+          ],
+          "inner_ns": [
+            90314366408345,
+            90314421575698
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 0,
+          "ms": 74,
+          "http_ns": [
+            90314439531334,
+            90314535514002
+          ],
+          "inner_ns": [
+            90314462514002,
+            90314512531334
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 1,
+          "ms": 73.40000000596046,
+          "http_ns": [
+            90314535632417,
+            90314626555840
+          ],
+          "inner_ns": [
+            90314554155840,
+            90314608032417
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 2,
+          "ms": 74.29999999701977,
+          "http_ns": [
+            90314626635722,
+            90314720152993
+          ],
+          "inner_ns": [
+            90314646852994,
+            90314699935721
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 3,
+          "ms": 70.29999999701977,
+          "http_ns": [
+            90314720240223,
+            90314813272018
+          ],
+          "inner_ns": [
+            90314743972019,
+            90314789540222
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 0,
+          "ms": 74.69999998807907,
+          "http_ns": [
+            90314813372359,
+            90314913331531
+          ],
+          "inner_ns": [
+            90314839631532,
+            90314887072358
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 1,
+          "ms": 73.6000000089407,
+          "http_ns": [
+            90314913431660,
+            90315005077052
+          ],
+          "inner_ns": [
+            90314932477052,
+            90314986031660
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 2,
+          "ms": 77.59999999403954,
+          "http_ns": [
+            90315005161011,
+            90315106740957
+          ],
+          "inner_ns": [
+            90315030140958,
+            90315081761010
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 3,
+          "ms": 84.90000000596046,
+          "http_ns": [
+            90315106831279,
+            90315216681566
+          ],
+          "inner_ns": [
+            90315132781566,
+            90315190731279
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 0,
+          "ms": 77.90000000596046,
+          "http_ns": [
+            90315216767358,
+            90315320278750
+          ],
+          "inner_ns": [
+            90315243378750,
+            90315293667358
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 1,
+          "ms": 71.29999999701977,
+          "http_ns": [
+            90315320364601,
+            90315410753381
+          ],
+          "inner_ns": [
+            90315340453382,
+            90315390664600
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 2,
+          "ms": 118.40000000596046,
+          "http_ns": [
+            90315410831402,
+            90315554171569
+          ],
+          "inner_ns": [
+            90315436771569,
+            90315528231402
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 3,
+          "ms": 81.3999999910593,
+          "http_ns": [
+            90315554251220,
+            90315666988680
+          ],
+          "inner_ns": [
+            90315586588681,
+            90315634651219
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 0,
+          "ms": 71.19999998807907,
+          "http_ns": [
+            90315667092387,
+            90315762465793
+          ],
+          "inner_ns": [
+            90315692265794,
+            90315737292386
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 1,
+          "ms": 68.30000001192093,
+          "http_ns": [
+            90315762546993,
+            90315851996363
+          ],
+          "inner_ns": [
+            90315784696363,
+            90315829846993
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 2,
+          "ms": 70.40000000596046,
+          "http_ns": [
+            90315853337450,
+            90315941161272
+          ],
+          "inner_ns": [
+            90315871761272,
+            90315922737450
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 3,
+          "ms": 70.5,
+          "http_ns": [
+            90315941240370,
+            90316032614888
+          ],
+          "inner_ns": [
+            90315963114888,
+            90316010740370
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 0,
+          "ms": 68.79999999701977,
+          "http_ns": [
+            90316032724098,
+            90316118827917
+          ],
+          "inner_ns": [
+            90316051027918,
+            90316100524097
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 1,
+          "ms": 73.79999999701977,
+          "http_ns": [
+            90316118929994,
+            90316216134740
+          ],
+          "inner_ns": [
+            90316143334741,
+            90316191729993
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 2,
+          "ms": 101.8999999910593,
+          "http_ns": [
+            90316216220664,
+            90316354551321
+          ],
+          "inner_ns": [
+            90316253651322,
+            90316317120663
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 3,
+          "ms": 71.8999999910593,
+          "http_ns": [
+            90316354635259,
+            90316455774408
+          ],
+          "inner_ns": [
+            90316384874409,
+            90316425535258
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 0,
+          "ms": 68.59999999403954,
+          "http_ns": [
+            90316455899971,
+            90316542541271
+          ],
+          "inner_ns": [
+            90316474941272,
+            90316523499970
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 1,
+          "ms": 71.29999999701977,
+          "http_ns": [
+            90316542624956,
+            90316633604970
+          ],
+          "inner_ns": [
+            90316563304971,
+            90316612924955
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 2,
+          "ms": 72.29999999701977,
+          "http_ns": [
+            90316633686425,
+            90316725624749
+          ],
+          "inner_ns": [
+            90316654324750,
+            90316704986424
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 3,
+          "ms": 70.29999999701977,
+          "http_ns": [
+            90316725715274,
+            90316819254019
+          ],
+          "inner_ns": [
+            90316749954020,
+            90316795015273
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 0,
+          "ms": 79.30000001192093,
+          "http_ns": [
+            90316819371104,
+            90316923569115
+          ],
+          "inner_ns": [
+            90316845269115,
+            90316897671104
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 56
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 1,
+          "ms": 70,
+          "http_ns": [
+            90316923652801,
+            90317012604385
+          ],
+          "inner_ns": [
+            90316943604385,
+            90316992652801
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 2,
+          "ms": 72.79999999701977,
+          "http_ns": [
+            90317012695004,
+            90317103424645
+          ],
+          "inner_ns": [
+            90317031624646,
+            90317084495003
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 3,
+          "ms": 71,
+          "http_ns": [
+            90317103546111,
+            90317199128052
+          ],
+          "inner_ns": [
+            90317129128052,
+            90317173546111
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        }
+      ],
+      "backlog_checksums": {
+        "busy": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ],
+        "idle": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ]
+      },
+      "backlog_status": "clean",
+      "block": 3,
+      "order": [
+        "idle",
+        "stock",
+        "busy"
+      ]
+    }
+  ],
+  "kernel": "7.2.15-1-omarchy",
+  "host": "Linux Btrfs test host",
+  "filesystem": "btrfs",
+  "chromium": "Chromium 158.0.8127.88 Omarchy",
+  "sha256": {
+    "rust": "1a955bccc4fa7e22d8dff33f9cdbf3205e8ace4381310f3d818935245d2c6544",
+    "strace": "28ed5493ecf611b83ac0d0398cc1c4f09a228afaa7fce4737d14c8599cc796e2",
+    "t3": "c7af827718066e3ab1b3f060214b8983439dd6248bdb2357f074e665f79c1a07",
+    "node": "6dcdb9bbe2bf22bd053ba06d5ba7b8a2d92b2d3d8c714f3b2670be3d2728c9c8",
+    "chromedriver": "36b8c9f1226436affae9b07cf6d2fb5faae56ff9b7fd74442675a634d31b64f8"
+  },
+  "holdout_runner_sha256": "a607d7e4b6451888fd97595b5b8329921ee8bf30802c51952241af609a5e5f0a",
+  "runner_sha256": "e2cef387d9c4ff167e88aaf01ee61ea30f293e579ff1ab326e6a2a1befc83945"
+}

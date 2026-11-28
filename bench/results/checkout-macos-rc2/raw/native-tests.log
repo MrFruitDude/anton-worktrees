@@ -1,0 +1,95 @@
+   Compiling libc v0.2.191
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling zmij v1.0.23
+   Compiling bitflags v2.13.2
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling anyhow v1.0.105
+   Compiling once_cell v1.21.4
+   Compiling generic-array v0.14.7
+   Compiling fastrand v2.5.0
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling syn v3.0.10
+   Compiling digest v0.10.7
+   Compiling errno v0.3.15
+   Compiling cpufeatures v0.2.17
+   Compiling fs2 v0.4.3
+   Compiling sha2 v0.10.9
+   Compiling sha1 v0.10.7
+   Compiling tempfile v3.27.0
+   Compiling serde_derive v1.0.229
+   Compiling anton-worktrees v0.2.0-rc.2 (/private/tmp/anton-foreground-t3.c3ftN9/exact-5111f1b)
+    Finished `release` profile [optimized] target(s) in 8.63s
+     Running unittests src/lib.rs (/private/tmp/anton-foreground-t3.c3ftN9/cargo-artifacts/release/deps/strata_worktrees-30e70a599fb40f42)
+
+running 3 tests
+test install::launch_agent::plist_preserves_literal_xml_text ... ok
+test seed::native::stamping_a_dangling_symlink_preserves_its_missing_target ... ok
+test seed::publication_tests::a_concurrently_created_parent_keeps_its_contents ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/private/tmp/anton-foreground-t3.c3ftN9/cargo-artifacts/release/deps/strata_worktrees-13a442c4014a1ba7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/install.rs (/private/tmp/anton-foreground-t3.c3ftN9/cargo-artifacts/release/deps/install-7d22466fb8270530)
+
+running 6 tests
+Installed /var/folders/dc/vlrdt8x5645gkyfz5t0564tw0000gn/T/.tmp3Mtk84/test home/.local/bin/anton-worktrees. Run anton-worktrees enable-shell to configure PATH.
+test collisions_preserve_foreign_links_services_and_release ... ok
+test malformed_or_unreadable_profile_never_truncates_or_partially_edits ... ok
+test shell_roundtrip_preserves_dotfiles_and_precedence ... ok
+test service_uses_installed_binary_with_literal_paths_and_retryable_stop ... ok
+test migration_switches_complete_release_and_keeps_legacy_user_links ... ok
+test installed_git_gives_all_checkout_entries_fresh_apfs_times ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+     Running tests/linux_worker.rs (/private/tmp/anton-foreground-t3.c3ftN9/cargo-artifacts/release/deps/linux_worker-b904cd37a1e8fa62)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_cli.rs (/private/tmp/anton-foreground-t3.c3ftN9/cargo-artifacts/release/deps/native_cli-3a0678fb95af3c9b)
+
+running 5 tests
+test plain_git_forwards_bytes_status_and_environment_without_touching_home ... ok
+test native_publication_keeps_blank_stats_for_later_git_overrides ... ok
+test post_checkout_hooks_and_unsupported_options_run_once_in_native_git ... ok
+test failed_apfs_preparation_falls_back_once_without_leaking_a_registration ... ok
+test registered_checkouts_work_with_native_git_and_keep_independent_bytes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running tests/registry.rs (/private/tmp/anton-foreground-t3.c3ftN9/cargo-artifacts/release/deps/registry-64b14fb978458053)
+
+running 4 tests
+test git_lookup_does_not_create_private_state ... ok
+git version 2.55.0
+test ordinary_git_dispatch_leaves_fresh_state_untouched ... ok
+test git_shim_selects_first_unique_executable_after_itself ... ok
+test registry_trust_tombstones_and_atomic_latest_request ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+   Doc-tests strata_worktrees
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

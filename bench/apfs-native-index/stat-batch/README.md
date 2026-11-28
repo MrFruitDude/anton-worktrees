@@ -1,0 +1,7 @@
+# Collecting index metadata for the native T3 cache
+
+A Rust helper collected metadata for 6,001 T3 source paths in 10.9 ms compared with 15.4 ms using T3’s Node implementation in batches of 512. Both produced identical converted values on all 20 paired trials. Rust timing included starting the process and reading its output. Executables, symlinks, newlines, missing files and a non-directory path had separate checks. [Standalone timings](standalone.json) · [Rust code](helper.rs) · [Canaries](canaries.json)
+
+In real cached worktree requests, adding the helper took 208.3 ms at the median versus 203.5 ms for the existing cache. The helper won one of four paired blocks. Median first status after those same cache hits took 27.7 and 27.6 ms respectively. This experiment offers no basis for a checkout speed improvement.
+
+Both arms ran the extracted T3 nightly server under the same Node 25.2.1 launcher on MacBook Pro M4 Max, macOS 27.2.1. Each of eight disposable profiles used a persistent authenticated connection and made four creates. The 32 checkouts passed branch, Git status and content checks. All 24 expected hits matched eight sampled APFS clone IDs in the cache. The first create in each profile matched zero. Hashing and the external status command ran after the timed reply. A previous comparison used different runtimes and was excluded. [Per-request durations, digests and clone identities](rpc.json)

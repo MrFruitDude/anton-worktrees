@@ -1,0 +1,65 @@
+diff --git a/apps/server/src/vcs/worktreeCheckoutCache.ts b/apps/server/src/vcs/worktreeCheckoutCache.ts
+index 2ab8b68..56488ef 100644
+--- a/apps/server/src/vcs/worktreeCheckoutCache.ts
++++ b/apps/server/src/vcs/worktreeCheckoutCache.ts
+@@ -193,12 +193,15 @@ export const makeWorktreeCheckoutCache = Effect.fn("WorktreeCheckoutCache.make")
+   );
+ 
+   // Null for setups the cache cannot reproduce, such as sparse checkouts.
++  const readCheckoutConfig = (cwd: string) =>
++    git("fingerprint", cwd, ["config", "--null", "--get-regexp", CHECKOUT_CONFIG]);
++
+   const fingerprint = Effect.fn("WorktreeCheckoutCache.fingerprint")(function* (
+     cwd: string,
+     commonDir: string,
++    checkedConfig?: string | null,
+   ) {
+-    const config =
+-      (yield* git("fingerprint", cwd, ["config", "--null", "--get-regexp", CHECKOUT_CONFIG])) ?? "";
++    const config = (checkedConfig === undefined ? yield* readCheckoutConfig(cwd) : checkedConfig) ?? "";
+     const pairs = config
+       .split("\0")
+       .filter(Boolean)
+@@ -535,9 +538,12 @@ export const makeWorktreeCheckoutCache = Effect.fn("WorktreeCheckoutCache.make")
+ 
+     const populate = Effect.gen(function* () {
+       // What Git checked out, which can differ from `requested` when a tag shares the branch name.
+-      const target = yield* describe(worktreePath, "HEAD");
++      const [target, config] = yield* Effect.all([
++        describe(worktreePath, "HEAD"),
++        readCheckoutConfig(worktreePath),
++      ], { concurrency: 2 });
+       if (target === null || (yield* fileSystem.exists(target.indexHook))) return null;
+-      const worktreeFingerprint = yield* fingerprint(worktreePath, target.commonDir);
++      const worktreeFingerprint = yield* fingerprint(worktreePath, target.commonDir, config);
+       if (worktreeFingerprint === null) return null;
+       const compatible = entries.filter((entry) => entry.fingerprint === worktreeFingerprint);
+       let base = compatible.find((entry) => entry.tree === target.tree);
+@@ -556,15 +562,21 @@ export const makeWorktreeCheckoutCache = Effect.fn("WorktreeCheckoutCache.make")
+           directory: entry.directory,
+         }).pipe(Effect.andThen(discard(entry.directory)), Effect.as(null));
+       if (!(yield* directoriesUnchanged(base))) return yield* reject(base);
+-      yield* Effect.all([touch(base.directory), touch(requested.bucket)], { discard: true });
++      yield* Effect.all([touch(base.directory), touch(requested.bucket)], { discard: true, concurrency: 2 });
+ 
+       const files = path.join(base.directory, "files");
+       // The worktree folder already holds Git's `.git` file, so its entries are cloned one by one.
+-      yield* Effect.forEach(
+-        yield* fileSystem.readDirectory(files),
+-        (name) => clone(path.join(files, name), path.join(worktreePath, name)),
+-        { discard: true },
+-      );
++      // Join every native operation before rollback can remove its destination.
++      // A rejected FFI promise does not cancel a sibling kernel clone.
++      const cloneNames = yield* fileSystem.readDirectory(files);
++      yield* Effect.uninterruptible(Effect.gen(function* () {
++        const copies = yield* Effect.forEach(cloneNames,
++          (name) => Effect.exit(clone(path.join(files, name), path.join(worktreePath, name))),
++          { concurrency: 4 });
++        for (const copy of copies) {
++          if (Exit.isFailure(copy)) return yield* Effect.failCause(copy.cause);
++        }
++      }));
+       // Checked again: a file added during the clone would otherwise come along unnoticed.
+       if (!(yield* directoriesUnchanged(base))) return yield* reject(base);
+       // A tracked hooks folder only exists once the files do; Git would have run this hook.

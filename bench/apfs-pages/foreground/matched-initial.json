@@ -1,0 +1,982 @@
+{
+  "macos": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "host": "Apple Silicon Mac mini",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "warm_sha256": "031109a866eef68f623ca7e5598845d3d087cd9817041e0353850d81ef0fb864",
+  "direct_sha256": "7020aa4ebf69cfd2d498c5b8d8650126fa96ebc48d85adc8e52c1e9afc782fe7",
+  "t3_sha256": "eff9499d525851a752da4cae75ddea507166ddc93c01b4536f6151a6d40851dd",
+  "trials": [
+    {
+      "arm": "cli-warm",
+      "rows": [
+        {
+          "revision": 0,
+          "repeat": 0,
+          "create_ms": 213.981625,
+          "first_status_ms": 75.347708,
+          "combined_ms": 289.329333,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 27541504,
+            "Operations (Write)": 80,
+            "Bytes (Read)": 26198528,
+            "Operations (Read)": 275
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 0,
+          "repeat": 1,
+          "create_ms": 64.868375,
+          "first_status_ms": 116.762958,
+          "combined_ms": 181.63133299999998,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 0,
+          "repeat": 2,
+          "create_ms": 64.82825,
+          "first_status_ms": 116.784417,
+          "combined_ms": 181.612667,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 0,
+          "create_ms": 80.398,
+          "first_status_ms": 76.954,
+          "combined_ms": 157.35199999999998,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 27553792,
+            "Operations (Write)": 80,
+            "Bytes (Read)": 373248,
+            "Operations (Read)": 207
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 1,
+          "repeat": 1,
+          "create_ms": 66.179041,
+          "first_status_ms": 116.670541,
+          "combined_ms": 182.849582,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 2,
+          "create_ms": 66.521875,
+          "first_status_ms": 125.302291,
+          "combined_ms": 191.824166,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 0,
+          "create_ms": 81.554333,
+          "first_status_ms": 80.620459,
+          "combined_ms": 162.174792,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 27557888,
+            "Operations (Write)": 82,
+            "Bytes (Read)": 373248,
+            "Operations (Read)": 207
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 2,
+          "repeat": 1,
+          "create_ms": 67.262792,
+          "first_status_ms": 117.191,
+          "combined_ms": 184.45379200000002,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 2,
+          "create_ms": 67.414166,
+          "first_status_ms": 125.1585,
+          "combined_ms": 192.572666,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 0,
+          "create_ms": 76.7055,
+          "first_status_ms": 76.51225,
+          "combined_ms": 153.21775,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 27557888,
+            "Operations (Write)": 85,
+            "Bytes (Read)": 373248,
+            "Operations (Read)": 207
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 3,
+          "repeat": 1,
+          "create_ms": 67.937792,
+          "first_status_ms": 116.193333,
+          "combined_ms": 184.131125,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 2,
+          "create_ms": 67.645667,
+          "first_status_ms": 125.415458,
+          "combined_ms": 193.061125,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        }
+      ],
+      "warms_ms": [
+        107.089292,
+        274.205083,
+        301.502833,
+        319.468
+      ],
+      "source_and_install_bytes": 52305920,
+      "created_bytes": 189534208,
+      "edited_bytes": 189661184,
+      "flow_io": {
+        "Bytes (Write)": 170688512,
+        "Operations (Write)": 634,
+        "Bytes (Read)": 360354304,
+        "Operations (Read)": 5113
+      },
+      "first_shared_4k_offsets": [
+        [
+          0,
+          2550
+        ],
+        [
+          0,
+          2550
+        ],
+        [
+          0,
+          2550
+        ]
+      ],
+      "changed_file_union_bytes": {
+        "package-lock.json": 24993792,
+        "texture.ppm": 37888000
+      },
+      "correct_worktrees": 12,
+      "seeds": 4,
+      "io_control": {
+        "Bytes (Write)": 1126400,
+        "Operations (Write)": 9,
+        "Bytes (Read)": 377344,
+        "Operations (Read)": 208
+      },
+      "forced_remounts": 0
+    },
+    {
+      "arm": "cli-direct",
+      "rows": [
+        {
+          "revision": 0,
+          "repeat": 0,
+          "create_ms": 180.255708,
+          "first_status_ms": 80.108625,
+          "combined_ms": 260.364333,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 27541504,
+            "Operations (Write)": 80,
+            "Bytes (Read)": 26198528,
+            "Operations (Read)": 276
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 0,
+          "repeat": 1,
+          "create_ms": 77.35775,
+          "first_status_ms": 119.619583,
+          "combined_ms": 196.977333,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 0,
+          "repeat": 2,
+          "create_ms": 81.531375,
+          "first_status_ms": 122.059292,
+          "combined_ms": 203.590667,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 0,
+          "create_ms": 419.774041,
+          "first_status_ms": 90.445542,
+          "combined_ms": 510.219583,
+          "hits": [
+            "adjacent-hit"
+          ],
+          "first_io": {
+            "Bytes (Write)": 11018240,
+            "Operations (Write)": 68,
+            "Bytes (Read)": 38072832,
+            "Operations (Read)": 626
+          },
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 1,
+          "create_ms": 65.70025,
+          "first_status_ms": 113.835333,
+          "combined_ms": 179.535583,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 2,
+          "create_ms": 65.843667,
+          "first_status_ms": 114.538625,
+          "combined_ms": 180.382292,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 0,
+          "create_ms": 343.559042,
+          "first_status_ms": 76.9,
+          "combined_ms": 420.45904199999995,
+          "hits": [
+            "adjacent-hit"
+          ],
+          "first_io": {
+            "Bytes (Write)": 11051008,
+            "Operations (Write)": 76,
+            "Bytes (Read)": 38072832,
+            "Operations (Read)": 449
+          },
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 1,
+          "create_ms": 66.914083,
+          "first_status_ms": 115.591041,
+          "combined_ms": 182.50512400000002,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 2,
+          "create_ms": 66.464291,
+          "first_status_ms": 115.158459,
+          "combined_ms": 181.62275,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 0,
+          "create_ms": 347.962958,
+          "first_status_ms": 76.935833,
+          "combined_ms": 424.898791,
+          "hits": [
+            "adjacent-hit"
+          ],
+          "first_io": {
+            "Bytes (Write)": 11079680,
+            "Operations (Write)": 77,
+            "Bytes (Read)": 38072832,
+            "Operations (Read)": 457
+          },
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 1,
+          "create_ms": 67.886542,
+          "first_status_ms": 114.488958,
+          "combined_ms": 182.3755,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 2,
+          "create_ms": 68.0685,
+          "first_status_ms": 114.597042,
+          "combined_ms": 182.66554200000002,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        }
+      ],
+      "warms_ms": [
+        132.142125,
+        297.124375,
+        295.805209,
+        294.954917
+      ],
+      "source_and_install_bytes": 52305920,
+      "created_bytes": 108003328,
+      "edited_bytes": 108158976,
+      "flow_io": {
+        "Bytes (Write)": 120721408,
+        "Operations (Write)": 553,
+        "Bytes (Read)": 473453056,
+        "Operations (Read)": 5407
+      },
+      "first_shared_4k_offsets": [
+        [
+          2534,
+          2550
+        ],
+        [
+          2534,
+          2550
+        ],
+        [
+          2530,
+          2550
+        ]
+      ],
+      "changed_file_union_bytes": {
+        "package-lock.json": 12644352,
+        "texture.ppm": 19116032
+      },
+      "correct_worktrees": 12,
+      "seeds": 4,
+      "io_control": {
+        "Bytes (Write)": 1126400,
+        "Operations (Write)": 9,
+        "Bytes (Read)": 377344,
+        "Operations (Read)": 208
+      },
+      "forced_remounts": 0
+    },
+    {
+      "arm": "rpc-native",
+      "rows": [
+        {
+          "revision": 0,
+          "repeat": 0,
+          "create_ms": 299.198375,
+          "first_status_ms": 101.100333,
+          "combined_ms": 400.29870800000003,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 54775808,
+            "Operations (Write)": 120,
+            "Bytes (Read)": 51577344,
+            "Operations (Read)": 632
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 0,
+          "repeat": 1,
+          "create_ms": 139.25975,
+          "first_status_ms": 12.992417,
+          "combined_ms": 152.252167,
+          "hits": [],
+          "shared_stable": 32
+        },
+        {
+          "revision": 0,
+          "repeat": 2,
+          "create_ms": 118.796875,
+          "first_status_ms": 13.497625,
+          "combined_ms": 132.2945,
+          "hits": [],
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 0,
+          "create_ms": 172.960417,
+          "first_status_ms": 39.422667,
+          "combined_ms": 212.383084,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 10903552,
+            "Operations (Write)": 45,
+            "Bytes (Read)": 373248,
+            "Operations (Read)": 207
+          },
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 1,
+          "create_ms": 153.218916,
+          "first_status_ms": 39.3215,
+          "combined_ms": 192.540416,
+          "hits": [],
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 2,
+          "create_ms": 159.47975,
+          "first_status_ms": 39.196541,
+          "combined_ms": 198.676291,
+          "hits": [],
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 0,
+          "create_ms": 155.5985,
+          "first_status_ms": 38.734875,
+          "combined_ms": 194.333375,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 10788864,
+            "Operations (Write)": 39,
+            "Bytes (Read)": 373248,
+            "Operations (Read)": 207
+          },
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 1,
+          "create_ms": 152.234625,
+          "first_status_ms": 38.966292,
+          "combined_ms": 191.200917,
+          "hits": [],
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 2,
+          "create_ms": 159.39375,
+          "first_status_ms": 39.204042,
+          "combined_ms": 198.59779200000003,
+          "hits": [],
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 0,
+          "create_ms": 150.8555,
+          "first_status_ms": 39.252584,
+          "combined_ms": 190.10808400000002,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 10809344,
+            "Operations (Write)": 35,
+            "Bytes (Read)": 373248,
+            "Operations (Read)": 207
+          },
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 1,
+          "create_ms": 153.486125,
+          "first_status_ms": 39.305459,
+          "combined_ms": 192.791584,
+          "hits": [],
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 2,
+          "create_ms": 161.185042,
+          "first_status_ms": 40.395042,
+          "combined_ms": 201.580084,
+          "hits": [],
+          "shared_stable": 32
+        }
+      ],
+      "warms_ms": [],
+      "source_and_install_bytes": 51351552,
+      "created_bytes": 203538432,
+      "edited_bytes": 203702272,
+      "flow_io": {
+        "Bytes (Write)": 151805952,
+        "Operations (Write)": 476,
+        "Bytes (Read)": 54563328,
+        "Operations (Read)": 2288
+      },
+      "first_shared_4k_offsets": [
+        [
+          0,
+          2550
+        ],
+        [
+          0,
+          2550
+        ],
+        [
+          0,
+          2550
+        ]
+      ],
+      "changed_file_union_bytes": {
+        "package-lock.json": 49790976,
+        "texture.ppm": 75546624
+      },
+      "correct_worktrees": 12,
+      "seeds": 1,
+      "io_control": {
+        "Bytes (Write)": 1122304,
+        "Operations (Write)": 10,
+        "Bytes (Read)": 377344,
+        "Operations (Read)": 208
+      },
+      "forced_remounts": 0
+    },
+    {
+      "arm": "rpc-direct",
+      "rows": [
+        {
+          "revision": 0,
+          "repeat": 0,
+          "create_ms": 294.134334,
+          "first_status_ms": 28.743792,
+          "combined_ms": 322.878126,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 27639808,
+            "Operations (Write)": 91,
+            "Bytes (Read)": 51581440,
+            "Operations (Read)": 487
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 0,
+          "repeat": 1,
+          "create_ms": 372.812333,
+          "first_status_ms": 92.847084,
+          "combined_ms": 465.659417,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 0,
+          "repeat": 2,
+          "create_ms": 409.110041,
+          "first_status_ms": 83.009208,
+          "combined_ms": 492.119249,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 0,
+          "create_ms": 558.665,
+          "first_status_ms": 79.675209,
+          "combined_ms": 638.340209,
+          "hits": [
+            "adjacent-hit"
+          ],
+          "first_io": {
+            "Bytes (Write)": 11038720,
+            "Operations (Write)": 75,
+            "Bytes (Read)": 38072832,
+            "Operations (Read)": 437
+          },
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 1,
+          "create_ms": 328.17375,
+          "first_status_ms": 79.812875,
+          "combined_ms": 407.986625,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 2,
+          "create_ms": 343.169834,
+          "first_status_ms": 18.050458,
+          "combined_ms": 361.220292,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 0,
+          "create_ms": 568.045541,
+          "first_status_ms": 82.160833,
+          "combined_ms": 650.206374,
+          "hits": [
+            "adjacent-hit"
+          ],
+          "first_io": {
+            "Bytes (Write)": 11137024,
+            "Operations (Write)": 80,
+            "Bytes (Read)": 38072832,
+            "Operations (Read)": 449
+          },
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 1,
+          "create_ms": 329.4175,
+          "first_status_ms": 13.086375,
+          "combined_ms": 342.503875,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 2,
+          "create_ms": 353.450041,
+          "first_status_ms": 81.567709,
+          "combined_ms": 435.01775,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 0,
+          "create_ms": 580.207375,
+          "first_status_ms": 79.910125,
+          "combined_ms": 660.1175,
+          "hits": [
+            "adjacent-hit"
+          ],
+          "first_io": {
+            "Bytes (Write)": 11202560,
+            "Operations (Write)": 83,
+            "Bytes (Read)": 38072832,
+            "Operations (Read)": 632
+          },
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 1,
+          "create_ms": 328.95225,
+          "first_status_ms": 79.665625,
+          "combined_ms": 408.617875,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 2,
+          "create_ms": 354.424459,
+          "first_status_ms": 13.858958,
+          "combined_ms": 368.283417,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        }
+      ],
+      "warms_ms": [
+        119.232166,
+        313.496917,
+        317.3045,
+        318.020875
+      ],
+      "source_and_install_bytes": 52305920,
+      "created_bytes": 110895104,
+      "edited_bytes": 111054848,
+      "flow_io": {
+        "Bytes (Write)": 122421248,
+        "Operations (Write)": 754,
+        "Bytes (Read)": 498835968,
+        "Operations (Read)": 6321
+      },
+      "first_shared_4k_offsets": [
+        [
+          2534,
+          2550
+        ],
+        [
+          2534,
+          2550
+        ],
+        [
+          2530,
+          2550
+        ]
+      ],
+      "changed_file_union_bytes": {
+        "package-lock.json": 12644352,
+        "texture.ppm": 19116032
+      },
+      "correct_worktrees": 12,
+      "seeds": 4,
+      "io_control": {
+        "Bytes (Write)": 1126400,
+        "Operations (Write)": 9,
+        "Bytes (Read)": 377344,
+        "Operations (Read)": 208
+      },
+      "forced_remounts": 0
+    },
+    {
+      "arm": "rpc-warm",
+      "rows": [
+        {
+          "revision": 0,
+          "repeat": 0,
+          "create_ms": 311.703167,
+          "first_status_ms": 46.411292,
+          "combined_ms": 358.114459,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 27656192,
+            "Operations (Write)": 91,
+            "Bytes (Read)": 51581440,
+            "Operations (Read)": 489
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 0,
+          "repeat": 1,
+          "create_ms": 325.37725,
+          "first_status_ms": 86.569625,
+          "combined_ms": 411.946875,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 0,
+          "repeat": 2,
+          "create_ms": 348.352583,
+          "first_status_ms": 80.300875,
+          "combined_ms": 428.653458,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 0,
+          "create_ms": 308.964958,
+          "first_status_ms": 79.775333,
+          "combined_ms": 388.740291,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 27721728,
+            "Operations (Write)": 103,
+            "Bytes (Read)": 373248,
+            "Operations (Read)": 207
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 1,
+          "repeat": 1,
+          "create_ms": 330.084084,
+          "first_status_ms": 79.991625,
+          "combined_ms": 410.075709,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 1,
+          "repeat": 2,
+          "create_ms": 346.42,
+          "first_status_ms": 79.903,
+          "combined_ms": 426.32300000000004,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 0,
+          "create_ms": 307.915458,
+          "first_status_ms": 79.565042,
+          "combined_ms": 387.4805,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 27770880,
+            "Operations (Write)": 100,
+            "Bytes (Read)": 373248,
+            "Operations (Read)": 207
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 2,
+          "repeat": 1,
+          "create_ms": 334.885708,
+          "first_status_ms": 80.43975,
+          "combined_ms": 415.325458,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 2,
+          "repeat": 2,
+          "create_ms": 364.179458,
+          "first_status_ms": 79.606375,
+          "combined_ms": 443.785833,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 0,
+          "create_ms": 304.127708,
+          "first_status_ms": 79.987542,
+          "combined_ms": 384.11525,
+          "hits": [],
+          "first_io": {
+            "Bytes (Write)": 27746304,
+            "Operations (Write)": 94,
+            "Bytes (Read)": 373248,
+            "Operations (Read)": 207
+          },
+          "shared_stable": 0
+        },
+        {
+          "revision": 3,
+          "repeat": 1,
+          "create_ms": 326.73925,
+          "first_status_ms": 79.98275,
+          "combined_ms": 406.72200000000004,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        },
+        {
+          "revision": 3,
+          "repeat": 2,
+          "create_ms": 363.990042,
+          "first_status_ms": 84.831708,
+          "combined_ms": 448.82175,
+          "hits": [
+            "seed-hit"
+          ],
+          "shared_stable": 32
+        }
+      ],
+      "warms_ms": [
+        106.984834,
+        297.479666,
+        286.627583,
+        307.152417
+      ],
+      "source_and_install_bytes": 52305920,
+      "created_bytes": 192372736,
+      "edited_bytes": 192516096,
+      "flow_io": {
+        "Bytes (Write)": 172179456,
+        "Operations (Write)": 768,
+        "Bytes (Read)": 385737216,
+        "Operations (Read)": 5370
+      },
+      "first_shared_4k_offsets": [
+        [
+          0,
+          2550
+        ],
+        [
+          0,
+          2550
+        ],
+        [
+          0,
+          2550
+        ]
+      ],
+      "changed_file_union_bytes": {
+        "package-lock.json": 24993792,
+        "texture.ppm": 37888000
+      },
+      "correct_worktrees": 12,
+      "seeds": 4,
+      "io_control": {
+        "Bytes (Write)": 1126400,
+        "Operations (Write)": 9,
+        "Bytes (Read)": 377344,
+        "Operations (Read)": 208
+      },
+      "forced_remounts": 0
+    }
+  ],
+  "revs": [
+    "3cf8a869dfa008b130543049942d9273f9f1b28c",
+    "8cdb7cda55b3c2a4ed28e03180eca71f508054d4",
+    "e455d582301fed5f149f7bbee8afe12529adb9c2",
+    "227bb7138df7791c72b3238136b6cdbc78df570d"
+  ]
+}

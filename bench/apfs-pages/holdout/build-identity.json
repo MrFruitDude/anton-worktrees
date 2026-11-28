@@ -1,0 +1,48 @@
+{
+  "head": "d5ba3332d14608cbfd5f58f8992c5ee53b002ea5",
+  "build_command": "cargo build --release --locked --offline --bins",
+  "patches": [
+    "adjacent.patch",
+    "pages.patch",
+    "retain-donor.patch"
+  ],
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "macOS": "27.0.1",
+  "cpu": "Apple M1",
+  "logical_cpus": "8",
+  "source": {
+    "Cargo.lock": "9f78d63dcffc076afab3bb67f17f04d24c75828d4f4c66d1824c68f98579dbe5",
+    "Cargo.toml": "a5b32dd2cce151c22b14a9bfb0854a87a89b0bbfe5e4fd8af1b23f88ad61b8f8",
+    "src/bin/qualify.rs": "2af3e76e35af14a7b19772b8139360ab89fec0c9dcd86c7b01dda887d730ef14",
+    "src/discovery.rs": "9cee846f75c43429ddd3303933df772624b5cab96a25e30c2806509f93c0f750",
+    "src/install.rs": "c85281a930ac570e12dca5a4380a64b0cefe7863e3d6f7f5b37a5165c827e7e6",
+    "src/lib.rs": "641376854826f5878c774d8ce67d9db64fd9e24ccb0602e68277fd80add781b3",
+    "src/linux_worker.rs": "8cbe25f860aa29587a2841dbc20431ed51021ab0b8c46915313fe0eadd734190",
+    "src/main.rs": "164017364cde51cd50b491991817d3daa39688bf24f3ed1ea949ba84724531bf",
+    "src/registry.rs": "db7e56e54199650d6a3c1ba363b86a00b960d98eb11a34f50825104317015ae5",
+    "src/seed/donor.rs": "914a5c01b68254ec5cabb1ef826f481e47caab3d574d6e996398fd3f6c76e3ab",
+    "src/seed/native.rs": "ae4707e297269b50b72e1ec7cd434f59b8e0337148ececdb1fe06cddee7431f7",
+    "src/seed/pages.rs": "b70e224d48af8e6b955b01f832b94a20a9e6989d728b91ef123e19380221b562",
+    "src/seed.rs": "961916f15ad9734bf88a2a65adbb0bbe3d2b10e1e355fbd2a9ca301a4dc5aca1"
+  },
+  "source_sha256": "e3b651e482e0bbb088800dabb74aa65b01645ce1a26d95305dc7ad5b3f59e575",
+  "helpers": {
+    "apfs-multirev/adjacent.patch": "55b6e374be07a62dface43d9c3d17189f56c238df49f9d29b8242257cc29c1c2",
+    "apfs-multirev/bench.py": "4dabe72708d05394b7336c451a3d654341269c270ef93e68aa83f424e1e41a5a",
+    "apfs-multirev/pages.patch": "b09882934a77ccd16442ef8b24ca2a577d4d87f8e8808798381611a717d8b399",
+    "apfs-multirev/pages.py": "3fabcce1544fd921be5c1830ffc5e49b75fd819731a5207b2111e5e7deb0e44b",
+    "apfs-multirev/retain-donor.patch": "356472358428c1bd25c73a0b2e55ab608d74dc1548e7a28bb05df6b98d71ef96",
+    "apfs-multirev/t3_page.py": "3d59d998f4017e73678b194f553b61b40fb0ff40bb68104e4d31d3f9045f7f68",
+    "t3bench/t3_rpc.py": "d9c2375e4c1eb5f7e2e6dc3d312507c886e2d6f5fa4b8ae7fbba773b4f4049f2",
+    "t3bench/thread_open.js": "8b99d0bcd638c95596619e8f712f19b62765c6117550432fb060030bc290ae1b",
+    "t3bench/thread_open.py": "94da0cef72b4e713d721456360484fb2b772d3e2f425e96aeb84190752637e68",
+    "t3bench/thread_open_holdout.py": "a607d7e4b6451888fd97595b5b8329921ee8bf30802c51952241af609a5e5f0a"
+  },
+  "git_command": "/usr/bin/git",
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "xcode_git_path": "/Applications/Xcode.app/Contents/Developer/usr/bin/git",
+  "chromium": "Google Chrome for Testing 158.0.8127.88",
+  "chromium_sha256": "61c256bd09e73a6a17198764d8c1965b58bc8de140c264f4175e798a087f2d97",
+  "driver": "ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+  "rust": "rustc 1.93.0 (254b59607 2026-01-19)"
+}

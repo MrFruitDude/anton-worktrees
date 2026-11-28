@@ -1,0 +1,234 @@
+--- a/src/seed/stream.rs
++++ b/src/seed/stream.rs
+@@ -1,8 +1,6 @@
+ // Bounded qualification of raw, equal-length blob changes on private APFS clones.
+ use super::{checked, native, private_git, Result};
+ use anyhow::{ensure, Context};
+-use sha1::Sha1;
+-use sha2::{Digest, Sha256};
+ use std::{
+     collections::HashMap,
+     fs,
+@@ -20,6 +18,7 @@
+ };
+ 
+ const PAGE: usize = 4096;
++const CHUNK: usize = 256 * 1024;
+ const MAX_FILE: u64 = 16 << 20;
+ const MIN_FILE: u64 = 256 << 10;
+ const MAX_PATCH: usize = 1 << 20;
+@@ -46,31 +45,49 @@
+     })
+ }
+ 
+-enum Hash {
+-    Sha1(Sha1),
+-    Sha256(Sha256),
++unsafe extern "C" {
++    fn qualify_digest_create(sha256: libc::c_int) -> *mut libc::c_void;
++    fn qualify_digest_update(ctx: *mut libc::c_void, data: *const u8, len: u32) -> libc::c_int;
++    fn qualify_digest_final(ctx: *mut libc::c_void, data: *mut u8) -> libc::c_int;
++    fn qualify_digest_free(ctx: *mut libc::c_void);
++}
++struct Hash(std::ptr::NonNull<libc::c_void>);
++impl Drop for Hash {
++    fn drop(&mut self) {
++        unsafe { qualify_digest_free(self.0.as_ptr()) }
++    }
+ }
+ impl Hash {
+     fn new(oid: &str, len: u64) -> Result<Self> {
+-        let mut h = match oid.len() {
+-            40 => Self::Sha1(Sha1::new()),
+-            64 => Self::Sha256(Sha256::new()),
+-            _ => anyhow::bail!("unknown object format"),
+-        };
+-        h.update(format!("blob {len}\0").as_bytes());
++        ensure!(matches!(oid.len(), 40 | 64), "unknown object format");
++        let ctx =
++            std::ptr::NonNull::new(unsafe { qualify_digest_create((oid.len() == 64).into()) })
++                .context("allocate hash context")?;
++        let mut h = Self(ctx);
++        h.update(format!("blob {len}\0").as_bytes())?;
+         Ok(h)
+     }
+-    fn update(&mut self, bytes: &[u8]) {
+-        match self {
+-            Self::Sha1(h) => h.update(bytes),
+-            Self::Sha256(h) => h.update(bytes),
+-        }
+-    }
+-    fn matches(self, want: &str) -> bool {
+-        match self {
+-            Self::Sha1(h) => format!("{:x}", h.finalize()) == want,
+-            Self::Sha256(h) => format!("{:x}", h.finalize()) == want,
+-        }
++    fn update(&mut self, bytes: &[u8]) -> Result<()> {
++        ensure!(
++            unsafe {
++                qualify_digest_update(self.0.as_ptr(), bytes.as_ptr(), u32::try_from(bytes.len())?)
++            } == 1,
++            "update blob digest"
++        );
++        Ok(())
++    }
++    fn matches(self, oid: &str) -> Result<bool> {
++        let mut output = [0u8; 32];
++        ensure!(
++            unsafe { qualify_digest_final(self.0.as_ptr(), output.as_mut_ptr()) } == 1,
++            "finish blob digest"
++        );
++        let mut hex = String::with_capacity(oid.len());
++        for n in &output[..oid.len() / 2] {
++            use std::fmt::Write;
++            write!(hex, "{n:02x}")?;
++        }
++        Ok(hex == oid)
+     }
+ }
+ 
+@@ -260,39 +277,50 @@
+                 let mut allow = true;
+                 let mut old_hash = Hash::new(c.old, c.len)?;
+                 let mut new_hash = Hash::new(c.new.oid, c.len)?;
+-                let (mut before, mut after) = ([0u8; PAGE], [0u8; PAGE]);
++                let (mut before, mut after) = (vec![0u8; CHUNK], vec![0u8; CHUNK]);
+                 let mut runs: Vec<(u64, Vec<u8>)> = Vec::new();
+                 let mut changed = 0;
+-                for off in (0..c.len).step_by(PAGE) {
+-                    let n = (c.len - off).min(PAGE as u64) as usize;
++                for off in (0..c.len).step_by(CHUNK) {
++                    let n = (c.len - off).min(CHUNK as u64) as usize;
+                     file.read_exact_at(&mut before[..n], off)?;
+                     r.read_exact(&mut after[..n])?;
+-                    old_hash.update(&before[..n]);
+-                    new_hash.update(&after[..n]);
+-                    if allow && before[..n] != after[..n] {
+-                        changed += n;
++                    old_hash.update(&before[..n])?;
++                    new_hash.update(&after[..n])?;
++                    if !allow || before[..n] == after[..n] {
++                        continue;
++                    }
++                    for (idx, (original, target)) in before[..n]
++                        .chunks(PAGE)
++                        .zip(after[..n].chunks(PAGE))
++                        .enumerate()
++                    {
++                        if original == target {
++                            continue;
++                        }
++                        changed += target.len();
+                         if changed > MAX_PATCH.min(c.len as usize / 4) {
+                             runs.clear();
+                             allow = false;
+-                            continue;
++                            break;
+                         }
++                        let pos = off + (idx * PAGE) as u64;
+                         if let Some((start, data)) = runs.last_mut() {
+-                            if *start + data.len() as u64 == off {
+-                                data.extend_from_slice(&after[..n]);
++                            if *start + data.len() as u64 == pos {
++                                data.extend_from_slice(target);
+                                 continue;
+                             }
+                         }
+-                        runs.push((off, after[..n].to_vec()));
++                        runs.push((pos, target.to_vec()));
+                     }
+                 }
+                 let mut newline = [0; 1];
+                 r.read_exact(&mut newline)?;
+                 ensure!(
+-                    newline == [b'\n'] && new_hash.matches(c.new.oid),
++                    newline == [b'\n'] && new_hash.matches(c.new.oid)?,
+                     "target blob integrity mismatch"
+                 );
+                 ensure!(
+-                    old_hash.matches(c.old),
++                    old_hash.matches(c.old)?,
+                     "donor file differs from its Git object"
+                 );
+                 streamed += c.len;
+@@ -303,13 +331,13 @@
+                     file.write_all_at(data, *off)?;
+                 }
+                 let mut verify = Hash::new(c.new.oid, c.len)?;
+-                for off in (0..c.len).step_by(PAGE) {
+-                    let n = (c.len - off).min(PAGE as u64) as usize;
++                for off in (0..c.len).step_by(CHUNK) {
++                    let n = (c.len - off).min(CHUNK as u64) as usize;
+                     file.read_exact_at(&mut after[..n], off)?;
+-                    verify.update(&after[..n]);
++                    verify.update(&after[..n])?;
+                 }
+                 ensure!(
+-                    verify.matches(c.new.oid),
++                    verify.matches(c.new.oid)?,
+                     "patched inode failed blob verification"
+                 );
+                 ensure!(eligible(file, &c.path, c.len)?, "private metadata changed");
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -29,3 +29,6 @@
+ [profile.release]
+ strip = true
+ lto = "thin"
++
++[build-dependencies]
++cc = "1"
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -20,6 +20,7 @@
+ version = "0.2.0-rc.1"
+ dependencies = [
+  "anyhow",
++ "cc",
+  "fs2",
+  "libc",
+  "rusqlite",
+--- /dev/null
++++ b/build.rs
+@@ -0,0 +1,8 @@
++fn main() {
++    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
++        println!("cargo:rerun-if-changed=src/seed/apple_digest.c");
++        cc::Build::new()
++            .file("src/seed/apple_digest.c")
++            .compile("qualify_digest");
++    }
++}
+--- /dev/null
++++ b/src/seed/apple_digest.c
+@@ -0,0 +1,30 @@
++// Use SDK-owned context layouts and the system digest implementation.
++#include <CommonCrypto/CommonDigest.h>
++#include <stdint.h>
++#include <stdlib.h>
++
++struct digest {
++    int sha256;
++    union { CC_SHA1_CTX one; CC_SHA256_CTX two; } state;
++};
++
++void *qualify_digest_create(int sha256) {
++    struct digest *d = malloc(sizeof(*d));
++    if (!d) return NULL;
++    d->sha256 = sha256;
++    int ok = sha256 ? CC_SHA256_Init(&d->state.two) : CC_SHA1_Init(&d->state.one);
++    if (!ok) { free(d); return NULL; }
++    return d;
++}
++
++int qualify_digest_update(struct digest *d, const uint8_t *bytes, uint32_t length) {
++    return d->sha256 ? CC_SHA256_Update(&d->state.two, bytes, length)
++                     : CC_SHA1_Update(&d->state.one, bytes, length);
++}
++
++int qualify_digest_final(struct digest *d, uint8_t *bytes) {
++    return d->sha256 ? CC_SHA256_Final(bytes, &d->state.two)
++                     : CC_SHA1_Final(bytes, &d->state.one);
++}
++
++void qualify_digest_free(struct digest *d) { free(d); }

@@ -65,6 +65,13 @@ jobs:
       - name: Require filesystem acceleration in qualification tests
         run: STRATA_REQUIRE_NATIVE=1 cargo test --locked --target "$TARGET"
       - run: cargo build --release --locked --target "$TARGET"
+      - name: Qualify the opt-in Btrfs worker in the packaged executable
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: |
+          binary="target/$TARGET/release/strata-worktrees"
+          for probe in partial_maintain bun_maintain bun_hint_maintain bun_verified_maintain; do
+            python3 "tests/$probe.py" --binary "$binary" --parent "$READY_TEST_TMP"
+          done
       - name: Verify static musl linkage
         if: endsWith(matrix.target, '-musl')
         run: |

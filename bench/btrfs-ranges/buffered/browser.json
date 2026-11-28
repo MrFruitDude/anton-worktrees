@@ -1,0 +1,5371 @@
+{
+  "status": "PASS",
+  "source": {
+    "commit": "73c0cb8e69aa732d415f64b031f5c37fa998b6af",
+    "binary_sha256": "04c9a856c7299521d972892adbf41edc28ce8dd1ab8a1f0ccd2593d81221374b"
+  },
+  "orders": [
+    [
+      "stock",
+      "busy",
+      "idle"
+    ],
+    [
+      "busy",
+      "idle",
+      "stock"
+    ],
+    [
+      "idle",
+      "stock",
+      "busy"
+    ]
+  ],
+  "rounds": 36,
+  "blocks": [
+    {
+      "arm": "stock",
+      "profile_id": "overlap-bepomyi3",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 240.681528,
+          "start_ns": 91156650555709,
+          "end_ns": 91156891237237,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-3ad275f3f976e669",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 252.854914,
+          "start_ns": 91156891449364,
+          "end_ns": 91157144304278,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-3043d7aa49e72f5b",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 242.316335,
+          "start_ns": 91157144500630,
+          "end_ns": 91157386816965,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-3f2b8069f9267ea9",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 247.471046,
+          "start_ns": 91157387012370,
+          "end_ns": 91157634483416,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-934199b1563fc9f0",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/usr/bin/git",
+      "path": "/usr/bin:/bin",
+      "startup_ms": 1708.230743,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 575.6000000089407,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 209.20000000298023,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 230.1000000089407,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 165.5,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 97.6000000089407,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 76.09999999403954,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 74.70000000298023,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 80.20000000298023,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 81.40000000596046,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 85.19999998807907,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 84.80000001192093,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 73.40000000596046,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 79.5,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 76.8999999910593,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 75.20000000298023,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 74.40000000596046,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 79.70000000298023,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 74,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 70.90000000596046,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 69.79999999701977,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.5,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 72.8999999910593,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 71.90000000596046,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 71.69999998807907,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 71,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 69.59999999403954,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 68.6000000089407,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 69.09999999403954,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.5,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 73.40000000596046,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 69.79999999701977,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 68.70000000298023,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 68.6000000089407,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 68.29999999701977,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 68.79999999701977,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 71.59999999403954,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.3999999910593,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 67.20000000298023,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 67.5,
+          "href": "http://127.0.0.1:59615/8f60ea28-efce-4a0d-acf9-988b1d9fd2fd/fixture-3"
+        }
+      ],
+      "browser_started_ns": 91160733509843,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <trial>/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/fixture/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-0-3ad275f3f976e669/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-0-3ad275f3f976e669/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-1-3043d7aa49e72f5b/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-1-3043d7aa49e72f5b/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-2-3f2b8069f9267ea9/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-2-3f2b8069f9267ea9/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-3-934199b1563fc9f0/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-3-934199b1563fc9f0/d0/f0: 1 extent found",
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "waves": [
+        {
+          "arm": "stock",
+          "wave": 0,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "trace": null
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "trace": {
+            "start_ns": 91169429725849,
+            "end_ns": 91169761378120,
+            "offset_bounds_ns": [
+              -1795799427197107685,
+              -1795799427197105672
+            ],
+            "uncertainty_ns": 1002013,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000258333>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000097259>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "trace": {
+            "start_ns": 91169802494432,
+            "end_ns": 91169860723555,
+            "offset_bounds_ns": [
+              -1795799427197106965,
+              -1795799427197105948
+            ],
+            "uncertainty_ns": 1001017,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000017801>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000014144>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "trace": {
+            "start_ns": 91170147509844,
+            "end_ns": 91170239222649,
+            "offset_bounds_ns": [
+              -1795799427197106740,
+              -1795799427197105939
+            ],
+            "uncertainty_ns": 1000801,
+            "successful_dedup": [
+              [
+                91170157464917,
+                91170157531491,
+                8192
+              ],
+              [
+                91170157620920,
+                91170157706478,
+                53248
+              ],
+              [
+                91170158064824,
+                91170158133074,
+                8192
+              ],
+              [
+                91170158180020,
+                91170158209527,
+                53248
+              ],
+              [
+                91170158428337,
+                91170158456298,
+                8192
+              ],
+              [
+                91170158485777,
+                91170158512238,
+                53248
+              ],
+              [
+                91170158736220,
+                91170158763019,
+                8192
+              ],
+              [
+                91170158791850,
+                91170158819111,
+                53248
+              ],
+              [
+                91170159031106,
+                91170159058576,
+                8192
+              ],
+              [
+                91170159088034,
+                91170159113783,
+                53248
+              ],
+              [
+                91170159322042,
+                91170159348372,
+                8192
+              ],
+              [
+                91170159376503,
+                91170159401953,
+                53248
+              ],
+              [
+                91170159659222,
+                91170159717897,
+                8192
+              ],
+              [
+                91170159766836,
+                91170159824078,
+                53248
+              ],
+              [
+                91170160068050,
+                91170160095806,
+                8192
+              ],
+              [
+                91170160130995,
+                91170160156742,
+                53248
+              ],
+              [
+                91170160443573,
+                91170160470962,
+                8192
+              ],
+              [
+                91170160504742,
+                91170160530326,
+                53248
+              ],
+              [
+                91170160742060,
+                91170160768749,
+                8192
+              ],
+              [
+                91170160797465,
+                91170160824381,
+                53248
+              ],
+              [
+                91170161057410,
+                91170161084442,
+                8192
+              ],
+              [
+                91170161116429,
+                91170161142564,
+                53248
+              ],
+              [
+                91170161352853,
+                91170161379296,
+                8192
+              ],
+              [
+                91170161408550,
+                91170161436684,
+                53248
+              ],
+              [
+                91170161658645,
+                91170161684160,
+                8192
+              ],
+              [
+                91170161714088,
+                91170161739538,
+                53248
+              ],
+              [
+                91170161943932,
+                91170161969751,
+                8192
+              ],
+              [
+                91170161999199,
+                91170162031456,
+                53248
+              ],
+              [
+                91170162254784,
+                91170162281007,
+                8192
+              ],
+              [
+                91170162310947,
+                91170162336358,
+                53248
+              ],
+              [
+                91170162544850,
+                91170162571515,
+                8192
+              ],
+              [
+                91170162601754,
+                91170162626481,
+                53248
+              ],
+              [
+                91170162830095,
+                91170162855214,
+                8192
+              ],
+              [
+                91170162885186,
+                91170162908859,
+                53248
+              ],
+              [
+                91170163154308,
+                91170163215631,
+                8192
+              ],
+              [
+                91170163257738,
+                91170163311074,
+                53248
+              ],
+              [
+                91170163522615,
+                91170163577441,
+                8192
+              ],
+              [
+                91170163641581,
+                91170163688877,
+                53248
+              ],
+              [
+                91170163902359,
+                91170163929670,
+                8192
+              ],
+              [
+                91170163958153,
+                91170163984877,
+                53248
+              ],
+              [
+                91170164191657,
+                91170164218458,
+                8192
+              ],
+              [
+                91170164257343,
+                91170164283262,
+                53248
+              ],
+              [
+                91170164490815,
+                91170164516731,
+                8192
+              ],
+              [
+                91170164544693,
+                91170164570542,
+                53248
+              ],
+              [
+                91170164779782,
+                91170164806190,
+                8192
+              ],
+              [
+                91170164835077,
+                91170164862865,
+                53248
+              ],
+              [
+                91170165075802,
+                91170165103409,
+                8192
+              ],
+              [
+                91170165134664,
+                91170165160343,
+                53248
+              ],
+              [
+                91170165371078,
+                91170165398529,
+                8192
+              ],
+              [
+                91170165442261,
+                91170165469557,
+                53248
+              ],
+              [
+                91170165678513,
+                91170165705788,
+                8192
+              ],
+              [
+                91170165736339,
+                91170165762042,
+                53248
+              ],
+              [
+                91170165973165,
+                91170166063336,
+                8192
+              ],
+              [
+                91170166166470,
+                91170166269477,
+                53248
+              ],
+              [
+                91170166605120,
+                91170166673228,
+                8192
+              ],
+              [
+                91170166727269,
+                91170166787950,
+                53248
+              ],
+              [
+                91170167079796,
+                91170167140369,
+                8192
+              ],
+              [
+                91170167187559,
+                91170167214067,
+                53248
+              ],
+              [
+                91170167435869,
+                91170167462958,
+                8192
+              ],
+              [
+                91170167504697,
+                91170167531284,
+                53248
+              ],
+              [
+                91170167751912,
+                91170167778730,
+                8192
+              ],
+              [
+                91170167808031,
+                91170167833955,
+                53248
+              ],
+              [
+                91170168055033,
+                91170168081059,
+                8192
+              ],
+              [
+                91170168111426,
+                91170168136517,
+                53248
+              ],
+              [
+                91170168344384,
+                91170168369463,
+                8192
+              ],
+              [
+                91170168397932,
+                91170168422593,
+                53248
+              ],
+              [
+                91170168633650,
+                91170168662543,
+                8192
+              ],
+              [
+                91170168692491,
+                91170168720706,
+                53248
+              ],
+              [
+                91170168926525,
+                91170168951725,
+                8192
+              ],
+              [
+                91170168980806,
+                91170169035168,
+                53248
+              ],
+              [
+                91170169286717,
+                91170169342199,
+                8192
+              ],
+              [
+                91170169388906,
+                91170169449299,
+                53248
+              ],
+              [
+                91170169701394,
+                91170169759155,
+                8192
+              ],
+              [
+                91170169864872,
+                91170169902288,
+                53248
+              ],
+              [
+                91170170154803,
+                91170170218579,
+                8192
+              ],
+              [
+                91170170260489,
+                91170170285694,
+                53248
+              ],
+              [
+                91170170515211,
+                91170170564692,
+                8192
+              ],
+              [
+                91170170602555,
+                91170170626306,
+                53248
+              ],
+              [
+                91170170839511,
+                91170170870951,
+                8192
+              ],
+              [
+                91170170899038,
+                91170170922835,
+                53248
+              ],
+              [
+                91170171147241,
+                91170171172917,
+                8192
+              ],
+              [
+                91170171205023,
+                91170171229740,
+                53248
+              ],
+              [
+                91170171440655,
+                91170171464681,
+                8192
+              ],
+              [
+                91170171492179,
+                91170171514960,
+                53248
+              ],
+              [
+                91170171720268,
+                91170171743208,
+                8192
+              ],
+              [
+                91170171770667,
+                91170171793183,
+                53248
+              ],
+              [
+                91170171996606,
+                91170172025880,
+                8192
+              ],
+              [
+                91170172068333,
+                91170172091581,
+                53248
+              ],
+              [
+                91170172298635,
+                91170172321589,
+                8192
+              ],
+              [
+                91170172350982,
+                91170172374188,
+                53248
+              ],
+              [
+                91170172579896,
+                91170172603482,
+                8192
+              ],
+              [
+                91170172631878,
+                91170172654044,
+                53248
+              ],
+              [
+                91170172861353,
+                91170172889083,
+                8192
+              ],
+              [
+                91170172917327,
+                91170172949219,
+                53248
+              ],
+              [
+                91170173166792,
+                91170173225184,
+                8192
+              ],
+              [
+                91170173262533,
+                91170173288530,
+                53248
+              ],
+              [
+                91170173498824,
+                91170173551105,
+                8192
+              ],
+              [
+                91170173584976,
+                91170173610374,
+                53248
+              ],
+              [
+                91170173809790,
+                91170173835663,
+                8192
+              ],
+              [
+                91170173864144,
+                91170173889372,
+                53248
+              ],
+              [
+                91170174103304,
+                91170174152930,
+                8192
+              ],
+              [
+                91170174182178,
+                91170174207241,
+                53248
+              ],
+              [
+                91170174407052,
+                91170174432663,
+                8192
+              ],
+              [
+                91170174461031,
+                91170174485629,
+                53248
+              ],
+              [
+                91170174692281,
+                91170174719708,
+                8192
+              ],
+              [
+                91170174748233,
+                91170174775995,
+                53248
+              ],
+              [
+                91170174985083,
+                91170175058793,
+                8192
+              ],
+              [
+                91170175097252,
+                91170175152662,
+                53248
+              ],
+              [
+                91170175393526,
+                91170175419318,
+                8192
+              ],
+              [
+                91170175454070,
+                91170175479059,
+                53248
+              ],
+              [
+                91170175687865,
+                91170175745887,
+                8192
+              ],
+              [
+                91170175791399,
+                91170175849224,
+                53248
+              ],
+              [
+                91170176108119,
+                91170176165977,
+                8192
+              ],
+              [
+                91170176213365,
+                91170176269941,
+                53248
+              ],
+              [
+                91170176491739,
+                91170176548322,
+                8192
+              ],
+              [
+                91170176590219,
+                91170176615620,
+                53248
+              ],
+              [
+                91170176821544,
+                91170176846413,
+                8192
+              ],
+              [
+                91170176875218,
+                91170176899601,
+                53248
+              ],
+              [
+                91170177114285,
+                91170177174338,
+                8192
+              ],
+              [
+                91170177214746,
+                91170177240127,
+                53248
+              ],
+              [
+                91170177451015,
+                91170177506007,
+                8192
+              ],
+              [
+                91170177545484,
+                91170177576961,
+                53248
+              ],
+              [
+                91170177781528,
+                91170177806629,
+                8192
+              ],
+              [
+                91170177836238,
+                91170177860783,
+                53248
+              ],
+              [
+                91170178072653,
+                91170178128867,
+                8192
+              ],
+              [
+                91170178166617,
+                91170178222229,
+                53248
+              ],
+              [
+                91170178442116,
+                91170178497847,
+                8192
+              ],
+              [
+                91170178539607,
+                91170178594108,
+                53248
+              ]
+            ],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 3932160,
+                "bytes_submitted": 3932160,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 8388608,
+                "files_checked": 64,
+                "index_rows_examined": 193,
+                "ioctl_calls": 128,
+                "limited": true,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 1,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013092>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000014477>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "trace": {
+            "start_ns": 91170498595825,
+            "end_ns": 91170505289048,
+            "offset_bounds_ns": [
+              -1795799427197106759,
+              -1795799427197105956
+            ],
+            "uncertainty_ns": 1000803,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000014141>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010521>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "trace": {
+            "start_ns": 91170854116623,
+            "end_ns": 91170860327337,
+            "offset_bounds_ns": [
+              -1795799427197106751,
+              -1795799427197105945
+            ],
+            "uncertainty_ns": 1000806,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013545>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010426>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "trace": {
+            "start_ns": 91171199700553,
+            "end_ns": 91171206211544,
+            "offset_bounds_ns": [
+              -1795799427197106767,
+              -1795799427197105946
+            ],
+            "uncertainty_ns": 1000821,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013069>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000011489>"
+            ]
+          }
+        }
+      ],
+      "clicks": [
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 0,
+          "ms": 97.6000000089407,
+          "http_ns": [
+            91168115429960,
+            91168250371927
+          ],
+          "inner_ns": [
+            91168153771927,
+            91168212029960
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 1,
+          "ms": 76.09999999403954,
+          "http_ns": [
+            91168250475771,
+            91168355827744
+          ],
+          "inner_ns": [
+            91168280727745,
+            91168325575770
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 2,
+          "ms": 74.70000000298023,
+          "http_ns": [
+            91168355924519,
+            91168449245740
+          ],
+          "inner_ns": [
+            91168375545740,
+            91168429624519
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 3,
+          "ms": 80.20000000298023,
+          "http_ns": [
+            91168449376579,
+            91168555457908
+          ],
+          "inner_ns": [
+            91168476257908,
+            91168528576579
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 0,
+          "ms": 81.40000000596046,
+          "http_ns": [
+            91168556194651,
+            91168682743962
+          ],
+          "inner_ns": [
+            91168602343962,
+            91168636594651
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 1,
+          "ms": 85.19999998807907,
+          "http_ns": [
+            91168682866028,
+            91168788803860
+          ],
+          "inner_ns": [
+            91168704603861,
+            91168767066027
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 2,
+          "ms": 84.80000001192093,
+          "http_ns": [
+            91168788897413,
+            91168897262131
+          ],
+          "inner_ns": [
+            91168813462131,
+            91168872697413
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 3,
+          "ms": 73.40000000596046,
+          "http_ns": [
+            91168897368456,
+            91168988112296
+          ],
+          "inner_ns": [
+            91168915712296,
+            91168969768456
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 0,
+          "ms": 79.5,
+          "http_ns": [
+            91168988207983,
+            91169093670700
+          ],
+          "inner_ns": [
+            91169015170700,
+            91169066707983
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 1,
+          "ms": 76.8999999910593,
+          "http_ns": [
+            91169093761847,
+            91169189564964
+          ],
+          "inner_ns": [
+            91169113664965,
+            91169169661846
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 2,
+          "ms": 75.20000000298023,
+          "http_ns": [
+            91169189671115,
+            91169283629107
+          ],
+          "inner_ns": [
+            91169209429107,
+            91169263871115
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 3,
+          "ms": 74.40000000596046,
+          "http_ns": [
+            91169283735342,
+            91169376355754
+          ],
+          "inner_ns": [
+            91169302955754,
+            91169357135342
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 0,
+          "ms": 79.70000000298023,
+          "http_ns": [
+            91169376699552,
+            91169477814797
+          ],
+          "inner_ns": [
+            91169399114797,
+            91169455399552
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 1,
+          "ms": 74,
+          "http_ns": [
+            91169477909913,
+            91169569594459
+          ],
+          "inner_ns": [
+            91169496594459,
+            91169550909913
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 2,
+          "ms": 70.90000000596046,
+          "http_ns": [
+            91169569695133,
+            91169658551154
+          ],
+          "inner_ns": [
+            91169588651154,
+            91169639595133
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 3,
+          "ms": 70,
+          "http_ns": [
+            91169658648841,
+            91169745450309
+          ],
+          "inner_ns": [
+            91169676450309,
+            91169727648841
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 0,
+          "ms": 69.79999999701977,
+          "http_ns": [
+            91169762432623,
+            91169844886952
+          ],
+          "inner_ns": [
+            91169776086953,
+            91169831232622
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 1,
+          "ms": 70.5,
+          "http_ns": [
+            91169844986628,
+            91169930966457
+          ],
+          "inner_ns": [
+            91169861466457,
+            91169914486628
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 2,
+          "ms": 72.8999999910593,
+          "http_ns": [
+            91169931208662,
+            91170020487194
+          ],
+          "inner_ns": [
+            91169948587195,
+            91170003108661
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 3,
+          "ms": 71.90000000596046,
+          "http_ns": [
+            91170020584740,
+            91170107811280
+          ],
+          "inner_ns": [
+            91170036911280,
+            91170091484740
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 0,
+          "ms": 71.69999998807907,
+          "http_ns": [
+            91170107935651,
+            91170198767076
+          ],
+          "inner_ns": [
+            91170128067077,
+            91170178635650
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 122
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 1,
+          "ms": 71,
+          "http_ns": [
+            91170198865046,
+            91170285458146
+          ],
+          "inner_ns": [
+            91170215458146,
+            91170268865046
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 2,
+          "ms": 69.59999999403954,
+          "http_ns": [
+            91170285798738,
+            91170372613574
+          ],
+          "inner_ns": [
+            91170304013575,
+            91170354398737
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 3,
+          "ms": 68.6000000089407,
+          "http_ns": [
+            91170372704252,
+            91170458385352
+          ],
+          "inner_ns": [
+            91170390785352,
+            91170440304252
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 0,
+          "ms": 69.09999999403954,
+          "http_ns": [
+            91170458574076,
+            91170548524132
+          ],
+          "inner_ns": [
+            91170480424133,
+            91170526674075
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 1,
+          "ms": 70.5,
+          "http_ns": [
+            91170548668390,
+            91170641463406
+          ],
+          "inner_ns": [
+            91170571963406,
+            91170618168390
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 2,
+          "ms": 73.40000000596046,
+          "http_ns": [
+            91170641565685,
+            91170727839466
+          ],
+          "inner_ns": [
+            91170655439466,
+            91170713965685
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 3,
+          "ms": 69.79999999701977,
+          "http_ns": [
+            91170727933662,
+            91170814064338
+          ],
+          "inner_ns": [
+            91170745264339,
+            91170796733661
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 0,
+          "ms": 68.70000000298023,
+          "http_ns": [
+            91170814194318,
+            91170904513876
+          ],
+          "inner_ns": [
+            91170836813876,
+            91170881894318
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 1,
+          "ms": 68.6000000089407,
+          "http_ns": [
+            91170904616774,
+            91170988408022
+          ],
+          "inner_ns": [
+            91170920808022,
+            91170972216774
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 2,
+          "ms": 68.29999999701977,
+          "http_ns": [
+            91170988500298,
+            91171073859040
+          ],
+          "inner_ns": [
+            91171006559041,
+            91171055800297
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 3,
+          "ms": 68.79999999701977,
+          "http_ns": [
+            91171073951973,
+            91171159509365
+          ],
+          "inner_ns": [
+            91171091709366,
+            91171141751972
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 0,
+          "ms": 71.59999999403954,
+          "http_ns": [
+            91171159656708,
+            91171250864743
+          ],
+          "inner_ns": [
+            91171180264744,
+            91171230256707
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 1,
+          "ms": 70.3999999910593,
+          "http_ns": [
+            91171250962713,
+            91171337511361
+          ],
+          "inner_ns": [
+            91171268111362,
+            91171320362712
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 2,
+          "ms": 67.20000000298023,
+          "http_ns": [
+            91171337606872,
+            91171421385896
+          ],
+          "inner_ns": [
+            91171355185896,
+            91171403806872
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 3,
+          "ms": 67.5,
+          "http_ns": [
+            91171421478106,
+            91171505923528
+          ],
+          "inner_ns": [
+            91171439423528,
+            91171487978106
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        }
+      ],
+      "backlog_checksums": {
+        "busy": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ],
+        "idle": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ]
+      },
+      "backlog_status": "clean",
+      "block": 1,
+      "order": [
+        "stock",
+        "busy",
+        "idle"
+      ]
+    },
+    {
+      "arm": "stock",
+      "profile_id": "overlap-1ldfbpur",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 246.246746,
+          "start_ns": 91176020160035,
+          "end_ns": 91176266406781,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-70d89be1840d59f6",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 251.485655,
+          "start_ns": 91176266589800,
+          "end_ns": 91176518075455,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-1fdb1e7ff54dd529",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 243.898414,
+          "start_ns": 91176518262241,
+          "end_ns": 91176762160655,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-2caffe72b7317b34",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 259.385548,
+          "start_ns": 91176762374789,
+          "end_ns": 91177021760337,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-759fb928b449d883",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/usr/bin/git",
+      "path": "/usr/bin:/bin",
+      "startup_ms": 1799.761839,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 579.7999999970198,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 202.09999999403954,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 200.40000000596046,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 153,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 92.5,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 78.09999999403954,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 78.29999999701977,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 78,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 75.1000000089407,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 136.20000000298023,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 74.6000000089407,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 72.70000000298023,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 74,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 77.19999998807907,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 71.79999999701977,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 73.59999999403954,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 72.40000000596046,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 75.8999999910593,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 73.70000000298023,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 73.1000000089407,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 72.59999999403954,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 71.70000000298023,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 71.09999999403954,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 71.09999999403954,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 70.79999999701977,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.5,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 71.09999999403954,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70.6000000089407,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 69.09999999403954,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 68.5,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 67.70000000298023,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 68.20000000298023,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 70.59999999403954,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 68.79999999701977,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 67.29999999701977,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 67.80000001192093,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 69.90000000596046,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 67.29999999701977,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 69.70000000298023,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 66.59999999403954,
+          "href": "http://127.0.0.1:45351/3a1091bb-f773-46c2-82c4-0bc83ddea6f3/fixture-3"
+        }
+      ],
+      "browser_started_ns": 91182169788734,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <trial>/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/fixture/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-0-70d89be1840d59f6/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-0-70d89be1840d59f6/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-1-1fdb1e7ff54dd529/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-1-1fdb1e7ff54dd529/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-2-2caffe72b7317b34/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-2-2caffe72b7317b34/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-3-759fb928b449d883/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-3-759fb928b449d883/d0/f0: 1 extent found",
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "waves": [
+        {
+          "arm": "busy",
+          "wave": 0,
+          "trace": {
+            "start_ns": 91192771766425,
+            "end_ns": 91193119172297,
+            "offset_bounds_ns": [
+              -1795799427197107003,
+              -1795799427197105945
+            ],
+            "uncertainty_ns": 1001058,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000015181>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000014159>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "trace": {
+            "start_ns": 91193199220364,
+            "end_ns": 91193273428763,
+            "offset_bounds_ns": [
+              -1795799427197106943,
+              -1795799427197105962
+            ],
+            "uncertainty_ns": 1000981,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000043911>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000016286>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "trace": {
+            "start_ns": 91193648866476,
+            "end_ns": 91193725126003,
+            "offset_bounds_ns": [
+              -1795799427197106735,
+              -1795799427197105965
+            ],
+            "uncertainty_ns": 1000770,
+            "successful_dedup": [
+              [
+                91193659141348,
+                91193659261885,
+                8192
+              ],
+              [
+                91193659323084,
+                91193659382499,
+                53248
+              ],
+              [
+                91193659736207,
+                91193659763160,
+                8192
+              ],
+              [
+                91193659801600,
+                91193659826895,
+                53248
+              ],
+              [
+                91193660082496,
+                91193660143670,
+                8192
+              ],
+              [
+                91193660190124,
+                91193660217249,
+                53248
+              ],
+              [
+                91193660457968,
+                91193660510759,
+                8192
+              ],
+              [
+                91193660543130,
+                91193660568143,
+                53248
+              ],
+              [
+                91193660781036,
+                91193660805546,
+                8192
+              ],
+              [
+                91193660833898,
+                91193660857845,
+                53248
+              ],
+              [
+                91193661078466,
+                91193661128388,
+                8192
+              ],
+              [
+                91193661161911,
+                91193661213086,
+                53248
+              ],
+              [
+                91193661428470,
+                91193661452450,
+                8192
+              ],
+              [
+                91193661482082,
+                91193661505946,
+                53248
+              ],
+              [
+                91193661723323,
+                91193661756596,
+                8192
+              ],
+              [
+                91193661804461,
+                91193661833120,
+                53248
+              ],
+              [
+                91193662116882,
+                91193662184422,
+                8192
+              ],
+              [
+                91193662259273,
+                91193662327019,
+                53248
+              ],
+              [
+                91193662616706,
+                91193662674044,
+                8192
+              ],
+              [
+                91193662717162,
+                91193662746922,
+                53248
+              ],
+              [
+                91193662984657,
+                91193663019610,
+                8192
+              ],
+              [
+                91193663050980,
+                91193663078458,
+                53248
+              ],
+              [
+                91193663298713,
+                91193663326021,
+                8192
+              ],
+              [
+                91193663356973,
+                91193663384163,
+                53248
+              ],
+              [
+                91193663604709,
+                91193663631040,
+                8192
+              ],
+              [
+                91193663662135,
+                91193663688214,
+                53248
+              ],
+              [
+                91193663923692,
+                91193663951176,
+                8192
+              ],
+              [
+                91193663984347,
+                91193664039854,
+                53248
+              ],
+              [
+                91193664262381,
+                91193664321346,
+                8192
+              ],
+              [
+                91193664363067,
+                91193664438765,
+                53248
+              ],
+              [
+                91193664721445,
+                91193664752608,
+                8192
+              ],
+              [
+                91193664795645,
+                91193664823244,
+                53248
+              ],
+              [
+                91193665053189,
+                91193665080829,
+                8192
+              ],
+              [
+                91193665112288,
+                91193665138222,
+                53248
+              ],
+              [
+                91193665357107,
+                91193665383344,
+                8192
+              ],
+              [
+                91193665414222,
+                91193665440344,
+                53248
+              ],
+              [
+                91193665648164,
+                91193665673862,
+                8192
+              ],
+              [
+                91193665702968,
+                91193665728263,
+                53248
+              ],
+              [
+                91193665942982,
+                91193665969626,
+                8192
+              ],
+              [
+                91193666014760,
+                91193666051604,
+                53248
+              ],
+              [
+                91193666340082,
+                91193666409354,
+                8192
+              ],
+              [
+                91193666503704,
+                91193666572895,
+                53248
+              ],
+              [
+                91193666832604,
+                91193666861144,
+                8192
+              ],
+              [
+                91193666890961,
+                91193666917293,
+                53248
+              ],
+              [
+                91193667152062,
+                91193667208516,
+                8192
+              ],
+              [
+                91193667244134,
+                91193667270844,
+                53248
+              ],
+              [
+                91193667497507,
+                91193667526679,
+                8192
+              ],
+              [
+                91193667558543,
+                91193667584173,
+                53248
+              ],
+              [
+                91193667810856,
+                91193667837619,
+                8192
+              ],
+              [
+                91193667868100,
+                91193667893732,
+                53248
+              ],
+              [
+                91193668117042,
+                91193668143486,
+                8192
+              ],
+              [
+                91193668174606,
+                91193668199864,
+                53248
+              ],
+              [
+                91193668426692,
+                91193668453319,
+                8192
+              ],
+              [
+                91193668485327,
+                91193668511212,
+                53248
+              ],
+              [
+                91193668734374,
+                91193668762002,
+                8192
+              ],
+              [
+                91193668798131,
+                91193668850480,
+                53248
+              ],
+              [
+                91193669211374,
+                91193669279153,
+                8192
+              ],
+              [
+                91193669334249,
+                91193669361268,
+                53248
+              ],
+              [
+                91193669610524,
+                91193669638300,
+                8192
+              ],
+              [
+                91193669680106,
+                91193669705363,
+                53248
+              ],
+              [
+                91193669927937,
+                91193669981774,
+                8192
+              ],
+              [
+                91193670021263,
+                91193670047670,
+                53248
+              ],
+              [
+                91193670271955,
+                91193670297139,
+                8192
+              ],
+              [
+                91193670326946,
+                91193670358105,
+                53248
+              ],
+              [
+                91193670568531,
+                91193670593179,
+                8192
+              ],
+              [
+                91193670623695,
+                91193670647601,
+                53248
+              ],
+              [
+                91193670862648,
+                91193670887148,
+                8192
+              ],
+              [
+                91193670917610,
+                91193670941621,
+                53248
+              ],
+              [
+                91193671166407,
+                91193671221555,
+                8192
+              ],
+              [
+                91193671292305,
+                91193671345302,
+                53248
+              ],
+              [
+                91193671561749,
+                91193671586628,
+                8192
+              ],
+              [
+                91193671615971,
+                91193671639839,
+                53248
+              ],
+              [
+                91193671853352,
+                91193671916550,
+                8192
+              ],
+              [
+                91193671946812,
+                91193671975776,
+                53248
+              ],
+              [
+                91193672197845,
+                91193672259215,
+                8192
+              ],
+              [
+                91193672302354,
+                91193672364242,
+                53248
+              ],
+              [
+                91193672589798,
+                91193672648877,
+                8192
+              ],
+              [
+                91193672697196,
+                91193672793512,
+                53248
+              ],
+              [
+                91193673059008,
+                91193673116803,
+                8192
+              ],
+              [
+                91193673180049,
+                91193673238030,
+                53248
+              ],
+              [
+                91193673499998,
+                91193673527848,
+                8192
+              ],
+              [
+                91193673559131,
+                91193673587187,
+                53248
+              ],
+              [
+                91193673805668,
+                91193673833862,
+                8192
+              ],
+              [
+                91193673866592,
+                91193673892423,
+                53248
+              ],
+              [
+                91193674125348,
+                91193674194333,
+                8192
+              ],
+              [
+                91193674239058,
+                91193674269043,
+                53248
+              ],
+              [
+                91193674519163,
+                91193674548932,
+                8192
+              ],
+              [
+                91193674579521,
+                91193674637908,
+                53248
+              ],
+              [
+                91193674856288,
+                91193674888532,
+                8192
+              ],
+              [
+                91193674927630,
+                91193674953913,
+                53248
+              ],
+              [
+                91193675181228,
+                91193675208362,
+                8192
+              ],
+              [
+                91193675250767,
+                91193675284849,
+                53248
+              ],
+              [
+                91193675521371,
+                91193675548974,
+                8192
+              ],
+              [
+                91193675578160,
+                91193675604311,
+                53248
+              ],
+              [
+                91193675828321,
+                91193675855427,
+                8192
+              ],
+              [
+                91193675887365,
+                91193675913078,
+                53248
+              ],
+              [
+                91193676137707,
+                91193676175576,
+                8192
+              ],
+              [
+                91193676214871,
+                91193676241267,
+                53248
+              ],
+              [
+                91193676456116,
+                91193676481286,
+                8192
+              ],
+              [
+                91193676510754,
+                91193676535578,
+                53248
+              ],
+              [
+                91193676750749,
+                91193676776047,
+                8192
+              ],
+              [
+                91193676804389,
+                91193676829531,
+                53248
+              ],
+              [
+                91193677040915,
+                91193677067134,
+                8192
+              ],
+              [
+                91193677096705,
+                91193677121872,
+                53248
+              ],
+              [
+                91193677334677,
+                91193677360295,
+                8192
+              ],
+              [
+                91193677388866,
+                91193677413548,
+                53248
+              ],
+              [
+                91193677623993,
+                91193677649498,
+                8192
+              ],
+              [
+                91193677679461,
+                91193677704301,
+                53248
+              ],
+              [
+                91193677915315,
+                91193677940167,
+                8192
+              ],
+              [
+                91193677968800,
+                91193677996377,
+                53248
+              ],
+              [
+                91193678213554,
+                91193678239168,
+                8192
+              ],
+              [
+                91193678274894,
+                91193678300218,
+                53248
+              ],
+              [
+                91193678520328,
+                91193678545728,
+                8192
+              ],
+              [
+                91193678574483,
+                91193678598495,
+                53248
+              ],
+              [
+                91193678803713,
+                91193678828479,
+                8192
+              ],
+              [
+                91193678857211,
+                91193678881675,
+                53248
+              ],
+              [
+                91193679099349,
+                91193679124824,
+                8192
+              ],
+              [
+                91193679154499,
+                91193679185285,
+                53248
+              ],
+              [
+                91193679424746,
+                91193679452882,
+                8192
+              ],
+              [
+                91193679488398,
+                91193679513490,
+                53248
+              ],
+              [
+                91193679731197,
+                91193679755727,
+                8192
+              ],
+              [
+                91193679783924,
+                91193679807424,
+                53248
+              ],
+              [
+                91193680019011,
+                91193680043705,
+                8192
+              ],
+              [
+                91193680073037,
+                91193680102030,
+                53248
+              ],
+              [
+                91193680320107,
+                91193680345316,
+                8192
+              ],
+              [
+                91193680375625,
+                91193680399957,
+                53248
+              ],
+              [
+                91193680618473,
+                91193680642134,
+                8192
+              ],
+              [
+                91193680671764,
+                91193680695506,
+                53248
+              ]
+            ],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 3932160,
+                "bytes_submitted": 3932160,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 8388608,
+                "files_checked": 64,
+                "index_rows_examined": 193,
+                "ioctl_calls": 128,
+                "limited": true,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 1,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000014167>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000014334>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "trace": {
+            "start_ns": 91194015652501,
+            "end_ns": 91194022408547,
+            "offset_bounds_ns": [
+              -1795799427197106936,
+              -1795799427197105948
+            ],
+            "uncertainty_ns": 1000988,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000038503>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000063580>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "trace": {
+            "start_ns": 91194386665204,
+            "end_ns": 91194394272430,
+            "offset_bounds_ns": [
+              -1795799427197106891,
+              -1795799427197105946
+            ],
+            "uncertainty_ns": 1000945,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000072669>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000012638>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "trace": {
+            "start_ns": 91194749668358,
+            "end_ns": 91194756349688,
+            "offset_bounds_ns": [
+              -1795799427197106701,
+              -1795799427197105950
+            ],
+            "uncertainty_ns": 1000751,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013531>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000010575>"
+            ]
+          }
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "trace": null
+        }
+      ],
+      "clicks": [
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 0,
+          "ms": 92.5,
+          "http_ns": [
+            91192726939710,
+            91192852960016
+          ],
+          "inner_ns": [
+            91192761460016,
+            91192818439710
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 1,
+          "ms": 78.09999999403954,
+          "http_ns": [
+            91192853144619,
+            91192960440484
+          ],
+          "inner_ns": [
+            91192883340485,
+            91192930244618
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 2,
+          "ms": 78.29999999701977,
+          "http_ns": [
+            91192960534418,
+            91193057115011
+          ],
+          "inner_ns": [
+            91192979815012,
+            91193037834417
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 3,
+          "ms": 78,
+          "http_ns": [
+            91193057199851,
+            91193158346718
+          ],
+          "inner_ns": [
+            91193081346718,
+            91193134199851
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 0,
+          "ms": 75.1000000089407,
+          "http_ns": [
+            91193158473356,
+            91193266046923
+          ],
+          "inner_ns": [
+            91193191946923,
+            91193232573356
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 1,
+          "ms": 136.20000000298023,
+          "http_ns": [
+            91193266153949,
+            91193423177493
+          ],
+          "inner_ns": [
+            91193287977493,
+            91193401353949
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 2,
+          "ms": 74.6000000089407,
+          "http_ns": [
+            91193423275701,
+            91193515937674
+          ],
+          "inner_ns": [
+            91193442337674,
+            91193496875701
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 3,
+          "ms": 72.70000000298023,
+          "http_ns": [
+            91193516057617,
+            91193608990972
+          ],
+          "inner_ns": [
+            91193537290972,
+            91193587757617
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 0,
+          "ms": 74,
+          "http_ns": [
+            91193609121001,
+            91193705942354
+          ],
+          "inner_ns": [
+            91193632942354,
+            91193682121001
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 128
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 1,
+          "ms": 77.19999998807907,
+          "http_ns": [
+            91193708200008,
+            91193799872673
+          ],
+          "inner_ns": [
+            91193723672674,
+            91193784400007
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 2,
+          "ms": 71.79999999701977,
+          "http_ns": [
+            91193799962985,
+            91193886945420
+          ],
+          "inner_ns": [
+            91193816145421,
+            91193870762984
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 3,
+          "ms": 73.59999999403954,
+          "http_ns": [
+            91193887052174,
+            91193975265310
+          ],
+          "inner_ns": [
+            91193902665311,
+            91193959652173
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 0,
+          "ms": 72.40000000596046,
+          "http_ns": [
+            91193975466240,
+            91194070339041
+          ],
+          "inner_ns": [
+            91193998939041,
+            91194046866240
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 1,
+          "ms": 75.8999999910593,
+          "http_ns": [
+            91194070447769,
+            91194162860123
+          ],
+          "inner_ns": [
+            91194087960124,
+            91194145347768
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 2,
+          "ms": 73.70000000298023,
+          "http_ns": [
+            91194162954025,
+            91194254128702
+          ],
+          "inner_ns": [
+            91194181428702,
+            91194235654025
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 3,
+          "ms": 73.1000000089407,
+          "http_ns": [
+            91194254227879,
+            91194344844894
+          ],
+          "inner_ns": [
+            91194272744894,
+            91194326327879
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 0,
+          "ms": 72.59999999403954,
+          "http_ns": [
+            91194344982359,
+            91194444017504
+          ],
+          "inner_ns": [
+            91194372417505,
+            91194416582358
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 1,
+          "ms": 71.70000000298023,
+          "http_ns": [
+            91194444109112,
+            91194537651988
+          ],
+          "inner_ns": [
+            91194466951988,
+            91194514809112
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 2,
+          "ms": 71.09999999403954,
+          "http_ns": [
+            91194537756981,
+            91194622539787
+          ],
+          "inner_ns": [
+            91194552439788,
+            91194607856980
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 3,
+          "ms": 71.09999999403954,
+          "http_ns": [
+            91194622639858,
+            91194709506205
+          ],
+          "inner_ns": [
+            91194639406206,
+            91194692739857
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 0,
+          "ms": 70.79999999701977,
+          "http_ns": [
+            91194709626447,
+            91194801525272
+          ],
+          "inner_ns": [
+            91194731725273,
+            91194779426446
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 1,
+          "ms": 70.5,
+          "http_ns": [
+            91194801611044,
+            91194888949464
+          ],
+          "inner_ns": [
+            91194819449464,
+            91194871111044
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 2,
+          "ms": 71.09999999403954,
+          "http_ns": [
+            91194889050660,
+            91194977348384
+          ],
+          "inner_ns": [
+            91194907248385,
+            91194959150659
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 3,
+          "ms": 70.6000000089407,
+          "http_ns": [
+            91194977446772,
+            91195063061576
+          ],
+          "inner_ns": [
+            91194993461576,
+            91195047046772
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 0,
+          "ms": 69.09999999403954,
+          "http_ns": [
+            91195063173171,
+            91195152736272
+          ],
+          "inner_ns": [
+            91195084636273,
+            91195131273170
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 1,
+          "ms": 68.5,
+          "http_ns": [
+            91195152834783,
+            91195238326090
+          ],
+          "inner_ns": [
+            91195170826090,
+            91195220334783
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 2,
+          "ms": 67.70000000298023,
+          "http_ns": [
+            91195238419347,
+            91195323259595
+          ],
+          "inner_ns": [
+            91195256559595,
+            91195305119347
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 3,
+          "ms": 68.20000000298023,
+          "http_ns": [
+            91195323447907,
+            91195407831535
+          ],
+          "inner_ns": [
+            91195340631535,
+            91195390647907
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 0,
+          "ms": 70.59999999403954,
+          "http_ns": [
+            91195407938914,
+            91195498301282
+          ],
+          "inner_ns": [
+            91195428701283,
+            91195477538913
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 1,
+          "ms": 68.79999999701977,
+          "http_ns": [
+            91195498395808,
+            91195586717531
+          ],
+          "inner_ns": [
+            91195518917532,
+            91195566195807
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 2,
+          "ms": 67.29999999701977,
+          "http_ns": [
+            91195586813776,
+            91195670489333
+          ],
+          "inner_ns": [
+            91195604189334,
+            91195653113775
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 3,
+          "ms": 67.80000001192093,
+          "http_ns": [
+            91195670625200,
+            91195755376051
+          ],
+          "inner_ns": [
+            91195688576051,
+            91195737425200
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 0,
+          "ms": 69.90000000596046,
+          "http_ns": [
+            91195755481394,
+            91195846379809
+          ],
+          "inner_ns": [
+            91195777479809,
+            91195824381394
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 1,
+          "ms": 67.29999999701977,
+          "http_ns": [
+            91195846471131,
+            91195929479568
+          ],
+          "inner_ns": [
+            91195863179569,
+            91195912771130
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 2,
+          "ms": 69.70000000298023,
+          "http_ns": [
+            91195929584891,
+            91196015946512
+          ],
+          "inner_ns": [
+            91195947246512,
+            91195998284891
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 3,
+          "ms": 66.59999999403954,
+          "http_ns": [
+            91196016057345,
+            91196100112477
+          ],
+          "inner_ns": [
+            91196034512478,
+            91196081657344
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        }
+      ],
+      "backlog_checksums": {
+        "busy": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ],
+        "idle": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ]
+      },
+      "backlog_status": "clean",
+      "block": 2,
+      "order": [
+        "busy",
+        "idle",
+        "stock"
+      ]
+    },
+    {
+      "arm": "stock",
+      "profile_id": "overlap-sayhmhzs",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 243.299356,
+          "start_ns": 91200536108652,
+          "end_ns": 91200779408008,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-267d249451a78e69",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 280.617718,
+          "start_ns": 91200779596708,
+          "end_ns": 91201060214426,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-d8e72470f4f94c71",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 238.45048,
+          "start_ns": 91201060401848,
+          "end_ns": 91201298852328,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-4102e2829cfeb900",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 239.767287,
+          "start_ns": 91201299050242,
+          "end_ns": 91201538817529,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-0e86288fd2443508",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/usr/bin/git",
+      "path": "/usr/bin:/bin",
+      "startup_ms": 1749.35633,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 580.7999999970198,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 206.29999999701977,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 264,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 173.40000000596046,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 95.09999999403954,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 81.40000000596046,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 74.20000000298023,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 77.59999999403954,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 74.5,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 71.59999999403954,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 68.79999999701977,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70.69999998807907,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 70.70000000298023,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73.8999999910593,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 70.69999998807907,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 68.20000000298023,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 75,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.09999999403954,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 70.79999999701977,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70.5,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 75.79999999701977,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.19999998807907,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 69.09999999403954,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70.69999998807907,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 73,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.70000000298023,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 72,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 68.90000000596046,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 72.59999999403954,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.6000000089407,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 82.70000000298023,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 90.69999998807907,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 67.5,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 71.90000000596046,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 68.8999999910593,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 67.90000000596046,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 71.29999999701977,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73.70000000298023,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 68.09999999403954,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 69.20000000298023,
+          "href": "http://127.0.0.1:59325/321b6ec4-7bfd-4547-9a1a-0278e984855f/fixture-3"
+        }
+      ],
+      "browser_started_ns": 91204722831918,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <trial>/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/fixture/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-0-267d249451a78e69/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-0-267d249451a78e69/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-1-d8e72470f4f94c71/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-1-d8e72470f4f94c71/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-2-4102e2829cfeb900/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-2-4102e2829cfeb900/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-3-0e86288fd2443508/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-3-0e86288fd2443508/d0/f0: 1 extent found",
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "waves": [
+        {
+          "arm": "idle",
+          "wave": 0,
+          "trace": {
+            "start_ns": 91210485399976,
+            "end_ns": 91210496953174,
+            "offset_bounds_ns": [
+              -1795799427197106833,
+              -1795799427197105906
+            ],
+            "uncertainty_ns": 1000927,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000190796>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000011240>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "trace": {
+            "start_ns": 91210915502868,
+            "end_ns": 91210923048605,
+            "offset_bounds_ns": [
+              -1795799427197106781,
+              -1795799427197105957
+            ],
+            "uncertainty_ns": 1000824,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000046737>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000016701>"
+            ]
+          }
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "trace": {
+            "start_ns": 91211271537231,
+            "end_ns": 91211278169422,
+            "offset_bounds_ns": [
+              -1795799427197107121,
+              -1795799427197105946
+            ],
+            "uncertainty_ns": 1001175,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": false,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 0,
+              "status": "idle",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013766>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000014687>"
+            ]
+          }
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "trace": null
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "trace": null
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "trace": {
+            "start_ns": 91212704556796,
+            "end_ns": 91212748934754,
+            "offset_bounds_ns": [
+              -1795799427197106746,
+              -1795799427197105963
+            ],
+            "uncertainty_ns": 1000783,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013831>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000012881>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "trace": {
+            "start_ns": 91213108428956,
+            "end_ns": 91213126151124,
+            "offset_bounds_ns": [
+              -1795799427197106742,
+              -1795799427197105965
+            ],
+            "uncertainty_ns": 1000777,
+            "successful_dedup": [],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 0,
+                "bytes_submitted": 0,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 0,
+                "files_checked": 0,
+                "index_rows_examined": 0,
+                "ioctl_calls": 0,
+                "limited": false,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 2,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000013139>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000014889>"
+            ]
+          }
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "trace": {
+            "start_ns": 91213451957223,
+            "end_ns": 91213551882976,
+            "offset_bounds_ns": [
+              -1795799427197106834,
+              -1795799427197105940
+            ],
+            "uncertainty_ns": 1000894,
+            "successful_dedup": [
+              [
+                91213461998244,
+                91213462109489,
+                8192
+              ],
+              [
+                91213462246759,
+                91213462311845,
+                53248
+              ],
+              [
+                91213462709547,
+                91213462769936,
+                8192
+              ],
+              [
+                91213462814614,
+                91213462843528,
+                53248
+              ],
+              [
+                91213463095685,
+                91213463164177,
+                8192
+              ],
+              [
+                91213463206065,
+                91213463234336,
+                53248
+              ],
+              [
+                91213463481936,
+                91213463537829,
+                8192
+              ],
+              [
+                91213463572062,
+                91213463599679,
+                53248
+              ],
+              [
+                91213463814333,
+                91213463842911,
+                8192
+              ],
+              [
+                91213463871658,
+                91213463898051,
+                53248
+              ],
+              [
+                91213464148925,
+                91213464202913,
+                8192
+              ],
+              [
+                91213464270131,
+                91213464297416,
+                53248
+              ],
+              [
+                91213464546592,
+                91213464576543,
+                8192
+              ],
+              [
+                91213464607787,
+                91213464635361,
+                53248
+              ],
+              [
+                91213464847914,
+                91213464876882,
+                8192
+              ],
+              [
+                91213464908155,
+                91213464935011,
+                53248
+              ],
+              [
+                91213465698588,
+                91213465738513,
+                8192
+              ],
+              [
+                91213465784458,
+                91213465811361,
+                53248
+              ],
+              [
+                91213466113670,
+                91213466170395,
+                8192
+              ],
+              [
+                91213466218013,
+                91213466244728,
+                53248
+              ],
+              [
+                91213466467028,
+                91213466493475,
+                8192
+              ],
+              [
+                91213466522023,
+                91213466568710,
+                53248
+              ],
+              [
+                91213466777535,
+                91213466802415,
+                8192
+              ],
+              [
+                91213466831616,
+                91213466856228,
+                53248
+              ],
+              [
+                91213467083927,
+                91213467134935,
+                8192
+              ],
+              [
+                91213467202226,
+                91213467227896,
+                53248
+              ],
+              [
+                91213467438512,
+                91213467465387,
+                8192
+              ],
+              [
+                91213467494465,
+                91213467519946,
+                53248
+              ],
+              [
+                91213467734361,
+                91213467759944,
+                8192
+              ],
+              [
+                91213467789784,
+                91213467815659,
+                53248
+              ],
+              [
+                91213468042738,
+                91213468077735,
+                8192
+              ],
+              [
+                91213468123858,
+                91213468154868,
+                53248
+              ],
+              [
+                91213468386546,
+                91213468424067,
+                8192
+              ],
+              [
+                91213468462623,
+                91213468490249,
+                53248
+              ],
+              [
+                91213468742534,
+                91213468770206,
+                8192
+              ],
+              [
+                91213468799159,
+                91213468825149,
+                53248
+              ],
+              [
+                91213469050088,
+                91213469076931,
+                8192
+              ],
+              [
+                91213469107630,
+                91213469133827,
+                53248
+              ],
+              [
+                91213469349548,
+                91213469376114,
+                8192
+              ],
+              [
+                91213469405137,
+                91213469430065,
+                53248
+              ],
+              [
+                91213469638277,
+                91213469663882,
+                8192
+              ],
+              [
+                91213469703178,
+                91213469727577,
+                53248
+              ],
+              [
+                91213469932154,
+                91213469956922,
+                8192
+              ],
+              [
+                91213469985073,
+                91213470013862,
+                53248
+              ],
+              [
+                91213470224753,
+                91213470250319,
+                8192
+              ],
+              [
+                91213470279851,
+                91213470304408,
+                53248
+              ],
+              [
+                91213470508872,
+                91213470534488,
+                8192
+              ],
+              [
+                91213470562098,
+                91213470586487,
+                53248
+              ],
+              [
+                91213470790289,
+                91213470814578,
+                8192
+              ],
+              [
+                91213470842193,
+                91213470865856,
+                53248
+              ],
+              [
+                91213471075395,
+                91213471099827,
+                8192
+              ],
+              [
+                91213471129679,
+                91213471153358,
+                53248
+              ],
+              [
+                91213471357031,
+                91213471381589,
+                8192
+              ],
+              [
+                91213471409115,
+                91213471432658,
+                53248
+              ],
+              [
+                91213471631096,
+                91213471655789,
+                8192
+              ],
+              [
+                91213471683831,
+                91213471707011,
+                53248
+              ],
+              [
+                91213471915367,
+                91213471939568,
+                8192
+              ],
+              [
+                91213471967606,
+                91213471994657,
+                53248
+              ],
+              [
+                91213472201323,
+                91213472230283,
+                8192
+              ],
+              [
+                91213472266653,
+                91213472318761,
+                53248
+              ],
+              [
+                91213472524448,
+                91213472552817,
+                8192
+              ],
+              [
+                91213472580837,
+                91213472607802,
+                53248
+              ],
+              [
+                91213472808080,
+                91213472834874,
+                8192
+              ],
+              [
+                91213472862690,
+                91213472888383,
+                53248
+              ],
+              [
+                91213473094826,
+                91213473121774,
+                8192
+              ],
+              [
+                91213473150408,
+                91213473176702,
+                53248
+              ],
+              [
+                91213473377423,
+                91213473404026,
+                8192
+              ],
+              [
+                91213473432076,
+                91213473457489,
+                53248
+              ],
+              [
+                91213473658619,
+                91213473685896,
+                8192
+              ],
+              [
+                91213473714120,
+                91213473739498,
+                53248
+              ],
+              [
+                91213473941743,
+                91213473968186,
+                8192
+              ],
+              [
+                91213473995828,
+                91213474022819,
+                53248
+              ],
+              [
+                91213474233841,
+                91213474259768,
+                8192
+              ],
+              [
+                91213474287747,
+                91213474312921,
+                53248
+              ],
+              [
+                91213474515475,
+                91213474548912,
+                8192
+              ],
+              [
+                91213474576340,
+                91213474601734,
+                53248
+              ],
+              [
+                91213474806493,
+                91213474832984,
+                8192
+              ],
+              [
+                91213474864590,
+                91213474889621,
+                53248
+              ],
+              [
+                91213475102809,
+                91213475128816,
+                8192
+              ],
+              [
+                91213475158155,
+                91213475183039,
+                53248
+              ],
+              [
+                91213475392843,
+                91213475419249,
+                8192
+              ],
+              [
+                91213475447146,
+                91213475472061,
+                53248
+              ],
+              [
+                91213475675301,
+                91213475701382,
+                8192
+              ],
+              [
+                91213475728863,
+                91213475754229,
+                53248
+              ],
+              [
+                91213475962799,
+                91213475992718,
+                8192
+              ],
+              [
+                91213476026339,
+                91213476052855,
+                53248
+              ],
+              [
+                91213476259626,
+                91213476285363,
+                8192
+              ],
+              [
+                91213476314090,
+                91213476339397,
+                53248
+              ],
+              [
+                91213476540157,
+                91213476565865,
+                8192
+              ],
+              [
+                91213476593284,
+                91213476617842,
+                53248
+              ],
+              [
+                91213476817878,
+                91213476844124,
+                8192
+              ],
+              [
+                91213476872080,
+                91213476896792,
+                53248
+              ],
+              [
+                91213477104349,
+                91213477129815,
+                8192
+              ],
+              [
+                91213477158015,
+                91213477182761,
+                53248
+              ],
+              [
+                91213477392032,
+                91213477417475,
+                8192
+              ],
+              [
+                91213477446158,
+                91213477470173,
+                53248
+              ],
+              [
+                91213477669940,
+                91213477695481,
+                8192
+              ],
+              [
+                91213477723012,
+                91213477748310,
+                53248
+              ],
+              [
+                91213477949691,
+                91213477975875,
+                8192
+              ],
+              [
+                91213478006580,
+                91213478033572,
+                53248
+              ],
+              [
+                91213478247231,
+                91213478272960,
+                8192
+              ],
+              [
+                91213478302561,
+                91213478326857,
+                53248
+              ],
+              [
+                91213478525434,
+                91213478550610,
+                8192
+              ],
+              [
+                91213478578738,
+                91213478603382,
+                53248
+              ],
+              [
+                91213478806426,
+                91213478831608,
+                8192
+              ],
+              [
+                91213478859597,
+                91213478885122,
+                53248
+              ],
+              [
+                91213479093134,
+                91213479118570,
+                8192
+              ],
+              [
+                91213479147882,
+                91213479171856,
+                53248
+              ],
+              [
+                91213479373243,
+                91213479398438,
+                8192
+              ],
+              [
+                91213479426675,
+                91213479450451,
+                53248
+              ],
+              [
+                91213479658668,
+                91213479683541,
+                8192
+              ],
+              [
+                91213479716265,
+                91213479740366,
+                53248
+              ],
+              [
+                91213479949907,
+                91213479975010,
+                8192
+              ],
+              [
+                91213480007735,
+                91213480033493,
+                53248
+              ],
+              [
+                91213480236243,
+                91213480260849,
+                8192
+              ],
+              [
+                91213480288475,
+                91213480312339,
+                53248
+              ],
+              [
+                91213480514275,
+                91213480538575,
+                8192
+              ],
+              [
+                91213480566421,
+                91213480589818,
+                53248
+              ],
+              [
+                91213480791874,
+                91213480816064,
+                8192
+              ],
+              [
+                91213480843500,
+                91213480866646,
+                53248
+              ],
+              [
+                91213481074017,
+                91213481098154,
+                8192
+              ],
+              [
+                91213481127338,
+                91213481150298,
+                53248
+              ],
+              [
+                91213481352084,
+                91213481402983,
+                8192
+              ],
+              [
+                91213481431774,
+                91213481496255,
+                53248
+              ],
+              [
+                91213481711408,
+                91213481789193,
+                8192
+              ],
+              [
+                91213481832828,
+                91213481891335,
+                53248
+              ],
+              [
+                91213482154424,
+                91213482214933,
+                8192
+              ],
+              [
+                91213482262001,
+                91213482318065,
+                53248
+              ]
+            ],
+            "report": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_submitted": 0,
+              "files_checked": 0,
+              "limited": true,
+              "partial": {
+                "bailed_pairs": 0,
+                "bytes_accepted": 3932160,
+                "bytes_submitted": 3932160,
+                "cached_pairs": 0,
+                "comparison_read_bytes": 8388608,
+                "files_checked": 64,
+                "index_rows_examined": 193,
+                "ioctl_calls": 128,
+                "limited": true,
+                "short_files": 0,
+                "unavailable_pairs": 0
+              },
+              "reindexed_worktrees": 1,
+              "status": "limited",
+              "worktrees": 5
+            },
+            "priority_evidence": [
+              "setpriority(PRIO_PROCESS, 0, 15) = 0 <0.000018324>",
+              "ioprio_set(IOPRIO_WHO_PROCESS, 0, IOPRIO_PRIO_VALUE(IOPRIO_CLASS_IDLE, 7)) = 0 <0.000011141>"
+            ]
+          }
+        }
+      ],
+      "clicks": [
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 0,
+          "ms": 95.09999999403954,
+          "http_ns": [
+            91210443292036,
+            91210575018654
+          ],
+          "inner_ns": [
+            91210480918655,
+            91210537392035
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 1,
+          "ms": 81.40000000596046,
+          "http_ns": [
+            91210575120653,
+            91210676265978
+          ],
+          "inner_ns": [
+            91210595865978,
+            91210655520653
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 2,
+          "ms": 74.20000000298023,
+          "http_ns": [
+            91210676355483,
+            91210778595254
+          ],
+          "inner_ns": [
+            91210705395254,
+            91210749555483
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 0,
+          "click": 3,
+          "ms": 77.59999999403954,
+          "http_ns": [
+            91210778692180,
+            91210875200208
+          ],
+          "inner_ns": [
+            91210798600209,
+            91210855292179
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 0,
+          "ms": 74.5,
+          "http_ns": [
+            91210875323253,
+            91210967109621
+          ],
+          "inner_ns": [
+            91210893609621,
+            91210948823253
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 1,
+          "ms": 71.59999999403954,
+          "http_ns": [
+            91210967218512,
+            91211062135340
+          ],
+          "inner_ns": [
+            91210991535341,
+            91211037818511
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 2,
+          "ms": 68.79999999701977,
+          "http_ns": [
+            91211062247795,
+            91211144786005
+          ],
+          "inner_ns": [
+            91211076986006,
+            91211130047794
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 1,
+          "click": 3,
+          "ms": 70.69999998807907,
+          "http_ns": [
+            91211144886468,
+            91211231716668
+          ],
+          "inner_ns": [
+            91211162016669,
+            91211214586467
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 0,
+          "ms": 70.70000000298023,
+          "http_ns": [
+            91211231840946,
+            91211318535912
+          ],
+          "inner_ns": [
+            91211248835912,
+            91211301540946
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 1,
+          "ms": 73.8999999910593,
+          "http_ns": [
+            91211318635271,
+            91211410265351
+          ],
+          "inner_ns": [
+            91211337365352,
+            91211391535270
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 2,
+          "ms": 70.69999998807907,
+          "http_ns": [
+            91211410365727,
+            91211498027842
+          ],
+          "inner_ns": [
+            91211428327843,
+            91211480065726
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "idle",
+          "wave": 2,
+          "click": 3,
+          "ms": 68.20000000298023,
+          "http_ns": [
+            91211498118784,
+            91211582989647
+          ],
+          "inner_ns": [
+            91211515789647,
+            91211565318784
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 0,
+          "ms": 75,
+          "http_ns": [
+            91211583106450,
+            91211678735334
+          ],
+          "inner_ns": [
+            91211604735334,
+            91211657106450
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 1,
+          "ms": 70.09999999403954,
+          "http_ns": [
+            91211678830018,
+            91211769894064
+          ],
+          "inner_ns": [
+            91211700794065,
+            91211747930017
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 2,
+          "ms": 70.79999999701977,
+          "http_ns": [
+            91211770018468,
+            91211857326675
+          ],
+          "inner_ns": [
+            91211787526676,
+            91211839818467
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 0,
+          "click": 3,
+          "ms": 70.5,
+          "http_ns": [
+            91211857430324,
+            91211947323648
+          ],
+          "inner_ns": [
+            91211877823648,
+            91211926930324
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 0,
+          "ms": 75.79999999701977,
+          "http_ns": [
+            91211947426061,
+            91212039483929
+          ],
+          "inner_ns": [
+            91211964683930,
+            91212022226060
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 1,
+          "ms": 70.19999998807907,
+          "http_ns": [
+            91212039586621,
+            91212132303767
+          ],
+          "inner_ns": [
+            91212063103768,
+            91212108786620
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 2,
+          "ms": 69.09999999403954,
+          "http_ns": [
+            91212132398195,
+            91212217960929
+          ],
+          "inner_ns": [
+            91212149860930,
+            91212200498194
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 1,
+          "click": 3,
+          "ms": 70.69999998807907,
+          "http_ns": [
+            91212218061092,
+            91212305769336
+          ],
+          "inner_ns": [
+            91212236069337,
+            91212287761091
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 0,
+          "ms": 73,
+          "http_ns": [
+            91212305867793,
+            91212393351726
+          ],
+          "inner_ns": [
+            91212321351726,
+            91212377867793
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 1,
+          "ms": 70.70000000298023,
+          "http_ns": [
+            91212393447911,
+            91212489037498
+          ],
+          "inner_ns": [
+            91212419337498,
+            91212463147911
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 2,
+          "ms": 72,
+          "http_ns": [
+            91212489656779,
+            91212578988901
+          ],
+          "inner_ns": [
+            91212507988901,
+            91212560656779
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "stock",
+          "wave": 2,
+          "click": 3,
+          "ms": 68.90000000596046,
+          "http_ns": [
+            91212579098470,
+            91212664544044
+          ],
+          "inner_ns": [
+            91212596644044,
+            91212646998470
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 0,
+          "ms": 72.59999999403954,
+          "http_ns": [
+            91212664666501,
+            91212754312614
+          ],
+          "inner_ns": [
+            91212682712615,
+            91212736266500
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 1,
+          "ms": 70.6000000089407,
+          "http_ns": [
+            91212754412142,
+            91212847714580
+          ],
+          "inner_ns": [
+            91212778114580,
+            91212824012142
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 2,
+          "ms": 82.70000000298023,
+          "http_ns": [
+            91212847829548,
+            91212958971464
+          ],
+          "inner_ns": [
+            91212877271464,
+            91212929529548
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 0,
+          "click": 3,
+          "ms": 90.69999998807907,
+          "http_ns": [
+            91212965430568,
+            91213068251365
+          ],
+          "inner_ns": [
+            91212978551366,
+            91213055130567
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 0,
+          "ms": 67.5,
+          "http_ns": [
+            91213068381839,
+            91213153585547
+          ],
+          "inner_ns": [
+            91213087085547,
+            91213134881839
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 1,
+          "ms": 71.90000000596046,
+          "http_ns": [
+            91213153678228,
+            91213244112566
+          ],
+          "inner_ns": [
+            91213173212566,
+            91213224578228
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 2,
+          "ms": 68.8999999910593,
+          "http_ns": [
+            91213244223504,
+            91213328688368
+          ],
+          "inner_ns": [
+            91213260788369,
+            91213312123503
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 1,
+          "click": 3,
+          "ms": 67.90000000596046,
+          "http_ns": [
+            91213328783744,
+            91213411797256
+          ],
+          "inner_ns": [
+            91213344897256,
+            91213395683744
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 0,
+          "ms": 71.29999999701977,
+          "http_ns": [
+            91213412017891,
+            91213498688678
+          ],
+          "inner_ns": [
+            91213428388679,
+            91213482317890
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 122
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 1,
+          "ms": 73.70000000298023,
+          "http_ns": [
+            91213498797866,
+            91213590277756
+          ],
+          "inner_ns": [
+            91213517577756,
+            91213571497866
+          ],
+          "process_overlap": true,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 2,
+          "ms": 68.09999999403954,
+          "http_ns": [
+            91213590375373,
+            91213673675642
+          ],
+          "inner_ns": [
+            91213606575643,
+            91213657475372
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        },
+        {
+          "arm": "busy",
+          "wave": 2,
+          "click": 3,
+          "ms": 69.20000000298023,
+          "http_ns": [
+            91213673766669,
+            91213761721169
+          ],
+          "inner_ns": [
+            91213693521169,
+            91213741966669
+          ],
+          "process_overlap": false,
+          "dedup_calls_inside": 0
+        }
+      ],
+      "backlog_checksums": {
+        "busy": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ],
+        "idle": [
+          "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "4024616df649c98bcdfe5de7f229a16c21caab83e5f6ded79a7d2ec84f83a937",
+          "1a2f5902565d4b184865529e7303a0ff37c24877716ca65de21747e555d75597",
+          "b57ec8e6d336b17bf69382c55285bdb06a33d97f8aa995d191ea55a57f8f9bcc",
+          "c7bae94f9824b0804c289dbef2e5ea8787e428d150f9498ad4756772f0931262"
+        ]
+      },
+      "backlog_status": "clean",
+      "block": 3,
+      "order": [
+        "idle",
+        "stock",
+        "busy"
+      ]
+    }
+  ],
+  "kernel": "7.2.15-1-omarchy",
+  "host": "agenthub",
+  "filesystem": "btrfs",
+  "chromium": "Chromium 158.0.8127.88 Omarchy",
+  "sha256": {
+    "rust": "04c9a856c7299521d972892adbf41edc28ce8dd1ab8a1f0ccd2593d81221374b",
+    "strace": "28ed5493ecf611b83ac0d0398cc1c4f09a228afaa7fce4737d14c8599cc796e2",
+    "t3": "c7af827718066e3ab1b3f060214b8983439dd6248bdb2357f074e665f79c1a07",
+    "node": "6dcdb9bbe2bf22bd053ba06d5ba7b8a2d92b2d3d8c714f3b2670be3d2728c9c8",
+    "chromedriver": "36b8c9f1226436affae9b07cf6d2fb5faae56ff9b7fd74442675a634d31b64f8"
+  },
+  "holdout_runner_sha256": "a607d7e4b6451888fd97595b5b8329921ee8bf30802c51952241af609a5e5f0a",
+  "runner_sha256": "64aaca7aca4d3422c60bb022ba15186253151204e99bc90f4a843a45013e5c37"
+}

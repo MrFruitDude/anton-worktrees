@@ -270,6 +270,98 @@ fn periodic_maintenance_discovers_an_existing_worktree_without_the_git_shim() {
     }
 }
 
+#[cfg(target_os = "linux")]
+#[test]
+fn registered_maintenance_observes_live_git_worktrees_and_overrides() {
+    let f = Fixture::new();
+    let repo = f.temp.path().join("repo");
+    let linked = f.temp.path().join("detached");
+    let other = f.temp.path().join("other");
+    let state = f.home.join(".local/share/strata-worktrees");
+    let git = |dir: &Path| {
+        let mut command = f.cmd("/usr/bin/git");
+        command.arg("-C").arg(dir);
+        command
+    };
+    let init = |dir: &Path| {
+        fs::create_dir(dir).unwrap();
+        ok(git(dir).args(["init", "-q"]));
+        fs::write(dir.join("file"), vec![42u8; 16 * 1024]).unwrap();
+        ok(git(dir).args(["add", "file"]));
+        ok(git(dir).args([
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=a@example.invalid",
+            "commit",
+            "-qm",
+            "fixture",
+        ]));
+    };
+    let maintain = || ok(f.cmd(BINARY).arg("maintain"));
+    let report =
+        |output: &Output| serde_json::from_slice::<serde_json::Value>(&output.stdout).unwrap();
+    init(&repo);
+    init(&other);
+    ok(f.cmd(BINARY).arg("register").arg(&repo));
+    let idle = report(&maintain());
+    if idle["status"].as_str().unwrap().starts_with("unsupported") {
+        assert!(
+            std::env::var_os("STRATA_REQUIRE_NATIVE").is_none(),
+            "{idle}"
+        );
+        return;
+    }
+    assert_eq!(idle["status"], "idle");
+    assert_eq!(idle["worktrees"], 1);
+    assert_eq!(idle["reindexed_worktrees"], 0);
+
+    let common = repo.join(".git");
+    let cache = strata_worktrees::registry::cache(&state, &common);
+    assert!(!cache.join("dedup").exists());
+    let overridden = ok(f
+        .cmd(BINARY)
+        .arg("maintain")
+        .env("GIT_DIR", other.join(".git"))
+        .env("GIT_WORK_TREE", &repo));
+    assert!(overridden.stdout.is_empty());
+    assert!(overridden.stderr.is_empty());
+
+    ok(git(&repo)
+        .args(["worktree", "add", "-q", "--detach"])
+        .arg(&linked));
+    let next = report(&maintain());
+    assert_eq!(next["worktrees"], 2);
+    assert_eq!(next["reindexed_worktrees"], 2);
+    assert_eq!(next["status"], "complete");
+    assert!(cache.join("dedup").exists());
+
+    let queued = cache.join("requested.json");
+    fs::write(&queued, br#"{"ref":"HEAD","git":"/usr/bin/git"}"#).unwrap();
+    let warmed = maintain();
+    let lines: Vec<_> = String::from_utf8_lossy(&warmed.stdout)
+        .lines()
+        .map(|line| serde_json::from_str::<serde_json::Value>(line).unwrap())
+        .collect();
+    assert_eq!(lines.len(), 2, "{warmed:?}");
+    assert_eq!(lines[0]["requested_warm"], true);
+    assert!(!queued.exists());
+    assert_eq!(lines[1]["worktrees"], 2);
+    assert_eq!(lines[1]["status"], "idle");
+    ok(f.cmd(BINARY).arg("clear-seeds"));
+
+    ok(f.cmd(BINARY).arg("unregister").arg(&repo));
+    assert!(maintain().stdout.is_empty());
+    ok(f.cmd(BINARY).arg("register").arg(&repo));
+    fs::rename(&repo, f.temp.path().join("retired")).unwrap();
+    ok(git(&other)
+        .args(["worktree", "add", "-q", "--detach"])
+        .arg(&repo));
+    let replaced = maintain();
+    assert!(replaced.stdout.is_empty());
+    assert!(replaced.stderr.is_empty());
+}
+
 #[test]
 fn native_publication_keeps_blank_stats_for_later_git_overrides() {
     use std::fs::{FileTimes, OpenOptions};

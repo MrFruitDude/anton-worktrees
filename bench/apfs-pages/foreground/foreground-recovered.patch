@@ -1,0 +1,409 @@
+diff --git c/src/main.rs i/src/main.rs
+index 323e867..d3d38c7 100644
+--- c/src/main.rs
++++ i/src/main.rs
+@@ -163,7 +163,7 @@ fn accelerated(git: &Path, add: Add<'_>) -> Result<Option<i32>> {
+         return Ok(None);
+     }
+ 
+-    let result = seed::try_add_enrolled(
++    let result = seed::dispatch_add(
+         git,
+         &add.cwd,
+         &add.cwd.join(add.target),
+@@ -172,16 +172,21 @@ fn accelerated(git: &Path, add: Add<'_>) -> Result<Option<i32>> {
+         add.options,
+         Some(&common),
+     )?;
+-    if result.is_some() {
++    if let Some(outcome) = &result {
+         if let Some(path) = env::var_os("STRATA_TRACE") {
+             if let Ok(mut file) = OpenOptions::new().create(true).append(true).open(path) {
+-                let _ = file.write_all(b"seed-hit\n");
++                let _ = file.write_all(if outcome.adjacent {
++                    b"adjacent-hit\n"
++                } else {
++                    b"seed-hit\n"
++                });
+             }
+         }
+-    } else {
++    }
++    if result.as_ref().is_none_or(|out| out.adjacent) {
+         let _ = registry::request(&state, &common, git, add.reference);
+     }
+-    Ok(result)
++    Ok(result.map(|out| out.code))
+ }
+ 
+ fn dispatch(git: &Path, args: &[OsString]) -> Result<i32> {
+diff --git c/src/seed.rs i/src/seed.rs
+index 625fe14..49ea469 100644
+--- c/src/seed.rs
++++ i/src/seed.rs
+@@ -555,7 +555,9 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
+         ensure!(!_interrupted, "interrupted warm");
+         let donor = adjacent::candidate(git, repo, &directory, &checkout, mode, &mut attributes)?;
+         warm_attempt(&directory, |building| {
+-            adjacent::materialize(git, repo, building, &checkout, &donor, mode, &tree)?;
++            adjacent::materialize(
++                git, repo, building, &directory, &checkout, &donor, mode, &tree,
++            )?;
+             publish(building, &mut attributes)
+         })?;
+         Ok(directory.join(donor.key))
+@@ -585,22 +587,28 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
+ 
+ const WARM_PREFIX: &str = ".warm-building-";
+ 
+-fn reclaim_warm_stages(directory: &Path) -> Result<bool> {
+-    let mut interrupted = false;
++fn warm_stages(directory: &Path) -> Result<Vec<PathBuf>> {
++    let mut stages = Vec::new();
+     for entry in fs::read_dir(directory)? {
+         let entry = entry?;
+         let name = entry.file_name();
+         let bytes = name.as_bytes();
+         if bytes == b".warm-building"
+-            || (bytes
++            || bytes
+                 .strip_prefix(WARM_PREFIX.as_bytes())
+-                .is_some_and(|id| id.len() == 32 && id.iter().all(u8::is_ascii_alphanumeric)))
++                .is_some_and(|id| id.len() == 32 && id.iter().all(u8::is_ascii_alphanumeric))
+         {
+-            discard_build(&entry.path())?;
+-            interrupted = true;
++            stages.push(entry.path());
+         }
+     }
+-    Ok(interrupted)
++    Ok(stages)
++}
++fn reclaim_warm_stages(directory: &Path) -> Result<bool> {
++    let stages = warm_stages(directory)?;
++    for p in &stages {
++        discard_build(p)?;
++    }
++    Ok(!stages.is_empty())
+ }
+ 
+ // A killed parent can release its flock before an already launched Git exits.
+@@ -837,6 +845,7 @@ impl MissingParents {
+ }
+ 
+ struct Prepared {
++    adjacent: bool,
+     registration: PathBuf,
+     cloned: PathBuf,
+     target: PathBuf,
+@@ -905,15 +914,41 @@ impl Prepared {
+         let cache = cache_directory(cache, &checkout.common, false)?;
+         let bundle = cache.join(&checkout.key);
+         let _lock = lock(&cache)?;
+-        let (index, entries) = read_index(&bundle)?;
+-        let tree = bundle.join("tree");
+-        ensure!(
+-            tree.symlink_metadata()?.gid() == registration_info.gid(),
+-            "group differs"
+-        );
+-        let cloned = stage.path().join("prepared");
+-        let ready = (|| -> Result<()> {
+-            native::clone(&tree, &cloned, entries)?;
++        let cloned = stage.path().join("tree");
++        let adjacent = cfg!(target_os = "macos") && absent(&bundle);
++        let ready = (|| -> Result<Vec<u8>> {
++            let index = if adjacent {
++                #[cfg(target_os = "macos")]
++                {
++                    ensure!(warm_stages(&cache)?.is_empty(), "interrupted warm");
++                    let donor =
++                        adjacent::candidate(git, repo, &cache, &checkout, mode, &mut attributes)?;
++                    let tree =
++                        adjacent::foreground::budget(git, repo, &donor.tree, &checkout.tree)?;
++                    adjacent::materialize(
++                        git,
++                        repo,
++                        stage.path(),
++                        &cache,
++                        &checkout,
++                        &donor,
++                        mode,
++                        &tree,
++                    )?;
++                    fs::read(stage.path().join("index"))?
++                }
++                #[cfg(not(target_os = "macos"))]
++                anyhow::bail!("unsupported filesystem")
++            } else {
++                let (index, entries) = read_index(&bundle)?;
++                let tree = bundle.join("tree");
++                ensure!(
++                    tree.symlink_metadata()?.gid() == registration_info.gid(),
++                    "group differs"
++                );
++                native::clone(&tree, &cloned, entries)?;
++                index
++            };
+             // Both queries start after cloning. All checks finish before registration.
+             std::thread::scope(|scope| -> Result<()> {
+                 let listing = std::thread::Builder::new()
+@@ -935,13 +970,17 @@ impl Prepared {
+                 );
+                 Ok(())
+             })?;
+-            Ok(())
++            Ok(index)
+         })();
+-        if let Err(error) = ready {
+-            native::discard(&cloned)?;
+-            return Err(error);
+-        }
++        let index = match ready {
++            Ok(i) => i,
++            Err(e) => {
++                native::discard(&cloned)?;
++                return Err(e);
++            }
++        };
+         Ok(Self {
++            adjacent,
+             registration: registration_parent.join(name),
+             cloned,
+             target,
+@@ -1034,6 +1073,23 @@ pub fn try_add_enrolled(
+     options: AddOptions<'_>,
+     enrolled: Option<&Path>,
+ ) -> Result<Option<i32>> {
++    Ok(dispatch_add(git, repo, target, reference, cache, options, enrolled)?.map(|out| out.code))
++}
++
++pub struct AddResult {
++    pub code: i32,
++    pub adjacent: bool,
++}
++
++pub fn dispatch_add(
++    git: &Path,
++    repo: &Path,
++    target: &Path,
++    reference: &str,
++    cache: &Path,
++    options: AddOptions<'_>,
++    enrolled: Option<&Path>,
++) -> Result<Option<AddResult>> {
+     if options.reason.is_some() && !options.locked {
+         return Ok(None);
+     }
+@@ -1051,7 +1107,12 @@ pub fn try_add_enrolled(
+     };
+     // Retain the stage on any uncertain registration or post-publication failure.
+     let stage_path = prepared.stage.path().to_owned();
+-    let result = add_registered(git, &repo, &prepared, reference, &options);
++    let result = add_registered(git, &repo, &prepared, reference, &options).map(|r| {
++        r.map(|code| AddResult {
++            code,
++            adjacent: prepared.adjacent,
++        })
++    });
+     if result.is_err() {
+         let _ = prepared.stage.keep();
+         return result.with_context(|| {
+diff --git c/src/seed/adjacent.rs i/src/seed/adjacent.rs
+index b462a73..5fc75e4 100644
+--- c/src/seed/adjacent.rs
++++ i/src/seed/adjacent.rs
+@@ -1,4 +1,5 @@
+ //! Build a new APFS seed in unpublished staging using one compatible sealed seed.
++pub(super) mod foreground;
+ mod pages;
+ 
+ use super::*;
+@@ -225,12 +226,12 @@ pub(super) fn materialize(
+     git: &Path,
+     repo: &Path,
+     building: &Path,
++    bucket: &Path,
+     new: &Checkout,
+     donor: &Checkout,
+     mode: u32,
+     tree: &[u8],
+ ) -> Result<()> {
+-    let bucket = building.parent().context("missing bucket")?;
+     let bundle = bucket.join(&donor.key);
+     let (index, entries) = read_index(&bundle)?;
+     let old_tree = checked(private_git(git, repo).args(["ls-tree", "-rz", &donor.tree]))?;
+diff --git c/src/seed/adjacent/foreground.rs i/src/seed/adjacent/foreground.rs
+new file mode 100644
+index 0000000..141916d
+--- /dev/null
++++ i/src/seed/adjacent/foreground.rs
+@@ -0,0 +1,83 @@
++//! Experimental synchronous work budget. Read at most 256 KiB of listing per
++//! revision. Reject large/sweeping changes before cloning any checkout bytes.
++use super::*;
++const LIST_BYTES: u64 = 256 << 10;
++const PATHS: usize = 2048;
++const TREE_BYTES: u64 = 64 << 20;
++const CHANGE_PATHS: usize = 64;
++const CHANGE_BYTES: u64 = 16 << 20;
++
++struct Tree {
++    entries: HashMap<String, (String, u64)>,
++    listing: Vec<u8>,
++}
++
++fn bounded_tree(git: &Path, repo: &Path, tree: &str) -> Result<Tree> {
++    let mut child = private_git(git, repo)
++        .args(["ls-tree", "-rlz", tree])
++        .stdin(Stdio::null())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::null())
++        .spawn()?;
++    let mut out = Vec::new();
++    let read = child
++        .stdout
++        .take()
++        .context("listing not piped")?
++        .take(LIST_BYTES + 1)
++        .read_to_end(&mut out);
++    if read.is_err() || out.len() as u64 > LIST_BYTES {
++        let _ = child.kill();
++    }
++    let status = child.wait()?;
++    read?;
++    ensure!(
++        out.len() as u64 <= LIST_BYTES && status.success(),
++        "unknown or oversized listing"
++    );
++    let mut entries = HashMap::new();
++    let mut listing = Vec::new();
++    let mut bytes = 0u64;
++    for row in out.split(|b| *b == 0).filter(|r| !r.is_empty()) {
++        let (meta, path) = std::str::from_utf8(row)?
++            .split_once('\t')
++            .context("malformed entry")?;
++        let (head, size) = meta.rsplit_once(' ').context("missing object size")?;
++        let size = size.parse::<u64>()?;
++        bytes = bytes.checked_add(size).context("overflow")?;
++        ensure!(
++            entries.len() < PATHS && bytes <= TREE_BYTES,
++            "foreground tree budget exceeded"
++        );
++        let head = head.trim_end();
++        ensure!(
++            entries
++                .insert(path.to_owned(), (head.to_owned(), size))
++                .is_none(),
++            "duplicate name"
++        );
++        listing.extend_from_slice(head.as_bytes());
++        listing.push(b'\t');
++        listing.extend_from_slice(path.as_bytes());
++        listing.push(0);
++    }
++    Ok(Tree { entries, listing })
++}
++
++pub(in crate::seed) fn budget(git: &Path, repo: &Path, old: &str, new: &str) -> Result<Vec<u8>> {
++    let mut old = bounded_tree(git, repo, old)?;
++    let new = bounded_tree(git, repo, new)?;
++    let mut paths = 0;
++    let mut bytes = 0;
++    for (name, entry) in &new.entries {
++        if old.entries.remove(name).as_ref() != Some(entry) {
++            paths += 1;
++            bytes += entry.1;
++        }
++    }
++    ensure!(
++        paths + old.entries.len() <= CHANGE_PATHS && bytes <= CHANGE_BYTES,
++        "foreground change budget exceeded"
++    );
++    Ok(new.listing)
++}
+diff --git c/tests/install/adjacent.rs i/tests/install/adjacent.rs
+index 8644c74..19a1b28 100644
+--- c/tests/install/adjacent.rs
++++ i/tests/install/adjacent.rs
+@@ -161,11 +161,34 @@ fn requested_siblings_share_extents_and_deliver_native_git_worktrees() {
+     let mut prior = base;
+     let mut hits = 1;
+     for (i, branch) in ["left", "right"].iter().enumerate() {
+-        let stock = f.checkout(branch, &format!("{branch}-cold"));
+-        assert_ne!(
+-            physical(&stock.join("stable"), 0),
++        let cold = f.checkout(branch, &format!("{branch}-first"));
++        let stock = f.s.home.join(format!("{branch}-stock"));
++        success(
++            f.command(Path::new("/usr/bin/git"))
++                .arg("-C")
++                .arg(&f.repo)
++                .args(["worktree", "add", "--detach"])
++                .arg(&stock)
++                .arg(branch)
++                .output()
++                .unwrap(),
++        );
++        assert!(fs::read_to_string(f.s.home.join("hits"))
++            .unwrap()
++            .ends_with("adjacent-hit\n"));
++        assert_eq!(
++            physical(&cold.join("stable"), 0),
+             physical(&prior.join("stable"), 0)
+         );
++        assert_eq!(
++            physical(&cold.join("data"), 128 * 1024),
++            physical(&prior.join("data"), 128 * 1024)
++        );
++        assert_eq!(
++            fs::read(cold.join("data")).unwrap(),
++            fs::read(stock.join("data")).unwrap()
++        );
++        assert!(f.git(&cold, &["status", "--porcelain"]).is_empty());
+         assert!(f.warm().contains(r#"{"requested_warm":true}"#));
+         let oid = f.git(&f.repo, &["rev-parse", branch]);
+         assert_eq!(
+@@ -173,7 +196,7 @@ fn requested_siblings_share_extents_and_deliver_native_git_worktrees() {
+             oid.strip_suffix(b"\n").unwrap()
+         );
+         let target = f.checkout(branch, &format!("{branch}-hit"));
+-        hits += 1;
++        hits += 2;
+         assert_eq!(
+             fs::read_to_string(f.s.home.join("hits"))
+                 .unwrap()
+@@ -252,6 +275,7 @@ fn set_flags(path: &Path, flags: u32) {
+ #[test]
+ fn incompatible_or_dirty_donor_recovers_to_full_git_warm() {
+     for change in [
++        "budget",
+         "interrupted",
+         "attributes",
+         "case",
+@@ -275,6 +299,7 @@ fn incompatible_or_dirty_donor_recovers_to_full_git_warm() {
+         // A stopped process left an immutable tree in the reserved build slot.
+         let partial = f.bucket.join(".warm-building");
+         match change {
++            "budget" => write(&f.repo.join("oversized"), vec![24; 17 << 20]),
+             "interrupted" => {
+                 fs::create_dir(&partial).unwrap();
+                 fs::set_permissions(&partial, fs::Permissions::from_mode(0o700)).unwrap();
+@@ -345,11 +370,13 @@ fn incompatible_or_dirty_donor_recovers_to_full_git_warm() {
+         );
+         assert!(!target.join("extra").exists());
+         assert!(!partial.exists());
+-        assert_ne!(
+-            physical(&target.join("stable"), 0),
+-            physical(&tree.join("stable"), 0),
+-            "{change} reused donor"
+-        );
++        if change != "budget" {
++            assert_ne!(
++                physical(&target.join("stable"), 0),
++                physical(&tree.join("stable"), 0),
++                "{change} reused donor"
++            );
++        }
+         if change == "index" {
+             // restore the test corruption for public clear's checksum guard.
+             let hash = Sha256::digest(fs::read(old.join("index")).unwrap());
