@@ -1,0 +1,865 @@
+{
+  "benchmark": "Warm-source per-file kernel filesystem microbenchmark",
+  "platform": "Darwin",
+  "kernel": "27.2.0",
+  "architecture": "arm64",
+  "filesystem": "apfs",
+  "run_started": "2026-11-28T15:56:35Z",
+  "load_average_before": [
+    24.0146484375,
+    22.15625,
+    13.6220703125
+  ],
+  "load_average_after": [
+    22.33154296875,
+    21.837890625,
+    13.5595703125
+  ],
+  "toolchains": {
+    "c": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "rust": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)"
+  },
+  "unavailable_toolchains": [],
+  "fixture_preparation_wall_ns": 73939042,
+  "files": 56,
+  "fixture_sha256": "ab2ec6ba2d23e395f198242486bf83927ba9422928abe581c0bed72db44c16fb",
+  "notes": [
+    "Independent language implementations. Randomized language order per round and balanced, randomized copy-first/clone-first order per language.",
+    "Clone uses clonefile or FICLONE. Stock baseline uses explicit buffered read/write. Both preserve regular-file mode and mtime and call fsync per file.",
+    "Verification checks SHA-256, sizes, mode, mtime, uid/gid, Linux xattr names, and destination write isolation. Fixture contains only regular files without custom xattrs.",
+    "Fixture preparation includes random generation, writes, fsync and hashing. No cache drops. Timings start at process launch and include exit.",
+    "Process byte counters are OS accounting, not device totals or persistence proof. POSIX fsync on macOS is not F_FULLFSYNC.",
+    "Shared extent bytes use Btrfs referenced minus exclusive data from filesystem du, not compressed media size. APFS sharing and attributable device totals are unavailable."
+  ],
+  "trials": [
+    {
+      "wall_ns": 76385292,
+      "user_cpu_s": 0.0008669999999999999,
+      "system_cpu_s": 0.007826999999999999,
+      "peak_rss_bytes": 2179072,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 1,
+      "language": "swift",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 19221041,
+      "user_cpu_s": 0.000897,
+      "system_cpu_s": 0.012555,
+      "peak_rss_bytes": 2310144,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 1,
+      "language": "swift",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 66277166,
+      "user_cpu_s": 0.0006929999999999999,
+      "system_cpu_s": 0.013120999999999999,
+      "peak_rss_bytes": 1884160,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 1,
+      "language": "c",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8004375,
+      "user_cpu_s": 0.000596,
+      "system_cpu_s": 0.006271,
+      "peak_rss_bytes": 1851392,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 1,
+      "language": "c",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 91322542,
+      "user_cpu_s": 0.0008269999999999999,
+      "system_cpu_s": 0.013980999999999999,
+      "peak_rss_bytes": 2113536,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 1,
+      "language": "rust",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 9138375,
+      "user_cpu_s": 0.0007469999999999999,
+      "system_cpu_s": 0.00697,
+      "peak_rss_bytes": 2162688,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 1,
+      "language": "rust",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 19149000,
+      "user_cpu_s": 0.0008629999999999999,
+      "system_cpu_s": 0.012249999999999999,
+      "peak_rss_bytes": 2310144,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 2,
+      "language": "swift",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8838958,
+      "user_cpu_s": 0.0007109999999999999,
+      "system_cpu_s": 0.006906,
+      "peak_rss_bytes": 2195456,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 2,
+      "language": "swift",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8457750,
+      "user_cpu_s": 0.0007549999999999999,
+      "system_cpu_s": 0.006307,
+      "peak_rss_bytes": 2146304,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 2,
+      "language": "rust",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 19004042,
+      "user_cpu_s": 0.000897,
+      "system_cpu_s": 0.012168,
+      "peak_rss_bytes": 2129920,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 2,
+      "language": "rust",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8034250,
+      "user_cpu_s": 0.00057,
+      "system_cpu_s": 0.006375,
+      "peak_rss_bytes": 1851392,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 2,
+      "language": "c",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 19279291,
+      "user_cpu_s": 0.0006879999999999999,
+      "system_cpu_s": 0.012957999999999999,
+      "peak_rss_bytes": 1884160,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 2,
+      "language": "c",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 18313166,
+      "user_cpu_s": 0.0006979999999999999,
+      "system_cpu_s": 0.011896,
+      "peak_rss_bytes": 1884160,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 3,
+      "language": "c",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 9238208,
+      "user_cpu_s": 0.0005909999999999999,
+      "system_cpu_s": 0.007457999999999999,
+      "peak_rss_bytes": 1851392,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 3,
+      "language": "c",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8525750,
+      "user_cpu_s": 0.0007549999999999999,
+      "system_cpu_s": 0.006384,
+      "peak_rss_bytes": 2146304,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 3,
+      "language": "rust",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 18946166,
+      "user_cpu_s": 0.000899,
+      "system_cpu_s": 0.011935999999999999,
+      "peak_rss_bytes": 2129920,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 3,
+      "language": "rust",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8531916,
+      "user_cpu_s": 0.000696,
+      "system_cpu_s": 0.006572,
+      "peak_rss_bytes": 2195456,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 3,
+      "language": "swift",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 18516750,
+      "user_cpu_s": 0.0008709999999999999,
+      "system_cpu_s": 0.01181,
+      "peak_rss_bytes": 2310144,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 3,
+      "language": "swift",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8597542,
+      "user_cpu_s": 0.000544,
+      "system_cpu_s": 0.006741,
+      "peak_rss_bytes": 1851392,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 4,
+      "language": "c",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 18694916,
+      "user_cpu_s": 0.000661,
+      "system_cpu_s": 0.01205,
+      "peak_rss_bytes": 1884160,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 4,
+      "language": "c",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 19328958,
+      "user_cpu_s": 0.000941,
+      "system_cpu_s": 0.012374999999999999,
+      "peak_rss_bytes": 2146304,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 4,
+      "language": "rust",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 9323375,
+      "user_cpu_s": 0.0007689999999999999,
+      "system_cpu_s": 0.007162,
+      "peak_rss_bytes": 2146304,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 4,
+      "language": "rust",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 7978833,
+      "user_cpu_s": 0.000704,
+      "system_cpu_s": 0.005886,
+      "peak_rss_bytes": 2195456,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 4,
+      "language": "swift",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 18260416,
+      "user_cpu_s": 0.0008539999999999999,
+      "system_cpu_s": 0.011477,
+      "peak_rss_bytes": 2310144,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 4,
+      "language": "swift",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 19184208,
+      "user_cpu_s": 0.0008669999999999999,
+      "system_cpu_s": 0.012525,
+      "peak_rss_bytes": 2310144,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 5,
+      "language": "swift",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8928875,
+      "user_cpu_s": 0.000665,
+      "system_cpu_s": 0.006940999999999999,
+      "peak_rss_bytes": 2195456,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 5,
+      "language": "swift",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 19245375,
+      "user_cpu_s": 0.000627,
+      "system_cpu_s": 0.012974,
+      "peak_rss_bytes": 1884160,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 5,
+      "language": "c",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 9956125,
+      "user_cpu_s": 0.000532,
+      "system_cpu_s": 0.006836999999999999,
+      "peak_rss_bytes": 1851392,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 5,
+      "language": "c",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 20648250,
+      "user_cpu_s": 0.0008939999999999999,
+      "system_cpu_s": 0.013011,
+      "peak_rss_bytes": 2129920,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 5,
+      "language": "rust",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 11997209,
+      "user_cpu_s": 0.000861,
+      "system_cpu_s": 0.008595,
+      "peak_rss_bytes": 2146304,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 5,
+      "language": "rust",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8415541,
+      "user_cpu_s": 0.000749,
+      "system_cpu_s": 0.006293,
+      "peak_rss_bytes": 2129920,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 6,
+      "language": "rust",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 19300958,
+      "user_cpu_s": 0.000941,
+      "system_cpu_s": 0.012544999999999999,
+      "peak_rss_bytes": 2129920,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 6,
+      "language": "rust",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8705208,
+      "user_cpu_s": 0.000547,
+      "system_cpu_s": 0.0068969999999999995,
+      "peak_rss_bytes": 1851392,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 6,
+      "language": "c",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 18363208,
+      "user_cpu_s": 0.000632,
+      "system_cpu_s": 0.011842,
+      "peak_rss_bytes": 1884160,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 6,
+      "language": "c",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 19930625,
+      "user_cpu_s": 0.0009329999999999999,
+      "system_cpu_s": 0.013014,
+      "peak_rss_bytes": 2408448,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 39944192,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 6,
+      "language": "swift",
+      "method": "copy",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    },
+    {
+      "wall_ns": 8971542,
+      "user_cpu_s": 0.00078,
+      "system_cpu_s": 0.0068579999999999995,
+      "peak_rss_bytes": 2195456,
+      "process_io_bytes": {
+        "read_bytes": 0,
+        "write_bytes": 0,
+        "rchar": null,
+        "wchar": null
+      },
+      "process_block_operations": {
+        "input": 0,
+        "output": 0
+      },
+      "pair": 6,
+      "language": "swift",
+      "method": "clone",
+      "logical_bytes": 39944192,
+      "verified_files": 56,
+      "isolation_verified_files": 56,
+      "shared_extent_bytes": null
+    }
+  ]
+}

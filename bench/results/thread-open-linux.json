@@ -1,0 +1,932 @@
+{
+  "rounds": 40,
+  "messages_per_thread": 80,
+  "kernel": "7.2.15-1-omarchy",
+  "chromium": "Chromium 158.0.8127.88 Omarchy",
+  "trials": [
+    {
+      "arm": "stock",
+      "version": "0.1.14-nightly.20261127.5345",
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <fixture>/0-stock/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   40064909..  40064924:     16:             last,eof\n<fixture>/0-stock/fixture/d0/f0: 1 extent found\nFile size of <fixture>/0-stock/tree-0/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<fixture>/0-stock/tree-0/d0/f0: 1 extent found\nFile size of <fixture>/0-stock/tree-1/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<fixture>/0-stock/tree-1/d0/f0: 1 extent found\nFile size of <fixture>/0-stock/tree-2/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<fixture>/0-stock/tree-2/d0/f0: 1 extent found\nFile size of <fixture>/0-stock/tree-3/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<fixture>/0-stock/tree-3/d0/f0: 1 extent found\n",
+      "warmup": [
+        {
+          "thread": 0,
+          "ms": 1146.4000000059605,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 397.70000000298023,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 412.09999999403954,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 302.5,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        }
+      ],
+      "samples": [
+        {
+          "thread": 0,
+          "ms": 188.3999999910593,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 100.6000000089407,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 121.29999999701977,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 111.59999999403954,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 85.30000001192093,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 58.79999999701977,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 48.599999994039536,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 49.5,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 68.8999999910593,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 64,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 65.69999998807907,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 52.29999999701977,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 49.69999998807907,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 78,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 67,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 62.5,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 90.30000001192093,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 105.5,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 82.40000000596046,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 68.79999999701977,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 61.099999994039536,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 83.3999999910593,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 57.099999994039536,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 85.29999999701977,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 50.599999994039536,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 50.099999994039536,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 63,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 54.70000000298023,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 67.90000000596046,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 51.70000000298023,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 49.79999999701977,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 48.30000001192093,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 69,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 42.29999999701977,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 40.099999994039536,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 41.5,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 41.6000000089407,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 46.099999994039536,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 45.599999994039536,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 48.1000000089407,
+          "href": "http://127.0.0.1:41909/4d4eb014-dc4a-4a04-ae05-82e4246c7f17/fixture-3"
+        }
+      ],
+      "median_ms": 61.79999999701977,
+      "p95_ms": 111.59999999403954
+    },
+    {
+      "arm": "shared",
+      "version": "0.1.14-nightly.20261127.5345",
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <fixture>/1-shared/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   40283655..  40283670:     16:             last,shared,eof\n<fixture>/1-shared/fixture/d0/f0: 1 extent found\nFile size of <fixture>/1-shared/tree-0/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   40283655..  40283670:     16:             last,shared,eof\n<fixture>/1-shared/tree-0/d0/f0: 1 extent found\nFile size of <fixture>/1-shared/tree-1/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   40283655..  40283670:     16:             last,shared,eof\n<fixture>/1-shared/tree-1/d0/f0: 1 extent found\nFile size of <fixture>/1-shared/tree-2/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   40283655..  40283670:     16:             last,shared,eof\n<fixture>/1-shared/tree-2/d0/f0: 1 extent found\nFile size of <fixture>/1-shared/tree-3/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   40283655..  40283670:     16:             last,shared,eof\n<fixture>/1-shared/tree-3/d0/f0: 1 extent found\n",
+      "warmup": [
+        {
+          "thread": 0,
+          "ms": 474.6000000089407,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 143,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 147.1000000089407,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 139.20000000298023,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        }
+      ],
+      "samples": [
+        {
+          "thread": 0,
+          "ms": 55.29999999701977,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 54.1000000089407,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 63,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 46,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 47.3999999910593,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 48,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 47.20000000298023,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 40.79999999701977,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 50.1000000089407,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 38.69999998807907,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 41.80000001192093,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 38.79999999701977,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 39,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 38.79999999701977,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 38.1000000089407,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 42.099999994039536,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 38.5,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 42.900000005960464,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 38.70000000298023,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 39.29999999701977,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 41.1000000089407,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 38.79999999701977,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 41.6000000089407,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 40.3999999910593,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 44.29999999701977,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 36.79999999701977,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 36.3999999910593,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 39.400000005960464,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 38.599999994039536,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 37.3999999910593,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 37.1000000089407,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 37.400000005960464,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 40,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 38,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 38.79999999701977,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 38.79999999701977,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 37.6000000089407,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 38.30000001192093,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 37,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 38.599999994039536,
+          "href": "http://127.0.0.1:57281/078b57f8-9de3-4936-a825-e9947f6c3c7e/fixture-3"
+        }
+      ],
+      "median_ms": 38.899999998509884,
+      "p95_ms": 54.1000000089407
+    },
+    {
+      "arm": "shared",
+      "version": "0.1.14-nightly.20261127.5345",
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <fixture>/2-shared/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   11005575..  11005590:     16:             last,shared,eof\n<fixture>/2-shared/fixture/d0/f0: 1 extent found\nFile size of <fixture>/2-shared/tree-0/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   11005575..  11005590:     16:             last,shared,eof\n<fixture>/2-shared/tree-0/d0/f0: 1 extent found\nFile size of <fixture>/2-shared/tree-1/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   11005575..  11005590:     16:             last,shared,eof\n<fixture>/2-shared/tree-1/d0/f0: 1 extent found\nFile size of <fixture>/2-shared/tree-2/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   11005575..  11005590:     16:             last,shared,eof\n<fixture>/2-shared/tree-2/d0/f0: 1 extent found\nFile size of <fixture>/2-shared/tree-3/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   11005575..  11005590:     16:             last,shared,eof\n<fixture>/2-shared/tree-3/d0/f0: 1 extent found\n",
+      "warmup": [
+        {
+          "thread": 0,
+          "ms": 460.5,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 154.3999999910593,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 127.79999999701977,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 130.20000000298023,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        }
+      ],
+      "samples": [
+        {
+          "thread": 0,
+          "ms": 53.1000000089407,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 47.099999994039536,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 57.099999994039536,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 44.599999994039536,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 44.8999999910593,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 39.29999999701977,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 38,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 37.20000000298023,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 40.5,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 37.8999999910593,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 37.19999998807907,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 38,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 42.900000005960464,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 38.099999994039536,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 37.29999999701977,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 38,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 39.80000001192093,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 41.19999998807907,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 40.5,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 41.29999999701977,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 37.79999999701977,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 39,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 39.1000000089407,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 39.900000005960464,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 38.1000000089407,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 54.400000005960464,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 43.6000000089407,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 39.5,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 43.400000005960464,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 39.20000000298023,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 38.400000005960464,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 44,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 39.400000005960464,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 41,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 39.29999999701977,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 44.3999999910593,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 40.5,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 40.79999999701977,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 40.1000000089407,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 38.30000001192093,
+          "href": "http://127.0.0.1:37187/550c8da1-aa85-4449-b5f7-b3ebf9c24f2d/fixture-3"
+        }
+      ],
+      "median_ms": 39.8500000089407,
+      "p95_ms": 53.1000000089407
+    },
+    {
+      "arm": "stock",
+      "version": "0.1.14-nightly.20261127.5345",
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <fixture>/3-stock/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<fixture>/3-stock/fixture/d0/f0: 1 extent found\nFile size of <fixture>/3-stock/tree-0/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<fixture>/3-stock/tree-0/d0/f0: 1 extent found\nFile size of <fixture>/3-stock/tree-1/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<fixture>/3-stock/tree-1/d0/f0: 1 extent found\nFile size of <fixture>/3-stock/tree-2/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<fixture>/3-stock/tree-2/d0/f0: 1 extent found\nFile size of <fixture>/3-stock/tree-3/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<fixture>/3-stock/tree-3/d0/f0: 1 extent found\n",
+      "warmup": [
+        {
+          "thread": 0,
+          "ms": 544.5,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 172.8999999910593,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 179.5,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 126.20000000298023,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        }
+      ],
+      "samples": [
+        {
+          "thread": 0,
+          "ms": 48.099999994039536,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 46.5,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 44,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 41.6000000089407,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 43,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 39.20000000298023,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 39.29999999701977,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 40.5,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 41.19999998807907,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 39,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 38.70000000298023,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 41.5,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 59.29999999701977,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 42.400000005960464,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 38.5,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 39.79999999701977,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 44.400000005960464,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 39.20000000298023,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 38.70000000298023,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 39.30000001192093,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 38.80000001192093,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 38,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 39,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 38.599999994039536,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 38.599999994039536,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 39.70000000298023,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 37.400000005960464,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 38.79999999701977,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 37.599999994039536,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 37.099999994039536,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 38.1000000089407,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 38.5,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 38.3999999910593,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 37.099999994039536,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 38.1000000089407,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 37.29999999701977,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 38.30000001192093,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 40.5,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 36.900000005960464,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 36.69999998807907,
+          "href": "http://127.0.0.1:38841/088dd8d2-118a-4e64-ab56-a05f483d9d43/fixture-3"
+        }
+      ],
+      "median_ms": 38.900000005960464,
+      "p95_ms": 46.5
+    }
+  ]
+}

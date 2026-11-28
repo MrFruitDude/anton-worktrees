@@ -1,6 +1,6 @@
-# Strata Worktrees
+# Anton Worktrees
 
-Strata lets ordinary Git worktrees share disk blocks on Btrfs and APFS. Files stay on disk in their original format. Editors, compilers and Git read them directly. Changing one copy allocates private blocks for that file.
+Anton Worktrees lets ordinary Git worktrees share disk blocks on Btrfs and APFS. Files stay on disk in their original format. Editors, compilers and Git read them directly. Changing one copy allocates private blocks for that file.
 
 **40 linked worktrees on APFS used 376 MB with Strata and 5.09 GB with stock Git.** That is 13.5× less physical storage in one paired run, including the original repository, indexes and private cache. All 40 branches started at the same commit. Cold creation took 7.77 seconds with Strata and 7.69 seconds with Git. Savings depend on how much tracked content is repeated. [Benchmark and raw measurements](bench/README.md)
 
@@ -9,8 +9,8 @@ Strata lets ordinary Git worktrees share disk blocks on Btrfs and APFS. Files st
 Requires Python 3.9+, a C compiler, recent Git, and a user session with systemd or launchd. For checkout sharing, keep the private cache and new worktrees on the same Btrfs filesystem or APFS volume. The Linux background worker supports Btrfs on x86-64 and ARM64.
 
 ```sh
-git clone https://github.com/MrFruitDude/strata-worktrees.git
-cd strata-worktrees
+git clone https://github.com/MrFruitDude/anton-worktrees.git
+cd anton-worktrees
 ./strata.py install
 ./strata.py register /path/to/repository
 ```
