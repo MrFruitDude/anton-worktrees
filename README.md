@@ -1,5 +1,9 @@
 # Anton Worktrees
 
+This experimental branch automatically reuses a compatible APFS seed when preparing another revision. Install the Rust binary, register the repository and enable the existing Git adapter as described below. A first checkout of an uncached revision still uses stock Git. The next maintenance pass consumes that request, and subsequent eligible checkouts share the prepared files. For deterministic testing, run `anton-worktrees maintain` after each first checkout. Linux continues to use its native Btrfs worker.
+
+The storage prototype preserved unchanged blocks in edited files. In matched packaged T3 trials, charging every first miss and seed warm saved 5.4% to 5.9% of the whole volume, increased writes about 14%, and produced no repeatable checkout speedup. Those trials used a manually selected donor. This branch adds automatic selection and recovery, verified through the installed Git adapter on macOS. [Method and full native T3 comparison](https://github.com/MrFruitDude/anton-worktrees/blob/main/bench/apfs-pages/holdout/README.md)
+
 Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS. Files stay in their normal format with no decompression on open. Editors, compilers, and Git read them directly, and editing one copy allocates private blocks only for that file. This README covers the Rust release candidate (`0.2.0-rc.1`).
 
 ![Space used by 40 edited worktrees](bench/figures/rust-worktree-storage.png)

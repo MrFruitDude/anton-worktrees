@@ -1,3 +1,7 @@
+#[cfg(target_os = "macos")]
+#[path = "install/adjacent.rs"]
+mod adjacent;
+
 use std::ffi::OsString;
 use std::fs;
 use std::io::Read;

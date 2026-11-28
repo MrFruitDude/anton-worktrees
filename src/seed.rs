@@ -1,6 +1,8 @@
 //! Private filesystem seeds for Git worktrees. A miss is safe to replay only
 //! before registration, or after Git has removed the temporary registration.
 
+#[cfg(target_os = "macos")]
+mod adjacent;
 #[cfg(target_os = "linux")]
 mod donor;
 mod native;
@@ -29,6 +31,8 @@ struct Checkout {
     commit: String,
     tree: String,
     key: String,
+    #[cfg(target_os = "macos")]
+    plain_checkout: bool,
 }
 
 fn absent(path: &Path) -> bool {
@@ -294,10 +298,22 @@ fn inspect(
         identity.update(b"\0");
         identity.update(item);
     }
+    #[cfg(target_os = "macos")]
+    let mut plain_checkout = true;
     for record in config.split(|b| *b == 0).filter(|row| !row.is_empty()) {
         let mut fields = record.split(|b| *b == b'\n');
         let key = fields.next().unwrap_or_default();
         let _value = fields.next();
+        ensure!(key != b"attr.tree", "external attributes tree");
+        #[cfg(target_os = "macos")]
+        {
+            plain_checkout &= match key {
+                b"core.autocrlf" => _value == Some(b"false"),
+                b"core.symlinks" | b"core.filemode" => _value == Some(b"true"),
+                b"core.eol" | b"core.safecrlf" => false,
+                _ => true,
+            };
+        }
         ensure!(fields.next().is_none(), "multiline Git configuration");
         ensure!(
             ![b"hook.".as_slice(), b"includeif.", b"filter.", b"remote."]
@@ -353,6 +369,8 @@ fn inspect(
     }
     Ok(Checkout {
         common,
+        #[cfg(target_os = "macos")]
+        plain_checkout,
         commit: String::from_utf8(rows[3].to_owned())?,
         tree: String::from_utf8(rows[4].to_owned())?,
         key: format!("{:x}", identity.finalize()),
@@ -409,6 +427,36 @@ fn lock(directory: &Path) -> Result<File> {
 
 fn read_index(bundle: &Path) -> Result<(Vec<u8>, u32)> {
     private(bundle)?;
+    #[cfg(target_os = "macos")]
+    {
+        // Every caller holds the bucket lock. A killed reader leaves at most
+        // one private snapshot, reclaimed by the next reader or clear.
+        let temp = bundle
+            .parent()
+            .context("missing cache directory")?
+            .join(".index-snapshot");
+        discard_build(&temp)?;
+        DirBuilder::new().mode(0o700).create(&temp)?;
+        let result = (|| {
+            for name in ["index", "index.sha256"] {
+                let file = bundle.join(name);
+                let m = file.symlink_metadata()?;
+                ensure!(
+                    m.is_file() && m.uid() == unsafe { libc::getuid() },
+                    "unsafe index file"
+                );
+                native::clonefile(&file, &temp.join(name))?;
+            }
+            read_private_index(&temp)
+        })();
+        discard_build(&temp)?;
+        result
+    }
+    #[cfg(not(target_os = "macos"))]
+    read_private_index(bundle)
+}
+
+fn read_private_index(bundle: &Path) -> Result<(Vec<u8>, u32)> {
     let path = bundle.join("index");
     let info = path.symlink_metadata()?;
     ensure!(
@@ -424,6 +472,21 @@ fn read_index(bundle: &Path) -> Result<(Vec<u8>, u32)> {
     );
     let entries = u32::from_be_bytes(bytes[8..12].try_into()?);
     Ok((bytes, entries))
+}
+
+// I/O failures (including ENOSPC while cloning the index) do not prove
+// corruption. Keep a complete bundle in place for a later retry.
+fn read_private_index_checked_for_hit(bundle: &Path) -> Result<bool> {
+    match read_index(bundle) {
+        Ok(_) => Ok(true),
+        Err(e)
+            if e.downcast_ref::<io::Error>()
+                .is_some_and(|io| io.kind() != io::ErrorKind::NotFound) =>
+        {
+            Err(e)
+        }
+        Err(_) => Ok(false),
+    }
 }
 
 fn stage(parent: &Path) -> Result<TempDir> {
@@ -450,63 +513,122 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
     let directory = cache_directory(cache, &checkout.common, true)?;
     let _lock = lock(&directory)?;
     let bundle = directory.join(&checkout.key);
+    let building = directory.join(".warm-building");
+    // A killed warmer may leave a partially sealed clone. This fixed directory
+    // belongs to the holder of the per-repository lock.
+    #[cfg(target_os = "macos")]
+    let interrupted = !absent(&building);
+    discard_build(&building)?;
     if !absent(&bundle) {
-        read_index(&bundle)?;
-        return Ok(());
+        if read_private_index_checked_for_hit(&bundle)?
+            && bundle
+                .join("tree")
+                .symlink_metadata()
+                .is_ok_and(|m| m.is_dir())
+        {
+            #[cfg(target_os = "macos")]
+            if absent(&directory.join(adjacent::LAST)) {
+                adjacent::remember(&directory, &checkout.commit)?;
+            }
+            return prune(&directory, &bundle, None);
+        }
+        // Only reclaim a private bundle in this repository's locked bucket.
+        discard_build(&bundle)?;
     }
-    let building = stage(&directory)?;
-    let root = building.path().join("tree");
-    let index = building.path().join("index");
-    let build = (|| -> Result<()> {
-        native::create(&root)?;
-        fs::set_permissions(&root, fs::Permissions::from_mode(mode))?;
-        let command = || {
-            let mut command = private_git(git, repo);
-            command
-                .env("GIT_INDEX_FILE", &index)
-                .env("GIT_WORK_TREE", &root);
-            command
-        };
-        let tree = checked(command().args(["ls-tree", "-rz", &checkout.tree]))?;
-        // Gitlinks get native creation, including all submodule behavior.
+    let tree = checked(private_git(git, repo).args(["ls-tree", "-rz", &checkout.tree]))?;
+    ensure!(
+        !tree
+            .split(|b| *b == 0)
+            .any(|row| row.starts_with(b"160000 commit ")),
+        "submodule"
+    );
+
+    let root = building.join("tree");
+    let index = building.join("index");
+    let publish = |attributes: &mut Option<[PathBuf; 2]>| -> Result<()> {
         ensure!(
-            !tree
-                .split(|byte| *byte == 0)
-                .any(|row| row.starts_with(b"160000 commit ")),
-            "submodule"
-        );
-        checked(command().args(["read-tree", &checkout.tree]))?;
-        // Keep read-tree's empty stat data so Git verifies the cloned files.
-        checked(command().args(["checkout-index", "--all"]))?;
-        #[cfg(target_os = "linux")]
-        let _ = donor::share(repo, &root, &tree);
-        ensure!(
-            inspect(git, repo, reference, mode, &mut attributes, None)? == checkout,
+            inspect(git, repo, reference, mode, attributes, None)? == checkout,
             "checkout inputs changed"
         );
         fs::set_permissions(&index, fs::Permissions::from_mode(0o400))?;
-        fs::write(
-            building.path().join("index.sha256"),
-            digest(&fs::read(index)?),
-        )?;
+        fs::write(building.join("index.sha256"), digest(&fs::read(&index)?))?;
         native::seal(&root)?;
-        native::rename(building.path(), &bundle)
-    })();
-    native::discard(&root)?;
-    build?;
+        native::rename(&building, &bundle)
+    };
+    #[cfg(target_os = "macos")]
+    let retained = (|| -> Result<PathBuf> {
+        ensure!(!interrupted, "interrupted warm");
+        let donor = adjacent::candidate(git, repo, &directory, &checkout, mode, &mut attributes)?;
+        DirBuilder::new().mode(0o700).create(&building)?;
+        adjacent::materialize(git, repo, &building, &checkout, &donor, mode, &tree)?;
+        publish(&mut attributes)?;
+        Ok(directory.join(donor.key))
+    })()
+    .ok();
+    #[cfg(not(target_os = "macos"))]
+    let retained: Option<PathBuf> = None;
+
+    if retained.is_none() {
+        // Discard all results of a failed delta, including a partial seal.
+        discard_build(&building)?;
+        DirBuilder::new().mode(0o700).create(&building)?;
+        let result = (|| -> Result<()> {
+            native::create(&root)?;
+            fs::set_permissions(&root, fs::Permissions::from_mode(mode))?;
+            let command = || worktree_git(git, repo, &root, &index);
+            checked(command().args(["read-tree", &checkout.tree]))?;
+            checked(command().args(["checkout-index", "--all"]))?;
+            #[cfg(target_os = "linux")]
+            let _ = donor::share(repo, &root, &tree);
+            publish(&mut attributes)
+        })();
+        discard_build(&building)?;
+        result?;
+    }
+    #[cfg(target_os = "macos")]
+    adjacent::remember(&directory, &checkout.commit)?;
+    prune(&directory, &bundle, retained.as_deref())
+}
+
+fn worktree_git(git: &Path, repo: &Path, root: &Path, index: &Path) -> Command {
+    let mut cmd = private_git(git, repo);
+    cmd.env("GIT_WORK_TREE", root).env("GIT_INDEX_FILE", index);
+    cmd
+}
+
+fn discard_build(path: &Path) -> Result<()> {
+    if !absent(path) {
+        private(path)?;
+        let tree = path.join("tree");
+        if tree.symlink_metadata().is_ok_and(|m| !m.is_dir()) {
+            fs::remove_file(tree)?;
+        } else {
+            native::discard(&tree)?;
+        }
+        fs::remove_dir_all(path)?;
+    }
+    Ok(())
+}
+
+fn prune(directory: &Path, bundle: &Path, donor: Option<&Path>) -> Result<()> {
     let mut others = Vec::new();
-    for item in fs::read_dir(&directory)? {
+    for item in fs::read_dir(directory)? {
         let item = item?;
         if item.path() != bundle
             && item.file_name().as_bytes().len() == 64
             && hex(item.file_name().as_bytes())
             && item.file_type()?.is_dir()
         {
-            others.push((item.metadata()?.modified()?, item.path()));
+            let path = item.path();
+            others.push((
+                Some(path.as_path()) == donor,
+                item.metadata()?.modified()?,
+                path,
+            ));
         }
     }
     others.sort_unstable_by(|a, b| b.cmp(a));
-    for (_, obsolete) in others.into_iter().skip(3) {
+    for (_, _, obsolete) in others.into_iter().skip(3) {
         private(&obsolete)?;
         native::discard(&obsolete.join("tree"))?;
         fs::remove_dir_all(obsolete)?;
@@ -526,7 +648,7 @@ pub fn warm(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result<bo
 
 /// Reclaim complete seed bundles. Both cache formats use a private directory,
 /// a per-repository lock and a checksum-protected Git index. Leave other
-/// entries (including interrupted builds and deduplication state) alone.
+/// unrelated entries and deduplication state alone.
 pub fn clear(state: &Path) -> Result<usize> {
     private(state)?;
     let seeds = state.join("seeds");
@@ -559,6 +681,14 @@ pub fn clear(state: &Path) -> Result<usize> {
             }
             private(&directory)?;
             let _guard = lock(&directory)?;
+            if directory.starts_with(&rust) {
+                discard_build(&directory.join(".warm-building"))?;
+                #[cfg(target_os = "macos")]
+                {
+                    discard_build(&directory.join(".index-snapshot"))?;
+                    adjacent::forget(&directory)?;
+                }
+            }
             for item in fs::read_dir(&directory)? {
                 let item = item?;
                 let name = item.file_name();

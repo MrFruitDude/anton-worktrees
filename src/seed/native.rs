@@ -77,10 +77,10 @@ pub(super) fn no_acl(path: &Path) -> Result<()> {
     #[cfg(target_os = "macos")]
     unsafe {
         unsafe extern "C" {
-            fn acl_get_file(path: *const libc::c_char, kind: libc::c_int) -> *mut libc::c_void;
+            fn acl_get_link_np(path: *const libc::c_char, kind: libc::c_int) -> *mut libc::c_void;
             fn acl_free(acl: *mut libc::c_void) -> libc::c_int;
         }
-        let acl = acl_get_file(path.as_ptr(), 0x100);
+        let acl = acl_get_link_np(path.as_ptr(), 0x100);
         if !acl.is_null() {
             acl_free(acl);
             bail!("extended ACL");
@@ -236,7 +236,18 @@ fn mac_flags(path: &Path, seal: bool) -> Result<()> {
     use std::os::macos::fs::MetadataExt as MacMetadataExt;
     let change = |path: &Path, metadata: &fs::Metadata| {
         let flags = metadata.st_flags();
-        let updated = if seal { flags | 2 } else { flags & !2 };
+        let updated = if seal {
+            flags | libc::UF_IMMUTABLE
+        } else {
+            let remove = libc::UF_IMMUTABLE | libc::UF_APPEND;
+            ensure!(
+                flags & remove == 0
+                    || metadata.is_dir()
+                    || std::os::unix::fs::MetadataExt::nlink(metadata) == 1,
+                "shared flagged inode"
+            );
+            flags & !remove
+        };
         if updated != flags {
             check(unsafe { libc::lchflags(c(path)?.as_ptr(), updated) })?;
         }
@@ -247,6 +258,11 @@ fn mac_flags(path: &Path, seal: bool) -> Result<()> {
     } else {
         visit(path, &mut { change }, &mut |_, _| Ok(()))
     }
+}
+
+#[cfg(target_os = "macos")]
+pub(super) fn clonefile(source: &Path, target: &Path) -> Result<()> {
+    check(unsafe { libc::clonefile(c(source)?.as_ptr(), c(target)?.as_ptr(), 3) })
 }
 
 pub(super) fn create(path: &Path) -> Result<()> {
@@ -278,7 +294,7 @@ pub(super) fn clone(source: &Path, target: &Path, _entries: u32) -> Result<()> {
     {
         use std::os::macos::fs::MetadataExt as MacMetadataExt;
         ensure!(metadata.st_flags() & 2 != 0, "unsealed seed");
-        check(unsafe { libc::clonefile(c(source)?.as_ptr(), c(target)?.as_ptr(), 3) })?;
+        clonefile(source, target)?;
         native_mac::prepare(target)
     }
 }
