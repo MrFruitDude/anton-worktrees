@@ -2,6 +2,8 @@
 
 With source, profile and cache included, 40 exact repeats used **5.54 GB with stock T3**, **585 MB with T3's built-in cache**, and **661 MB with Anton RC3**. The total was **8.38× smaller than stock with RC3** and **9.48× smaller with the built-in cache**. RC3 reached **10.86×** when counting only growth after setup.
 
+**Accounting scope.** These whole-volume measurements include the disposable home. A follow-up inventory found provider plugin and package caches growing during checkout runs. Differences between the recorded totals can therefore include background provider activity alongside Git, checkout-cache and filesystem allocation. The 10× threshold depends on which costs are counted.
+
 ![Whole-volume allocation on a remounted APFS image after 40 T3 checkouts](capacity.png)
 
 | Route | Source and profile above empty | Growth after setup | Total above empty | Stock total ÷ route total | Confirmed repeat cache hits |

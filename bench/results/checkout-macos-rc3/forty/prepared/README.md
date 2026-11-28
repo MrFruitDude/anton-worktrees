@@ -2,6 +2,8 @@
 
 With 40 confirmed warm hits per route, Anton RC3 used **635.83 MB** and T3’s built-in cache used **553.31 MB**. The earlier unprepared stock arm used **5,540.56 MB**. These are **8.71×** and **10.01×** reductions against stock, including the source, Git catalog, entire cache and filesystem metadata. The built-in result was close to the 10× boundary in this single volume. [Exact bytes and accounting](summary.json)
 
+**Accounting scope.** These whole-volume measurements include the disposable home. A follow-up inventory found provider plugin and package caches growing during checkout runs. Differences between the recorded totals can therefore include background provider activity alongside Git, checkout-cache and filesystem allocation. The 10× threshold depends on which costs are counted.
+
 | Route | Whole volume above empty | Added over initial source and profile | Median warm RPC | Median first status | Priming lifecycle |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | T3 built-in | 553.31 MB | 387.45 MB | 1,027 ms | 27.7 ms | 5.14 s |

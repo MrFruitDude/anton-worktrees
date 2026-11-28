@@ -1,0 +1,65 @@
+{
+  "binaries": {
+    "rc3": "038a224cfed695017573915b34e91d93dfdcedededf02a7211858637af2a7d84",
+    "rc4": "e0640194148f1cc015edb013ecfbe41273eece2e5d3cf672fbcb379967630656"
+  },
+  "byte_identical_reports": true,
+  "cases": [
+    {
+      "case": "unborn-no-index",
+      "git_list_processes": {
+        "rc3": 1,
+        "rc4": 0
+      },
+      "worktrees": 0
+    },
+    {
+      "case": "standard",
+      "git_list_processes": {
+        "rc3": 1,
+        "rc4": 0
+      },
+      "worktrees": 1
+    },
+    {
+      "case": "empty-existing-admin-dir",
+      "git_list_processes": {
+        "rc3": 1,
+        "rc4": 1
+      },
+      "worktrees": 1
+    },
+    {
+      "case": "dangling-admin-link",
+      "git_list_processes": {
+        "rc3": 1,
+        "rc4": 1
+      },
+      "worktrees": 1
+    },
+    {
+      "case": "alternate-git-wrapper",
+      "git_list_processes": {
+        "rc3": 1,
+        "rc4": 1
+      },
+      "worktrees": 1
+    },
+    {
+      "case": "locked-detached",
+      "git_list_processes": {
+        "rc3": 1,
+        "rc4": 1
+      },
+      "worktrees": 2
+    },
+    {
+      "case": "after-native-removal",
+      "git_list_processes": {
+        "rc3": 1,
+        "rc4": 0
+      },
+      "worktrees": 1
+    }
+  ]
+}

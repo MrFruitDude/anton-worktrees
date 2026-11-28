@@ -1,0 +1,12 @@
+# RC4 public package verification
+
+All six downloadable archives and their six SHA-256 sidecars matched GitHub’s asset digests. Each archive contained the expected executable, command alias and license. Both musl executables had zero ELF interpreter or shared-library requirements. The tagged workflow passed all six native configurations before publishing. [Release](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.4) · [Archive digests](assets.json) · [Native CI](https://github.com/MrFruitDude/anton-worktrees/actions/runs/46201986232)
+
+| Downloaded RC4 binary | Verified on a local host |
+| --- | --- |
+| Linux x86-64 musl on Btrfs | Upgraded a private RC3 install in place and preserved its registration and shell profile. Upgrade maintenance shared 262,144 bytes. A real disposable systemd job shared a further 262,144 bytes. Physical extent maps matched after sharing. Native Git independently edited, restored, moved and removed a worktree. Uninstall removed the service files and links. [Upgrade results](linux.json) |
+| Apple Silicon on APFS | Installed into a private home on macOS 27.0.1. A real disposable LaunchAgent warmed a seed and the installed Git adapter used it. Native Git independently edited, restored, moved and removed the checkout. Uninstall removed the private installation. [Smoke results](mac.json) |
+
+Both downloaded builds recovered a queued revision after SIGKILL, including interruption after payload creation. The restart checks also covered a surviving Git child, clearing abandoned seeds and a newer request arriving during a warm. The installer tests used fixture wrappers for the fixed service names. [Linux restart](linux-restart.json) · [Mac restart](mac-restart.json) · [Restart test](../../../tests/warm_restart.py)
+
+The Linux x86-64 musl packages produced byte-identical maintenance reports across seven layout controls. RC4 skipped `git worktree list` for a fresh repository, a standard single checkout and a checkout after native removal of its last worktree. RC4 retained listing for an empty or dangling administration directory, an alternate Git wrapper and a locked detached checkout. A separate RC4 registration test discovered a native worktree on the next pass and ignored an unrelated replacement at the registered path. [Git Trace2 checks](layout.json) · [Registration checks](registration.json) · [Layout runner](../idle-single-linux/layout.py)
