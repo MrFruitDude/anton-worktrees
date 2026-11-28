@@ -1,5 +1,6 @@
 use std::ffi::OsString;
 use std::fs;
+use std::io::Read;
 use std::os::unix::fs::{symlink, MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -461,10 +462,23 @@ fn migration_switches_complete_release_and_keeps_legacy_user_links() {
     let old_git = fs::symlink_metadata(&adapter).unwrap().ino();
     let mut child = s.cli("install").spawn().unwrap();
     loop {
-        assert!(
-            cmd.is_file() && adapter.is_file(),
-            "upgrade exposed a missing executable"
-        );
+        for path in [&cmd, &adapter] {
+            let report = |operation: &str, err: std::io::Error| -> ! {
+                panic!(
+                    "{operation} {} during upgrade failed: {err} (errno {:?}); link={:?}, current={:?}",
+                    path.display(),
+                    err.raw_os_error(),
+                    fs::read_link(path),
+                    fs::read_link(&current)
+                )
+            };
+            assert!(fs::metadata(path)
+                .unwrap_or_else(|err| report("stat", err))
+                .is_file());
+            let mut file = fs::File::open(path).unwrap_or_else(|err| report("open", err));
+            file.read_exact(&mut [0])
+                .unwrap_or_else(|err| report("read", err));
+        }
         if let Some(status) = child.try_wait().unwrap() {
             assert!(status.success());
             break;
@@ -473,6 +487,17 @@ fn migration_switches_complete_release_and_keeps_legacy_user_links() {
     }
     let new_release = fs::read_link(&current).unwrap();
     assert_ne!(new_release, release);
+    let executable = fs::metadata(new_release.join("strata-worktrees")).unwrap();
+    for name in ["git", "strata.py"] {
+        let alias = fs::symlink_metadata(new_release.join(name)).unwrap();
+        assert_eq!(
+            (alias.dev(), alias.ino()),
+            (executable.dev(), executable.ino())
+        );
+    }
+    let anton = s.home.join(".local/bin/anton-worktrees");
+    let version = success(s.command(&anton).arg("--version").output().unwrap());
+    assert!(version.stdout.starts_with(b"strata-worktrees "));
     assert_eq!(fs::read(release.join("git")).unwrap(), b"previous release");
     assert_eq!(fs::symlink_metadata(&cmd).unwrap().ino(), old_cmd);
     assert_eq!(fs::symlink_metadata(&adapter).unwrap().ino(), old_git);
@@ -484,6 +509,6 @@ fn migration_switches_complete_release_and_keeps_legacy_user_links() {
     assert_eq!(fs::read_link(current).unwrap(), new_release);
     write(&s.state.join("repositories.json"), b"{}");
     s.run("uninstall");
-    assert!(!cmd.is_symlink() && !adapter.is_symlink());
+    assert!(!cmd.is_symlink() && !adapter.is_symlink() && !anton.is_symlink());
     assert_eq!(fs::read(s.state.join("repositories.json")).unwrap(), b"{}");
 }

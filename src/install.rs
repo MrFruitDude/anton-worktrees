@@ -714,7 +714,7 @@ fn stage_release(state: &Path) -> Result<PathBuf> {
         bin.set_permissions(fs::Permissions::from_mode(0o755))?;
         bin.sync_all()?;
         for name in ["git", "strata.py"] {
-            symlink(UNIT, stage.path().join(name))?;
+            fs::hard_link(&target, stage.path().join(name))?;
         }
         fs::rename(stage.path(), &dest)?;
     } else {
@@ -726,14 +726,39 @@ fn stage_release(state: &Path) -> Result<PathBuf> {
             "installed release differs: {}",
             target.display()
         );
+        let executable = fs::metadata(&target)?;
         for name in ["git", "strata.py"] {
-            ensure!(
-                fs::read_link(dest.join(name))? == Path::new(UNIT),
-                "release alias differs: {name}"
-            );
+            let alias = dest.join(name);
+            let entry = fs::symlink_metadata(&alias)?;
+            let matches = if entry.is_symlink() {
+                fs::read_link(&alias)? == Path::new(UNIT)
+            } else {
+                entry.dev() == executable.dev() && entry.ino() == executable.ino()
+            };
+            ensure!(matches, "release alias differs: {name}");
         }
     }
     Ok(dest)
+}
+
+fn switch_current(next: &Path, current: &Path) -> Result<()> {
+    #[cfg(target_os = "macos")]
+    if metadata(current)?.is_some() {
+        use std::ffi::CString;
+        use std::os::unix::ffi::OsStrExt;
+
+        // Keep both symlinks linked throughout the switch on Darwin. The
+        // staging directory now holds the previous link and cleans it up.
+        let from = CString::new(next.as_os_str().as_bytes())?;
+        let to = CString::new(current.as_os_str().as_bytes())?;
+        if unsafe { libc::renamex_np(from.as_ptr(), to.as_ptr(), libc::RENAME_SWAP) } != 0 {
+            return Err(std::io::Error::last_os_error())
+                .with_context(|| format!("exchange release link {}", current.display()));
+        }
+        return Ok(());
+    }
+
+    fs::rename(next, current).with_context(|| format!("publish release link {}", current.display()))
 }
 
 pub fn manage(action: &str, state: &Path) -> Result<()> {
@@ -781,7 +806,7 @@ pub fn manage(action: &str, state: &Path) -> Result<()> {
         let next = stage.path().join("current");
         symlink(release, &next)?;
         service.before_switch()?;
-        fs::rename(next, &current)?;
+        switch_current(&next, &current)?;
         if !has_command {
             symlink(current.join(UNIT), &command)?;
         }
