@@ -107,18 +107,33 @@ fn visit(
 }
 
 #[cfg(target_os = "macos")]
-fn stamp(path: &Path, metadata: &fs::Metadata) -> Result<()> {
-    if metadata.is_file() || metadata.is_symlink() {
-        check(unsafe {
-            libc::utimensat(
-                libc::AT_FDCWD,
-                c(path)?.as_ptr(),
-                std::ptr::null(),
-                libc::AT_SYMLINK_NOFOLLOW,
-            )
-        })?;
-    }
-    Ok(())
+fn stamp(path: &Path) -> Result<()> {
+    let path = c(path)?;
+    let mut now = libc::timespec {
+        tv_sec: 0,
+        tv_nsec: 0,
+    };
+    check(unsafe { libc::clock_gettime(libc::CLOCK_REALTIME, &mut now) })?;
+    // setattrlist takes timespecs in attribute-bit order: birth, modification, access.
+    let mut times = [now; 3];
+    let mut attrs = libc::attrlist {
+        bitmapcount: libc::ATTR_BIT_MAP_COUNT,
+        reserved: 0,
+        commonattr: libc::ATTR_CMN_CRTIME | libc::ATTR_CMN_MODTIME | libc::ATTR_CMN_ACCTIME,
+        volattr: 0,
+        dirattr: 0,
+        fileattr: 0,
+        forkattr: 0,
+    };
+    check(unsafe {
+        libc::setattrlist(
+            path.as_ptr(),
+            std::ptr::from_mut(&mut attrs).cast(),
+            times.as_mut_ptr().cast(),
+            std::mem::size_of_val(&times),
+            libc::FSOPT_NOFOLLOW,
+        )
+    })
 }
 
 #[cfg(target_os = "linux")]
@@ -215,7 +230,7 @@ fn mac_flags(path: &Path, seal: bool, preparing_clone: bool) -> Result<()> {
             check(unsafe { libc::lchflags(c(path)?.as_ptr(), updated) })?;
         }
         if preparing_clone {
-            stamp(path, metadata)?;
+            stamp(path)?;
         }
         Ok(())
     };
@@ -284,4 +299,21 @@ pub(super) fn discard(path: &Path) -> Result<()> {
     #[cfg(target_os = "macos")]
     mac_flags(path, false, false)?;
     Ok(fs::remove_dir_all(path)?)
+}
+
+#[cfg(all(test, target_os = "macos"))]
+#[test]
+fn stamping_a_dangling_symlink_preserves_its_missing_target() {
+    let dir = tempfile::tempdir().unwrap();
+    let missing = dir.path().join("missing");
+    let link = dir.path().join("link");
+    std::os::unix::fs::symlink(&missing, &link).unwrap();
+
+    stamp(&link).unwrap();
+    assert_eq!(fs::read_link(&link).unwrap(), missing);
+    let error = stamp(&missing)
+        .unwrap_err()
+        .downcast::<io::Error>()
+        .unwrap();
+    assert_eq!(error.kind(), io::ErrorKind::NotFound);
 }

@@ -512,3 +512,133 @@ fn migration_switches_complete_release_and_keeps_legacy_user_links() {
     assert!(!cmd.is_symlink() && !adapter.is_symlink() && !anton.is_symlink());
     assert_eq!(fs::read(s.state.join("repositories.json")).unwrap(), b"{}");
 }
+
+#[cfg(target_os = "macos")]
+#[test]
+fn installed_git_gives_all_checkout_entries_fresh_apfs_times() {
+    use std::os::macos::fs::MetadataExt as MacMetadataExt;
+    use std::time::{Duration, SystemTime};
+
+    let s = Sandbox::new();
+    s.run("install");
+    let repo = s.home.join("repo");
+    let target = s.home.join("checkout");
+    let outside = s.home.join("outside");
+    write(&outside, b"keep this inode");
+    let held = fs::File::open(&outside).unwrap();
+    let shim = s.state.join("bin/git");
+    let command = |exe: &Path| {
+        let mut cmd = s.command(exe);
+        cmd.env("GIT_CONFIG_NOSYSTEM", "1")
+            .env("GIT_CONFIG_GLOBAL", "/dev/null")
+            .env("STRATA_TRACE", s.home.join("hits"));
+        cmd
+    };
+    let run = |cmd: &mut Command| success(cmd.output().unwrap());
+    let git = |dir: &Path| {
+        let mut cmd = command(&shim);
+        cmd.arg("-C").arg(dir);
+        cmd
+    };
+    run(git(&s.home).args(["init", "-qb", "main"]).arg(&repo));
+    write(&repo.join("nested/deep/file"), b"regular");
+    write(&repo.join("executable"), b"#!/bin/sh\n");
+    fs::set_permissions(repo.join("executable"), fs::Permissions::from_mode(0o755)).unwrap();
+    symlink(&outside, repo.join("link")).unwrap();
+    run(git(&repo).args(["add", "."]));
+    run(git(&repo).args([
+        "-c",
+        "user.name=Test",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "fixture",
+    ]));
+    let installed = s.user_cmd();
+    run(command(&installed).arg("register").arg(&repo));
+    let warm = run(command(&installed).arg("warm"));
+    if !String::from_utf8(warm.stdout)
+        .unwrap()
+        .lines()
+        .any(|s| s == r#"{"warm":true}"#)
+    {
+        assert!(
+            std::env::var_os("STRATA_REQUIRE_NATIVE").is_none(),
+            "APFS seed unavailable"
+        );
+        return;
+    }
+
+    let found = run(s
+        .command("/usr/bin/find")
+        .arg(s.state.join("seeds"))
+        .args(["-type", "d", "-name", "tree"]));
+    let seed = PathBuf::from(String::from_utf8(found.stdout).unwrap().trim_end());
+    let paths = [
+        ".",
+        "nested",
+        "nested/deep",
+        "nested/deep/file",
+        "executable",
+        "link",
+    ];
+    let metadata = |root: &Path| paths.map(|name| fs::symlink_metadata(root.join(name)).unwrap());
+    let times = |m: &fs::Metadata| {
+        [
+            m.created().unwrap(),
+            m.modified().unwrap(),
+            m.accessed().unwrap(),
+        ]
+    };
+    let snapshot = |m: &fs::Metadata| {
+        (
+            times(m),
+            m.ino(),
+            m.mode(),
+            m.st_flags(),
+            m.ctime(),
+            m.ctime_nsec(),
+        )
+    };
+    let source_before = metadata(&repo).each_ref().map(snapshot);
+    let seed_before = metadata(&seed).each_ref().map(snapshot);
+    let outside_before = snapshot(&held.metadata().unwrap());
+    std::thread::sleep(Duration::from_millis(100));
+    let start = SystemTime::now();
+    run(git(&repo)
+        .args(["worktree", "add", "--detach"])
+        .arg(&target)
+        .arg("HEAD"));
+    let end = SystemTime::now();
+    let created = metadata(&target);
+    let seed_after = metadata(&seed).each_ref().map(snapshot);
+    run(command(&installed).arg("clear-seeds"));
+
+    assert_eq!(fs::read(s.home.join("hits")).unwrap(), b"seed-hit\n");
+    assert_eq!(seed_before, seed_after);
+    assert_eq!(source_before, metadata(&repo).each_ref().map(snapshot));
+    assert_eq!(outside_before, snapshot(&held.metadata().unwrap()));
+    assert_eq!(outside_before, snapshot(&fs::metadata(&outside).unwrap()));
+    assert_eq!(fs::read_link(target.join("link")).unwrap(), outside);
+    assert_eq!(
+        fs::read(target.join("nested/deep/file")).unwrap(),
+        b"regular"
+    );
+    assert_eq!(
+        fs::metadata(target.join("executable")).unwrap().mode() & 0o111,
+        0o111
+    );
+    assert!(seed_before.iter().all(|(times, ..)| times[0] < start));
+    for (name, m) in paths.iter().zip(&created) {
+        for (label, value) in ["birth", "mtime", "atime"].into_iter().zip(times(m)) {
+            assert!(
+                (start..=end).contains(&value),
+                "{name} {label} {value:?} outside checkout window {start:?}..={end:?}"
+            );
+        }
+    }
+    assert!(run(git(&target).args(["status", "--porcelain"]))
+        .stdout
+        .is_empty());
+}
