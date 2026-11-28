@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 import platform
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -29,7 +28,9 @@ def main():
     p.add_argument("--node", required=True)
     p.add_argument("--path", required=True)
     p.add_argument("--anton-head", required=True)
-    p.add_argument("--fixture-bundle-sha256", required=True)
+    p.add_argument("--fixture-bundle-sha256", help="declared bundle digest if the original bundle is unavailable")
+    p.add_argument("--fixture-bundle", type=Path)
+    p.add_argument("--t3-archive", type=Path)
     a = p.parse_args()
     a.t3 = a.t3.resolve(strict=True)
     a.rust = a.anton.resolve(strict=True)
@@ -45,21 +46,31 @@ def main():
     a.repeats = 7
     a.skip_browser = True
     a.sample_mtime = True
+    checksum = bench.manifest(a.fixture_repo)
+    fixture_tree = bench.output("/usr/bin/git", "-C", a.fixture_repo, "rev-parse", "HEAD^{tree}")
+    if fixture_tree != "b9fd7825cf27b09c946322d8f54d52884813154b" or checksum != "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863":
+        p.error("use the pinned public source fixture")
+    t3_digest = sha(a.t3)
+    if t3_digest != "c0a7f5fa268a350a65d36f3cba97ed61172cc99181db3ead77aae4c03c958cf8":
+        p.error("use the packaged arm64 .5399 binary")
+    archive_digest = sha(a.t3_archive) if a.t3_archive else None
+    if archive_digest and archive_digest != "a57423b6c711648fa0abb3f2defd599e403d8e64e4c97e0143d07b4e910a333c":
+        p.error("T3 archive digest differs from the measured release")
+    bundle_digest = sha(a.fixture_bundle) if a.fixture_bundle else a.fixture_bundle_sha256
+    if a.fixture_bundle and a.fixture_bundle_sha256 and bundle_digest != a.fixture_bundle_sha256:
+        p.error("fixture bundle differs from the supplied digest")
     result = {
         "status": "RUNNING",
         "purpose": "latest packaged T3 versus Anton preview, repeated exact hits",
-        "host": "Apple Silicon MacBook Pro",
+        "host": platform.machine(),
         "platform": platform.platform(),
         "source_fixture": "private extracted Git bundle checkout; 6,001 tracked files",
-        "source_fixture_bundle_sha256": a.fixture_bundle_sha256,
-        "source_fixture_tree": bench.output(
-            "/usr/bin/git", "-C", a.fixture_repo, "rev-parse", "HEAD^{tree}"
-        ),
-        "source_fixture_manifest_sha256": hashlib.sha256(
-            bench.manifest(a.fixture_repo).encode()
-        ).hexdigest(),
-        "t3_archive_sha256": "a57423b6c711648fa0abb3f2defd599e403d8e64e4c97e0143d07b4e910a333c",
-        "t3_binary_sha256": sha(a.t3),
+        "source_fixture_bundle_sha256": bundle_digest,
+        "source_fixture_bundle_measured": bool(a.fixture_bundle),
+        "source_fixture_tree": fixture_tree,
+        "source_fixture_manifest": checksum,
+        "t3_archive_sha256": archive_digest,
+        "t3_binary_sha256": t3_digest,
         "t3_version": bench.output(a.t3, "--version"),
         "anton_head": a.anton_head,
         "anton_binary_sha256": sha(a.rust),

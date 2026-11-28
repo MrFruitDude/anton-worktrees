@@ -2,6 +2,10 @@
 
 The published Rust release candidate works with the packaged T3 server without a client change. The app continues to own its worktree paths, branch setup, progress reporting, locks and removal. Ordinary filesystem reads open the files directly.
 
+**The latest qualification keeps Anton optional.** On T3 nightly `.5399`, the native Mac cache created a warm 6,001-file worktree in 279 ms. Anton's alpha Git adapter took 1,603 ms with all twelve hits verified per arm. On Linux the same T3 release used ordinary Git in every tested create. An enrolled Btrfs repository could share equal blocks afterward without changing the app. [Mac preview comparison](../bench/results/checkout-macos-alpha1/README.md) · [Linux packaged app](../bench/results/t3-linux-5399/RESULTS.md)
+
+A separate Mac experiment changes how T3 prepares files inside its private cache staging directory. T3 still publishes the cache, creates worktrees and owns Git registration. On 1,615 TypeScript files, four worktrees plus source and cache used 100.8 MB with direct compressed extraction and 124.7 MB with T3. Cache preparation used 0.94 versus 0.39 CPU seconds. Full reads after remount sped up, while warm reads and small partial reads slowed down. The trial accepts two pinned trees. General Git checkout transformations, symlink timestamps and the measured costs still limit upstream use. [Before and after chart](../bench/apfs-compression/current/README.md) · [Ordinary file reads](../bench/apfs-compression/current/reads.md)
+
 | Host | Integration tested | Result |
 | --- | --- | --- |
 | Linux Btrfs | Register the source repository with Anton. T3 invokes its usual Git. The user service compares eligible tracked ranges after creation and shares equal bytes. | All 32 Linux checkouts in the paired holdout were clean. Thirteen additional browser clicks overlapped verified dedup operations. Median click latency at those positions was 77.5 ms stock and 78.3 ms during maintenance. |

@@ -1,0 +1,363 @@
+{
+  "bundle_sha256": "20dcbca6d3948c9f6fc549eac777389573aed55b75a748c7d46d351cc405fad8",
+  "files": 1112,
+  "logical_bytes": 5281704,
+  "verify_complete_zlib_sha256_git_oid": {
+    "wall_ms": 16.760375001467764,
+    "cpu_ms": 16.760000000000005
+  },
+  "prepare_controls_from_verified_buffers": {
+    "wall_ms": 21.120125078596175,
+    "cpu_ms": 21.121000000000002
+  },
+  "runs": [
+    {
+      "trial": 0,
+      "arm": "plain",
+      "materialize": {
+        "wall_ms": 338.2889579515904,
+        "cpu_ms": 129.27700000000004
+      },
+      "rust_stages": {
+        "files": 1112,
+        "read_and_parse_wall_seconds": 0.00827625,
+        "write_stage_wall_seconds": 0.107740333
+      },
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 10170368,
+      "retained_bytes_above_empty": 8384512,
+      "read_and_checksum": {
+        "wall_ms": 107.39479202311486,
+        "cpu_ms": 67.96899999999995
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 0,
+        "file_reported_allocation_bytes": 7868416
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "tar",
+      "materialize": {
+        "wall_ms": 245.72879204060882,
+        "cpu_ms": 236.23899999999998
+      },
+      "rust_stages": null,
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 6889472,
+      "retained_bytes_above_empty": 5103616,
+      "read_and_checksum": {
+        "wall_ms": 154.94854096323252,
+        "cpu_ms": 114.57899999999998
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 1112,
+        "file_reported_allocation_bytes": 4554752
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 0,
+      "arm": "pack",
+      "materialize": {
+        "wall_ms": 141.4754589786753,
+        "cpu_ms": 130.98300000000006
+      },
+      "rust_stages": {
+        "files": 1112,
+        "read_and_parse_wall_seconds": 0.003596292,
+        "write_stage_wall_seconds": 0.129796958
+      },
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 6881280,
+      "retained_bytes_above_empty": 5095424,
+      "read_and_checksum": {
+        "wall_ms": 174.13575004320592,
+        "cpu_ms": 130.43400000000017
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 1112,
+        "file_reported_allocation_bytes": 4546560
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "pack",
+      "materialize": {
+        "wall_ms": 135.64137497451156,
+        "cpu_ms": 126.93299999999974
+      },
+      "rust_stages": {
+        "files": 1112,
+        "read_and_parse_wall_seconds": 0.005079084,
+        "write_stage_wall_seconds": 0.121360208
+      },
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 6881280,
+      "retained_bytes_above_empty": 5095424,
+      "read_and_checksum": {
+        "wall_ms": 155.74145794380456,
+        "cpu_ms": 113.68100000000014
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 1112,
+        "file_reported_allocation_bytes": 4546560
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "tar",
+      "materialize": {
+        "wall_ms": 241.59254203550518,
+        "cpu_ms": 233.94200000000032
+      },
+      "rust_stages": null,
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 6889472,
+      "retained_bytes_above_empty": 5103616,
+      "read_and_checksum": {
+        "wall_ms": 161.28937504254282,
+        "cpu_ms": 119.09700000000001
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 1112,
+        "file_reported_allocation_bytes": 4554752
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 1,
+      "arm": "plain",
+      "materialize": {
+        "wall_ms": 121.2145839817822,
+        "cpu_ms": 114.66500000000002
+      },
+      "rust_stages": {
+        "files": 1112,
+        "read_and_parse_wall_seconds": 0.004662375,
+        "write_stage_wall_seconds": 0.108069667
+      },
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 10170368,
+      "retained_bytes_above_empty": 8384512,
+      "read_and_checksum": {
+        "wall_ms": 138.28283303882927,
+        "cpu_ms": 84.89700000000022
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 0,
+        "file_reported_allocation_bytes": 7868416
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "plain",
+      "materialize": {
+        "wall_ms": 100.21504107862711,
+        "cpu_ms": 96.1059999999998
+      },
+      "rust_stages": {
+        "files": 1112,
+        "read_and_parse_wall_seconds": 0.004604833,
+        "write_stage_wall_seconds": 0.087868584
+      },
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 10170368,
+      "retained_bytes_above_empty": 8384512,
+      "read_and_checksum": {
+        "wall_ms": 116.69187492225319,
+        "cpu_ms": 72.68300000000005
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 0,
+        "file_reported_allocation_bytes": 7868416
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "tar",
+      "materialize": {
+        "wall_ms": 232.1420001098886,
+        "cpu_ms": 227.94900000000064
+      },
+      "rust_stages": null,
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 6889472,
+      "retained_bytes_above_empty": 5103616,
+      "read_and_checksum": {
+        "wall_ms": 162.4400420114398,
+        "cpu_ms": 119.29400000000001
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 1112,
+        "file_reported_allocation_bytes": 4554752
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 2,
+      "arm": "pack",
+      "materialize": {
+        "wall_ms": 133.02770897280425,
+        "cpu_ms": 127.12500000000037
+      },
+      "rust_stages": {
+        "files": 1112,
+        "read_and_parse_wall_seconds": 0.003604083,
+        "write_stage_wall_seconds": 0.121888375
+      },
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 6881280,
+      "retained_bytes_above_empty": 5095424,
+      "read_and_checksum": {
+        "wall_ms": 161.71583300456405,
+        "cpu_ms": 118.97399999999969
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 1112,
+        "file_reported_allocation_bytes": 4546560
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "pack",
+      "materialize": {
+        "wall_ms": 139.5342079922557,
+        "cpu_ms": 132.0940000000004
+      },
+      "rust_stages": {
+        "files": 1112,
+        "read_and_parse_wall_seconds": 0.003877209,
+        "write_stage_wall_seconds": 0.12779475
+      },
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 6881280,
+      "retained_bytes_above_empty": 5095424,
+      "read_and_checksum": {
+        "wall_ms": 194.2165830405429,
+        "cpu_ms": 137.969
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 1112,
+        "file_reported_allocation_bytes": 4546560
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "tar",
+      "materialize": {
+        "wall_ms": 238.50737500470132,
+        "cpu_ms": 230.4529999999998
+      },
+      "rust_stages": null,
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 6889472,
+      "retained_bytes_above_empty": 5103616,
+      "read_and_checksum": {
+        "wall_ms": 156.89170791301876,
+        "cpu_ms": 115.44299999999996
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 1112,
+        "file_reported_allocation_bytes": 4554752
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    },
+    {
+      "trial": 3,
+      "arm": "plain",
+      "materialize": {
+        "wall_ms": 94.27579201292247,
+        "cpu_ms": 89.36999999999972
+      },
+      "rust_stages": {
+        "files": 1112,
+        "read_and_parse_wall_seconds": 0.00442,
+        "write_stage_wall_seconds": 0.081421292
+      },
+      "empty_apfs_used": 1785856,
+      "populated_apfs_used": 10170368,
+      "retained_bytes_above_empty": 8384512,
+      "read_and_checksum": {
+        "wall_ms": 112.1758749941364,
+        "cpu_ms": 70.56400000000008
+      },
+      "verification": {
+        "verified": 1112,
+        "mode": "0644",
+        "compressed_files": 0,
+        "file_reported_allocation_bytes": 7868416
+      },
+      "clone_then_edit": {
+        "samples": 3,
+        "error": null
+      }
+    }
+  ],
+  "git_fallback": {
+    "native_git_clean": true,
+    "checksum_files": 1112
+  }
+}
