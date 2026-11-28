@@ -97,30 +97,20 @@ impl PinnedWorktree {
     }
 }
 
-pub(crate) fn btrfs_pair(source: &PinnedWorktree, destination: &PinnedWorktree) -> Result<bool> {
-    let mut source_fs = std::mem::MaybeUninit::<libc::statfs>::uninit();
-    let mut destination_fs = std::mem::MaybeUninit::<libc::statfs>::uninit();
-    if unsafe { libc::fstatfs(source.directory.as_raw_fd(), source_fs.as_mut_ptr()) } != 0
-        || unsafe {
-            libc::fstatfs(
-                destination.directory.as_raw_fd(),
-                destination_fs.as_mut_ptr(),
-            )
-        } != 0
-    {
-        return Ok(false);
+pub(crate) fn is_btrfs(file: &File) -> io::Result<bool> {
+    let mut info = std::mem::MaybeUninit::<libc::statfs>::uninit();
+    if unsafe { libc::fstatfs(file.as_raw_fd(), info.as_mut_ptr()) } != 0 {
+        return Err(io::Error::last_os_error());
     }
-    let (source_fs, destination_fs) =
-        unsafe { (source_fs.assume_init(), destination_fs.assume_init()) };
-    // glibc and musl expose the filesystem type with different signedness.
-    let magic = i128::from(libc::BTRFS_SUPER_MAGIC);
-    if i128::from(source_fs.f_type) != magic || i128::from(destination_fs.f_type) != magic {
-        return Ok(false);
-    }
+    // glibc and musl expose f_type with different signedness.
+    Ok(i128::from(unsafe { info.assume_init() }.f_type) == i128::from(libc::BTRFS_SUPER_MAGIC))
+}
 
-    // Device IDs can differ between Btrfs subvolumes. The kernel dedupe ioctl
-    // below is the final authority for same-volume compatibility.
-    Ok(true)
+pub(crate) fn btrfs_pair(source: &PinnedWorktree, destination: &PinnedWorktree) -> Result<bool> {
+    // Btrfs subvolumes can have different device IDs. The kernel compares the
+    // actual files and enforces same-volume compatibility on each submission.
+    Ok(is_btrfs(&source.directory).unwrap_or(false)
+        && is_btrfs(&destination.directory).unwrap_or(false))
 }
 
 struct Root {
@@ -841,15 +831,7 @@ pub fn scan(
         .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW)
         .open(&repo)?;
     let reference = stamp(&directory)?;
-    let mountinfo = fs::read_to_string("/proc/self/mountinfo")?;
-    let mount = reference.mount.to_string();
-    let btrfs = mountinfo.lines().any(|line| {
-        line.split_once(" - ").is_some_and(|(head, tail)| {
-            head.split_whitespace().next() == Some(&mount)
-                && tail.split_whitespace().next() == Some("btrfs")
-        })
-    });
-    if !btrfs {
+    if !is_btrfs(&directory)? {
         return report.value("unsupported_filesystem");
     }
     if let Err(error) = open_path(

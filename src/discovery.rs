@@ -98,30 +98,6 @@ fn open_anchor(path: &Path) -> Result<File> {
 }
 
 #[cfg(target_os = "linux")]
-fn mount_type(fd: RawFd) -> io::Result<String> {
-    let mount_id: u64 = fs::read_to_string(format!("/proc/self/fdinfo/{fd}"))?
-        .lines()
-        .find_map(|line| {
-            line.strip_prefix("mnt_id:")
-                .and_then(|s| s.trim().parse().ok())
-        })
-        .ok_or_else(|| io::Error::from_raw_os_error(libc::EINVAL))?;
-    for line in fs::read_to_string("/proc/self/mountinfo")?.lines() {
-        if line
-            .split_whitespace()
-            .next()
-            .and_then(|s| s.parse::<u64>().ok())
-            == Some(mount_id)
-        {
-            if let Some((_, right)) = line.split_once(" - ") {
-                return Ok(right.split_whitespace().next().unwrap_or("").to_owned());
-            }
-        }
-    }
-    Err(io::Error::from_raw_os_error(libc::ENOENT))
-}
-
-#[cfg(target_os = "linux")]
 fn read_metadata(root: RawFd, name: &[u8]) -> Option<Vec<u8>> {
     let pinned = open_path(root, name).ok()?;
     let mut st: libc::stat = unsafe { std::mem::zeroed() };
@@ -207,7 +183,7 @@ fn verify_candidate(
         return Ok(None);
     };
     let anchor = open_anchor(root)?;
-    if mount_type(anchor.as_raw_fd())? != "btrfs" {
+    if !crate::linux_worker::is_btrfs(&anchor)? {
         return Ok(None);
     }
     let rel = admin.strip_prefix(root).ok().unwrap_or(Path::new(""));
@@ -459,7 +435,7 @@ pub fn discover(
                     continue;
                 }
             };
-            if mount_type(anchor.as_raw_fd()).unwrap_or_default() != "btrfs" {
+            if !crate::linux_worker::is_btrfs(&anchor).unwrap_or(false) {
                 inactive.insert(idx);
                 work += 1;
                 continue;
