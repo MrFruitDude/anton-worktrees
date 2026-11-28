@@ -1,0 +1,3643 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "fixture": {
+    "files": 128,
+    "bytes": 262144,
+    "worktrees": 4,
+    "pairs": 4,
+    "seed": 73,
+    "idle": 0.0
+  },
+  "git_version": "git version 2.56.0",
+  "binary_sha256": "a845947a4b17aca8a1e84be65e0f713a1aea8613a729cb0f9990e463c93c53e9",
+  "allocation_method": "FIEMAP unique unencoded non-inline data extents",
+  "device_io": {
+    "unavailable": "user systemd scope exposes no io.stat"
+  },
+  "runs": [
+    {
+      "arm": "strata",
+      "pair": 0,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.8648009800090222,
+            "delta": {
+              "child_user_cpu_seconds": 0.6434759999999999,
+              "child_system_cpu_seconds": 0.034802,
+              "harness_user_cpu_seconds": 0.17373699999999997,
+              "harness_system_cpu_seconds": 0.007895999999999999,
+              "child_input_blocks": 0,
+              "child_output_blocks": 70456,
+              "proc_rchar": 71048,
+              "proc_wchar": 69000493,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 69709824,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "register": [
+          {
+            "seconds": 0.06897111600846983,
+            "delta": {
+              "child_user_cpu_seconds": 0.002559000000000089,
+              "child_system_cpu_seconds": 0.0016329999999999956,
+              "harness_user_cpu_seconds": 0.0003189999999999582,
+              "harness_system_cpu_seconds": 4.400000000000237e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 264,
+              "proc_rchar": 24647,
+              "proc_wchar": 380,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 135168,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "warmup": [
+          {
+            "seconds": 2.382627364000655,
+            "delta": {
+              "child_user_cpu_seconds": 0.09718099999999996,
+              "child_system_cpu_seconds": 0.22696100000000002,
+              "harness_user_cpu_seconds": 0.0002969999999999917,
+              "harness_system_cpu_seconds": 4.099999999999937e-05,
+              "child_input_blocks": 3968,
+              "child_output_blocks": 126208,
+              "proc_rchar": 85115,
+              "proc_wchar": 33575067,
+              "proc_read_bytes": 2031616,
+              "proc_write_bytes": 64618496,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.019254621001891792,
+            "delta": {
+              "child_user_cpu_seconds": 0.003190000000000026,
+              "child_system_cpu_seconds": 0.015493999999999952,
+              "harness_user_cpu_seconds": 0.00033999999999995145,
+              "harness_system_cpu_seconds": 6.0000000000004494e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 264,
+              "proc_rchar": 94230,
+              "proc_wchar": 13309,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 135168,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.020264229009626433,
+            "delta": {
+              "child_user_cpu_seconds": 0.007076000000000082,
+              "child_system_cpu_seconds": 0.012517999999999974,
+              "harness_user_cpu_seconds": 0.0003989999999999827,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 232,
+              "proc_rchar": 94758,
+              "proc_wchar": 13434,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 118784,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.01953971500915941,
+            "delta": {
+              "child_user_cpu_seconds": 0.0062269999999999825,
+              "child_system_cpu_seconds": 0.012566999999999995,
+              "harness_user_cpu_seconds": 0.0003449999999999842,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 296,
+              "proc_rchar": 95284,
+              "proc_wchar": 13559,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 151552,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.01855095400242135,
+            "delta": {
+              "child_user_cpu_seconds": 0.0029609999999999914,
+              "child_system_cpu_seconds": 0.014929999999999999,
+              "harness_user_cpu_seconds": 0.0003330000000000277,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 232,
+              "proc_rchar": 95812,
+              "proc_wchar": 13684,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 118784,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.17100475598999765,
+            "delta": {
+              "child_user_cpu_seconds": 0.09996899999999997,
+              "child_system_cpu_seconds": 0.017498000000000014,
+              "harness_user_cpu_seconds": 0.00029000000000001247,
+              "harness_system_cpu_seconds": 5.9000000000003494e-05,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6582,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1716810249927221,
+            "delta": {
+              "child_user_cpu_seconds": 0.10070800000000002,
+              "child_system_cpu_seconds": 0.016973000000000016,
+              "harness_user_cpu_seconds": 0.00036399999999997545,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6584,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.2123805250012083,
+            "delta": {
+              "child_user_cpu_seconds": 0.10284000000000004,
+              "child_system_cpu_seconds": 0.01588600000000001,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0003650000000000042,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6584,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1727780210057972,
+            "delta": {
+              "child_user_cpu_seconds": 0.10264399999999996,
+              "child_system_cpu_seconds": 0.014811000000000019,
+              "harness_user_cpu_seconds": 0.00029599999999996296,
+              "harness_system_cpu_seconds": 0.000127000000000016,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6586,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.12335609999718145,
+            "delta": {
+              "child_user_cpu_seconds": 0.11237999999999992,
+              "child_system_cpu_seconds": 0.009914000000000034,
+              "harness_user_cpu_seconds": 0.00035000000000001696,
+              "harness_system_cpu_seconds": 7.100000000000162e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161842,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12311563000548631,
+            "delta": {
+              "child_user_cpu_seconds": 0.10612999999999984,
+              "child_system_cpu_seconds": 0.015874,
+              "harness_user_cpu_seconds": 0.00036999999999998145,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161892,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12447058600082528,
+            "delta": {
+              "child_user_cpu_seconds": 0.10887899999999995,
+              "child_system_cpu_seconds": 0.010969000000000007,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0003579999999999972,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161844,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11662418600462843,
+            "delta": {
+              "child_user_cpu_seconds": 0.10585099999999992,
+              "child_system_cpu_seconds": 0.009969000000000006,
+              "harness_user_cpu_seconds": 0.0003470000000000417,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161894,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.04559141400386579,
+            "delta": {
+              "child_user_cpu_seconds": 0.038021000000000194,
+              "child_system_cpu_seconds": 0.0070029999999999815,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0003270000000000009,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607346,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.048759889003122225,
+            "delta": {
+              "child_user_cpu_seconds": 0.03644399999999992,
+              "child_system_cpu_seconds": 0.00983400000000001,
+              "harness_user_cpu_seconds": 0.0002610000000000112,
+              "harness_system_cpu_seconds": 6.899999999999962e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607346,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04468511299637612,
+            "delta": {
+              "child_user_cpu_seconds": 0.03912399999999994,
+              "child_system_cpu_seconds": 0.005017999999999967,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.00032499999999999196,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607348,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04426836100174114,
+            "delta": {
+              "child_user_cpu_seconds": 0.03675600000000001,
+              "child_system_cpu_seconds": 0.006961999999999968,
+              "harness_user_cpu_seconds": 0.00031799999999998496,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607348,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.10610233299667016,
+            "delta": {
+              "child_user_cpu_seconds": 0.10144099999999989,
+              "child_system_cpu_seconds": 0.003962999999999994,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0003259999999999999,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6610,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.0023781510099070147,
+            "delta": {
+              "child_user_cpu_seconds": 0.0010510000000001352,
+              "child_system_cpu_seconds": 0.0010479999999999934,
+              "harness_user_cpu_seconds": 0.00023799999999996047,
+              "harness_system_cpu_seconds": 7.299999999998974e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6590,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10523521399591118,
+            "delta": {
+              "child_user_cpu_seconds": 0.10053100000000015,
+              "child_system_cpu_seconds": 0.003977000000000008,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.00031799999999998496,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6612,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1033992680022493,
+            "delta": {
+              "child_user_cpu_seconds": 0.100738,
+              "child_system_cpu_seconds": 0.0019930000000000225,
+              "harness_user_cpu_seconds": 0.00031799999999998496,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6612,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 4.492991138249636e-06,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 5.8000000000002494e-05,
+              "harness_system_cpu_seconds": 2.6999999999999247e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 129,
+              "proc_wchar": 0,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "maintain": [
+          {
+            "seconds": 0.06985273999453057,
+            "delta": {
+              "child_user_cpu_seconds": 0.004745999999999917,
+              "child_system_cpu_seconds": 0.02087100000000003,
+              "harness_user_cpu_seconds": 0.00022800000000000598,
+              "harness_system_cpu_seconds": 0.00010299999999999199,
+              "child_input_blocks": 0,
+              "child_output_blocks": 3088,
+              "proc_rchar": 88917,
+              "proc_wchar": 240916,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 1581056,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 0,
+        "source": 69246976,
+        "ready": 88920064,
+        "created_0": 88932352,
+        "edited_0": 88940544,
+        "created_1": 88952832,
+        "edited_1": 88961024,
+        "created_2": 88973312,
+        "edited_2": 88981504,
+        "created_3": 88993792,
+        "edited_3": 89001984,
+        "final": 89116672
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 13893632,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 1,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 13893632,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 2,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 13893632,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 3,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 13893632,
+          "seed_target_payload_overlap_bytes": 33554432
+        }
+      ],
+      "registry": {
+        "excluded": [],
+        "registered": {
+          "<fixture>/source/.git": "<fixture>/source"
+        },
+        "shim_directory": "<fixture>/state/bin",
+        "state": "<fixture>/state",
+        "trusted_roots": []
+      },
+      "warm_output": "{\"warm\":true}\n",
+      "maintain_output": "{\"bytes_accepted\":19660800,\"bytes_skipped_mapped_shared\":13369344,\"bytes_submitted\":19660800,\"files_checked\":128,\"limited\":true,\"reindexed_worktrees\":2,\"status\":\"limited\",\"worktrees\":5}\n",
+      "post_maintain_unedited_file_overlap_bytes": [
+        262144,
+        0,
+        0,
+        0
+      ],
+      "cleanup_output": "{\"removed_bundles\":1}\n"
+    },
+    {
+      "arm": "git",
+      "pair": 0,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.7911966309911804,
+            "delta": {
+              "child_user_cpu_seconds": 0.564063,
+              "child_system_cpu_seconds": 0.04286500000000004,
+              "harness_user_cpu_seconds": 0.17920199999999997,
+              "harness_system_cpu_seconds": 0.0014579999999999593,
+              "child_input_blocks": 0,
+              "child_output_blocks": 70744,
+              "proc_rchar": 71077,
+              "proc_wchar": 69000493,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 69840896,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.12506157999450807,
+            "delta": {
+              "child_user_cpu_seconds": 0.09861200000000014,
+              "child_system_cpu_seconds": 0.025359999999999938,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.00042799999999998395,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83577,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12500913999974728,
+            "delta": {
+              "child_user_cpu_seconds": 0.10358599999999996,
+              "child_system_cpu_seconds": 0.02041000000000004,
+              "harness_user_cpu_seconds": 0.00025700000000006273,
+              "harness_system_cpu_seconds": 0.00011499999999997623,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83689,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12200574699090794,
+            "delta": {
+              "child_user_cpu_seconds": 0.1000709999999998,
+              "child_system_cpu_seconds": 0.020998000000000072,
+              "harness_user_cpu_seconds": 0.0002500000000000835,
+              "harness_system_cpu_seconds": 0.00012100000000003774,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83802,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12150691999704577,
+            "delta": {
+              "child_user_cpu_seconds": 0.10201499999999974,
+              "child_system_cpu_seconds": 0.018479000000000023,
+              "harness_user_cpu_seconds": 0.0003650000000000597,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83914,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.10739896999439225,
+            "delta": {
+              "child_user_cpu_seconds": 0.10360400000000025,
+              "child_system_cpu_seconds": 0.002990000000000048,
+              "harness_user_cpu_seconds": 0.00024199999999996447,
+              "harness_system_cpu_seconds": 0.00010399999999999299,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6586,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1073082630027784,
+            "delta": {
+              "child_user_cpu_seconds": 0.0995499999999998,
+              "child_system_cpu_seconds": 0.006973999999999925,
+              "harness_user_cpu_seconds": 0.0002340000000000675,
+              "harness_system_cpu_seconds": 0.00011099999999997223,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6586,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10728798300260678,
+            "delta": {
+              "child_user_cpu_seconds": 0.10353100000000026,
+              "child_system_cpu_seconds": 0.0029879999999999907,
+              "harness_user_cpu_seconds": 0.00022599999999994846,
+              "harness_system_cpu_seconds": 0.00011800000000000699,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10427921399241313,
+            "delta": {
+              "child_user_cpu_seconds": 0.1006440000000004,
+              "child_system_cpu_seconds": 0.002990999999999966,
+              "harness_user_cpu_seconds": 0.00020699999999995722,
+              "harness_system_cpu_seconds": 0.00011299999999997423,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.11821381399931852,
+            "delta": {
+              "child_user_cpu_seconds": 0.10840300000000003,
+              "child_system_cpu_seconds": 0.00891900000000001,
+              "harness_user_cpu_seconds": 0.00036199999999997345,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161894,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12085079899406992,
+            "delta": {
+              "child_user_cpu_seconds": 0.11187400000000025,
+              "child_system_cpu_seconds": 0.007983999999999991,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.00036200000000002897,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161894,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12362875600229017,
+            "delta": {
+              "child_user_cpu_seconds": 0.11556100000000002,
+              "child_system_cpu_seconds": 0.0069709999999999495,
+              "harness_user_cpu_seconds": 0.0003609999999999447,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161895,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11698815699492116,
+            "delta": {
+              "child_user_cpu_seconds": 0.10608199999999979,
+              "child_system_cpu_seconds": 0.009908000000000028,
+              "harness_user_cpu_seconds": 0.00021599999999999397,
+              "harness_system_cpu_seconds": 0.00011800000000000699,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161846,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.04525063700566534,
+            "delta": {
+              "child_user_cpu_seconds": 0.038750999999999536,
+              "child_system_cpu_seconds": 0.005954000000000015,
+              "harness_user_cpu_seconds": 0.0003189999999999582,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607397,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04617524199420586,
+            "delta": {
+              "child_user_cpu_seconds": 0.036674000000000095,
+              "child_system_cpu_seconds": 0.00891300000000006,
+              "harness_user_cpu_seconds": 0.00018600000000001948,
+              "harness_system_cpu_seconds": 0.000140000000000029,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607398,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04700751800555736,
+            "delta": {
+              "child_user_cpu_seconds": 0.037495999999999974,
+              "child_system_cpu_seconds": 0.008897000000000044,
+              "harness_user_cpu_seconds": 0.0003290000000000237,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607349,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.044413413997972384,
+            "delta": {
+              "child_user_cpu_seconds": 0.035047999999999746,
+              "child_system_cpu_seconds": 0.00874699999999995,
+              "harness_user_cpu_seconds": 0.0002300000000000635,
+              "harness_system_cpu_seconds": 0.000126000000000015,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607349,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.10657930800516624,
+            "delta": {
+              "child_user_cpu_seconds": 0.10266400000000031,
+              "child_system_cpu_seconds": 0.0029679999999999707,
+              "harness_user_cpu_seconds": 0.00025399999999997647,
+              "harness_system_cpu_seconds": 6.100000000003325e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6612,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10355337300279643,
+            "delta": {
+              "child_user_cpu_seconds": 0.09977899999999984,
+              "child_system_cpu_seconds": 0.00299499999999997,
+              "harness_user_cpu_seconds": 0.00021899999999996922,
+              "harness_system_cpu_seconds": 0.0001040000000000485,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6613,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.002306533991941251,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0020519999999999428,
+              "harness_user_cpu_seconds": 0.00021700000000002273,
+              "harness_system_cpu_seconds": 6.80000000000125e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6593,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10396611499891151,
+            "delta": {
+              "child_user_cpu_seconds": 0.10227500000000056,
+              "child_system_cpu_seconds": 0.0009910000000000752,
+              "harness_user_cpu_seconds": 0.00020600000000003948,
+              "harness_system_cpu_seconds": 0.00011299999999997423,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6613,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 4.217989044263959e-06,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 5.500000000002725e-05,
+              "harness_system_cpu_seconds": 3.100000000000325e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 130,
+              "proc_wchar": 0,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 0,
+        "source": 69246976,
+        "ready": 69246976,
+        "created_0": 102813696,
+        "edited_0": 102821888,
+        "created_1": 136388608,
+        "edited_1": 136396800,
+        "created_2": 169963520,
+        "edited_2": 169971712,
+        "created_3": 203538432,
+        "edited_3": 203546624,
+        "final": 203546624
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 1,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 2,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 3,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        }
+      ],
+      "post_maintain_unedited_file_overlap_bytes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "strata",
+      "pair": 1,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.837492521997774,
+            "delta": {
+              "child_user_cpu_seconds": 0.5796139999999994,
+              "child_system_cpu_seconds": 0.05379299999999998,
+              "harness_user_cpu_seconds": 0.16908900000000004,
+              "harness_system_cpu_seconds": 0.008155000000000023,
+              "child_input_blocks": 0,
+              "child_output_blocks": 70488,
+              "proc_rchar": 71078,
+              "proc_wchar": 69000722,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 69709824,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "register": [
+          {
+            "seconds": 0.006736401992384344,
+            "delta": {
+              "child_user_cpu_seconds": 0.0008690000000006748,
+              "child_system_cpu_seconds": 0.003338999999999981,
+              "harness_user_cpu_seconds": 0.00023900000000010024,
+              "harness_system_cpu_seconds": 0.00012100000000003774,
+              "child_input_blocks": 0,
+              "child_output_blocks": 200,
+              "proc_rchar": 24662,
+              "proc_wchar": 380,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 102400,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "warmup": [
+          {
+            "seconds": 0.416882349003572,
+            "delta": {
+              "child_user_cpu_seconds": 0.0978709999999996,
+              "child_system_cpu_seconds": 0.2094990000000001,
+              "harness_user_cpu_seconds": 0.00022900000000003473,
+              "harness_system_cpu_seconds": 0.00011600000000000499,
+              "child_input_blocks": 576,
+              "child_output_blocks": 121664,
+              "proc_rchar": 85130,
+              "proc_wchar": 33575067,
+              "proc_read_bytes": 294912,
+              "proc_write_bytes": 62291968,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.018030075007118285,
+            "delta": {
+              "child_user_cpu_seconds": 0.009036000000000044,
+              "child_system_cpu_seconds": 0.008481999999999879,
+              "harness_user_cpu_seconds": 0.0003689999999998417,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 296,
+              "proc_rchar": 94235,
+              "proc_wchar": 13309,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 151552,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.018146898000850342,
+            "delta": {
+              "child_user_cpu_seconds": 0.0068749999999999645,
+              "child_system_cpu_seconds": 0.010677999999999965,
+              "harness_user_cpu_seconds": 0.00023200000000000998,
+              "harness_system_cpu_seconds": 0.00012099999999992672,
+              "child_input_blocks": 0,
+              "child_output_blocks": 232,
+              "proc_rchar": 94761,
+              "proc_wchar": 13434,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 118784,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.01889395598846022,
+            "delta": {
+              "child_user_cpu_seconds": 0.007236999999999938,
+              "child_system_cpu_seconds": 0.011077999999999921,
+              "harness_user_cpu_seconds": 0.00023499999999998522,
+              "harness_system_cpu_seconds": 0.00012799999999990597,
+              "child_input_blocks": 0,
+              "child_output_blocks": 264,
+              "proc_rchar": 95287,
+              "proc_wchar": 13559,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 135168,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.021689234010409564,
+            "delta": {
+              "child_user_cpu_seconds": 0.001843000000000039,
+              "child_system_cpu_seconds": 0.019006999999999996,
+              "harness_user_cpu_seconds": 0.000248000000000026,
+              "harness_system_cpu_seconds": 0.00013699999999994272,
+              "child_input_blocks": 0,
+              "child_output_blocks": 296,
+              "proc_rchar": 95813,
+              "proc_wchar": 13684,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 151552,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.17483434500172734,
+            "delta": {
+              "child_user_cpu_seconds": 0.10494499999999984,
+              "child_system_cpu_seconds": 0.012360000000000149,
+              "harness_user_cpu_seconds": 0.00021899999999996922,
+              "harness_system_cpu_seconds": 0.00011399999999994748,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1741917640028987,
+            "delta": {
+              "child_user_cpu_seconds": 0.10437899999999978,
+              "child_system_cpu_seconds": 0.012550000000000061,
+              "harness_user_cpu_seconds": 0.00022500000000014175,
+              "harness_system_cpu_seconds": 0.00012000000000000899,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.49968373899173457,
+            "delta": {
+              "child_user_cpu_seconds": 0.10292600000000007,
+              "child_system_cpu_seconds": 0.017549999999999955,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.00035799999999996945,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.16582695899705868,
+            "delta": {
+              "child_user_cpu_seconds": 0.1038969999999999,
+              "child_system_cpu_seconds": 0.014310999999999963,
+              "harness_user_cpu_seconds": 0.0004129999999999967,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.1183831399976043,
+            "delta": {
+              "child_user_cpu_seconds": 0.10958500000000004,
+              "child_system_cpu_seconds": 0.007967999999999975,
+              "harness_user_cpu_seconds": 0.00022500000000014175,
+              "harness_system_cpu_seconds": 0.00011700000000003374,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161846,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11815468900022097,
+            "delta": {
+              "child_user_cpu_seconds": 0.10735000000000028,
+              "child_system_cpu_seconds": 0.009927999999999937,
+              "harness_user_cpu_seconds": 0.0002249999999999197,
+              "harness_system_cpu_seconds": 0.00011899999999998023,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161895,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.13584186699881684,
+            "delta": {
+              "child_user_cpu_seconds": 0.11423399999999972,
+              "child_system_cpu_seconds": 0.015036999999999967,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0004129999999999967,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161846,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12279198299802374,
+            "delta": {
+              "child_user_cpu_seconds": 0.10885600000000029,
+              "child_system_cpu_seconds": 0.012973000000000123,
+              "harness_user_cpu_seconds": 0.00037599999999993194,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161895,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.04342748400813434,
+            "delta": {
+              "child_user_cpu_seconds": 0.036918000000000006,
+              "child_system_cpu_seconds": 0.005986000000000047,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0003189999999999582,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607398,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.046606791991507635,
+            "delta": {
+              "child_user_cpu_seconds": 0.037967000000000084,
+              "child_system_cpu_seconds": 0.008002999999999982,
+              "harness_user_cpu_seconds": 0.00034999999999985043,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607398,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.14610711399291176,
+            "delta": {
+              "child_user_cpu_seconds": 0.04624600000000001,
+              "child_system_cpu_seconds": 0.00986700000000007,
+              "harness_user_cpu_seconds": 0.000256000000000034,
+              "harness_system_cpu_seconds": 0.00014300000000000423,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607349,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04806804899999406,
+            "delta": {
+              "child_user_cpu_seconds": 0.03833600000000015,
+              "child_system_cpu_seconds": 0.009077000000000002,
+              "harness_user_cpu_seconds": 0.000296000000000074,
+              "harness_system_cpu_seconds": 4.899999999996574e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607398,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.0022891600092407316,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0020409999999999595,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0002870000000000372,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6593,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10604486399097368,
+            "delta": {
+              "child_user_cpu_seconds": 0.10032700000000006,
+              "child_system_cpu_seconds": 0.004970000000000141,
+              "harness_user_cpu_seconds": 0.0003260000000000485,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6613,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.0027755949995480478,
+            "delta": {
+              "child_user_cpu_seconds": 0.0011820000000000164,
+              "child_system_cpu_seconds": 0.0011699999999998933,
+              "harness_user_cpu_seconds": 0.00038800000000005497,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6593,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.0024878419935703278,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0021879999999998567,
+              "harness_user_cpu_seconds": 0.00021599999999999397,
+              "harness_system_cpu_seconds": 0.00012099999999992672,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6593,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 3.940993337891996e-06,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 9.599999999998499e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 130,
+              "proc_wchar": 0,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "maintain": [
+          {
+            "seconds": 0.05924783401133027,
+            "delta": {
+              "child_user_cpu_seconds": 0.007795999999999914,
+              "child_system_cpu_seconds": 0.014494000000000007,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0003710000000000102,
+              "child_input_blocks": 0,
+              "child_output_blocks": 2896,
+              "proc_rchar": 88904,
+              "proc_wchar": 240902,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 1482752,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 0,
+        "source": 69246976,
+        "ready": 69259264,
+        "created_0": 69271552,
+        "edited_0": 69279744,
+        "created_1": 69292032,
+        "edited_1": 69300224,
+        "created_2": 69312512,
+        "edited_2": 69320704,
+        "created_3": 69332992,
+        "edited_3": 69341184,
+        "final": 69455872
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 1,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 2,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 3,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        }
+      ],
+      "registry": {
+        "excluded": [],
+        "registered": {
+          "<fixture>/source/.git": "<fixture>/source"
+        },
+        "shim_directory": "<fixture>/state/bin",
+        "state": "<fixture>/state",
+        "trusted_roots": []
+      },
+      "warm_output": "{\"warm\":true}\n",
+      "maintain_output": "{\"bytes_accepted\":0,\"bytes_skipped_mapped_shared\":33030144,\"bytes_submitted\":0,\"files_checked\":128,\"limited\":true,\"reindexed_worktrees\":2,\"status\":\"limited\",\"worktrees\":5}\n",
+      "post_maintain_unedited_file_overlap_bytes": [
+        262144,
+        262144,
+        262144,
+        262144
+      ],
+      "cleanup_output": "{\"removed_bundles\":1}\n"
+    },
+    {
+      "arm": "git",
+      "pair": 1,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.8109894939989317,
+            "delta": {
+              "child_user_cpu_seconds": 0.5705549999999997,
+              "child_system_cpu_seconds": 0.04578199999999999,
+              "harness_user_cpu_seconds": 0.17078799999999994,
+              "harness_system_cpu_seconds": 0.013405999999999918,
+              "child_input_blocks": 0,
+              "child_output_blocks": 70456,
+              "proc_rchar": 71078,
+              "proc_wchar": 69000722,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 69693440,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.14814405600191094,
+            "delta": {
+              "child_user_cpu_seconds": 0.10621499999999973,
+              "child_system_cpu_seconds": 0.028062000000000253,
+              "harness_user_cpu_seconds": 0.0004530000000000367,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83578,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.20329191599739715,
+            "delta": {
+              "child_user_cpu_seconds": 0.10006599999999999,
+              "child_system_cpu_seconds": 0.03719600000000001,
+              "harness_user_cpu_seconds": 0.0005150000000000432,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83690,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.13413865200709552,
+            "delta": {
+              "child_user_cpu_seconds": 0.10542599999999958,
+              "child_system_cpu_seconds": 0.026024000000000047,
+              "harness_user_cpu_seconds": 0.0004900000000001015,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65712,
+              "proc_rchar": 83802,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33644544,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.14247864100616425,
+            "delta": {
+              "child_user_cpu_seconds": 0.10430699999999948,
+              "child_system_cpu_seconds": 0.031051999999999857,
+              "harness_user_cpu_seconds": 0.000292000000000181,
+              "harness_system_cpu_seconds": 0.00017400000000000748,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83914,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.11313726801017765,
+            "delta": {
+              "child_user_cpu_seconds": 0.10629900000000081,
+              "child_system_cpu_seconds": 0.00491599999999992,
+              "harness_user_cpu_seconds": 0.000264000000000042,
+              "harness_system_cpu_seconds": 0.00014899999999995472,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11414222400344443,
+            "delta": {
+              "child_user_cpu_seconds": 0.10716400000000004,
+              "child_system_cpu_seconds": 0.00495000000000001,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.00043999999999999595,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11349252400395926,
+            "delta": {
+              "child_user_cpu_seconds": 0.10057500000000008,
+              "child_system_cpu_seconds": 0.009770000000000056,
+              "harness_user_cpu_seconds": 0.000256000000000034,
+              "harness_system_cpu_seconds": 0.00015100000000001224,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11438707400520798,
+            "delta": {
+              "child_user_cpu_seconds": 0.10948900000000172,
+              "child_system_cpu_seconds": 0.00100800000000012,
+              "harness_user_cpu_seconds": 0.0002530000000002808,
+              "harness_system_cpu_seconds": 0.0001540000000000985,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.1330110179987969,
+            "delta": {
+              "child_user_cpu_seconds": 0.11238799999999927,
+              "child_system_cpu_seconds": 0.018743999999999872,
+              "harness_user_cpu_seconds": 0.00026199999999998447,
+              "harness_system_cpu_seconds": 0.000148000000000037,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161846,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.13448443099332508,
+            "delta": {
+              "child_user_cpu_seconds": 0.1216569999999999,
+              "child_system_cpu_seconds": 0.010871999999999993,
+              "harness_user_cpu_seconds": 1.0000000000065512e-05,
+              "harness_system_cpu_seconds": 0.0004190000000000582,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161846,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.13244050901266746,
+            "delta": {
+              "child_user_cpu_seconds": 0.11406399999999994,
+              "child_system_cpu_seconds": 0.014599999999999724,
+              "harness_user_cpu_seconds": 0.0002660000000000995,
+              "harness_system_cpu_seconds": 0.000156000000000045,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161895,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1337123390112538,
+            "delta": {
+              "child_user_cpu_seconds": 0.11518799999999985,
+              "child_system_cpu_seconds": 0.014621999999999913,
+              "harness_user_cpu_seconds": 0.0004429999999999712,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161846,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.05574940799851902,
+            "delta": {
+              "child_user_cpu_seconds": 0.04872299999999985,
+              "child_system_cpu_seconds": 0.005856000000000083,
+              "harness_user_cpu_seconds": 0.0002420000000000755,
+              "harness_system_cpu_seconds": 0.00013700000000005375,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607349,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.06279606900352519,
+            "delta": {
+              "child_user_cpu_seconds": 0.050983000000000445,
+              "child_system_cpu_seconds": 0.008850000000000025,
+              "harness_user_cpu_seconds": 0.00039600000000006297,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607349,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.05774887699226383,
+            "delta": {
+              "child_user_cpu_seconds": 0.04734800000000039,
+              "child_system_cpu_seconds": 0.00804000000000027,
+              "harness_user_cpu_seconds": 0.0003489999999999327,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607398,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.05512949399417266,
+            "delta": {
+              "child_user_cpu_seconds": 0.046960999999999586,
+              "child_system_cpu_seconds": 0.005875999999999992,
+              "harness_user_cpu_seconds": 0.00038700000000013723,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607398,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.0026799089973792434,
+            "delta": {
+              "child_user_cpu_seconds": 0.0011380000000000834,
+              "child_system_cpu_seconds": 0.0011449999999999516,
+              "harness_user_cpu_seconds": 0.000368000000000146,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6593,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.0029565880104200915,
+            "delta": {
+              "child_user_cpu_seconds": 0.0012400000000001299,
+              "child_system_cpu_seconds": 0.0012360000000000149,
+              "harness_user_cpu_seconds": 0.0004170000000001117,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6593,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11712541300221346,
+            "delta": {
+              "child_user_cpu_seconds": 0.1006089999999995,
+              "child_system_cpu_seconds": 0.008793999999999969,
+              "harness_user_cpu_seconds": 0.00036799999999992394,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6613,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10839371899783146,
+            "delta": {
+              "child_user_cpu_seconds": 0.10257700000000014,
+              "child_system_cpu_seconds": 0.003959000000000046,
+              "harness_user_cpu_seconds": 0.000376000000000154,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6613,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 4.230998456478119e-06,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 5.999999999994898e-05,
+              "harness_system_cpu_seconds": 3.599999999992498e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 130,
+              "proc_wchar": 0,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 0,
+        "source": 69246976,
+        "ready": 69246976,
+        "created_0": 102813696,
+        "edited_0": 102821888,
+        "created_1": 136388608,
+        "edited_1": 136396800,
+        "created_2": 169963520,
+        "edited_2": 169971712,
+        "created_3": 203538432,
+        "edited_3": 203546624,
+        "final": 203546624
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 1,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 2,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 3,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        }
+      ],
+      "post_maintain_unedited_file_overlap_bytes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "git",
+      "pair": 2,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.8938430770067498,
+            "delta": {
+              "child_user_cpu_seconds": 0.6635519999999993,
+              "child_system_cpu_seconds": 0.04224300000000003,
+              "harness_user_cpu_seconds": 0.17593300000000012,
+              "harness_system_cpu_seconds": 0.006929000000000185,
+              "child_input_blocks": 0,
+              "child_output_blocks": 70520,
+              "proc_rchar": 71078,
+              "proc_wchar": 69000429,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 69693440,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.12674025900196284,
+            "delta": {
+              "child_user_cpu_seconds": 0.11205700000000007,
+              "child_system_cpu_seconds": 0.013290000000000024,
+              "harness_user_cpu_seconds": 0.000248000000000026,
+              "harness_system_cpu_seconds": 0.00014500000000006175,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83578,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12843907601200044,
+            "delta": {
+              "child_user_cpu_seconds": 0.10132999999999903,
+              "child_system_cpu_seconds": 0.02581699999999998,
+              "harness_user_cpu_seconds": 0.0004419999999998314,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83690,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12360114800685551,
+            "delta": {
+              "child_user_cpu_seconds": 0.09879700000000113,
+              "child_system_cpu_seconds": 0.023758000000000168,
+              "harness_user_cpu_seconds": 0.00022900000000003473,
+              "harness_system_cpu_seconds": 0.0001389999999998892,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83802,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12241331199766137,
+            "delta": {
+              "child_user_cpu_seconds": 0.09389000000000003,
+              "child_system_cpu_seconds": 0.02751300000000012,
+              "harness_user_cpu_seconds": 0.00022199999999994446,
+              "harness_system_cpu_seconds": 0.00013599999999991397,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65776,
+              "proc_rchar": 83914,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33677312,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.08276701199065428,
+            "delta": {
+              "child_user_cpu_seconds": 0.07704000000000022,
+              "child_system_cpu_seconds": 0.004927000000000126,
+              "harness_user_cpu_seconds": 0.00024599999999996847,
+              "harness_system_cpu_seconds": 0.00014700000000011926,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10465272000874393,
+            "delta": {
+              "child_user_cpu_seconds": 0.10100800000000021,
+              "child_system_cpu_seconds": 0.002947000000000033,
+              "harness_user_cpu_seconds": 0.000212000000000101,
+              "harness_system_cpu_seconds": 0.00012699999999998823,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10562240399303846,
+            "delta": {
+              "child_user_cpu_seconds": 0.10294900000000062,
+              "child_system_cpu_seconds": 0.0019819999999999283,
+              "harness_user_cpu_seconds": 0.0002089999999999037,
+              "harness_system_cpu_seconds": 0.00012699999999998823,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1054958919994533,
+            "delta": {
+              "child_user_cpu_seconds": 0.10075199999999995,
+              "child_system_cpu_seconds": 0.003992999999999913,
+              "harness_user_cpu_seconds": 0.00020700000000006824,
+              "harness_system_cpu_seconds": 0.00012900000000004574,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6587,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.12290454500180203,
+            "delta": {
+              "child_user_cpu_seconds": 0.10891900000000021,
+              "child_system_cpu_seconds": 0.012866000000000044,
+              "harness_user_cpu_seconds": 0.00023499999999998522,
+              "harness_system_cpu_seconds": 0.000140000000000029,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161846,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11689167699660175,
+            "delta": {
+              "child_user_cpu_seconds": 0.10018100000000096,
+              "child_system_cpu_seconds": 0.015859999999999985,
+              "harness_user_cpu_seconds": 0.000236000000000125,
+              "harness_system_cpu_seconds": 0.00014099999999994672,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161846,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11631429799308535,
+            "delta": {
+              "child_user_cpu_seconds": 0.10548499999999983,
+              "child_system_cpu_seconds": 0.009948999999999986,
+              "harness_user_cpu_seconds": 0.00021099999999996122,
+              "harness_system_cpu_seconds": 0.0001289999999998237,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161846,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11847179300093558,
+            "delta": {
+              "child_user_cpu_seconds": 0.11263299999999887,
+              "child_system_cpu_seconds": 0.00498299999999996,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.00034999999999985043,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161895,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.0484436170081608,
+            "delta": {
+              "child_user_cpu_seconds": 0.036078999999999084,
+              "child_system_cpu_seconds": 0.011692999999999953,
+              "harness_user_cpu_seconds": 0.00020900000000012575,
+              "harness_system_cpu_seconds": 0.000124000000000013,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607349,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.044047650997526944,
+            "delta": {
+              "child_user_cpu_seconds": 0.034601000000000326,
+              "child_system_cpu_seconds": 0.008906999999999998,
+              "harness_user_cpu_seconds": 0.0001980000000001425,
+              "harness_system_cpu_seconds": 0.00011900000000020228,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607398,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04687734800972976,
+            "delta": {
+              "child_user_cpu_seconds": 0.039343999999999824,
+              "child_system_cpu_seconds": 0.00688500000000003,
+              "harness_user_cpu_seconds": 0.00019900000000028228,
+              "harness_system_cpu_seconds": 0.0001209999999998157,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607349,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04494202299974859,
+            "delta": {
+              "child_user_cpu_seconds": 0.035519999999999996,
+              "child_system_cpu_seconds": 0.008872000000000213,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0003220000000001555,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607349,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.08226231799926609,
+            "delta": {
+              "child_user_cpu_seconds": 0.07649300000000103,
+              "child_system_cpu_seconds": 0.004958000000000018,
+              "harness_user_cpu_seconds": 0.0002089999999999037,
+              "harness_system_cpu_seconds": 0.000124000000000013,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6613,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.002269300995976664,
+            "delta": {
+              "child_user_cpu_seconds": 0.0010039999999982285,
+              "child_system_cpu_seconds": 0.0010089999999998156,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.000284000000000173,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6593,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1065498829993885,
+            "delta": {
+              "child_user_cpu_seconds": 0.10379700000000014,
+              "child_system_cpu_seconds": 0.0019979999999999443,
+              "harness_user_cpu_seconds": 0.00035100000000021225,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 152,
+              "proc_rchar": 6613,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 77824,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1051776800013613,
+            "delta": {
+              "child_user_cpu_seconds": 0.10052100000000053,
+              "child_system_cpu_seconds": 0.0039799999999998725,
+              "harness_user_cpu_seconds": 0.00031399999999992545,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 56,
+              "proc_rchar": 6613,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 28672,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 3.2289972295984626e-06,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 5.3000000000302805e-05,
+              "harness_system_cpu_seconds": 3.2999999999949736e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 130,
+              "proc_wchar": 0,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 0,
+        "source": 69246976,
+        "ready": 69246976,
+        "created_0": 102813696,
+        "edited_0": 102821888,
+        "created_1": 136388608,
+        "edited_1": 136396800,
+        "created_2": 169963520,
+        "edited_2": 169971712,
+        "created_3": 203538432,
+        "edited_3": 203546624,
+        "final": 203546624
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 1,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 2,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 3,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        }
+      ],
+      "post_maintain_unedited_file_overlap_bytes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "strata",
+      "pair": 2,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.8997336460015504,
+            "delta": {
+              "child_user_cpu_seconds": 0.6764649999999985,
+              "child_system_cpu_seconds": 0.04161999999999999,
+              "harness_user_cpu_seconds": 0.17282999999999982,
+              "harness_system_cpu_seconds": 0.004318000000000044,
+              "child_input_blocks": 0,
+              "child_output_blocks": 70488,
+              "proc_rchar": 71078,
+              "proc_wchar": 69000429,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 69726208,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "register": [
+          {
+            "seconds": 0.007257578006829135,
+            "delta": {
+              "child_user_cpu_seconds": 0.0008870000000005263,
+              "child_system_cpu_seconds": 0.003249999999999975,
+              "harness_user_cpu_seconds": 0.0003340000000000565,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 232,
+              "proc_rchar": 24662,
+              "proc_wchar": 380,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 118784,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "warmup": [
+          {
+            "seconds": 0.4070174710068386,
+            "delta": {
+              "child_user_cpu_seconds": 0.10297700000000098,
+              "child_system_cpu_seconds": 0.23447899999999988,
+              "harness_user_cpu_seconds": 0.00030999999999981043,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 1440,
+              "child_output_blocks": 113856,
+              "proc_rchar": 85130,
+              "proc_wchar": 33575067,
+              "proc_read_bytes": 737280,
+              "proc_write_bytes": 58294272,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.01822790500591509,
+            "delta": {
+              "child_user_cpu_seconds": 0.005818999999998908,
+              "child_system_cpu_seconds": 0.011823000000000139,
+              "harness_user_cpu_seconds": 0.00022700000000019926,
+              "harness_system_cpu_seconds": 0.00013499999999999623,
+              "child_input_blocks": 0,
+              "child_output_blocks": 264,
+              "proc_rchar": 94236,
+              "proc_wchar": 13309,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 135168,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.018343645002460107,
+            "delta": {
+              "child_user_cpu_seconds": 0.003358000000000416,
+              "child_system_cpu_seconds": 0.014326999999999757,
+              "harness_user_cpu_seconds": 0.00022099999999980469,
+              "harness_system_cpu_seconds": 0.00013299999999993872,
+              "child_input_blocks": 0,
+              "child_output_blocks": 264,
+              "proc_rchar": 94762,
+              "proc_wchar": 13434,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 135168,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.01897605998965446,
+            "delta": {
+              "child_user_cpu_seconds": 0.0019919999999995497,
+              "child_system_cpu_seconds": 0.01637299999999975,
+              "harness_user_cpu_seconds": 0.0002260000000000595,
+              "harness_system_cpu_seconds": 0.0001369999999998317,
+              "child_input_blocks": 0,
+              "child_output_blocks": 232,
+              "proc_rchar": 95288,
+              "proc_wchar": 13559,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 118784,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.01814627699786797,
+            "delta": {
+              "child_user_cpu_seconds": 0.005297999999999803,
+              "child_system_cpu_seconds": 0.012327999999999673,
+              "harness_user_cpu_seconds": 0.0003709999999998992,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 232,
+              "proc_rchar": 95814,
+              "proc_wchar": 13684,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 118784,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.16673522400378715,
+            "delta": {
+              "child_user_cpu_seconds": 0.10365299999999955,
+              "child_system_cpu_seconds": 0.01222100000000026,
+              "harness_user_cpu_seconds": 0.0002149999999998542,
+              "harness_system_cpu_seconds": 0.00012799999999990597,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6588,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1695902140054386,
+            "delta": {
+              "child_user_cpu_seconds": 0.09794899999999984,
+              "child_system_cpu_seconds": 0.01770000000000005,
+              "harness_user_cpu_seconds": 0.00020199999999981344,
+              "harness_system_cpu_seconds": 0.00012199999999995548,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6588,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.17604664199461695,
+            "delta": {
+              "child_user_cpu_seconds": 0.10138200000000097,
+              "child_system_cpu_seconds": 0.016938999999999815,
+              "harness_user_cpu_seconds": 0.00021899999999996922,
+              "harness_system_cpu_seconds": 0.00013300000000016077,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6588,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1693591520015616,
+            "delta": {
+              "child_user_cpu_seconds": 0.10017799999999966,
+              "child_system_cpu_seconds": 0.01507600000000009,
+              "harness_user_cpu_seconds": 0.00021199999999987895,
+              "harness_system_cpu_seconds": 0.00013000000000018552,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6588,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.11642243800451979,
+            "delta": {
+              "child_user_cpu_seconds": 0.10367300000000057,
+              "child_system_cpu_seconds": 0.011957999999999913,
+              "harness_user_cpu_seconds": 0.0003389999999998672,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161847,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11636492199613713,
+            "delta": {
+              "child_user_cpu_seconds": 0.10463500000000003,
+              "child_system_cpu_seconds": 0.010947999999999958,
+              "harness_user_cpu_seconds": 0.00021199999999987895,
+              "harness_system_cpu_seconds": 0.00012799999999990597,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161847,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11676122600329109,
+            "delta": {
+              "child_user_cpu_seconds": 0.1060029999999994,
+              "child_system_cpu_seconds": 0.00990800000000025,
+              "harness_user_cpu_seconds": 0.00021399999999971442,
+              "harness_system_cpu_seconds": 0.00012999999999996348,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161847,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11620581000170205,
+            "delta": {
+              "child_user_cpu_seconds": 0.10345100000000151,
+              "child_system_cpu_seconds": 0.011937999999999782,
+              "harness_user_cpu_seconds": 0.0003479999999997929,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161896,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.043612838999251835,
+            "delta": {
+              "child_user_cpu_seconds": 0.03623800000000088,
+              "child_system_cpu_seconds": 0.0068429999999999325,
+              "harness_user_cpu_seconds": 0.0003169999999999007,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607350,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04367475499748252,
+            "delta": {
+              "child_user_cpu_seconds": 0.03409700000000093,
+              "child_system_cpu_seconds": 0.009041999999999994,
+              "harness_user_cpu_seconds": 0.0003210000000000157,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607399,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04360750199703034,
+            "delta": {
+              "child_user_cpu_seconds": 0.037053000000000225,
+              "child_system_cpu_seconds": 0.006019000000000219,
+              "harness_user_cpu_seconds": 0.0003210000000000157,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607350,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.044417159995646216,
+            "delta": {
+              "child_user_cpu_seconds": 0.03689599999999871,
+              "child_system_cpu_seconds": 0.0069830000000004055,
+              "harness_user_cpu_seconds": 0.0003210000000000157,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607350,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.10383910100790672,
+            "delta": {
+              "child_user_cpu_seconds": 0.09719299999999897,
+              "child_system_cpu_seconds": 0.005954000000000015,
+              "harness_user_cpu_seconds": 0.0002570000000003958,
+              "harness_system_cpu_seconds": 7.500000000004725e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6614,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10385044499707874,
+            "delta": {
+              "child_user_cpu_seconds": 0.09821099999999916,
+              "child_system_cpu_seconds": 0.004962000000000355,
+              "harness_user_cpu_seconds": 0.00034199999999984243,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6614,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.0023067599977366626,
+            "delta": {
+              "child_user_cpu_seconds": 0.0020559999999996137,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 0.000280000000000058,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6594,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10369818600884173,
+            "delta": {
+              "child_user_cpu_seconds": 0.10099300000000078,
+              "child_system_cpu_seconds": 0.0019999999999997797,
+              "harness_user_cpu_seconds": 0.000328000000000106,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6614,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 3.0940136639401317e-06,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 5.100000000002325e-05,
+              "harness_system_cpu_seconds": 3.2000000000032e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 131,
+              "proc_wchar": 0,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "maintain": [
+          {
+            "seconds": 0.06677582798874937,
+            "delta": {
+              "child_user_cpu_seconds": 0.008093000000000572,
+              "child_system_cpu_seconds": 0.011959000000000053,
+              "harness_user_cpu_seconds": 0.00020299999999995322,
+              "harness_system_cpu_seconds": 0.000124000000000013,
+              "child_input_blocks": 0,
+              "child_output_blocks": 2128,
+              "proc_rchar": 88905,
+              "proc_wchar": 240902,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 1089536,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 0,
+        "source": 69246976,
+        "ready": 69259264,
+        "created_0": 69271552,
+        "edited_0": 69279744,
+        "created_1": 69292032,
+        "edited_1": 69300224,
+        "created_2": 69312512,
+        "edited_2": 69320704,
+        "created_3": 69332992,
+        "edited_3": 69341184,
+        "final": 69455872
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 1,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 2,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 3,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        }
+      ],
+      "registry": {
+        "excluded": [],
+        "registered": {
+          "<fixture>/source/.git": "<fixture>/source"
+        },
+        "shim_directory": "<fixture>/state/bin",
+        "state": "<fixture>/state",
+        "trusted_roots": []
+      },
+      "warm_output": "{\"warm\":true}\n",
+      "maintain_output": "{\"bytes_accepted\":0,\"bytes_skipped_mapped_shared\":33030144,\"bytes_submitted\":0,\"files_checked\":128,\"limited\":true,\"reindexed_worktrees\":2,\"status\":\"limited\",\"worktrees\":5}\n",
+      "post_maintain_unedited_file_overlap_bytes": [
+        262144,
+        262144,
+        262144,
+        262144
+      ],
+      "cleanup_output": "{\"removed_bundles\":1}\n"
+    },
+    {
+      "arm": "git",
+      "pair": 3,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.877238472996396,
+            "delta": {
+              "child_user_cpu_seconds": 0.6600139999999985,
+              "child_system_cpu_seconds": 0.03597000000000028,
+              "harness_user_cpu_seconds": 0.16894399999999976,
+              "harness_system_cpu_seconds": 0.008430999999999855,
+              "child_input_blocks": 0,
+              "child_output_blocks": 70488,
+              "proc_rchar": 71079,
+              "proc_wchar": 69000731,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 69709824,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.12207812399719842,
+            "delta": {
+              "child_user_cpu_seconds": 0.09252400000000094,
+              "child_system_cpu_seconds": 0.028502999999999723,
+              "harness_user_cpu_seconds": 0.0002250000000003638,
+              "harness_system_cpu_seconds": 0.00013499999999999623,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83580,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12075152399484068,
+            "delta": {
+              "child_user_cpu_seconds": 0.0945879999999999,
+              "child_system_cpu_seconds": 0.025168999999999997,
+              "harness_user_cpu_seconds": 0.0002259999999996154,
+              "harness_system_cpu_seconds": 0.00013700000000005375,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65776,
+              "proc_rchar": 83693,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33677312,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12387489598768298,
+            "delta": {
+              "child_user_cpu_seconds": 0.09004700000000021,
+              "child_system_cpu_seconds": 0.03282700000000016,
+              "harness_user_cpu_seconds": 0.0003799999999998249,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83806,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.12212458299472928,
+            "delta": {
+              "child_user_cpu_seconds": 0.09373700000000085,
+              "child_system_cpu_seconds": 0.027381999999999795,
+              "harness_user_cpu_seconds": 0.00022100000000024878,
+              "harness_system_cpu_seconds": 0.00013700000000005375,
+              "child_input_blocks": 0,
+              "child_output_blocks": 65744,
+              "proc_rchar": 83918,
+              "proc_wchar": 33597777,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 33660928,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.10529652700643055,
+            "delta": {
+              "child_user_cpu_seconds": 0.10163599999999917,
+              "child_system_cpu_seconds": 0.002991000000000188,
+              "harness_user_cpu_seconds": 0.00021799999999982944,
+              "harness_system_cpu_seconds": 0.00013199999999979894,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6590,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10745831699750852,
+            "delta": {
+              "child_user_cpu_seconds": 0.10269500000000065,
+              "child_system_cpu_seconds": 0.003985000000000127,
+              "harness_user_cpu_seconds": 0.00024899999999972167,
+              "harness_system_cpu_seconds": 0.00015199999999992997,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6590,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10712555800273549,
+            "delta": {
+              "child_user_cpu_seconds": 0.10432800000000064,
+              "child_system_cpu_seconds": 0.0019890000000000185,
+              "harness_user_cpu_seconds": 0.00020700000000006824,
+              "harness_system_cpu_seconds": 0.00012799999999990597,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6591,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10592503601219505,
+            "delta": {
+              "child_user_cpu_seconds": 0.10124599999999973,
+              "child_system_cpu_seconds": 0.003970000000000251,
+              "harness_user_cpu_seconds": 0.00021099999999973917,
+              "harness_system_cpu_seconds": 0.000132000000000021,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6591,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.116155928990338,
+            "delta": {
+              "child_user_cpu_seconds": 0.10046200000000027,
+              "child_system_cpu_seconds": 0.014907000000000004,
+              "harness_user_cpu_seconds": 0.00021299999999957464,
+              "harness_system_cpu_seconds": 0.00012900000000004574,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161898,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11834461799298879,
+            "delta": {
+              "child_user_cpu_seconds": 0.10665700000000022,
+              "child_system_cpu_seconds": 0.010860999999999787,
+              "harness_user_cpu_seconds": 0.00021599999999999397,
+              "harness_system_cpu_seconds": 0.000132000000000021,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161898,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11808547499822453,
+            "delta": {
+              "child_user_cpu_seconds": 0.11528199999999877,
+              "child_system_cpu_seconds": 0.0020039999999998948,
+              "harness_user_cpu_seconds": 0.00034500000000026176,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161850,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11619905699626543,
+            "delta": {
+              "child_user_cpu_seconds": 0.09942599999999935,
+              "child_system_cpu_seconds": 0.015900999999999943,
+              "harness_user_cpu_seconds": 0.00021000000000004349,
+              "harness_system_cpu_seconds": 0.00012999999999996348,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161899,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.04405059201235417,
+            "delta": {
+              "child_user_cpu_seconds": 0.03744900000000051,
+              "child_system_cpu_seconds": 0.006069999999999798,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0003189999999999582,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607401,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.045509210001910105,
+            "delta": {
+              "child_user_cpu_seconds": 0.03394099999999867,
+              "child_system_cpu_seconds": 0.010991000000000195,
+              "harness_user_cpu_seconds": 0.00021000000000004349,
+              "harness_system_cpu_seconds": 0.000128000000000128,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607353,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04470951699477155,
+            "delta": {
+              "child_user_cpu_seconds": 0.040162000000000475,
+              "child_system_cpu_seconds": 0.004014000000000184,
+              "harness_user_cpu_seconds": 0.00031899999999973616,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607402,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04563752899412066,
+            "delta": {
+              "child_user_cpu_seconds": 0.0382270000000009,
+              "child_system_cpu_seconds": 0.006861999999999924,
+              "harness_user_cpu_seconds": 0.00019599999999986295,
+              "harness_system_cpu_seconds": 0.00012199999999995548,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607353,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.10295574700285215,
+            "delta": {
+              "child_user_cpu_seconds": 0.0972419999999996,
+              "child_system_cpu_seconds": 0.005009999999999959,
+              "harness_user_cpu_seconds": 0.00031299999999978567,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6616,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.002318462007679045,
+            "delta": {
+              "child_user_cpu_seconds": 0.0010340000000006455,
+              "child_system_cpu_seconds": 0.001030999999999782,
+              "harness_user_cpu_seconds": 0.0002789999999999182,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6597,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.002246025003842078,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0019919999999999938,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.00028199999999989345,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6597,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10341198999958578,
+            "delta": {
+              "child_user_cpu_seconds": 0.09970299999999988,
+              "child_system_cpu_seconds": 0.0029919999999998836,
+              "harness_user_cpu_seconds": 0.00020599999999992846,
+              "harness_system_cpu_seconds": 0.0001290000000002678,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6617,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 3.0679948395118117e-06,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 5.100000000002325e-05,
+              "harness_system_cpu_seconds": 3.0999999999892225e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 134,
+              "proc_wchar": 0,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 0,
+        "source": 69246976,
+        "ready": 69246976,
+        "created_0": 102813696,
+        "edited_0": 102821888,
+        "created_1": 136388608,
+        "edited_1": 136396800,
+        "created_2": 169963520,
+        "edited_2": 169971712,
+        "created_3": 203538432,
+        "edited_3": 203546624,
+        "final": 203546624
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 1,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 2,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        },
+        {
+          "index": 3,
+          "path": "git",
+          "allocated_delta_bytes": 33566720,
+          "source_target_payload_overlap_bytes": 0
+        }
+      ],
+      "post_maintain_unedited_file_overlap_bytes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "strata",
+      "pair": 3,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.8885756870004116,
+            "delta": {
+              "child_user_cpu_seconds": 0.6708439999999989,
+              "child_system_cpu_seconds": 0.03678500000000007,
+              "harness_user_cpu_seconds": 0.16976400000000025,
+              "harness_system_cpu_seconds": 0.007131999999999916,
+              "child_input_blocks": 0,
+              "child_output_blocks": 70488,
+              "proc_rchar": 71082,
+              "proc_wchar": 69000731,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 69693440,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "register": [
+          {
+            "seconds": 0.011648764004348777,
+            "delta": {
+              "child_user_cpu_seconds": 0.0008770000000009048,
+              "child_system_cpu_seconds": 0.003201999999999927,
+              "harness_user_cpu_seconds": 0.00021899999999952513,
+              "harness_system_cpu_seconds": 0.00013100000000010326,
+              "child_input_blocks": 0,
+              "child_output_blocks": 168,
+              "proc_rchar": 24666,
+              "proc_wchar": 380,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 86016,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "warmup": [
+          {
+            "seconds": 0.5033594349952182,
+            "delta": {
+              "child_user_cpu_seconds": 0.10117699999999985,
+              "child_system_cpu_seconds": 0.14005800000000024,
+              "harness_user_cpu_seconds": 0.00018999999999991246,
+              "harness_system_cpu_seconds": 0.00011499999999986521,
+              "child_input_blocks": 0,
+              "child_output_blocks": 79808,
+              "proc_rchar": 85134,
+              "proc_wchar": 33575067,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 40861696,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.018161501007853076,
+            "delta": {
+              "child_user_cpu_seconds": 0.0036629999999995277,
+              "child_system_cpu_seconds": 0.013968999999999898,
+              "harness_user_cpu_seconds": 0.0003530000000000477,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 264,
+              "proc_rchar": 94239,
+              "proc_wchar": 13309,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 135168,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.019176457994035445,
+            "delta": {
+              "child_user_cpu_seconds": 0.004661999999999722,
+              "child_system_cpu_seconds": 0.013853999999999811,
+              "harness_user_cpu_seconds": 0.00023200000000000998,
+              "harness_system_cpu_seconds": 0.0001420000000000865,
+              "child_input_blocks": 0,
+              "child_output_blocks": 264,
+              "proc_rchar": 94765,
+              "proc_wchar": 13434,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 135168,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.01851745399471838,
+            "delta": {
+              "child_user_cpu_seconds": 0.005756000000001649,
+              "child_system_cpu_seconds": 0.012233999999999856,
+              "harness_user_cpu_seconds": 0.00022199999999994446,
+              "harness_system_cpu_seconds": 0.00013599999999991397,
+              "child_input_blocks": 0,
+              "child_output_blocks": 232,
+              "proc_rchar": 95291,
+              "proc_wchar": 13559,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 118784,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.01845659301034175,
+            "delta": {
+              "child_user_cpu_seconds": 0.00646899999999917,
+              "child_system_cpu_seconds": 0.011471999999999927,
+              "harness_user_cpu_seconds": 0.00035700000000016274,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 264,
+              "proc_rchar": 95817,
+              "proc_wchar": 13684,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 135168,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.21828057400125545,
+            "delta": {
+              "child_user_cpu_seconds": 0.11150400000000005,
+              "child_system_cpu_seconds": 0.006428999999999796,
+              "harness_user_cpu_seconds": 0.00034199999999984243,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6591,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.16925415500008967,
+            "delta": {
+              "child_user_cpu_seconds": 0.10574300000000036,
+              "child_system_cpu_seconds": 0.011314000000000046,
+              "harness_user_cpu_seconds": 0.00022400000000022402,
+              "harness_system_cpu_seconds": 0.00013700000000005375,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6591,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.16672503999143373,
+            "delta": {
+              "child_user_cpu_seconds": 0.10018699999999825,
+              "child_system_cpu_seconds": 0.01717800000000036,
+              "harness_user_cpu_seconds": 0.00021199999999987895,
+              "harness_system_cpu_seconds": 0.00012999999999996348,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6591,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.17175231099827215,
+            "delta": {
+              "child_user_cpu_seconds": 0.09971200000000024,
+              "child_system_cpu_seconds": 0.01593700000000009,
+              "harness_user_cpu_seconds": 0.00020099999999967366,
+              "harness_system_cpu_seconds": 0.00012499999999993072,
+              "child_input_blocks": 65536,
+              "child_output_blocks": 24,
+              "proc_rchar": 6591,
+              "proc_wchar": 10874,
+              "proc_read_bytes": 33554432,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.1183977250038879,
+            "delta": {
+              "child_user_cpu_seconds": 0.10463999999999984,
+              "child_system_cpu_seconds": 0.012944000000000067,
+              "harness_user_cpu_seconds": 0.0003530000000000477,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161899,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.1182845669973176,
+            "delta": {
+              "child_user_cpu_seconds": 0.10751199999999983,
+              "child_system_cpu_seconds": 0.009948999999999764,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.0003479999999997929,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161899,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11825044300348964,
+            "delta": {
+              "child_user_cpu_seconds": 0.10749600000000115,
+              "child_system_cpu_seconds": 0.009945999999999788,
+              "harness_user_cpu_seconds": 0.00021700000000013375,
+              "harness_system_cpu_seconds": 0.00013300000000016077,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161850,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.11555794399464503,
+            "delta": {
+              "child_user_cpu_seconds": 0.10781900000000277,
+              "child_system_cpu_seconds": 0.006979999999999986,
+              "harness_user_cpu_seconds": 0.0002090000000003478,
+              "harness_system_cpu_seconds": 0.00012999999999996348,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 36161899,
+              "proc_wchar": 65,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.04396391300542746,
+            "delta": {
+              "child_user_cpu_seconds": 0.03548800000000085,
+              "child_system_cpu_seconds": 0.007867000000000068,
+              "harness_user_cpu_seconds": 0.00023799999999996047,
+              "harness_system_cpu_seconds": 9.900000000007125e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607353,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04358941000828054,
+            "delta": {
+              "child_user_cpu_seconds": 0.037057000000000784,
+              "child_system_cpu_seconds": 0.006010000000000293,
+              "harness_user_cpu_seconds": 0.0,
+              "harness_system_cpu_seconds": 0.00031599999999998296,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607353,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.043669382997904904,
+            "delta": {
+              "child_user_cpu_seconds": 0.036290000000001044,
+              "child_system_cpu_seconds": 0.006867999999999874,
+              "harness_user_cpu_seconds": 0.00019500000000016726,
+              "harness_system_cpu_seconds": 0.00012000000000012001,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607353,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.04604027100140229,
+            "delta": {
+              "child_user_cpu_seconds": 0.035517999999999716,
+              "child_system_cpu_seconds": 0.00989400000000007,
+              "harness_user_cpu_seconds": 0.0003639999999998089,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 16,
+              "proc_rchar": 2607402,
+              "proc_wchar": 24,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 8192,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.10555350099457428,
+            "delta": {
+              "child_user_cpu_seconds": 0.10283000000000087,
+              "child_system_cpu_seconds": 0.001980000000000093,
+              "harness_user_cpu_seconds": 0.0003260000000002705,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6617,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10407797399966512,
+            "delta": {
+              "child_user_cpu_seconds": 0.09242299999999659,
+              "child_system_cpu_seconds": 0.010934999999999917,
+              "harness_user_cpu_seconds": 0.0003329999999999167,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6617,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.0023072529875207692,
+            "delta": {
+              "child_user_cpu_seconds": 0.0010289999999990584,
+              "child_system_cpu_seconds": 0.0010250000000002757,
+              "harness_user_cpu_seconds": 0.00017500000000003624,
+              "harness_system_cpu_seconds": 0.00010799999999999699,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 6597,
+              "proc_wchar": 26,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          },
+          {
+            "seconds": 0.10742040100740269,
+            "delta": {
+              "child_user_cpu_seconds": 0.09948099999999727,
+              "child_system_cpu_seconds": 0.0069629999999998304,
+              "harness_user_cpu_seconds": 0.00042700000000017724,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 24,
+              "proc_rchar": 6617,
+              "proc_wchar": 10900,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 12288,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 3.1509989639744163e-06,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 5.199999999971894e-05,
+              "harness_system_cpu_seconds": 3.2999999999949736e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0,
+              "proc_rchar": 134,
+              "proc_wchar": 0,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 0,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ],
+        "maintain": [
+          {
+            "seconds": 0.05556846001127269,
+            "delta": {
+              "child_user_cpu_seconds": 0.0052170000000018035,
+              "child_system_cpu_seconds": 0.015375999999999834,
+              "harness_user_cpu_seconds": 0.00033699999999958763,
+              "harness_system_cpu_seconds": 0.0,
+              "child_input_blocks": 0,
+              "child_output_blocks": 2128,
+              "proc_rchar": 88908,
+              "proc_wchar": 240902,
+              "proc_read_bytes": 0,
+              "proc_write_bytes": 1089536,
+              "proc_cancelled_write_bytes": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 0,
+        "source": 69246976,
+        "ready": 69259264,
+        "created_0": 69271552,
+        "edited_0": 69279744,
+        "created_1": 69292032,
+        "edited_1": 69300224,
+        "created_2": 69312512,
+        "edited_2": 69320704,
+        "created_3": 69332992,
+        "edited_3": 69341184,
+        "final": 69455872
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 1,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 2,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        },
+        {
+          "index": 3,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 12288,
+          "source_target_payload_overlap_bytes": 33554432,
+          "seed_target_payload_overlap_bytes": 33554432
+        }
+      ],
+      "registry": {
+        "excluded": [],
+        "registered": {
+          "<fixture>/source/.git": "<fixture>/source"
+        },
+        "shim_directory": "<fixture>/state/bin",
+        "state": "<fixture>/state",
+        "trusted_roots": []
+      },
+      "warm_output": "{\"warm\":true}\n",
+      "maintain_output": "{\"bytes_accepted\":0,\"bytes_skipped_mapped_shared\":33030144,\"bytes_submitted\":0,\"files_checked\":128,\"limited\":true,\"reindexed_worktrees\":2,\"status\":\"limited\",\"worktrees\":5}\n",
+      "post_maintain_unedited_file_overlap_bytes": [
+        262144,
+        262144,
+        262144,
+        262144
+      ],
+      "cleanup_output": "{\"removed_bundles\":1}\n"
+    }
+  ]
+}

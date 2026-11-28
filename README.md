@@ -10,7 +10,7 @@ Across four paired trials of 40 edited worktrees, the shared-seed Btrfs fixture 
 
 Seeded checkouts wrote fewer bytes and read more during first status. Background-only Btrfs maintenance also used more CPU and wrote more bytes. [Device I/O](bench/results/device-io-rc.md) · [Background maintenance](bench/results/device-io-background.md)
 
-All 16 managed Mac checkouts in the packaged T3 holdout hit the seed. Median creation took 262.8 ms with Anton and 194.7 ms with Git. Warm thread-open medians differed by about 1 ms on each OS. [T3 holdout](bench/results/thread-open-holdout.md) · [Working ledger](WORKING-LEDGER.md)
+On T3's own Mac server-source fixture, median warm creation took 413 ms with stock Git, 481 ms with T3's built-in cache, and 979 ms with Anton RC1. Warm browser opens took 31 to 32 ms in all three arms. [T3 cache comparison](bench/results/t3-builtin-cache.md) · [Working ledger](WORKING-LEDGER.md)
 
 ## Install
 

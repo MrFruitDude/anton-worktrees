@@ -1,0 +1,18 @@
+# T3 integration
+
+The published Rust release candidate works with the packaged T3 server without a client change. The app continues to own its worktree paths, branch setup, progress reporting, locks and removal. Ordinary filesystem reads open the files directly.
+
+| Host | Integration tested | Result |
+| --- | --- | --- |
+| Linux Btrfs | Register the source repository with Anton. T3 invokes its usual Git. The user service compares eligible tracked ranges after creation and shares equal bytes. | All 32 Linux checkouts in the paired holdout were clean. Thirteen additional browser clicks overlapped verified dedup operations. Median click latency at those positions was 77.5 ms stock and 78.3 ms during maintenance. |
+| macOS APFS | Register and warm the repository. Start T3 with the installed Git adapter on its PATH. Each eligible new checkout gets independent writable files backed by shared blocks. | All 16 managed creates hit the cache, including the first create under each missing project directory. Median creation rose from 194.7 to 262.8 ms. |
+
+The holdout used disposable profiles, four real Git worktrees per profile and synthetic transcripts in packaged T3 nightly `0.1.14-nightly.20261127.5345`. [Holdout and chart](../bench/results/thread-open-holdout.md) · [Concurrent maintenance](../bench/results/thread-open-overlap-btrfs.md) · [Install and PATH](native-install.md)
+
+## Upstream decision
+
+T3 already has an optional checkout cache that clones a private checkout on APFS. Its worktree driver selects that path only when fast checkout is enabled and the checkout is eligible. An upstream proposal needs to demonstrate an advantage over that path as well as stock Git. [T3 checkout cache](https://github.com/pingdotgg/t3code/blob/c48413adf9ccba9aace252012155bdc8e99b9e5a/apps/server/src/vcs/worktreeCheckoutCache.ts#L96) · [T3 worktree driver](https://github.com/pingdotgg/t3code/blob/c48413adf9ccba9aace252012155bdc8e99b9e5a/apps/server/src/vcs/GitVcsDriverCore.ts#L6698)
+
+On T3's own server source, median warm creation took 413 ms with stock Git, 481 ms with T3's native cache, and 979 ms with Anton RC1. After eight worktrees across three commits, the source, worktrees and checkout caches held 380, 127 and 297 MiB of distinct regular-file data respectively. All nine Mac blocks across both corpora favored T3's cache over Anton RC1 for creation. Warm thread opens were within about 1 ms across the three arms. [Native cache comparison, chart and raw trials](../bench/results/t3-builtin-cache.md)
+
+Mac creation latency and total device traffic exceed stock Git in the measured fixtures. Anton remains an optional system installation. Existing threads and worktrees continue to open through T3's normal code paths. [RC disk measurements](../bench/results/device-io-rc.md)

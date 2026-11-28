@@ -1,0 +1,868 @@
+{
+  "anton_source_sha256": "33de67005a03bce33aeb298201d5b5a49ad241e6646d1a98cb9bdd8fd276ea97",
+  "anton_source_manifest": {
+    "src/discovery.rs": "9cee846f75c43429ddd3303933df772624b5cab96a25e30c2806509f93c0f750",
+    "src/install.rs": "c85281a930ac570e12dca5a4380a64b0cefe7863e3d6f7f5b37a5165c827e7e6",
+    "src/lib.rs": "641376854826f5878c774d8ce67d9db64fd9e24ccb0602e68277fd80add781b3",
+    "src/linux_worker.rs": "8cbe25f860aa29587a2841dbc20431ed51021ab0b8c46915313fe0eadd734190",
+    "src/main.rs": "164017364cde51cd50b491991817d3daa39688bf24f3ed1ea949ba84724531bf",
+    "src/registry.rs": "db7e56e54199650d6a3c1ba363b86a00b960d98eb11a34f50825104317015ae5",
+    "src/seed/donor.rs": "914a5c01b68254ec5cabb1ef826f481e47caab3d574d6e996398fd3f6c76e3ab",
+    "src/seed/native.rs": "4d9b170a611dd7f232e0b328cc01ae16fd5cf43916bdef30fff2a1bd41c02998",
+    "src/seed.rs": "3252a4e1ebc497e57f85934457820274ef3980e801c3fff0742717504bde38fd",
+    "Cargo.toml": "a5b32dd2cce151c22b14a9bfb0854a87a89b0bbfe5e4fd8af1b23f88ad61b8f8",
+    "Cargo.lock": "9f78d63dcffc076afab3bb67f17f04d24c75828d4f4c66d1824c68f98579dbe5"
+  },
+  "upstream_tag": "v0.1.14-nightly.20261127.5345",
+  "upstream_commit": "4c72563d949f4aa022c7b10e5c2fea3464e17a9d",
+  "chromium": "Google Chrome for Testing 158.0.8127.88",
+  "chromedriver": "ChromeDriver 158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+  "mixed": true,
+  "private_volume": true,
+  "status": "COMPLETE",
+  "platform": "Darwin",
+  "filesystem": "APFS",
+  "kernel": "27.2.0",
+  "machine": "arm64",
+  "host": "Simons-MacBook-Pro.local",
+  "anton_head": "d5ba3332d14608cbfd5f58f8992c5ee53b002ea5",
+  "anton_version": "strata-worktrees 0.2.0-rc.1",
+  "binaries_sha256": {
+    "t3": "eff9499d525851a752da4cae75ddea507166ddc93c01b4536f6151a6d40851dd",
+    "anton": "9c701270a530e753f7f1191409099cd15a7837b15ed44bc5e7caf316a4bd6f22",
+    "runner": "e50ed7300a3d1bd3ef9ea74e8d845164e9ea7265da9d402b480eeb6b3a25be76"
+  },
+  "git": "git version 2.55.0",
+  "orders": [
+    [
+      "anton",
+      "builtin",
+      "stock"
+    ]
+  ],
+  "trials": [
+    {
+      "arm": "anton",
+      "profile": "apfs",
+      "default_setting": false,
+      "readback_setting": false,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261127.5345",
+      "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+      "fixture_tree": "d329dfd309311a524bbe5270bdbf8592920a1228",
+      "fixture_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+      "regular_files": 128,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 24.396667,
+          "cache_wait_after_status_ms": 83.455875,
+          "ms": 389.377583,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 131,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 8404992,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 25182208,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 24.552459,
+          "cache_wait_after_status_ms": null,
+          "ms": 294.575875,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 131,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 16384,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128
+            ],
+            "unique_file_data_bytes": 25182208,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 9.716292,
+          "cache_wait_after_status_ms": null,
+          "ms": 275.226708,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 131,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 16384,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128
+            ],
+            "unique_file_data_bytes": 25182208,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 24.230584,
+          "cache_wait_after_status_ms": null,
+          "ms": 258.170458,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 131,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 16384,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128,
+              128
+            ],
+            "unique_file_data_bytes": 25182208,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 4,
+          "ref": "sibling-b",
+          "branch": "bench-4",
+          "cache_entries": 2,
+          "first_status_ms": 23.142375,
+          "cache_wait_after_status_ms": 74.416292,
+          "ms": 250.915333,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 261,
+            "cache_allocated_bytes": 16809984,
+            "cache_private_file_bytes": 8421376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128,
+              128,
+              0
+            ],
+            "unique_file_data_bytes": 41975808,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "5a786cc506a3e80498243fc99faab154af2bc96405751ec8ef4a126a8d5344a0"
+        },
+        {
+          "index": 5,
+          "ref": "sibling-b",
+          "branch": "bench-5",
+          "cache_entries": 2,
+          "first_status_ms": 24.359375,
+          "cache_wait_after_status_ms": null,
+          "ms": 258.08125,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 261,
+            "cache_allocated_bytes": 16809984,
+            "cache_private_file_bytes": 32768,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128,
+              128,
+              0,
+              128
+            ],
+            "unique_file_data_bytes": 41975808,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "5a786cc506a3e80498243fc99faab154af2bc96405751ec8ef4a126a8d5344a0"
+        },
+        {
+          "index": 6,
+          "ref": "sibling-c",
+          "branch": "bench-6",
+          "cache_entries": 3,
+          "first_status_ms": 23.237125,
+          "cache_wait_after_status_ms": 78.229708,
+          "ms": 259.976125,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 391,
+            "cache_allocated_bytes": 25214976,
+            "cache_private_file_bytes": 8437760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128,
+              128,
+              0,
+              128,
+              0
+            ],
+            "unique_file_data_bytes": 58769408,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "84ef55f82e26a44b11f02cc389c499d292d06b46b569b11daba3bc286ad2b658"
+        },
+        {
+          "index": 7,
+          "ref": "sibling-c",
+          "branch": "bench-7",
+          "cache_entries": 3,
+          "first_status_ms": 9.334,
+          "cache_wait_after_status_ms": null,
+          "ms": 265.127708,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 391,
+            "cache_allocated_bytes": 25214976,
+            "cache_private_file_bytes": 49152,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128,
+              128,
+              0,
+              128,
+              0,
+              128
+            ],
+            "unique_file_data_bytes": 58769408,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "84ef55f82e26a44b11f02cc389c499d292d06b46b569b11daba3bc286ad2b658"
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 107.975667,
+      "warm_command_output": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "variants": {
+        "main": {
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "changed": []
+        },
+        "sibling-b": {
+          "head": "1960c28d40f68040a2ec12aa475fdfa4b14a5c13",
+          "checksum": "5a786cc506a3e80498243fc99faab154af2bc96405751ec8ef4a126a8d5344a0",
+          "changed": [
+            "d0/f0",
+            "d0/f32",
+            "d0/f64",
+            "d0/f96"
+          ]
+        },
+        "sibling-c": {
+          "head": "eb8bc0ef7cf4199eb64b201d16425fed704fd504",
+          "checksum": "84ef55f82e26a44b11f02cc389c499d292d06b46b569b11daba3bc286ad2b658",
+          "changed": [
+            "d1/f1",
+            "d1/f33",
+            "d1/f65",
+            "d1/f97"
+          ]
+        }
+      },
+      "whole_volume": {
+        "empty": 8454144,
+        "before_server": 26906624,
+        "after_checkouts_and_caches": 78405632
+      },
+      "warm": [],
+      "cold": [],
+      "block": 1,
+      "position": 1
+    },
+    {
+      "arm": "builtin",
+      "profile": "apfs",
+      "default_setting": false,
+      "readback_setting": true,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261127.5345",
+      "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+      "fixture_tree": "d329dfd309311a524bbe5270bdbf8592920a1228",
+      "fixture_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+      "regular_files": 128,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 32.864667,
+          "cache_wait_after_status_ms": 0.258167,
+          "ms": 322.595166,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 130,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 8404992,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 25182208,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 26.667666,
+          "cache_wait_after_status_ms": null,
+          "ms": 269.062708,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 130,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 16384,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128
+            ],
+            "unique_file_data_bytes": 25182208,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 25.122666,
+          "cache_wait_after_status_ms": null,
+          "ms": 263.69575,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 130,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 16384,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128
+            ],
+            "unique_file_data_bytes": 25182208,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 8.655875,
+          "cache_wait_after_status_ms": null,
+          "ms": 175.093459,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 130,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 16384,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128,
+              128
+            ],
+            "unique_file_data_bytes": 25182208,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 4,
+          "ref": "sibling-b",
+          "branch": "bench-4",
+          "cache_entries": 1,
+          "first_status_ms": 10.011584,
+          "cache_wait_after_status_ms": null,
+          "ms": 217.588708,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 130,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 16384,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128,
+              128,
+              124
+            ],
+            "unique_file_data_bytes": 25444352,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "5a786cc506a3e80498243fc99faab154af2bc96405751ec8ef4a126a8d5344a0"
+        },
+        {
+          "index": 5,
+          "ref": "sibling-b",
+          "branch": "bench-5",
+          "cache_entries": 1,
+          "first_status_ms": 9.893083,
+          "cache_wait_after_status_ms": null,
+          "ms": 208.192,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 130,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 16384,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128,
+              128,
+              124,
+              124
+            ],
+            "unique_file_data_bytes": 25706496,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "5a786cc506a3e80498243fc99faab154af2bc96405751ec8ef4a126a8d5344a0"
+        },
+        {
+          "index": 6,
+          "ref": "sibling-c",
+          "branch": "bench-6",
+          "cache_entries": 1,
+          "first_status_ms": 9.867958,
+          "cache_wait_after_status_ms": null,
+          "ms": 199.980083,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 130,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 16384,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128,
+              128,
+              124,
+              124,
+              124
+            ],
+            "unique_file_data_bytes": 25968640,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "84ef55f82e26a44b11f02cc389c499d292d06b46b569b11daba3bc286ad2b658"
+        },
+        {
+          "index": 7,
+          "ref": "sibling-c",
+          "branch": "bench-7",
+          "cache_entries": 1,
+          "first_status_ms": 9.950709,
+          "cache_wait_after_status_ms": null,
+          "ms": 191.172708,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 130,
+            "cache_allocated_bytes": 8404992,
+            "cache_private_file_bytes": 16384,
+            "cache_payload_shared_by_checkout": [
+              0,
+              128,
+              128,
+              128,
+              124,
+              124,
+              124,
+              124
+            ],
+            "unique_file_data_bytes": 26230784,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "84ef55f82e26a44b11f02cc389c499d292d06b46b569b11daba3bc286ad2b658"
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 33.257792,
+      "warm_command_output": null,
+      "variants": {
+        "main": {
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "changed": []
+        },
+        "sibling-b": {
+          "head": "1960c28d40f68040a2ec12aa475fdfa4b14a5c13",
+          "checksum": "5a786cc506a3e80498243fc99faab154af2bc96405751ec8ef4a126a8d5344a0",
+          "changed": [
+            "d0/f0",
+            "d0/f32",
+            "d0/f64",
+            "d0/f96"
+          ]
+        },
+        "sibling-c": {
+          "head": "eb8bc0ef7cf4199eb64b201d16425fed704fd504",
+          "checksum": "84ef55f82e26a44b11f02cc389c499d292d06b46b569b11daba3bc286ad2b658",
+          "changed": [
+            "d1/f1",
+            "d1/f33",
+            "d1/f65",
+            "d1/f97"
+          ]
+        }
+      },
+      "whole_volume": {
+        "empty": 8454144,
+        "before_server": 26910720,
+        "after_checkouts_and_caches": 45670400
+      },
+      "warm": [],
+      "cold": [],
+      "block": 1,
+      "position": 2
+    },
+    {
+      "arm": "stock",
+      "profile": "apfs",
+      "default_setting": false,
+      "readback_setting": false,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261127.5345",
+      "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+      "fixture_tree": "d329dfd309311a524bbe5270bdbf8592920a1228",
+      "fixture_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+      "regular_files": 128,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 0,
+          "first_status_ms": 23.009875,
+          "cache_wait_after_status_ms": null,
+          "ms": 280.804292,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": false,
+          "storage": {
+            "cache_regular_files": 0,
+            "cache_allocated_bytes": 0,
+            "cache_private_file_bytes": 0,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 16777216,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 0,
+          "first_status_ms": 23.786041,
+          "cache_wait_after_status_ms": null,
+          "ms": 192.285333,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": false,
+          "storage": {
+            "cache_regular_files": 0,
+            "cache_allocated_bytes": 0,
+            "cache_private_file_bytes": 0,
+            "cache_payload_shared_by_checkout": [
+              0,
+              0
+            ],
+            "unique_file_data_bytes": 25165824,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 0,
+          "first_status_ms": 8.58725,
+          "cache_wait_after_status_ms": null,
+          "ms": 194.394041,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": false,
+          "storage": {
+            "cache_regular_files": 0,
+            "cache_allocated_bytes": 0,
+            "cache_private_file_bytes": 0,
+            "cache_payload_shared_by_checkout": [
+              0,
+              0,
+              0
+            ],
+            "unique_file_data_bytes": 33554432,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 0,
+          "first_status_ms": 24.163791,
+          "cache_wait_after_status_ms": null,
+          "ms": 216.404583,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": false,
+          "storage": {
+            "cache_regular_files": 0,
+            "cache_allocated_bytes": 0,
+            "cache_private_file_bytes": 0,
+            "cache_payload_shared_by_checkout": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "unique_file_data_bytes": 41943040,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "index": 4,
+          "ref": "sibling-b",
+          "branch": "bench-4",
+          "cache_entries": 0,
+          "first_status_ms": 24.669834,
+          "cache_wait_after_status_ms": null,
+          "ms": 220.924583,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": false,
+          "storage": {
+            "cache_regular_files": 0,
+            "cache_allocated_bytes": 0,
+            "cache_private_file_bytes": 0,
+            "cache_payload_shared_by_checkout": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unique_file_data_bytes": 50331648,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "5a786cc506a3e80498243fc99faab154af2bc96405751ec8ef4a126a8d5344a0"
+        },
+        {
+          "index": 5,
+          "ref": "sibling-b",
+          "branch": "bench-5",
+          "cache_entries": 0,
+          "first_status_ms": 36.095042,
+          "cache_wait_after_status_ms": null,
+          "ms": 225.829417,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": false,
+          "storage": {
+            "cache_regular_files": 0,
+            "cache_allocated_bytes": 0,
+            "cache_private_file_bytes": 0,
+            "cache_payload_shared_by_checkout": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unique_file_data_bytes": 58720256,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "5a786cc506a3e80498243fc99faab154af2bc96405751ec8ef4a126a8d5344a0"
+        },
+        {
+          "index": 6,
+          "ref": "sibling-c",
+          "branch": "bench-6",
+          "cache_entries": 0,
+          "first_status_ms": 24.172875,
+          "cache_wait_after_status_ms": null,
+          "ms": 271.4055,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": false,
+          "storage": {
+            "cache_regular_files": 0,
+            "cache_allocated_bytes": 0,
+            "cache_private_file_bytes": 0,
+            "cache_payload_shared_by_checkout": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unique_file_data_bytes": 67108864,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "84ef55f82e26a44b11f02cc389c499d292d06b46b569b11daba3bc286ad2b658"
+        },
+        {
+          "index": 7,
+          "ref": "sibling-c",
+          "branch": "bench-7",
+          "cache_entries": 0,
+          "first_status_ms": 24.553459,
+          "cache_wait_after_status_ms": null,
+          "ms": 223.977125,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": false,
+          "storage": {
+            "cache_regular_files": 0,
+            "cache_allocated_bytes": 0,
+            "cache_private_file_bytes": 0,
+            "cache_payload_shared_by_checkout": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "unique_file_data_bytes": 75497472,
+            "tracked_regular_files": 128
+          },
+          "status": "",
+          "checksum": "84ef55f82e26a44b11f02cc389c499d292d06b46b569b11daba3bc286ad2b658"
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": null,
+      "warm_command_output": null,
+      "variants": {
+        "main": {
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "checksum": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602",
+          "changed": []
+        },
+        "sibling-b": {
+          "head": "1960c28d40f68040a2ec12aa475fdfa4b14a5c13",
+          "checksum": "5a786cc506a3e80498243fc99faab154af2bc96405751ec8ef4a126a8d5344a0",
+          "changed": [
+            "d0/f0",
+            "d0/f32",
+            "d0/f64",
+            "d0/f96"
+          ]
+        },
+        "sibling-c": {
+          "head": "eb8bc0ef7cf4199eb64b201d16425fed704fd504",
+          "checksum": "84ef55f82e26a44b11f02cc389c499d292d06b46b569b11daba3bc286ad2b658",
+          "changed": [
+            "d1/f1",
+            "d1/f33",
+            "d1/f65",
+            "d1/f97"
+          ]
+        }
+      },
+      "whole_volume": {
+        "empty": 8454144,
+        "before_server": 26902528,
+        "after_checkouts_and_caches": 95088640
+      },
+      "warm": [],
+      "cold": [],
+      "block": 1,
+      "position": 3
+    }
+  ]
+}

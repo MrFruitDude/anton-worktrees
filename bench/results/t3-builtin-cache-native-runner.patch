@@ -1,0 +1,389 @@
+--- a/bench/t3_builtin_cache.py
++++ b/bench/t3_builtin_cache.py
+@@ -1,22 +1,20 @@
+ """Compare three packaged T3 checkout routes with independent disposable profiles."""
+ 
+ import argparse
++from contextlib import contextmanager
+ import ctypes
+ import hashlib
+ import itertools
+ import json
+ import os
++from pathlib import Path
+ import platform
+-import plistlib
+ import random
+ import shlex
+ import shutil
+ import struct
+-import subprocess
+ import tempfile
+ import time
+-from contextlib import contextmanager
+-from pathlib import Path
+ 
+ from thread_open_holdout import (
+     BENCH,
+@@ -68,14 +66,14 @@
+         )
+         for i in range(len(trees))
+     ]
+-    return {
+-        "cache_regular_files": len(cache_rows),
+-        "cache_allocated_bytes": sum(r[1] for r in cache_rows),
+-        "cache_private_file_bytes": sum(r[2] for r in cache_rows),
+-        "cache_payload_shared_by_checkout": sharing,
+-        "unique_file_data_bytes": sum(streams.values()),
+-        "tracked_regular_files": len(paths),
+-    }
++    return dict(
++        cache_regular_files=len(cache_rows),
++        cache_allocated_bytes=sum(r[1] for r in cache_rows),
++        cache_private_file_bytes=sum(r[2] for r in cache_rows),
++        cache_payload_shared_by_checkout=sharing,
++        unique_file_data_bytes=sum(streams.values()),
++        tracked_regular_files=len(paths),
++    )
+ 
+ 
+ @contextmanager
+@@ -83,68 +81,36 @@
+     if not isolated:
+         yield base, None
+         return
+-    from footprint_mac import attach, image_capacity
++    from footprint_mac import attach, detach, image_capacity
+ 
++    image = base / "trial.sparseimage"
+     mount = base / "apfs"
+     mount.mkdir()
+-    for attempt in range(3):
+-        image = base / f"trial-{attempt}.sparseimage"
+-        try:
+-            output(
+-                "hdiutil",
+-                "create",
+-                "-size",
+-                "2g",
+-                "-fs",
+-                "APFS",
+-                "-type",
+-                "SPARSE",
+-                "-volname",
+-                f"CacheTrial-{base.name[-8:]}",
+-                image,
+-            )
+-            break
+-        except subprocess.CalledProcessError:
+-            if attempt == 2:
+-                raise
+-            time.sleep(1)
+-
+-    def detach_image():
+-        # Unmount can succeed while eject fails, leaving no mount point to retry.
+-        # Resolve only this disposable image's backing device on each attempt.
+-        last = None
+-        for _ in range(20):
+-            images = plistlib.loads(
+-                subprocess.check_output(["hdiutil", "info", "-plist"])
+-            )["images"]
+-            match = [
+-                row
+-                for row in images
+-                if Path(row["image-path"]).resolve() == image.resolve()
+-            ]
+-            if not match:
+-                return
+-            device = match[0]["system-entities"][0]["dev-entry"]
+-            last = subprocess.run(
+-                ["hdiutil", "detach", device], check=False, capture_output=True
+-            )
+-            if last.returncode == 0:
+-                return
+-            time.sleep(0.5)
+-        last.check_returncode()
+-
++    output(
++        "hdiutil",
++        "create",
++        "-quiet",
++        "-size",
++        "2g",
++        "-fs",
++        "APFS",
++        "-type",
++        "SPARSE",
++        "-volname",
++        "CacheTrial",
++        image,
++    )
+     attach(image, mount)
+-    (mount / ".metadata_never_index").touch()
+     try:
+ 
+         def settled():
+-            detach_image()
++            detach(mount)
+             attach(image, mount)
+             return image_capacity(mount)
+ 
+         yield mount, settled
+     finally:
+-        detach_image()
++        detach(mount)
+ 
+ 
+ def trial(a, root, arm, capacity):
+@@ -152,29 +118,19 @@
+         root / name for name in ("fixture", "home", "profile", "anton")
+     ]
+     empty_volume = capacity() if capacity else None
+-    if capacity:
+-        # Measure repository, real checkout caches and linked trees on this disk.
+-        # Keep independent T3 SQL/WAL, logs and the user directory on the host disk.
+-        control = root.parent / "control"
+-        control.mkdir()
+-        home = control / "home"
+-        profile.mkdir()
+-        userdata = control / "userdata"
+-        userdata.mkdir()
+-        (profile / "userdata").symlink_to(userdata, target_is_directory=True)
+     home.mkdir()
+-    env = {
+-        "HOME": str(home),
+-        "PATH": a.path,
+-        "LANG": "C.UTF-8",
+-        "DO_NOT_TRACK": "1",
+-        "GIT_CONFIG_NOSYSTEM": "1",
+-        "T3CODE_HOME": str(profile),
+-        "STRATA_HOME": str(state),
+-        "STRATA_TRACE": str(root / "trace"),
+-        "SHELL": "/bin/zsh",
+-        "ZDOTDIR": str(home),
+-    }
++    env = dict(
++        HOME=str(home),
++        PATH=a.path,
++        LANG="C.UTF-8",
++        DO_NOT_TRACK="1",
++        GIT_CONFIG_NOSYSTEM="1",
++        T3CODE_HOME=str(profile),
++        STRATA_HOME=str(state),
++        STRATA_TRACE=str(root / "trace"),
++        SHELL="/bin/zsh",
++        ZDOTDIR=str(home),
++    )
+     env.update(
+         {
+             n: str(root / n.lower())
+@@ -222,7 +178,7 @@
+         for p in output(git, "-C", repo, "ls-files", "-z", env=env).split("\0")
+         if p and not (repo / p).is_symlink() and (repo / p).is_file()
+     ]
+-    variants = {"main": {"head": head, "checksum": digest, "changed": []}}
++    variants = {"main": dict(head=head, checksum=digest, changed=[])}
+     refs = ["main"] * 4
+     if a.mixed:
+         nonempty = [p for p in paths if (repo / p).stat().st_size]
+@@ -250,11 +206,11 @@
+                 name,
+                 env={**env, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date},
+             )
+-            variants[name] = {
+-                "head": output(git, "-C", repo, "rev-parse", "HEAD", env=env),
+-                "checksum": manifest(repo),
+-                "changed": list(map(str, changed)),
+-            }
++            variants[name] = dict(
++                head=output(git, "-C", repo, "rev-parse", "HEAD", env=env),
++                checksum=manifest(repo),
++                changed=list(map(str, changed)),
++            )
+             refs += [name, name]
+         output(git, "-C", repo, "switch", "-q", "main", env=env)
+     before_volume = capacity() if capacity else None
+@@ -278,7 +234,7 @@
+         return output(a.t3, "auth", *params, "--base-dir", profile, env=env)
+ 
+     def rpc(tag, payload):
+-        req = {"port": server_port, "token": token, "tag": tag, "payload": payload}
++        req = dict(port=server_port, token=token, tag=tag, payload=payload)
+         response = json.loads(
+             output(a.node, BENCH / "rpc.mjs", input=json.dumps(req), env=env)
+         )
+@@ -352,7 +308,7 @@
+             start = time.monotonic_ns()
+             response = rpc(
+                 "vcs.createWorktree",
+-                {"cwd": str(repo), "refName": ref, "newRefName": branch, "path": None},
++                dict(cwd=str(repo), refName=ref, newRefName=branch, path=None),
+             )
+             finish = time.monotonic_ns()
+             path = Path(response["worktree"]["path"]).resolve(strict=True)
+@@ -396,24 +352,23 @@
+                 and manifest(path) == variants[ref]["checksum"]
+             )
+             rows.append(
+-                {
+-                    "index": i,
+-                    "ref": ref,
+-                    "branch": branch,
+-                    "cache_entries": len(after),
+-                    "first_status_ms": status_ms,
+-                    "cache_wait_after_status_ms": warm_ms,
+-                    "ms": (finish - start) / 1e6,
+-                    "seed_hits": hits() - hit0,
+-                    "cache_published_before": bool(before),
+-                    "cache_published_after": bool(after),
+-                    "storage": snap,
+-                    "status": status,
+-                    "checksum": variants[ref]["checksum"],
+-                }
++                dict(
++                    index=i,
++                    ref=ref,
++                    branch=branch,
++                    cache_entries=len(after),
++                    first_status_ms=status_ms,
++                    cache_wait_after_status_ms=warm_ms,
++                    ms=(finish - start) / 1e6,
++                    seed_hits=hits() - hit0,
++                    cache_published_before=bool(before),
++                    cache_published_after=bool(after),
++                    storage=snap,
++                    status=status,
++                    checksum=variants[ref]["checksum"],
++                )
+             )
+-        db = profile / "userdata" / "statev2.sqlite"
+-        assert db.is_file()
++        (db,) = profile.rglob("statev2.sqlite")
+     final_volume = capacity() if capacity else None
+     warm = []
+     cold = []
+@@ -429,31 +384,31 @@
+             )
+     if arm == "anton":
+         output(a.rust, "clear-seeds", env=env)
+-    return {
+-        "arm": arm,
+-        "profile": root.name,
+-        "default_setting": default,
+-        "readback_setting": actual,
+-        "server_fast_checkout_capability": cap,
+-        "t3_version": descriptor["serverVersion"],
+-        "head": head,
+-        "fixture_tree": tree_id,
+-        "fixture_sha256": digest,
+-        "regular_files": len(paths),
+-        "creates": rows,
+-        "after_first_response_to_cache_observed_ms": readiness_ms,
+-        "warm_command_output": warm_output,
+-        "variants": variants,
+-        "whole_volume": {
+-            "empty": empty_volume,
+-            "before_server": before_volume,
+-            "after_checkouts_and_caches": final_volume,
+-        }
++    return dict(
++        arm=arm,
++        profile=root.name,
++        default_setting=default,
++        readback_setting=actual,
++        server_fast_checkout_capability=cap,
++        t3_version=descriptor["serverVersion"],
++        head=head,
++        fixture_tree=tree_id,
++        fixture_sha256=digest,
++        regular_files=len(paths),
++        creates=rows,
++        after_first_response_to_cache_observed_ms=readiness_ms,
++        warm_command_output=warm_output,
++        variants=variants,
++        whole_volume=dict(
++            empty=empty_volume,
++            before_server=before_volume,
++            after_checkouts_and_caches=final_volume,
++        )
+         if capacity
+         else None,
+-        "warm": warm,
+-        "cold": cold,
+-    }
++        warm=warm,
++        cold=cold,
++    )
+ 
+ 
+ def main():
+@@ -492,34 +447,34 @@
+         BENCH.parent / "Cargo.lock",
+     ]
+     source_manifest = {str(f.relative_to(BENCH.parent)): sha(f) for f in files}
+-    result = {
+-        "anton_source_sha256": hashlib.sha256(
++    result = dict(
++        anton_source_sha256=hashlib.sha256(
+             json.dumps(source_manifest, sort_keys=True, separators=(",", ":")).encode()
+         ).hexdigest(),
+-        "anton_source_manifest": source_manifest,
+-        "upstream_tag": "v0.1.14-nightly.20261127.5345",
+-        "upstream_commit": "4c72563d949f4aa022c7b10e5c2fea3464e17a9d",
+-        "chromium": output(a.chromium, "--version"),
+-        "chromedriver": output(a.chromedriver, "--version"),
+-        "mixed": a.mixed,
+-        "private_volume": a.private_volume,
+-        "status": "RUNNING",
+-        "platform": platform.system(),
+-        "filesystem": "APFS" if MAC else "Btrfs",
+-        "kernel": platform.release(),
+-        "machine": platform.machine(),
+-        "host": platform.node(),
+-        "anton_head": a.anton_head,
+-        "anton_version": output(a.rust, "--version"),
+-        "binaries_sha256": {
++        anton_source_manifest=source_manifest,
++        upstream_tag="v0.1.14-nightly.20261127.5345",
++        upstream_commit="4c72563d949f4aa022c7b10e5c2fea3464e17a9d",
++        chromium=output(a.chromium, "--version"),
++        chromedriver=output(a.chromedriver, "--version"),
++        mixed=a.mixed,
++        private_volume=a.private_volume,
++        status="RUNNING",
++        platform=platform.system(),
++        filesystem="APFS" if MAC else "Btrfs",
++        kernel=platform.release(),
++        machine=platform.machine(),
++        host=platform.node(),
++        anton_head=a.anton_head,
++        anton_version=output(a.rust, "--version"),
++        binaries_sha256={
+             "t3": sha(a.t3),
+             "anton": sha(a.rust),
+             "runner": sha(__file__),
+         },
+-        "git": output(shutil.which("git", path=a.path), "--version"),
+-        "orders": orders,
+-        "trials": [],
+-    }
++        git=output(shutil.which("git", path=a.path), "--version"),
++        orders=orders,
++        trials=[],
++    )
+ 
+     def save():
+         tmp = a.output.with_suffix(".tmp")
+@@ -538,11 +493,7 @@
+                 except Exception as exc:
+                     result.update(
+                         status="FAILED",
+-                        failed={
+-                            "block": i + 1,
+-                            "arm": arm,
+-                            "error": type(exc).__name__,
+-                        },
++                        failed=dict(block=i + 1, arm=arm, error=type(exc).__name__),
+                     )
+                     save()
+                     raise

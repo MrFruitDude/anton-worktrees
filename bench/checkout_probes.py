@@ -21,6 +21,8 @@ def main():
     parser.add_argument("--parent", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--rounds", type=int, default=16)
+    parser.add_argument("--attached", action="store_true",
+                        help="use T3's locked checkout of an existing branch")
     args = parser.parse_args()
     bins = {"stock": shutil.which("git"), "sequential": str(args.sequential.resolve()),
             "candidate": str(args.candidate.resolve())}
@@ -51,6 +53,13 @@ def main():
         run(bins["stock"], "-C", repo, "add", ".")
         run(bins["stock"], "-C", repo, "-c","user.name=Test","-c","user.email=t@example.invalid",
             "commit","-qm","fixture")
+        add_args = ["worktree", "add", "--detach"]
+        reference = "HEAD"
+        if args.attached:
+            reference = "bench"
+            run(bins["stock"], "-C", repo, "branch", reference)
+            add_args = ["-c", "checkout.workers=0", "worktree", "add", "--lock",
+                        "--reason", "t3-benchmark", "--"]
         try:
             run(bins["candidate"], "register", repo)
             assert json.loads(run(bins["candidate"],"warm"))["warm"]
@@ -62,18 +71,20 @@ def main():
                     target = root / "worktree"
                     prefix = [bins[arm]] if arm=="stock" else [bins[arm], "dispatch", bins["stock"]]
                     before = trace.stat().st_size if trace.exists() else 0
-                    create, _ = measure(*prefix,"-C",repo,"worktree","add","--detach",target,"HEAD")
+                    create, _ = measure(*prefix, "-C", repo, *add_args, target, reference)
                     after = trace.stat().st_size if trace.exists() else 0
                     assert (after > before) == (arm != "stock"), (trial, arm)
                     status, changes = measure(bins["stock"],"-C",target,"status","--porcelain")
                     assert not changes
                     if trial:
                         rows.append({"trial":trial,"arm":arm,"create":create,"first_status":status})
+                    if args.attached:
+                        run(bins["stock"], "-C", repo, "worktree", "unlock", target)
                     run(bins["stock"],"-C",repo,"worktree","remove",target)
         finally:
             run(bins["candidate"],"clear-seeds")
         result = dict(host=platform.system(), architecture=platform.machine(), git=run(bins["stock"],"--version").decode().strip(),
-                      files=128,bytes_per_file=131072,rounds=args.rounds,trace_verified=True,
+                      files=128,bytes_per_file=131072,rounds=args.rounds,attached=args.attached,trace_verified=True,
                       sha256={arm:hashlib.sha256(Path(binary).read_bytes()).hexdigest() for arm,binary in bins.items()},runs=rows)
         args.output.write_text(json.dumps(result,indent=2)+"\n")
         for arm in bins:
