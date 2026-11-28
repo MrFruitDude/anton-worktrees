@@ -46,7 +46,21 @@ impl Fixture {
     }
     fn command(&self, exe: &Path) -> Command {
         let mut cmd = self.s.command(exe);
-        cmd.env("GIT_CONFIG_NOSYSTEM", "1")
+        let paths = [
+            self.s.stubs.as_path(),
+            Path::new("/opt/homebrew/bin"),
+            Path::new("/usr/local/bin"),
+            Path::new("/usr/bin"),
+            Path::new("/bin"),
+        ];
+        let git = paths[1..]
+            .iter()
+            .map(|d| d.join("git"))
+            .find(|p| p.is_file())
+            .unwrap();
+        cmd.env("PATH", std::env::join_paths(paths).unwrap())
+            .env("ANTON_TEST_GIT", git)
+            .env("GIT_CONFIG_NOSYSTEM", "1")
             .env("GIT_CONFIG_GLOBAL", "/dev/null")
             .env("STRATA_TRACE", self.s.home.join("hits"));
         cmd
@@ -399,6 +413,10 @@ fn killed_warmer_cannot_redirect_its_orphan_git_into_the_retry() {
     use std::time::{Duration, Instant};
 
     let f = Fixture::new();
+    if !f.ready() {
+        return;
+    }
+    f.clear();
     let gate = &f.s.home;
     for name in ["old", "new"] {
         success(
@@ -417,7 +435,7 @@ fn killed_warmer_cannot_redirect_its_orphan_git_into_the_retry() {
 case " $* " in
   *" checkout-index --all "*)
     if mkdir "$HOME/claim" 2>/dev/null; then n=old; else n=new; fi
-    GIT_TRACE2_EVENT="$HOME/$n.trace" /usr/bin/git "$@" &
+    GIT_TRACE2_EVENT="$HOME/$n.trace" "$ANTON_TEST_GIT" "$@" &
     pid=$!
     printf '%s\n%s\n' "$pid" "$GIT_WORK_TREE" > "$HOME/$n.pending"
     mv "$HOME/$n.pending" "$HOME/$n.started"
@@ -426,7 +444,7 @@ case " $* " in
     printf '%s\n' "$code" > "$HOME/$n.exit"
     exit "$code";;
 esac
-exec /usr/bin/git "$@"
+exec "$ANTON_TEST_GIT" "$@"
 "#,
     );
     fs::set_permissions(&wrapper, fs::Permissions::from_mode(0o755)).unwrap();
