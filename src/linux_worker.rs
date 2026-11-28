@@ -19,6 +19,8 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
+mod partial;
+
 const SCHEMA: &str = "
 CREATE TABLE IF NOT EXISTS roots(root BLOB PRIMARY KEY, signature TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS files(
@@ -53,6 +55,7 @@ struct Report {
     bytes_submitted: u64,
     bytes_accepted: u64,
     bytes_skipped_mapped_shared: u64,
+    partial: partial::Report,
     limited: bool,
     status: &'static str,
 }
@@ -480,6 +483,24 @@ pub(crate) fn dedupe_file(source: &File, dest: &File, length: u64) -> io::Result
 }
 
 fn dedupe(source: &File, dest: &File, offset: u64, length: u64) -> io::Result<u64> {
+    Ok(match dedupe_outcome(source, dest, offset, length)? {
+        DedupeOutcome::Accepted(bytes) => bytes,
+        DedupeOutcome::Differs | DedupeOutcome::Unavailable => 0,
+    })
+}
+
+enum DedupeOutcome {
+    Accepted(u64),
+    Differs,
+    Unavailable,
+}
+
+fn dedupe_outcome(
+    source: &File,
+    dest: &File,
+    offset: u64,
+    length: u64,
+) -> io::Result<DedupeOutcome> {
     let mut request = DedupeRange {
         source_offset: offset,
         source_length: length,
@@ -510,14 +531,14 @@ fn dedupe(source: &File, dest: &File, offset: u64, length: u64) -> io::Result<u6
                     | libc::ENOTTY
             )
         ) {
-            return Ok(0);
+            return Ok(DedupeOutcome::Unavailable);
         }
         return Err(error);
     }
-    Ok(if request.status == 0 {
-        request.bytes_deduped.min(length)
-    } else {
-        0
+    Ok(match request.status {
+        0 => DedupeOutcome::Accepted(request.bytes_deduped.min(length)),
+        1 => DedupeOutcome::Differs,
+        _ => DedupeOutcome::Unavailable,
     })
 }
 
@@ -799,6 +820,7 @@ pub fn scan(
         bytes_submitted: 0,
         bytes_accepted: 0,
         bytes_skipped_mapped_shared: 0,
+        partial: partial::Report::default(),
         limited: false,
         status: "idle",
     };
@@ -1017,10 +1039,23 @@ pub fn scan(
         tx.execute(&format!("{DONE} WHERE id=?"), [job.id])?;
     }
     report.limited |= jobs.len() > max_files;
+    if !report.limited {
+        let exact_bytes = report
+            .bytes_submitted
+            .saturating_add(report.bytes_skipped_mapped_shared);
+        report.partial = partial::scan(
+            &tx,
+            &roots,
+            max_files.saturating_sub(report.files_checked),
+            max_bytes.saturating_sub(exact_bytes),
+            block,
+        )?;
+        report.limited |= report.partial.limited;
+    }
     tx.commit()?;
     let status = if report.limited {
         "limited"
-    } else if jobs.is_empty() {
+    } else if jobs.is_empty() && report.partial.files_checked == 0 {
         "idle"
     } else {
         "complete"
