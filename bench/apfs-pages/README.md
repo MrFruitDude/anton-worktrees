@@ -4,6 +4,8 @@ A private APFS clone of a sealed Anton seed can produce a second Git-correct see
 
 ![Physical blocks for the two changed files across twelve worktrees](changed-files.png)
 
+In a separate matched run inside packaged T3, each revision's first checkout was cold. Whole-volume storage fell **5.4% and 5.9%** in two pairs and device writes rose about 14%. Both arms included the application, its cache, the twelve checkouts and Git metadata. [Cold first-checkout comparison](holdout/README.md)
+
 ## Changes of path, type and mode
 
 | Four warms and twelve creates | Exact seed per revision | Reuse previous seed |

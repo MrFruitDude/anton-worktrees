@@ -44,6 +44,33 @@ def main():
     fig.savefig(ROOT / "changed-files.png", dpi=170)
     plt.close(fig)
 
+    holdout = read("holdout/raw.json")
+    assert holdout["status"] == "COMPLETE"
+    groups = [[r for r in holdout["trials"] if r["arm"] == name] for name in ("builtin", "page")]
+    assert all(len(g) == 2 for g in groups)
+    def retained(run):
+        return (run["capacity"]["after_edits"] - run["capacity"]["empty"]) / 2**20
+    def written(run):
+        return run["create_prepare_status_io"]["Bytes (Write)"] / 2**20
+    fig, axes = plt.subplots(1, 2, figsize=(8.35, 3.2))
+    fig.subplots_adjust(left=.145, right=.97, top=.68, bottom=.27, wspace=.54)
+    fig.text(.025, .90, "Cold first checkout on every new revision", size=17, weight="bold")
+    fig.text(.025, .79, "Packaged T3 on APFS, four revisions, twelve worktrees, two reversed pairs", size=10)
+    for ax, calculate, title in zip(axes, [retained, written], ["Retained after edits", "Device writes during setup"]):
+        values = [mean(calculate(run) for run in group) for group in groups]
+        ax.set_title(title, loc="left", weight="bold", size=10)
+        ax.barh([1, 0], values, color=["#334d6b", "#08775c"], height=.5)
+        ax.set(yticks=[1, 0], yticklabels=["T3 cache", "Prototype"], xticks=[], xlim=(0, max(values) * 1.43))
+        for y, value in zip([1, 0], values):
+            ax.text(value, y, f"  {value:.1f} MiB", va="center", size=9)
+        ax.tick_params(length=0)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+    fig.text(.025, .12, "Both arms include the same T3 profile, checkout caches, Git data and filesystem metadata.", size=9)
+    fig.text(.025, .045, "Writes cover creation, preparation and first status on each private disk image.", size=9)
+    fig.savefig(ROOT / "holdout/whole-volume.png", dpi=170)
+    plt.close(fig)
+
 
 if __name__ == "__main__":
     main()
