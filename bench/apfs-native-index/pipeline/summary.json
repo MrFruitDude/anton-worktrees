@@ -1,0 +1,116 @@
+{
+  "latency_ms": {
+    "profile": {
+      "n": 24,
+      "median_ms": 191.186,
+      "p95_ms": 221.012
+    },
+    "parallel": {
+      "n": 24,
+      "median_ms": 191.814,
+      "p95_ms": 210.618
+    },
+    "pipeline": {
+      "n": 24,
+      "median_ms": 188.337,
+      "p95_ms": 234.305
+    }
+  },
+  "stage_ms": {
+    "profile clonefile sum": {
+      "n": 24,
+      "median_ms": 59.052,
+      "p95_ms": 63.107
+    },
+    "profile parseIndex": {
+      "n": 24,
+      "median_ms": 0.994,
+      "p95_ms": 1.301
+    },
+    "profile stat phase sum": {
+      "n": 24,
+      "median_ms": 24.399,
+      "p95_ms": 31.761
+    },
+    "parallel clonefile sum": {
+      "n": 24,
+      "median_ms": 102.632,
+      "p95_ms": 121.253
+    },
+    "parallel parseIndex": {
+      "n": 24,
+      "median_ms": 1.0,
+      "p95_ms": 1.306
+    },
+    "parallel stat phase sum": {
+      "n": 24,
+      "median_ms": 23.649,
+      "p95_ms": 30.157
+    },
+    "pipeline clonefile sum": {
+      "n": 24,
+      "median_ms": 109.155,
+      "p95_ms": 128.379
+    },
+    "pipeline parseIndex": {
+      "n": 24,
+      "median_ms": 1.001,
+      "p95_ms": 1.333
+    },
+    "pipeline stat phase sum": {
+      "n": 24,
+      "median_ms": 33.65,
+      "p95_ms": 41.393
+    }
+  },
+  "stage_envelope_ms": {
+    "profile": {
+      "n": 24,
+      "median_ms": 87.892,
+      "p95_ms": 98.606
+    },
+    "parallel": {
+      "n": 24,
+      "median_ms": 86.972,
+      "p95_ms": 102.766
+    },
+    "pipeline": {
+      "n": 24,
+      "median_ms": 83.557,
+      "p95_ms": 105.284
+    }
+  },
+  "first_status_ms": {
+    "profile": {
+      "n": 24,
+      "median_ms": 25.881,
+      "p95_ms": 29.916
+    },
+    "parallel": {
+      "n": 24,
+      "median_ms": 26.182,
+      "p95_ms": 29.405
+    },
+    "pipeline": {
+      "n": 24,
+      "median_ms": 26.737,
+      "p95_ms": 28.763
+    }
+  },
+  "paired_block_deltas_ms": {
+    "parallel minus stock": {
+      "n": 4,
+      "median_ms": 3.465,
+      "p95_ms": 4.895
+    },
+    "pipeline minus parallel": {
+      "n": 4,
+      "median_ms": -1.409,
+      "p95_ms": 0.69
+    }
+  },
+  "host_load_warning": "The MacBook had unrelated simulator, T3, Spotlight and WebKit processes active; request p95 and outliers are noisy.",
+  "clock_offset_drift_ms": 0.644,
+  "audited_creates": 84,
+  "confirmed_cache_hits_per_arm": 24
+}
