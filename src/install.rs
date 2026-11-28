@@ -214,12 +214,16 @@ mod scheduler {
             } else {
                 format!("{} maintain", quote(&format!(":{exe}")))
             };
-            let prefix = format!(
-                "{owner}{SERVICE}ExecStart={exec}\nEnvironment={} \"PATH=",
-                quote(&format!("STRATA_HOME={state}"))
-            );
+            let prefix = |option: &str| {
+                format!(
+                    "{owner}{SERVICE}ExecStart={exec}{option}\nEnvironment={} \"PATH=",
+                    quote(&format!("STRATA_HOME={state}"))
+                )
+            };
+            let old_prefix = prefix("");
+            let backlog_prefix = prefix(" --backlog");
             let suffix = format!("\"\n{TUNING}");
-            let body = format!("{prefix}{}{suffix}", escape(&path));
+            let body = format!("{backlog_prefix}{}{suffix}", escape(&path));
             let schedule = format!("{owner}{TIMER}");
             let file = |p: &Path| -> Result<Option<String>> {
                 if let Some(m) = metadata(p)? {
@@ -237,7 +241,8 @@ mod scheduler {
             let legacy = old.as_ref().is_some_and(|text| legacy_unit(text, state));
             if let Some(text) = &old {
                 ensure!(
-                    text.strip_prefix(&prefix)
+                    text.strip_prefix(&backlog_prefix)
+                        .or_else(|| text.strip_prefix(&old_prefix))
                         .and_then(|t| t.strip_suffix(&suffix))
                         .is_some_and(|path| !path.contains('\n'))
                         || legacy,

@@ -46,6 +46,9 @@ To upgrade a Python installation, run the native installer with the same home an
 
 On Btrfs, the timer can find existing Git worktrees under watched directories and share identical tracked data. On APFS, enable the Git adapter and warm a registered repository to share blocks during new checkouts. Standard Git handles unsupported cases.
 
+The experimental Linux service invokes `maintain --backlog`. Each registered repository gets one ordinary pass. If a pass reports pending work, the service can start up to seven more passes in round-robin order during the first two seconds of repository processing. A pass that has already started may finish later. Each pass keeps its file, byte and index limits. Idle repositories wait for the normal 15-minute timer. Calling `maintain` directly still runs one pass.
+
+
 ## Enable Git on PATH
 
 ```sh

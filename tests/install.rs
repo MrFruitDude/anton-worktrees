@@ -172,7 +172,7 @@ fn service_uses_installed_binary_with_literal_paths_and_retryable_stop() {
         assert_eq!(
             unit.lines().find(|s| s.starts_with("ExecStart=")).unwrap(),
             format!(
-                "ExecStart=:/bin/sh -c 'exec \"$@\"' sh \"{}\" maintain",
+                "ExecStart=:/bin/sh -c 'exec \"$@\"' sh \"{}\" maintain --backlog",
                 escaped(exe.to_str().unwrap())
             )
         );
@@ -403,6 +403,24 @@ fn collisions_preserve_foreign_links_services_and_release() {
     assert!(prev.join("bin/git").is_file());
     assert!(!s.state.join("current").exists());
     s.assert_probes_only();
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn upgrade_accepts_previous_single_pass_unit_and_preserves_timer() {
+    let s = Sandbox::new();
+    s.run("install");
+    let unit = fs::read_to_string(s.service()).unwrap();
+    let schedule = fs::read(s.service().with_extension("timer")).unwrap();
+    let previous = unit.replace(" maintain --backlog\n", " maintain\n");
+    assert_ne!(unit, previous);
+    write(&s.service(), previous);
+    s.run("install");
+    assert_eq!(fs::read_to_string(s.service()).unwrap(), unit);
+    assert_eq!(
+        fs::read(s.service().with_extension("timer")).unwrap(),
+        schedule
+    );
 }
 
 #[test]

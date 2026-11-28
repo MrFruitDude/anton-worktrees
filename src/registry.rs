@@ -398,7 +398,7 @@ pub fn manage(command: &str, args: &[OsString], git: &Path, state: &Path) -> Res
                 json!({"state":state,"registered":registered,"excluded":excluded,"trusted_roots":watched(state)?,"shim_directory":state.join("bin")})
             );
         }
-        "warm" | "maintain" => maintenance(command == "warm", git, state)?,
+        "warm" | "maintain" => maintenance(command == "warm", !args.is_empty(), git, state)?,
         "clear-seeds" => {
             let _guard = Lock::exclusive(state, "maintenance.lock", false)?
                 .context("maintenance is already running")?;
@@ -409,13 +409,13 @@ pub fn manage(command: &str, args: &[OsString], git: &Path, state: &Path) -> Res
     Ok(())
 }
 
-fn maintenance(warm_only: bool, git: &Path, state: &Path) -> Result<()> {
+fn maintenance(warm_only: bool, backlog: bool, git: &Path, state: &Path) -> Result<()> {
     let Some(_guard) = Lock::exclusive(state, "maintenance.lock", true)? else {
         return Ok(());
     };
     let entries = read_registry(state)?;
-    #[cfg(target_os = "macos")]
-    let _ = warm_only;
+    #[cfg(not(target_os = "linux"))]
+    let _ = (backlog, warm_only);
     #[cfg(target_os = "linux")]
     let roots = watched(state)?;
     #[cfg(target_os = "linux")]
@@ -438,76 +438,130 @@ fn maintenance(warm_only: bool, git: &Path, state: &Path) -> Result<()> {
     } else {
         entries
     };
-    for (common_text, repo) in entries {
-        let Some(repo) = repo else { continue };
-        let common_path = PathBuf::from(&common_text);
-        let root = PathBuf::from(repo);
-        let result = (|| -> Result<()> {
+    #[cfg(target_os = "linux")]
+    let started = std::time::Instant::now();
+    #[cfg(target_os = "linux")]
+    let mut pending = std::collections::VecDeque::new();
+    for (common, root) in entries {
+        let Some(root) = root else { continue };
+        match maintain_repo(
+            warm_only,
+            false,
+            git,
+            state,
+            Path::new(&common),
+            Path::new(&root),
+        ) {
             #[cfg(target_os = "linux")]
-            let identity = (!warm_only)
-                .then(|| crate::linux_worker::CheckoutIdentity::read(&root))
-                .flatten();
-            #[cfg(target_os = "linux")]
-            let (observed_common, inside_worktree) = if identity.is_some() {
-                worktree_location(git, &root)?
-            } else {
-                (common(git, &root)?, false)
-            };
-            #[cfg(not(target_os = "linux"))]
-            let observed_common = common(git, &root)?;
-            if observed_common != common_path {
-                return Ok(());
-            }
-            let cache = cache(state, &common_path);
-            private_dir(&state.join("seeds"))?;
-            private_dir(&cache)?;
-            let request = take_request(&cache)?;
-            #[cfg(target_os = "linux")]
-            let identity = identity.filter(|_| request.is_none());
-            if let Some((reference, requested_git)) = request {
-                if let Some(selected) = trusted_git(git, &requested_git) {
-                    let warmed = crate::seed::warm(&selected, &root, &cache, &reference)?;
-                    println!("{}", json!({"requested_warm": warmed}));
-                }
-            }
-            #[cfg(any(target_os = "macos", not(target_os = "linux")))]
-            {
-                let ok = crate::seed::warm(git, &root, &cache, "HEAD")?;
-                println!("{}", json!({"warm":ok}));
-            }
-            #[cfg(target_os = "linux")]
-            {
-                if warm_only {
-                    let ok = crate::seed::warm(git, &root, &cache, "HEAD")?;
-                    println!("{}", json!({"warm":ok}));
-                }
-                if !warm_only {
-                    let r = crate::linux_worker::scan_with_location(
-                        git,
-                        &root,
-                        &cache.join("dedup"),
-                        2048,
-                        128 << 20,
-                        2,
-                        identity
-                            .as_ref()
-                            .map(|checkout| crate::linux_worker::WorktreeLocation {
-                                checkout,
-                                root: &root,
-                                common: &observed_common,
-                                inside_worktree,
-                            }),
-                    )?;
-                    println!("{r}");
-                }
-            }
-            Ok(())
-        })();
-        if let Err(error) = result {
-            eprintln!("strata maintenance skipped {}: {error:#}", common_text);
+            Ok(true) if backlog => pending.push_back((common, root)),
+            Ok(_) => {}
+            Err(error) => eprintln!("strata maintenance skipped {common}: {error:#}"),
+        }
+    }
+    #[cfg(target_os = "linux")]
+    for _ in 0..7 {
+        let Some((common, root)) = pending.pop_front() else {
+            break;
+        };
+        // Start extra slices only during the first two seconds. An in-flight
+        // slice keeps the ordinary file, byte and index limits.
+        if started.elapsed() >= std::time::Duration::from_secs(2) {
+            break;
+        }
+        if read_registry(state)?.get(&common).and_then(Option::as_ref) != Some(&root) {
+            continue;
+        }
+        match maintain_repo(
+            false,
+            true,
+            git,
+            state,
+            Path::new(&common),
+            Path::new(&root),
+        ) {
+            Ok(true) => pending.push_back((common, root)),
+            Ok(false) => {}
+            Err(error) => eprintln!("strata maintenance skipped {common}: {error:#}"),
         }
     }
     Ok(())
+}
+
+fn maintain_repo(
+    warm_only: bool,
+    continuation: bool,
+    git: &Path,
+    state: &Path,
+    common_path: &Path,
+    root: &Path,
+) -> Result<bool> {
+    #[cfg(target_os = "linux")]
+    let identity = (!warm_only)
+        .then(|| crate::linux_worker::CheckoutIdentity::read(root))
+        .flatten();
+    #[cfg(target_os = "linux")]
+    let (observed_common, inside_worktree) = if identity.is_some() {
+        worktree_location(git, root)?
+    } else {
+        (common(git, root)?, false)
+    };
+    #[cfg(not(target_os = "linux"))]
+    let observed_common = {
+        let _ = warm_only;
+        common(git, root)?
+    };
+    if observed_common != common_path {
+        return Ok(false);
+    }
+    let cache = cache(state, common_path);
+    private_dir(&state.join("seeds"))?;
+    private_dir(&cache)?;
+    let request = if continuation {
+        None
+    } else {
+        take_request(&cache)?
+    };
+    #[cfg(target_os = "linux")]
+    let identity = identity.filter(|_| request.is_none());
+    if let Some((reference, requested_git)) = request {
+        if let Some(selected) = trusted_git(git, &requested_git) {
+            let warmed = crate::seed::warm(&selected, root, &cache, &reference)?;
+            println!("{}", json!({"requested_warm": warmed}));
+        }
+    }
+    #[cfg(any(target_os = "macos", not(target_os = "linux")))]
+    {
+        let ok = crate::seed::warm(git, root, &cache, "HEAD")?;
+        println!("{}", json!({"warm":ok}));
+    }
+    #[cfg(target_os = "linux")]
+    {
+        if warm_only {
+            let ok = crate::seed::warm(git, root, &cache, "HEAD")?;
+            println!("{}", json!({"warm":ok}));
+        }
+        if !warm_only {
+            let r = crate::linux_worker::scan_with_location(
+                git,
+                root,
+                &cache.join("dedup"),
+                2048,
+                128 << 20,
+                2,
+                identity
+                    .as_ref()
+                    .map(|checkout| crate::linux_worker::WorktreeLocation {
+                        checkout,
+                        root,
+                        common: &observed_common,
+                        inside_worktree,
+                    }),
+            )?;
+            println!("{r}");
+            return Ok(r["status"] == "limited");
+        }
+    }
+    Ok(false)
 }
 
 fn safe_reference(reference: &str) -> bool {

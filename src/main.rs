@@ -224,6 +224,10 @@ fn run() -> Result<i32> {
         ("dispatch", [git, rest @ ..]) if Path::new(git).is_absolute() => {
             return dispatch(Path::new(git), rest);
         }
+        #[cfg(target_os = "linux")]
+        ("maintain", [option]) if option == "--backlog" => {
+            registry::manage(command, &args[1..], &registry::git()?, &registry::state()?)?;
+        }
         ("register" | "unregister" | "watch" | "unwatch", [_])
         | ("clear-seeds" | "warm" | "maintain" | "status", []) => {
             registry::manage(command, &args[1..], &registry::git()?, &registry::state()?)?;
