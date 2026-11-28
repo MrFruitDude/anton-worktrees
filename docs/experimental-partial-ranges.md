@@ -18,3 +18,9 @@ Run the existing Rust suite on Linux with a Btrfs fixture directory and `STRATA_
 cargo build --release --locked
 python3 tests/partial_maintain.py --binary target/release/strata-worktrees
 ```
+
+## Compact worktree keys
+
+On a new enrollment this build stores Git's worktree administrative ID in each indexed row. It obtains the absolute worktree path from Git at each maintenance pass, and still checks the owner, mount and directory identity before opening files. Git's main worktree uses the empty ID. Moving a linked checkout preserves its existing administrative ID. Ambiguous IDs suspend that scan.
+
+A repository with an existing v2 database continues to use its existing layout and resume cursor. New compact queues have a distinct v3 filename. If an older binary is used later it can create a v2 queue. Subsequent runs prefer v2, and leave the earlier private v3 file intact. Mixed-version use can therefore retain two private caches. There is no automatic conversion of preexisting v2 caches in this experiment.

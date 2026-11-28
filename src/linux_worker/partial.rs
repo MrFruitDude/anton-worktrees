@@ -192,7 +192,7 @@ fn process(
     };
     let block = budget.block;
     let relative = path(&entry.path);
-    let Some(dest) = open_workfile(path(&entry.root), &root.stamp, relative)? else {
+    let Some(dest) = open_workfile(&root.directory, &root.stamp, relative)? else {
         return Ok(None);
     };
     let dst = dest.metadata()?;
@@ -207,7 +207,7 @@ fn process(
         let Some(root) = roots.get(&donor_root) else {
             continue;
         };
-        let Some(source) = open_workfile(path(&donor_root), &root.stamp, relative)? else {
+        let Some(source) = open_workfile(&root.directory, &root.stamp, relative)? else {
             continue;
         };
         let src = source.metadata()?;

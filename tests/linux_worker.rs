@@ -351,7 +351,14 @@ fn sparse_worker_indexes_present_entries_and_skips_skip_worktree_paths() {
     assert_eq!(result["files_checked"], 1);
     assert_eq!(result["bytes_accepted"], payload.len() as u64);
     let database = worker_database(&state);
-    let linked_root = linked.canonicalize().unwrap();
+    let admin = git(&linked, &["rev-parse", "--absolute-git-dir"]);
+    let common = repo.join(".git").canonicalize().unwrap();
+    let admin = Path::new(
+        <std::ffi::OsStr as std::os::unix::ffi::OsStrExt>::from_bytes(
+            admin.strip_suffix(b"\n").unwrap(),
+        ),
+    );
+    let linked_root = admin.strip_prefix(common).unwrap();
     let indexed = || {
         let db = rusqlite::Connection::open_with_flags(
             &database,
@@ -361,7 +368,7 @@ fn sparse_worker_indexes_present_entries_and_skips_skip_worktree_paths() {
         let version = db
             .query_row("PRAGMA user_version", [], |row| row.get::<_, i64>(0))
             .unwrap();
-        assert_eq!(version, 2);
+        assert_eq!(version, 3);
         let mut query = db
             .prepare("SELECT path FROM files WHERE root=? ORDER BY path")
             .unwrap();
@@ -523,6 +530,17 @@ fn sparse_queue_migration_reuses_the_index_budget_and_legacy_signatures() {
         assert_eq!(first["reindexed_worktrees"], 4);
     } else {
         eprintln!("Python not installed. Using a synthetic legacy queue.");
+        use sha2::{Digest, Sha256};
+        let common = repo.join(".git").canonicalize().unwrap();
+        let key = format!(
+            "{:x}",
+            Sha256::digest(common.as_os_str().as_encoded_bytes())
+        );
+        let cache = state.join("strata-worktree-worker");
+        std::os::unix::fs::DirBuilderExt::mode(std::fs::DirBuilder::new().recursive(true), 0o700)
+            .create(&cache)
+            .unwrap();
+        rusqlite::Connection::open(cache.join(format!("{key}-v2.sqlite3"))).unwrap();
         assert_eq!(run_worker(4)["reindexed_worktrees"], 4);
         let db = rusqlite::Connection::open(worker_database(&state)).unwrap();
         let object = git(&repo, &["rev-parse", "HEAD:excluded/legacy"]);

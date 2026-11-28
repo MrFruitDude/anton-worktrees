@@ -127,6 +127,8 @@ pub(crate) fn btrfs_pair(source: &PinnedWorktree, destination: &PinnedWorktree) 
 }
 
 struct Root {
+    directory: PathBuf,
+    admin_key: Vec<u8>,
     stamp: Stamp,
     index: PathBuf,
     signature: String,
@@ -385,24 +387,26 @@ fn discover_root(root: &Path, reference: &Stamp, common: &Path) -> Result<Option
         identity(&info)
     );
     Ok(Some(Root {
+        directory: root.to_owned(),
+        admin_key: admin.strip_prefix(common)?.as_os_str().as_bytes().to_vec(),
         stamp,
         index,
         signature,
     }))
 }
 
-fn index_worktree(db: &Connection, git: &Path, root: &[u8], index: &Path) -> Result<()> {
+fn index_worktree(db: &Connection, git: &Path, key: &[u8], root: &Root) -> Result<()> {
     // A sparse index can represent an entire excluded directory with one S record.
     // Older Git accepts the tagged format but may reject --sparse before listing.
     for sparse in [Some("--sparse"), None] {
-        let mut command = git_command(git, path(root));
+        let mut command = git_command(git, &root.directory);
         command
             .args(["ls-files", "-t", "--stage", "-z"])
             .args(sparse)
-            .env("GIT_INDEX_FILE", index)
+            .env("GIT_INDEX_FILE", &root.index)
             .env("GIT_NO_LAZY_FETCH", "1")
             .env("GIT_ALLOW_PROTOCOL", "");
-        let (status, saw_record) = insert_index_entries(db, root, command)?;
+        let (status, saw_record) = insert_index_entries(db, key, command)?;
         if status.success() {
             break;
         }
@@ -709,13 +713,22 @@ fn process(
     if donors.is_empty() {
         return Ok(true);
     }
-    let Some(dest) = open_workfile(path(&job.root), &roots[&job.root].stamp, path(&job.path))?
+    let Some(dest) = open_workfile(
+        &roots[&job.root].directory,
+        &roots[&job.root].stamp,
+        path(&job.path),
+    )?
     else {
         return Ok(true);
     };
     let dst = dest.metadata()?;
     for (id, root) in donors {
-        let Some(source) = open_workfile(path(&root), &roots[&root].stamp, path(&job.path))? else {
+        let Some(source) = open_workfile(
+            &roots[&root].directory,
+            &roots[&root].stamp,
+            path(&job.path),
+        )?
+        else {
             continue;
         };
         let src = source.metadata()?;
@@ -890,7 +903,7 @@ pub fn scan(
     {
         if let Some(root) = discover_root(path(raw), &reference, &common)? {
             if roots.insert(raw.to_vec(), root).is_none() {
-                order.push(raw);
+                order.push(raw.to_vec());
             }
         }
     }
@@ -923,14 +936,34 @@ pub fn scan(
         }
         return Err(error.into());
     }
+    // A legacy worker expects absolute root paths in its SQLite file. Continue using
+    // that file if present. A new enrollment can use Git's shorter admin-directory IDs.
+    let legacy_db = cache.join(format!("{key}-v2.sqlite3"));
+    let compact = !legacy_db.try_exists()?;
+    let db_path = if compact {
+        cache.join(format!("{key}-v3.sqlite3"))
+    } else {
+        legacy_db
+    };
+    if compact {
+        let mut compact_roots = Roots::new();
+        for key in &mut order {
+            let root = roots.remove(key).context("missing worktree root")?;
+            key.clone_from(&root.admin_key);
+            if compact_roots.insert(key.clone(), root).is_some() {
+                return report.value("ambiguous_worktree_admin");
+            }
+        }
+        roots = compact_roots;
+    }
     let mut db = Connection::open_with_flags(
-        cache.join(format!("{key}-v2.sqlite3")),
+        db_path,
         rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE
             | rusqlite::OpenFlags::SQLITE_OPEN_CREATE
             | rusqlite::OpenFlags::SQLITE_OPEN_NOFOLLOW,
     )?;
     let version = db.query_row("PRAGMA user_version", [], |row| row.get::<_, i64>(0))?;
-    if !(0..=2).contains(&version) {
+    if (compact && !matches!(version, 0 | 3)) || (!compact && !(0..=2).contains(&version)) {
         return report.value("unsupported_state_version");
     }
     db.execute_batch("PRAGMA foreign_keys=ON")?;
@@ -939,7 +972,7 @@ pub fn scan(
     match version {
         0 => {
             prune(&tx)?;
-            tx.execute_batch("PRAGMA user_version=2")?;
+            tx.pragma_update(None, "user_version", if compact { 3 } else { 2 })?;
         }
         1 => {
             // Sparse configuration lives in each worktree's own Git directory.
@@ -989,21 +1022,21 @@ pub fn scan(
         donors_changed = true;
     }
     for raw in order {
-        let root = &roots[raw];
-        if known.get(raw) == Some(&root.signature) {
+        let root = &roots[&raw];
+        if known.get(&raw) == Some(&root.signature) {
             continue;
         }
         if report.reindexed_worktrees >= max_indexes {
             report.limited = true;
             break;
         }
-        donors_changed |= known.contains_key(raw);
-        tx.execute("DELETE FROM roots WHERE root=?", [raw])?;
+        donors_changed |= known.contains_key(&raw);
+        tx.execute("DELETE FROM roots WHERE root=?", [&raw])?;
         tx.execute(
             "INSERT INTO roots VALUES(?,?)",
             params![raw, root.signature],
         )?;
-        index_worktree(&tx, git, raw, &root.index)?;
+        index_worktree(&tx, git, &raw, root)?;
         report.reindexed_worktrees += 1;
     }
     if donors_changed {
