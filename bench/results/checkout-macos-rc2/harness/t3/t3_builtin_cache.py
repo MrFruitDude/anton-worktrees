@@ -350,6 +350,8 @@ def trial(a, root, arm, capacity):
         cap = descriptor["capabilities"].get("fastWorktreeCheckout")
         assert (cap is True) == MAC and not published()
         for i, ref in enumerate(refs):
+            if getattr(a, "phase_sample", None) and i in (0, 1):
+                a.phase_sample(i, proc.pid)
             branch = f"bench-{i}"
             parent = profile / "worktrees" / "fixture"
             present = set(parent.iterdir()) if parent.exists() else set()
@@ -373,6 +375,8 @@ def trial(a, root, arm, capacity):
             path = Path(response["worktree"]["path"]).resolve(strict=True)
             assert path.parent == parent and path not in present
             trees.append(path)
+            if getattr(a, "after_probe", None):
+                a.after_probe(i, path)
             status_start = time.monotonic_ns()
             status = output(
                 git,
@@ -404,9 +408,12 @@ def trial(a, root, arm, capacity):
                 if i == 0:
                     readiness_ms = (time.monotonic_ns() - finish) / 1e6
             after = published()
-            sample = paths[:8]
+            sample = getattr(a, "cache_sample_paths", None) or paths[:8]
             shared = sum(any(apfs_stream(tree / p)[0] == apfs_stream(path / p)[0] for tree in after) for p in sample)
             snap = dict(sampled=len(sample), shared=shared)
+            if getattr(a, "cache_sample_paths", None):
+                snap["identities"] = [dict(path=str(p), source_clone_id=apfs_stream(repo / p)[0],
+                    worktree_clone_id=apfs_stream(path / p)[0], cache_clone_ids=[apfs_stream(tree / p)[0] for tree in after]) for p in sample]
             if i>0 and getattr(a,"fault",False):
                 assert shared==0, "expected full native fallback"
             elif i>0 and arm in ("builtin","anton"):
@@ -443,7 +450,11 @@ def trial(a, root, arm, capacity):
                     "checksum": variants[ref]["checksum"],
                 }
             )
-        (db,) = profile.rglob("statev2.sqlite")
+        if getattr(a, "phase_sample", None):
+            a.phase_sample("end", proc.pid)
+        userdata = profile / "userdata"
+        database_root = userdata if userdata.is_symlink() else profile
+        (db,) = database_root.rglob("statev2.sqlite")
     final_volume = capacity() if capacity else None
     warm = []
     cold = []

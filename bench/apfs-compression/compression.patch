@@ -1,0 +1,20 @@
+--- a/src/seed.rs
++++ b/src/seed.rs
+@@ -478,6 +478,17 @@
+         checked(command().args(["read-tree", &checkout.tree]))?;
+         // Keep read-tree's empty stat data so Git verifies the cloned files.
+         checked(command().args(["checkout-index", "--all"]))?;
++        #[cfg(target_os = "macos")]
++        if std::env::var_os("ANTON_LAB_COMPRESS_SEED").as_deref() == Some(std::ffi::OsStr::new("1")) {
++            let compact = building.path().join("compressed");
++            let status = std::process::Command::new("/usr/bin/ditto")
++                .args(["--noclone", "--hfsCompression"])
++                .arg(&root).arg(&compact).status()?;
++            ensure!(status.success(), "private seed compression failed");
++            // Disposable research build. All tree contents remain private until publication.
++            std::fs::remove_dir_all(&root)?;
++            std::fs::rename(&compact, &root)?;
++        }
+         #[cfg(target_os = "linux")]
+         let _ = donor::share(repo, &root, &tree);
+         ensure!(
