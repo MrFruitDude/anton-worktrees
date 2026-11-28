@@ -1,20 +1,14 @@
 # Anton Worktrees
 
-Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS. Files stay in their normal format with no decompression on open. Editors, compilers, and Git read them directly, and editing one copy allocates private blocks only for that file. This README covers the Rust release candidate (`0.2.0-rc.1`).
+<!-- README narrative drafted by Gemini 4 Neon (High). Benchmark values were updated from the exact RC2 qualification record. -->
+
+Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS. Applications read files directly. Edits allocate private blocks for the changed copy. The Rust release candidate is `v0.2.0-rc.2` (`5111f1b`).
 
 ![Space used by 40 edited worktrees](bench/figures/rust-worktree-storage.png)
 
-## Benchmarks
-
-Across four paired trials of 40 edited worktrees, the shared-seed Btrfs fixture used 17.12 MiB with Anton versus 336.81 MiB with stock Git (19.67× on file-data extents, excluding filesystem metadata). APFS fixtures measured 7.52× to 10.49× on whole private volumes including metadata. Savings depend on shared tracked content and edits. [Storage measurements](bench/results/rust-40.md)
-
-Seeded checkouts wrote fewer bytes and read more during first status. Background-only Btrfs maintenance also used more CPU and wrote more bytes. [Device I/O](bench/results/device-io-rc.md) · [Background maintenance](bench/results/device-io-background.md)
-
-On T3's own Mac server-source fixture, median warm creation took 413 ms with stock Git, 481 ms with T3's built-in cache, and 979 ms with Anton RC1. Warm browser opens took 31 to 32 ms in all three arms. [T3 cache comparison](bench/results/t3-builtin-cache.md) · [Working ledger](WORKING-LEDGER.md)
-
 ## Install
 
-Download the archive and its matching checksum for your system, then run these commands in that directory. [GitHub Releases](https://github.com/MrFruitDude/anton-worktrees/releases)
+Download the archive for your Mac or Linux system and its matching `.sha256` file into an empty directory. [Six native builds](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.2)
 
 ```sh
 shasum -a 256 -c anton-worktrees-*.tar.gz.sha256 &&
@@ -22,7 +16,7 @@ tar -xzf anton-worktrees-*.tar.gz &&
 ./anton-worktrees install
 ```
 
-Or build from source with `cargo build --release --locked && ./target/release/strata-worktrees install`. This installs `~/.local/bin/anton-worktrees` and schedules user-level maintenance every 15 minutes. The installation guide covers system requirements, upgrades and `STRATA_HOME`. [Installation guide](docs/native-install.md)
+To build from source, run `cargo build --release --locked && ./target/release/strata-worktrees install`. The installer adds `~/.local/bin/anton-worktrees`, preserves existing `strata-worktrees` paths and services, and schedules maintenance every 15 minutes. [Install guide](docs/native-install.md)
 
 ## Quick start
 
@@ -31,7 +25,7 @@ anton-worktrees watch "$HOME/Projects"
 anton-worktrees register /path/to/repository
 ```
 
-On Linux (Btrfs), the systemd timer scans watched roots and deduplicates existing worktrees with `FIDEDUPERANGE`, even when apps call Git by absolute path. The shell adapter is optional. On macOS (APFS), sharing applies only to new checkouts through the Git PATH adapter from a warmed seed, and `watch` enrolls eligible repositories when the adapter runs. After registering your repository, run the following commands and open a new shell.
+On Linux (Btrfs), the systemd timer scans watched roots and deduplicates existing worktrees via `FIDEDUPERANGE`, even when apps invoke Git by absolute path. On macOS (APFS), enable the Git adapter, open a new shell, and warm the registered repository. New checkouts created through that adapter can share blocks.
 
 ```sh
 anton-worktrees enable-shell
@@ -40,11 +34,23 @@ anton-worktrees warm
 
 ## Compatibility and uninstall
 
-Git owns branches, refs, indexes, and registration. Stock Git handles cache misses, checkout-related hooks, custom hook paths, `-b` creation, submodules, sparse checkouts, external attributes, filters and unsupported settings. Set `STRATA_BYPASS=1` to force stock Git. Seeded indexes start with blank stats so first status verifies content. Ignored outputs, untracked files, and separate clones are out of scope.
+Git owns branches, refs, indexes, and registration. Stock Git handles misses, checkout/index/ref hooks, custom `core.hooksPath`, `-b`, submodules, sparse seeded checkouts, filters, external attributes, and unsupported settings (`STRATA_BYPASS=1` forces Git). Seeded indexes start blank so first status verifies content ([Index](bench/results/index-compatibility.md)). Ignored outputs, untracked files, and separate clones stay out of scope.
 
 ```sh
 anton-worktrees clear-seeds
 anton-worktrees uninstall
 ```
 
-Existing worktrees stay usable. [MIT](LICENSE)
+Existing worktrees stay usable.
+
+## Benchmarks
+
+![Earlier RC1 comparison on the public T3 server corpus](bench/figures/t3-native-cache.png)
+
+40 edited worktrees used 17.12 vs 336.81 MiB on Btrfs (19.67x file-data extents) and 7.52x to 10.49x on APFS ([Storage](bench/results/rust-40.md)). In six standalone APFS pairs, RC2 source creation was 299 ms versus stock at 439 ms, while create plus first status was 1,347 ms versus stock at 851 ms. In packaged T3 source trials, RC2 warm create RPC was 1,756 ms versus stock at 1,016 ms and the built-in cache at 224 ms. The full six-block results and limits are in [RC2 APFS](bench/results/checkout-macos-rc2.md).
+
+Seeded checkouts wrote fewer bytes. Reads at first status raised total I/O. In the Btrfs background test, both arms recorded zero device reads and the worker increased writes and CPU. RC2 skips redundant comparisons on sparse checkouts and already shared files. [Device I/O](bench/results/device-io-rc.md) · [Background](bench/results/device-io-background.md) · [Sparse checkouts](bench/results/sparse-index.md) · [Shared files](bench/results/shared-eof.md)
+
+Outside RC2, a Mac page-sharing prototype on matched cold-profile T3 saved 5.4% to 5.9% while writing ~14% more, keeping ordinary usage and fallback intact ([Prototype](bench/apfs-pages/holdout/README.md), [Ledger](WORKING-LEDGER.md)).
+
+[MIT](LICENSE)

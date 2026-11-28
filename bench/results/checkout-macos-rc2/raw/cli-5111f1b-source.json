@@ -1,0 +1,634 @@
+{
+  "host": "Simons-MacBook-Pro.local",
+  "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "git": "git version 2.55.0",
+  "fixture": {
+    "files": 6001,
+    "bytes": 114354961,
+    "sha256": "452a40ee3fc649c375c0e850a3565f7ef071c80e093b4bbfa247623db410955a"
+  },
+  "workload": "source",
+  "rounds": 6,
+  "mode": "bench",
+  "binaries": {
+    "stock": "5f0351f649aa1321345229d5256fc8043517778b134a3b4571ecdc3818f124b2",
+    "rc1": "7351d1049a8e8d2af2226f98769dd14cf5810d793a13c30feb7730e3635fe9f9",
+    "candidate": "2bb41f41ea7b750f68f792337ccc27a10746db7a7f34a528048fda69317d5b98"
+  },
+  "warm": [
+    {
+      "arm": "rc1",
+      "trial": 1,
+      "wall_ms": 881.109959,
+      "user_ms": 156.45000000000041,
+      "sys_ms": 701.473,
+      "start_ns": 955829091105041,
+      "end_ns": 955829972215000
+    },
+    {
+      "arm": "candidate",
+      "trial": 1,
+      "wall_ms": 897.6435,
+      "user_ms": 158.15299999999954,
+      "sys_ms": 731.3359999999998,
+      "start_ns": 955829972239291,
+      "end_ns": 955830869882791
+    },
+    {
+      "arm": "candidate",
+      "trial": 2,
+      "wall_ms": 910.399416,
+      "user_ms": 157.78499999999963,
+      "sys_ms": 736.6200000000002,
+      "start_ns": 955831454847000,
+      "end_ns": 955832365246416
+    },
+    {
+      "arm": "rc1",
+      "trial": 2,
+      "wall_ms": 949.511709,
+      "user_ms": 159.459,
+      "sys_ms": 765.9820000000002,
+      "start_ns": 955832956654416,
+      "end_ns": 955833906166125
+    },
+    {
+      "arm": "rc1",
+      "trial": 3,
+      "wall_ms": 897.315209,
+      "user_ms": 158.23499999999945,
+      "sys_ms": 713.8580000000001,
+      "start_ns": 955834509758666,
+      "end_ns": 955835407073875
+    },
+    {
+      "arm": "candidate",
+      "trial": 3,
+      "wall_ms": 925.846708,
+      "user_ms": 162.6990000000008,
+      "sys_ms": 742.5409999999993,
+      "start_ns": 955835988429583,
+      "end_ns": 955836914276291
+    },
+    {
+      "arm": "candidate",
+      "trial": 4,
+      "wall_ms": 919.379667,
+      "user_ms": 162.69000000000045,
+      "sys_ms": 755.2279999999989,
+      "start_ns": 955837507482541,
+      "end_ns": 955838426862208
+    },
+    {
+      "arm": "rc1",
+      "trial": 4,
+      "wall_ms": 913.072417,
+      "user_ms": 157.1309999999997,
+      "sys_ms": 748.17,
+      "start_ns": 955839006677416,
+      "end_ns": 955839919749833
+    },
+    {
+      "arm": "rc1",
+      "trial": 5,
+      "wall_ms": 888.891084,
+      "user_ms": 158.86200000000005,
+      "sys_ms": 718.4010000000001,
+      "start_ns": 955840496029916,
+      "end_ns": 955841384921000
+    },
+    {
+      "arm": "candidate",
+      "trial": 5,
+      "wall_ms": 907.574791,
+      "user_ms": 157.8349999999995,
+      "sys_ms": 741.0390000000007,
+      "start_ns": 955841967535375,
+      "end_ns": 955842875110166
+    },
+    {
+      "arm": "candidate",
+      "trial": 6,
+      "wall_ms": 926.683208,
+      "user_ms": 161.83100000000027,
+      "sys_ms": 763.0489999999987,
+      "start_ns": 955843455940708,
+      "end_ns": 955844382623916
+    },
+    {
+      "arm": "rc1",
+      "trial": 6,
+      "wall_ms": 942.684333,
+      "user_ms": 158.18900000000014,
+      "sys_ms": 731.4720000000001,
+      "start_ns": 955844967035250,
+      "end_ns": 955845909719583
+    }
+  ],
+  "runs": [
+    {
+      "trial": 1,
+      "position": 1,
+      "arm": "stock",
+      "create": {
+        "wall_ms": 441.226583,
+        "user_ms": 213.13099999999974,
+        "sys_ms": 2338.1870000000013,
+        "start_ns": 955845909812833,
+        "end_ns": 955846351039416
+      },
+      "first_status": {
+        "wall_ms": 250.77375,
+        "user_ms": 197.73700000000005,
+        "sys_ms": 98.96200000000022,
+        "start_ns": 955846357332291,
+        "end_ns": 955846608106041
+      },
+      "seed_hit": false,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 249.550958,
+        "user_ms": 195.90999999999957,
+        "sys_ms": 96.76099999999721,
+        "start_ns": 955846608123458,
+        "end_ns": 955846857674416
+      }
+    },
+    {
+      "trial": 1,
+      "position": 2,
+      "arm": "rc1",
+      "create": {
+        "wall_ms": 410.546125,
+        "user_ms": 38.94299999999973,
+        "sys_ms": 356.6900000000004,
+        "start_ns": 955847615710958,
+        "end_ns": 955848026257083
+      },
+      "first_status": {
+        "wall_ms": 1140.224625,
+        "user_ms": 398.39599999999996,
+        "sys_ms": 230.27200000000292,
+        "start_ns": 955848032562833,
+        "end_ns": 955849172787458
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 21.801083,
+        "user_ms": 5.831999999999837,
+        "sys_ms": 65.37499999999952,
+        "start_ns": 955849172804250,
+        "end_ns": 955849194605333
+      }
+    },
+    {
+      "trial": 1,
+      "position": 3,
+      "arm": "candidate",
+      "create": {
+        "wall_ms": 301.359959,
+        "user_ms": 31.054000000001025,
+        "sys_ms": 269.18799999999976,
+        "start_ns": 955849683026416,
+        "end_ns": 955849984386375
+      },
+      "first_status": {
+        "wall_ms": 1062.679125,
+        "user_ms": 393.74399999999986,
+        "sys_ms": 247.24900000000005,
+        "start_ns": 955849990047958,
+        "end_ns": 955851052727083
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 22.006417,
+        "user_ms": 6.028000000000588,
+        "sys_ms": 64.47100000000106,
+        "start_ns": 955851052744916,
+        "end_ns": 955851074751333
+      }
+    },
+    {
+      "trial": 2,
+      "position": 1,
+      "arm": "stock",
+      "create": {
+        "wall_ms": 437.415167,
+        "user_ms": 210.53500000000014,
+        "sys_ms": 2343.262000000003,
+        "start_ns": 955851558073708,
+        "end_ns": 955851995488875
+      },
+      "first_status": {
+        "wall_ms": 503.482208,
+        "user_ms": 387.4880000000012,
+        "sys_ms": 167.88199999999875,
+        "start_ns": 955852001612875,
+        "end_ns": 955852505095083
+      },
+      "seed_hit": false,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 22.410458,
+        "user_ms": 5.747999999998754,
+        "sys_ms": 71.71100000000052,
+        "start_ns": 955852505110958,
+        "end_ns": 955852527521416
+      }
+    },
+    {
+      "trial": 2,
+      "position": 2,
+      "arm": "candidate",
+      "create": {
+        "wall_ms": 293.666375,
+        "user_ms": 31.182000000001153,
+        "sys_ms": 269.13499999999857,
+        "start_ns": 955853048003000,
+        "end_ns": 955853341669375
+      },
+      "first_status": {
+        "wall_ms": 1052.401167,
+        "user_ms": 395.9739999999989,
+        "sys_ms": 246.71400000000077,
+        "start_ns": 955853347558916,
+        "end_ns": 955854399960083
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 21.911958,
+        "user_ms": 6.177000000000987,
+        "sys_ms": 52.35799999999813,
+        "start_ns": 955854399979833,
+        "end_ns": 955854421891791
+      }
+    },
+    {
+      "trial": 2,
+      "position": 3,
+      "arm": "rc1",
+      "create": {
+        "wall_ms": 397.032167,
+        "user_ms": 36.79499999999969,
+        "sys_ms": 341.1209999999976,
+        "start_ns": 955854901204541,
+        "end_ns": 955855298236708
+      },
+      "first_status": {
+        "wall_ms": 1211.174333,
+        "user_ms": 398.26799999999986,
+        "sys_ms": 249.33499999999853,
+        "start_ns": 955855303970958,
+        "end_ns": 955856515145291
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 24.46425,
+        "user_ms": 6.069000000000102,
+        "sys_ms": 62.877000000000294,
+        "start_ns": 955856515160625,
+        "end_ns": 955856539624875
+      }
+    },
+    {
+      "trial": 3,
+      "position": 1,
+      "arm": "rc1",
+      "create": {
+        "wall_ms": 439.312042,
+        "user_ms": 39.499999999998536,
+        "sys_ms": 369.33900000000006,
+        "start_ns": 955857074393541,
+        "end_ns": 955857513705583
+      },
+      "first_status": {
+        "wall_ms": 1183.0635,
+        "user_ms": 409.63999999999953,
+        "sys_ms": 243.4449999999977,
+        "start_ns": 955857520035708,
+        "end_ns": 955858703099208
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 22.204625,
+        "user_ms": 6.047999999999831,
+        "sys_ms": 60.3599999999993,
+        "start_ns": 955858703118375,
+        "end_ns": 955858725323000
+      }
+    },
+    {
+      "trial": 3,
+      "position": 2,
+      "arm": "stock",
+      "create": {
+        "wall_ms": 438.064959,
+        "user_ms": 210.95299999999995,
+        "sys_ms": 2346.674,
+        "start_ns": 955859218905791,
+        "end_ns": 955859656970750
+      },
+      "first_status": {
+        "wall_ms": 516.136791,
+        "user_ms": 397.92700000000104,
+        "sys_ms": 171.76999999999865,
+        "start_ns": 955859663126125,
+        "end_ns": 955860179262916
+      },
+      "seed_hit": false,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 501.710167,
+        "user_ms": 384.053999999999,
+        "sys_ms": 173.25200000000152,
+        "start_ns": 955860179280416,
+        "end_ns": 955860680990583
+      }
+    },
+    {
+      "trial": 3,
+      "position": 3,
+      "arm": "candidate",
+      "create": {
+        "wall_ms": 295.140625,
+        "user_ms": 31.04499999999888,
+        "sys_ms": 270.3869999999995,
+        "start_ns": 955861202455625,
+        "end_ns": 955861497596250
+      },
+      "first_status": {
+        "wall_ms": 1052.158458,
+        "user_ms": 391.7570000000001,
+        "sys_ms": 245.08000000000152,
+        "start_ns": 955861502876458,
+        "end_ns": 955862555034916
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 22.116833,
+        "user_ms": 5.8989999999994325,
+        "sys_ms": 64.88499999999675,
+        "start_ns": 955862555049375,
+        "end_ns": 955862577166208
+      }
+    },
+    {
+      "trial": 4,
+      "position": 1,
+      "arm": "rc1",
+      "create": {
+        "wall_ms": 396.997,
+        "user_ms": 35.15600000000063,
+        "sys_ms": 344.8330000000013,
+        "start_ns": 955863066160041,
+        "end_ns": 955863463157041
+      },
+      "first_status": {
+        "wall_ms": 1145.036,
+        "user_ms": 376.2180000000015,
+        "sys_ms": 246.9419999999971,
+        "start_ns": 955863468999375,
+        "end_ns": 955864614035375
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 22.416167,
+        "user_ms": 5.789999999999296,
+        "sys_ms": 59.3550000000036,
+        "start_ns": 955864614055041,
+        "end_ns": 955864636471208
+      }
+    },
+    {
+      "trial": 4,
+      "position": 2,
+      "arm": "candidate",
+      "create": {
+        "wall_ms": 306.246125,
+        "user_ms": 32.258999999999816,
+        "sys_ms": 276.0279999999966,
+        "start_ns": 955865123873958,
+        "end_ns": 955865430120083
+      },
+      "first_status": {
+        "wall_ms": 1030.931375,
+        "user_ms": 397.5599999999986,
+        "sys_ms": 222.92300000000154,
+        "start_ns": 955865436297291,
+        "end_ns": 955866467228666
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 22.812084,
+        "user_ms": 6.281000000001313,
+        "sys_ms": 51.830000000002485,
+        "start_ns": 955866467241166,
+        "end_ns": 955866490053250
+      }
+    },
+    {
+      "trial": 4,
+      "position": 3,
+      "arm": "stock",
+      "create": {
+        "wall_ms": 440.012292,
+        "user_ms": 216.1149999999985,
+        "sys_ms": 2269.553999999999,
+        "start_ns": 955866971925208,
+        "end_ns": 955867411937500
+      },
+      "first_status": {
+        "wall_ms": 325.328667,
+        "user_ms": 254.28400000000016,
+        "sys_ms": 122.69900000000433,
+        "start_ns": 955867419622708,
+        "end_ns": 955867744951375
+      },
+      "seed_hit": false,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 315.724333,
+        "user_ms": 248.58500000000026,
+        "sys_ms": 115.26500000000084,
+        "start_ns": 955867744964250,
+        "end_ns": 955868060688583
+      }
+    },
+    {
+      "trial": 5,
+      "position": 1,
+      "arm": "candidate",
+      "create": {
+        "wall_ms": 296.140458,
+        "user_ms": 31.467000000001022,
+        "sys_ms": 273.5139999999987,
+        "start_ns": 955868876965125,
+        "end_ns": 955869173105583
+      },
+      "first_status": {
+        "wall_ms": 1040.259417,
+        "user_ms": 388.5100000000001,
+        "sys_ms": 241.93800000000465,
+        "start_ns": 955869178898291,
+        "end_ns": 955870219157708
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 21.385,
+        "user_ms": 5.795000000000883,
+        "sys_ms": 64.18299999999988,
+        "start_ns": 955870219169625,
+        "end_ns": 955870240554625
+      }
+    },
+    {
+      "trial": 5,
+      "position": 2,
+      "arm": "stock",
+      "create": {
+        "wall_ms": 655.191792,
+        "user_ms": 213.6440000000004,
+        "sys_ms": 2494.8380000000016,
+        "start_ns": 955870724644416,
+        "end_ns": 955871379836208
+      },
+      "first_status": {
+        "wall_ms": 55.1495,
+        "user_ms": 34.54900000000016,
+        "sys_ms": 67.07999999999714,
+        "start_ns": 955871386491791,
+        "end_ns": 955871441641291
+      },
+      "seed_hit": false,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 54.684083,
+        "user_ms": 34.50100000000056,
+        "sys_ms": 69.07700000000006,
+        "start_ns": 955871441654958,
+        "end_ns": 955871496339041
+      }
+    },
+    {
+      "trial": 5,
+      "position": 3,
+      "arm": "rc1",
+      "create": {
+        "wall_ms": 442.098959,
+        "user_ms": 38.11800000000076,
+        "sys_ms": 368.0130000000048,
+        "start_ns": 955872073877541,
+        "end_ns": 955872515976500
+      },
+      "first_status": {
+        "wall_ms": 1208.999459,
+        "user_ms": 386.6490000000002,
+        "sys_ms": 242.5440000000023,
+        "start_ns": 955872521789291,
+        "end_ns": 955873730788750
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 22.0825,
+        "user_ms": 5.9109999999993335,
+        "sys_ms": 61.45200000000273,
+        "start_ns": 955873730808208,
+        "end_ns": 955873752890708
+      }
+    },
+    {
+      "trial": 6,
+      "position": 1,
+      "arm": "candidate",
+      "create": {
+        "wall_ms": 335.0525,
+        "user_ms": 33.47100000000047,
+        "sys_ms": 292.78499999999497,
+        "start_ns": 955874261307750,
+        "end_ns": 955874596360250
+      },
+      "first_status": {
+        "wall_ms": 1090.428875,
+        "user_ms": 409.90299999999814,
+        "sys_ms": 265.747999999995,
+        "start_ns": 955874602750208,
+        "end_ns": 955875693179083
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 23.565208,
+        "user_ms": 6.459000000003101,
+        "sys_ms": 51.3430000000028,
+        "start_ns": 955875693194875,
+        "end_ns": 955875716760083
+      }
+    },
+    {
+      "trial": 6,
+      "position": 2,
+      "arm": "rc1",
+      "create": {
+        "wall_ms": 449.189292,
+        "user_ms": 45.71500000000128,
+        "sys_ms": 372.44399999999445,
+        "start_ns": 955876216624708,
+        "end_ns": 955876665814000
+      },
+      "first_status": {
+        "wall_ms": 1268.708333,
+        "user_ms": 412.862999999998,
+        "sys_ms": 257.2619999999972,
+        "start_ns": 955876672920083,
+        "end_ns": 955877941628416
+      },
+      "seed_hit": true,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 22.18725,
+        "user_ms": 6.334000000002504,
+        "sys_ms": 54.146000000002914,
+        "start_ns": 955877941646375,
+        "end_ns": 955877963833625
+      }
+    },
+    {
+      "trial": 6,
+      "position": 3,
+      "arm": "stock",
+      "create": {
+        "wall_ms": 419.559459,
+        "user_ms": 219.33699999999945,
+        "sys_ms": 2131.582999999999,
+        "start_ns": 955878473191166,
+        "end_ns": 955878892750625
+      },
+      "first_status": {
+        "wall_ms": 517.173708,
+        "user_ms": 405.2640000000025,
+        "sys_ms": 139.51499999999584,
+        "start_ns": 955878905841750,
+        "end_ns": 955879423015458
+      },
+      "seed_hit": false,
+      "stdout": "HEAD is now at 60e5a9a fixture",
+      "second_status": {
+        "wall_ms": 22.445083,
+        "user_ms": 5.934999999997359,
+        "sys_ms": 58.05800000000261,
+        "start_ns": 955879423034583,
+        "end_ns": 955879445479666
+      }
+    }
+  ]
+}

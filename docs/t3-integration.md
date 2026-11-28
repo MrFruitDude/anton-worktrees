@@ -15,4 +15,6 @@ T3 already has an optional checkout cache that clones a private checkout on APFS
 
 On T3's own server source, median warm creation took 413 ms with stock Git, 481 ms with T3's native cache, and 979 ms with Anton RC1. After eight worktrees across three commits, the source, worktrees and checkout caches held 380, 127 and 297 MiB of distinct regular-file data respectively. All nine Mac blocks across both corpora favored T3's cache over Anton RC1 for creation. Warm thread opens were within about 1 ms across the three arms. [Native cache comparison, chart and raw trials](../bench/results/t3-builtin-cache.md)
 
+In six counterbalanced blocks on a larger 6,001-file T3 source checkout, RC2 took 1,756 ms per warm request, native T3 224 ms, and stock Git 1,016 ms. All 18 expected hits per cached arm were verified. The same RC2 build took 299 ms to create the checkout from the CLI versus 439 ms with Git. The app runs an index refresh inside the request. [CLI and packaged RPC measurements](../bench/results/checkout-macos-rc2.md)
+
 Mac creation latency and total device traffic exceed stock Git in the measured fixtures. Anton remains an optional system installation. Existing threads and worktrees continue to open through T3's normal code paths. [RC disk measurements](../bench/results/device-io-rc.md)

@@ -4,7 +4,7 @@ Anton Worktrees installs one Rust executable under both `anton-worktrees` and th
 
 ## Install or upgrade
 
-Download the archive and its matching `.sha256` file for your operating system and processor from [GitHub Releases](https://github.com/MrFruitDude/anton-worktrees/releases). The release candidate includes four native builds. The x86-64 archive requires glibc symbols through 2.34 and references optional symbols at 2.39. The ARM64 archive declares a required version record at 2.39. For older Linux systems, use the source build below.
+Download the archive and its matching `.sha256` file for your operating system and processor from [GitHub Releases](https://github.com/MrFruitDude/anton-worktrees/releases). RC2 provides six native builds. Linux glibc x86-64 requires glibc 2.34 or newer and references optional symbols available in 2.39. Linux glibc ARM64 requires glibc 2.39 or newer. The Linux musl builds are static and avoid a glibc runtime requirement. RC2 x86-64 musl also ran on Debian 11.11 with glibc 2.31. See the [package qualification record](../bench/results/package-rc2.json) for all archive and binary SHA-256 values and smoke results.
 
 | System | Archive target |
 | --- | --- |
@@ -12,6 +12,8 @@ Download the archive and its matching `.sha256` file for your operating system a
 | Intel Mac | `x86_64-apple-darwin` |
 | Linux x86-64 with glibc | `x86_64-unknown-linux-gnu` |
 | Linux ARM64 with glibc | `aarch64-unknown-linux-gnu` |
+| Linux x86-64, static musl | `x86_64-unknown-linux-musl` |
+| Linux ARM64, static musl | `aarch64-unknown-linux-musl` |
 
 In a directory containing the downloaded pair, verify and install as your own user.
 
