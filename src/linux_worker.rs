@@ -1,5 +1,5 @@
 use anyhow::{bail, Context, Result};
-use rusqlite::{params, Connection, OptionalExtension};
+use rusqlite::{params, types::Value, Connection, OptionalExtension};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::{
@@ -395,7 +395,13 @@ fn discover_root(root: &Path, reference: &Stamp, common: &Path) -> Result<Option
     }))
 }
 
-fn index_worktree(db: &Connection, git: &Path, key: &[u8], root: &Root) -> Result<()> {
+fn index_worktree(
+    db: &Connection,
+    git: &Path,
+    key: &[u8],
+    root: &Root,
+    interned: bool,
+) -> Result<()> {
     // A sparse index can represent an entire excluded directory with one S record.
     // Older Git accepts the tagged format but may reject --sparse before listing.
     for sparse in [Some("--sparse"), None] {
@@ -406,7 +412,7 @@ fn index_worktree(db: &Connection, git: &Path, key: &[u8], root: &Root) -> Resul
             .env("GIT_INDEX_FILE", &root.index)
             .env("GIT_NO_LAZY_FETCH", "1")
             .env("GIT_ALLOW_PROTOCOL", "");
-        let (status, saw_record) = insert_index_entries(db, key, command)?;
+        let (status, saw_record) = insert_index_entries(db, key, command, interned)?;
         if status.success() {
             break;
         }
@@ -421,8 +427,17 @@ fn insert_index_entries(
     db: &Connection,
     root: &[u8],
     mut command: Command,
+    interned: bool,
 ) -> Result<(std::process::ExitStatus, bool)> {
     let mut insert = db.prepare_cached(INSERT)?;
+    let mut names = if interned {
+        Some((
+            db.prepare_cached("SELECT id FROM path_names WHERE name=?")?,
+            db.prepare_cached("INSERT INTO path_names(name) VALUES(?) RETURNING id")?,
+        ))
+    } else {
+        None
+    };
     let mut child = command.stdout(Stdio::piped()).spawn()?;
     let mut saw_record = false;
     let mut reader = BufReader::new(child.stdout.take().context("missing Git stdout")?);
@@ -453,7 +468,18 @@ fn insert_index_entries(
                     .split(|&b| b == b'/')
                     .all(|p| !matches!(p, b"" | b"." | b".." | b".git"))
                 {
-                    insert.execute(params![root, name, mode, blob])?;
+                    if let Some((lookup, add)) = &mut names {
+                        let key = match lookup
+                            .query_row([name], |row| row.get::<_, i64>(0))
+                            .optional()?
+                        {
+                            Some(key) => key,
+                            None => add.query_row([name], |row| row.get(0))?,
+                        };
+                        insert.execute(params![root, key, mode, blob])?;
+                    } else {
+                        insert.execute(params![root, name, mode, blob])?;
+                    }
                 }
             }
         }
@@ -682,10 +708,23 @@ fn shared_ranges(source: &File, dest: &File, size: u64, block: u64) -> Vec<(u64,
 
 type Roots = BTreeMap<Vec<u8>, Root>;
 
+// Legacy queues keep the path as raw Unix bytes. New queues share an integer
+// key for every occurrence of the path, including the two file indexes.
+fn relative_path(db: &Connection, key: &Value) -> Result<PathBuf> {
+    let bytes = match key {
+        Value::Blob(bytes) => return Ok(path(bytes).to_owned()),
+        Value::Integer(id) => db
+            .prepare_cached("SELECT name FROM path_names WHERE id=?")?
+            .query_row([id], |row| row.get::<_, Vec<u8>>(0))?,
+        _ => bail!("invalid worker path key"),
+    };
+    Ok(path(&bytes).to_owned())
+}
+
 struct Job {
     id: i64,
     root: Vec<u8>,
-    path: Vec<u8>,
+    path: Value,
     mode: Vec<u8>,
     blob: Vec<u8>,
     donor: Option<i64>,
@@ -713,21 +752,18 @@ fn process(
     if donors.is_empty() {
         return Ok(true);
     }
+    let relative = relative_path(db, &job.path)?;
     let Some(dest) = open_workfile(
         &roots[&job.root].directory,
         &roots[&job.root].stamp,
-        path(&job.path),
+        &relative,
     )?
     else {
         return Ok(true);
     };
     let dst = dest.metadata()?;
     for (id, root) in donors {
-        let Some(source) = open_workfile(
-            &roots[&root].directory,
-            &roots[&root].stamp,
-            path(&job.path),
-        )?
+        let Some(source) = open_workfile(&roots[&root].directory, &roots[&root].stamp, &relative)?
         else {
             continue;
         };
@@ -939,13 +975,16 @@ pub fn scan(
     // A legacy worker expects absolute root paths in its SQLite file. Continue using
     // that file if present. A new enrollment can use Git's shorter admin-directory IDs.
     let legacy_db = cache.join(format!("{key}-v2.sqlite3"));
-    let compact = !legacy_db.try_exists()?;
-    let db_path = if compact {
-        cache.join(format!("{key}-v3.sqlite3"))
+    let compact_db = cache.join(format!("{key}-v3.sqlite3"));
+    let (format_version, db_path) = if legacy_db.try_exists()? {
+        (2, legacy_db)
+    } else if compact_db.try_exists()? {
+        (3, compact_db)
     } else {
-        legacy_db
+        (4, cache.join(format!("{key}-v4.sqlite3")))
     };
-    if compact {
+    let interned = format_version == 4;
+    if format_version >= 3 {
         let mut compact_roots = Roots::new();
         for key in &mut order {
             let root = roots.remove(key).context("missing worktree root")?;
@@ -963,16 +1002,22 @@ pub fn scan(
             | rusqlite::OpenFlags::SQLITE_OPEN_NOFOLLOW,
     )?;
     let version = db.query_row("PRAGMA user_version", [], |row| row.get::<_, i64>(0))?;
-    if (compact && !matches!(version, 0 | 3)) || (!compact && !(0..=2).contains(&version)) {
+    if !(version == 0 || version == format_version || (format_version == 2 && version == 1)) {
         return report.value("unsupported_state_version");
     }
     db.execute_batch("PRAGMA foreign_keys=ON")?;
     db.execute_batch(SCHEMA)?;
     let tx = db.transaction()?;
+    if interned {
+        tx.execute_batch(
+            "CREATE TABLE IF NOT EXISTS path_names(
+            id INTEGER PRIMARY KEY AUTOINCREMENT, name BLOB NOT NULL UNIQUE)",
+        )?;
+    }
     match version {
         0 => {
             prune(&tx)?;
-            tx.pragma_update(None, "user_version", if compact { 3 } else { 2 })?;
+            tx.pragma_update(None, "user_version", format_version)?;
         }
         1 => {
             // Sparse configuration lives in each worktree's own Git directory.
@@ -1036,10 +1081,19 @@ pub fn scan(
             "INSERT INTO roots VALUES(?,?)",
             params![raw, root.signature],
         )?;
-        index_worktree(&tx, git, &raw, root)?;
+        index_worktree(&tx, git, &raw, root, interned)?;
         report.reindexed_worktrees += 1;
     }
     if donors_changed {
+        if interned {
+            // Old partial-cache rows cannot collide with new paths because IDs
+            // are never reused. The partial cache is independently size-bounded.
+            tx.execute(
+                "DELETE FROM path_names WHERE NOT EXISTS
+                (SELECT 1 FROM files WHERE files.path=path_names.id)",
+                [],
+            )?;
+        }
         prune(&tx)?;
     }
     let jobs = tx

@@ -368,9 +368,9 @@ fn sparse_worker_indexes_present_entries_and_skips_skip_worktree_paths() {
         let version = db
             .query_row("PRAGMA user_version", [], |row| row.get::<_, i64>(0))
             .unwrap();
-        assert_eq!(version, 3);
+        assert_eq!(version, 4);
         let mut query = db
-            .prepare("SELECT path FROM files WHERE root=? ORDER BY path")
+            .prepare("SELECT name FROM files JOIN path_names ON path_names.id=files.path WHERE root=? ORDER BY name")
             .unwrap();
         query
             .query_map([linked_root.as_os_str().as_encoded_bytes()], |row| {

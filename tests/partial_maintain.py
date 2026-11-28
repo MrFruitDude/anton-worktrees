@@ -113,11 +113,11 @@ esac
     digests = {p: byte_digest(p) for p in watched if stat.S_ISREG(before[p][2])}
     first = maintain()
     verify(before, digests)
-    database, = state.rglob("*-v3.sqlite3")
+    database, = state.rglob("*-v4.sqlite3")
 
     def progress():
         with sqlite3.connect(f"file:{database}?mode=ro", uri=True) as db:
-            assert db.execute("PRAGMA user_version").fetchone() == (3,)
+            assert db.execute("PRAGMA user_version").fetchone() == (4,)
             _, state_json = db.execute("SELECT cursor,active FROM partial_cursor WHERE id=1").fetchone()
         return json.loads(state_json) if state_json else None
 

@@ -1,8 +1,8 @@
 //! Opportunistic sharing between different revisions of the same tracked path.
 
-use super::{dedupe_outcome, identity, open_workfile, path, DedupeOutcome, Roots};
+use super::{dedupe_outcome, identity, open_workfile, relative_path, DedupeOutcome, Roots};
 use anyhow::Result;
-use rusqlite::{params, Connection, OptionalExtension};
+use rusqlite::{params, types::Value, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use std::{
     fs::File,
@@ -51,7 +51,7 @@ pub(super) struct Report {
 struct Entry {
     id: i64,
     root: Vec<u8>,
-    path: Vec<u8>,
+    path: Value,
     mode: Vec<u8>,
     blob: Vec<u8>,
 }
@@ -191,8 +191,8 @@ fn process(
         return Ok(None);
     };
     let block = budget.block;
-    let relative = path(&entry.path);
-    let Some(dest) = open_workfile(&root.directory, &root.stamp, relative)? else {
+    let relative = relative_path(db, &entry.path)?;
+    let Some(dest) = open_workfile(&root.directory, &root.stamp, &relative)? else {
         return Ok(None);
     };
     let dst = dest.metadata()?;
@@ -207,7 +207,7 @@ fn process(
         let Some(root) = roots.get(&donor_root) else {
             continue;
         };
-        let Some(source) = open_workfile(&root.directory, &root.stamp, relative)? else {
+        let Some(source) = open_workfile(&root.directory, &root.stamp, &relative)? else {
             continue;
         };
         let src = source.metadata()?;
