@@ -172,10 +172,21 @@ fn v5_packs_sha1_and_sha256_without_changing_sparse_or_exact_sharing() {
             .exists());
         assert_eq!(fs::read(&legacy_db).unwrap(), legacy_hash);
 
+        // V4 above already shared the original file. Provide a newly written
+        // inode so V5 must compare independent extents on plain Btrfs too.
+        let tracked = linked.join("included/shared.bin");
+        let replacement = linked.join("included/fresh-copy");
+        fs::write(&replacement, &payload).unwrap();
+        fs::File::open(&replacement).unwrap().sync_all().unwrap();
+        fs::rename(&replacement, &tracked).unwrap();
+
         std::env::set_var("ANTON_EXPERIMENTAL_BINARY_OBJECT_KEYS", "1");
         let report = scan(Path::new("git"), &repo, &state, 4096, 64 * 1024 * 1024, 16).unwrap();
         assert_eq!(report["status"], "complete", "{report}");
-        assert!(report["bytes_accepted"].as_u64().unwrap() >= payload.len() as u64);
+        assert!(
+            report["bytes_accepted"].as_u64().unwrap() >= payload.len() as u64,
+            "{report}"
+        );
         assert_eq!(git(&repo, &["status", "--porcelain"]), b"");
         assert_eq!(git(&linked, &["status", "--porcelain"]), b"");
         assert!(!linked.join("excluded/hidden.bin").exists());
