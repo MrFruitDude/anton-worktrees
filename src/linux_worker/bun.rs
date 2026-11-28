@@ -14,12 +14,31 @@ const MAX_DEPTH: usize = 24;
 const MAX_DONORS: usize = 4;
 const RESCAN_SECONDS: u64 = 3600;
 const MAX_STATE: usize = 64 << 10;
+const MAX_HINTS: i64 = 8192;
+const MAX_DONOR_KEY_BYTES: usize = 512;
+
+const SCHEMA: &str = "
+CREATE TABLE IF NOT EXISTS bun_cursor (
+    id INTEGER PRIMARY KEY CHECK (id=1), state BLOB, next_scan INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS bun_hints (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    path_hash BLOB NOT NULL CHECK (length(path_hash)=32),
+    size INTEGER NOT NULL,
+    donor BLOB NOT NULL CHECK (length(donor)<=512),
+    UNIQUE(path_hash, size, donor)
+);
+CREATE INDEX IF NOT EXISTS bun_hint_lookup ON bun_hints(path_hash, size, id DESC);
+";
 
 #[derive(Default, Serialize)]
 pub(super) struct Report {
     pub(super) files_checked: usize,
     pub(super) limited: bool,
     directory_operations: usize,
+    donor_checks: usize,
+    hint_matches: usize,
+    hints_added: usize,
     bytes_submitted: u64,
     bytes_accepted: u64,
     bytes_skipped_mapped_shared: u64,
@@ -85,8 +104,7 @@ fn next_root(roots: &Roots, previous: Option<&Cursor>) -> Option<Cursor> {
         Some(previous) => roots
             .range::<Vec<u8>, _>((Excluded(&previous.destination), Unbounded))
             .next()?,
-        // The first root can only serve as a donor.
-        None => roots.iter().nth(1)?,
+        None => roots.iter().next()?,
     };
     Some(Cursor {
         destination: destination.0.clone(),
@@ -202,9 +220,81 @@ fn compare(
     Ok(true)
 }
 
+struct DonorLookup<'a> {
+    db: &'a Connection,
+    roots: &'a Roots,
+    destination_key: &'a Vec<u8>,
+}
+
+impl DonorLookup<'_> {
+    fn candidates(&self, hash: &[u8], size: u64, max: usize) -> Result<Vec<(&Root, bool)>> {
+        let hints = self
+            .db
+            .prepare_cached(
+                "SELECT donor FROM bun_hints
+                 WHERE path_hash=? AND size=? AND donor<?
+                 ORDER BY id DESC LIMIT ?",
+            )?
+            .query_map(
+                params![hash, size, self.destination_key, MAX_DONORS as i64],
+                |row| row.get::<_, Vec<u8>>(0),
+            )?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        let mut candidates = Vec::with_capacity(max);
+        for key in hints {
+            if let Some(root) = self.roots.get(&key) {
+                candidates.push((root, true));
+                if candidates.len() == max {
+                    return Ok(candidates);
+                }
+            }
+        }
+        for (_, root) in self
+            .roots
+            .range::<Vec<u8>, _>(..self.destination_key)
+            .rev()
+            .take(max)
+        {
+            if candidates
+                .iter()
+                .any(|(prior, _)| prior.admin_key == root.admin_key)
+            {
+                continue;
+            }
+            candidates.push((root, false));
+            if candidates.len() == max {
+                break;
+            }
+        }
+        Ok(candidates)
+    }
+
+    fn remember(&self, hash: &[u8], size: u64, report: &mut Report) -> Result<()> {
+        if self.destination_key.len() > MAX_DONOR_KEY_BYTES {
+            return Ok(());
+        }
+        let added = self
+            .db
+            .prepare_cached(
+                "INSERT INTO bun_hints(path_hash,size,donor)
+             SELECT ?1,?2,?3 WHERE NOT EXISTS (
+                 SELECT 1 FROM bun_hints WHERE path_hash=?1 AND size=?2 AND donor=?3
+             )",
+            )?
+            .execute(params![hash, size, self.destination_key])?;
+        if added != 0 {
+            report.hints_added += added;
+            self.db
+                .prepare_cached("DELETE FROM bun_hints WHERE id<=?")?
+                .execute([self.db.last_insert_rowid().saturating_sub(MAX_HINTS)])?;
+        }
+        Ok(())
+    }
+}
+
 fn check_file(
     destination: (&Root, &PinnedWorktree),
-    donors: &[(&Root, PinnedWorktree)],
+    lookup: &DonorLookup<'_>,
     relative: &Path,
     report: &mut Report,
     budget: u64,
@@ -218,29 +308,19 @@ fn check_file(
     if !(MIN_FILE..=MAX_FILE.min(budget)).contains(&size) {
         return Ok(true);
     }
-    let mut candidates = Vec::new();
-    for (source, pinned) in donors {
-        let Some(src) = pinned.open_file(relative)? else {
-            continue;
-        };
-        if src.metadata()?.size() != size {
-            continue;
-        }
-        candidates.push((*source, src));
-        if candidates.len() as u64 == budget / size {
-            break;
-        }
-    }
-    if candidates.is_empty() {
-        return Ok(true);
-    }
-    // Reserve worst-case work for this entry. Pausing before its first donor
-    // prevents a budget stop from repeatedly starting at the same failed donor.
+    let hash = Sha256::digest(relative.as_os_str().as_bytes());
+    let max = MAX_DONORS.min((budget / size) as usize);
+    let candidates = lookup.candidates(&hash, size, max)?;
+    // Reserve worst-case work so a paused entry can make progress in one pass.
     if size * candidates.len() as u64 > budget - report.bytes_used() {
         return Ok(false);
     }
     report.files_checked += 1;
-    for (source, src) in candidates {
+    for (source, is_hint) in candidates {
+        report.donor_checks += 1;
+        let Some(src) = open_workfile(&source.directory, &source.stamp, relative)? else {
+            continue;
+        };
         if compare(
             (source, &src),
             (destination, &dst),
@@ -249,9 +329,11 @@ fn check_file(
             report,
             block,
         )? {
-            break;
+            report.hint_matches += usize::from(is_hint);
+            return Ok(true);
         }
     }
+    lookup.remember(&hash, size, report)?;
     Ok(true)
 }
 
@@ -266,11 +348,7 @@ pub(super) fn scan(
     if files == 0 || bytes < MIN_FILE {
         return Ok(report);
     }
-    db.execute_batch(
-        "CREATE TABLE IF NOT EXISTS bun_cursor (
-            id INTEGER PRIMARY KEY CHECK (id=1), state BLOB, next_scan INTEGER NOT NULL
-        )",
-    )?;
+    db.execute_batch(SCHEMA)?;
     let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
     let (saved, next_scan): (Option<Vec<u8>>, u64) = db
         .query_row(
@@ -289,7 +367,6 @@ pub(super) fn scan(
         .or_else(|| next_root(roots, None));
     let mut stream = None;
     let mut pinned_destination = None;
-    let mut donors = Vec::new();
     let budget = bytes.min(MAX_BYTES);
     while let Some(current) = &mut cursor {
         if report.directory_operations >= MAX_DIR_OPS
@@ -300,27 +377,14 @@ pub(super) fn scan(
         if current.frames.is_empty() || !roots.contains_key(&current.destination) {
             cursor = next_root(roots, Some(current));
             pinned_destination = None;
-            donors.clear();
             continue;
         }
         let destination = &roots[&current.destination];
         if pinned_destination.is_none() {
             report.directory_operations += 1;
-            donors.clear();
             pinned_destination = pin_worktree(&destination.directory)?
                 .filter(|root| root.stamp == destination.stamp);
-            for (_, candidate) in roots
-                .range::<Vec<u8>, _>(..&current.destination)
-                .rev()
-                .take(MAX_DONORS)
-            {
-                if let Some(pinned) =
-                    pin_worktree(&candidate.directory)?.filter(|root| root.stamp == candidate.stamp)
-                {
-                    donors.push((candidate, pinned));
-                }
-            }
-            if pinned_destination.is_none() || donors.is_empty() {
+            if pinned_destination.is_none() {
                 current.frames.clear();
             }
             continue;
@@ -354,7 +418,11 @@ pub(super) fn scan(
                     destination,
                     pinned_destination.as_ref().expect("pinned destination"),
                 ),
-                &donors,
+                &DonorLookup {
+                    db,
+                    roots,
+                    destination_key: &current.destination,
+                },
                 &relative.join(path(&name)),
                 &mut report,
                 budget,
