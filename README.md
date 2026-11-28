@@ -8,7 +8,7 @@ Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs
 
 Across four paired trials of 40 edited worktrees, the shared-seed Btrfs fixture used 17.12 MiB with Anton versus 336.81 MiB with stock Git (19.67× on file-data extents, excluding filesystem metadata). APFS fixtures measured 7.52× to 10.49× on whole private volumes including metadata. Savings depend on shared tracked content and edits. [Storage measurements](bench/results/rust-40.md)
 
-Seeded checkouts wrote fewer bytes and read more during first status. Background-only Btrfs maintenance also used more CPU and wrote more bytes. [Device I/O](bench/results/device-io.md) · [Background maintenance](bench/results/device-io-background.md)
+Seeded checkouts wrote fewer bytes and read more during first status. Background-only Btrfs maintenance also used more CPU and wrote more bytes. [Device I/O](bench/results/device-io-rc.md) · [Background maintenance](bench/results/device-io-background.md)
 
 All 16 managed Mac checkouts in the packaged T3 holdout hit the seed. Median creation took 262.8 ms with Anton and 194.7 ms with Git. Warm thread-open medians differed by about 1 ms on each OS. [T3 holdout](bench/results/thread-open-holdout.md) · [Working ledger](WORKING-LEDGER.md)
 

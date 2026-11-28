@@ -4,7 +4,7 @@ Anton Worktrees installs one Rust executable under both `anton-worktrees` and th
 
 ## Install or upgrade
 
-Download the archive and its matching `.sha256` file for your operating system and processor from [GitHub Releases](https://github.com/MrFruitDude/anton-worktrees/releases). The release candidate includes four native builds.
+Download the archive and its matching `.sha256` file for your operating system and processor from [GitHub Releases](https://github.com/MrFruitDude/anton-worktrees/releases). The release candidate includes four native builds. Both Linux archives require glibc 2.39 or later. On a system with an older glibc, use the source build below.
 
 | System | Archive target |
 | --- | --- |
@@ -52,6 +52,8 @@ On Btrfs, the timer can find existing Git worktrees under watched directories an
 ```
 
 Open a new shell and run `command -v git`. It should point to `bin/git` inside the state directory. Bash uses its first login profile (`.bash_profile`, `.bash_login` or `.profile`) and `.bashrc`. Zsh uses `.zprofile` and `.zshrc` under `ZDOTDIR` or your home. Other shells can prepend the state directory’s `bin` to PATH manually.
+
+Apps must inherit that PATH to use seeded creation. A macOS GUI app launched independently of the shell can have its own PATH. An app that calls Git by absolute path will use ordinary Git. Linux background sharing can still process its registered Btrfs worktrees. The seeded adapter also requires Git to report both `GIT_ATTR_SYSTEM` and `GIT_ATTR_GLOBAL` in `git var -l` so it can check for external checkout rules.
 
 ## Remove
 

@@ -1,0 +1,3978 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "method": "Private hdiutil image IOBlockStorageDriver; sync_volume_np(WAIT)",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": "1577a030942c1d284d6d2b86ab50a2946811321eedadd6f58930244a7c8db873",
+  "source_sha256": "6b6511975890f687cc59840475496aaf6d9bc42f9a4b1c1d0213f5bbf9c80a69",
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "fixture": {
+    "files": 128,
+    "bytes": 131072,
+    "worktrees": 4,
+    "pairs": 4,
+    "seed": 73,
+    "idle": 1
+  },
+  "runs": [
+    {
+      "arm": "strata",
+      "pair": 0,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.5304122499655932,
+            "delta": {
+              "child_user_cpu_seconds": 0.301109,
+              "child_system_cpu_seconds": 0.09367999999999999,
+              "harness_user_cpu_seconds": 0.034939,
+              "harness_system_cpu_seconds": 0.014830000000000003,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 34717696,
+              "write_ops": 349
+            }
+          }
+        ],
+        "register": [
+          {
+            "seconds": 0.1446489590452984,
+            "delta": {
+              "child_user_cpu_seconds": 0.014927999999999997,
+              "child_system_cpu_seconds": 0.01101000000000002,
+              "harness_user_cpu_seconds": 0.00020199999999997997,
+              "harness_system_cpu_seconds": 0.0009520000000000084,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 151552,
+              "write_ops": 16
+            }
+          }
+        ],
+        "warmup": [
+          {
+            "seconds": 0.0795435420004651,
+            "delta": {
+              "child_user_cpu_seconds": 0.03585199999999994,
+              "child_system_cpu_seconds": 0.04338599999999998,
+              "harness_user_cpu_seconds": 0.00020599999999998397,
+              "harness_system_cpu_seconds": 0.0008449999999999985,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16936960,
+              "write_ops": 143
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.07805458304937929,
+            "delta": {
+              "child_user_cpu_seconds": 0.038742000000000054,
+              "child_system_cpu_seconds": 0.035741999999999996,
+              "harness_user_cpu_seconds": 0.0002549999999999497,
+              "harness_system_cpu_seconds": 0.0009880000000000028,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 241664,
+              "write_ops": 27
+            }
+          },
+          {
+            "seconds": 0.07955324999056756,
+            "delta": {
+              "child_user_cpu_seconds": 0.039291999999999994,
+              "child_system_cpu_seconds": 0.03608199999999995,
+              "harness_user_cpu_seconds": 0.00023600000000001398,
+              "harness_system_cpu_seconds": 0.0009829999999999978,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 245760,
+              "write_ops": 26
+            }
+          },
+          {
+            "seconds": 0.08622800000011921,
+            "delta": {
+              "child_user_cpu_seconds": 0.043347000000000024,
+              "child_system_cpu_seconds": 0.03935899999999992,
+              "harness_user_cpu_seconds": 0.00024199999999996447,
+              "harness_system_cpu_seconds": 0.0010450000000000043,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 266240,
+              "write_ops": 28
+            }
+          },
+          {
+            "seconds": 0.08796141599304974,
+            "delta": {
+              "child_user_cpu_seconds": 0.04474899999999993,
+              "child_system_cpu_seconds": 0.04099600000000003,
+              "harness_user_cpu_seconds": 0.00026199999999998447,
+              "harness_system_cpu_seconds": 0.0010950000000000126,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 270336,
+              "write_ops": 28
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.07327474991325289,
+            "delta": {
+              "child_user_cpu_seconds": 0.027538000000000062,
+              "child_system_cpu_seconds": 0.01022400000000001,
+              "harness_user_cpu_seconds": 0.00020300000000000873,
+              "harness_system_cpu_seconds": 0.0008639999999999898,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.07398341700900346,
+            "delta": {
+              "child_user_cpu_seconds": 0.028391999999999973,
+              "child_system_cpu_seconds": 0.01047700000000007,
+              "harness_user_cpu_seconds": 0.00018899999999999473,
+              "harness_system_cpu_seconds": 0.0009900000000000048,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.07676166598685086,
+            "delta": {
+              "child_user_cpu_seconds": 0.02957399999999999,
+              "child_system_cpu_seconds": 0.011333999999999955,
+              "harness_user_cpu_seconds": 0.00023099999999998122,
+              "harness_system_cpu_seconds": 0.0010629999999999945,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.07249116594903171,
+            "delta": {
+              "child_user_cpu_seconds": 0.02668999999999988,
+              "child_system_cpu_seconds": 0.010183000000000053,
+              "harness_user_cpu_seconds": 0.00019599999999997397,
+              "harness_system_cpu_seconds": 0.0008989999999999831,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.04169566696509719,
+            "delta": {
+              "child_user_cpu_seconds": 0.02899800000000008,
+              "child_system_cpu_seconds": 0.009248999999999952,
+              "harness_user_cpu_seconds": 0.00019900000000000473,
+              "harness_system_cpu_seconds": 0.0009600000000000025,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.041373166954144835,
+            "delta": {
+              "child_user_cpu_seconds": 0.02934199999999998,
+              "child_system_cpu_seconds": 0.00900600000000007,
+              "harness_user_cpu_seconds": 0.00021100000000007224,
+              "harness_system_cpu_seconds": 0.0008550000000000085,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.045734833111055195,
+            "delta": {
+              "child_user_cpu_seconds": 0.032240999999999964,
+              "child_system_cpu_seconds": 0.01066199999999995,
+              "harness_user_cpu_seconds": 0.00025200000000003,
+              "harness_system_cpu_seconds": 0.0010479999999999934,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04180379200261086,
+            "delta": {
+              "child_user_cpu_seconds": 0.029511999999999983,
+              "child_system_cpu_seconds": 0.00903900000000002,
+              "harness_user_cpu_seconds": 0.00020699999999995722,
+              "harness_system_cpu_seconds": 0.0008739999999999859,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.034250790951773524,
+            "delta": {
+              "child_user_cpu_seconds": 0.024330000000000074,
+              "child_system_cpu_seconds": 0.006666000000000005,
+              "harness_user_cpu_seconds": 0.00018899999999999473,
+              "harness_system_cpu_seconds": 0.0008719999999999978,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 12
+            }
+          },
+          {
+            "seconds": 0.03347716701682657,
+            "delta": {
+              "child_user_cpu_seconds": 0.02400200000000008,
+              "child_system_cpu_seconds": 0.006502000000000008,
+              "harness_user_cpu_seconds": 0.00018099999999998673,
+              "harness_system_cpu_seconds": 0.0008259999999999934,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 126976,
+              "write_ops": 12
+            }
+          },
+          {
+            "seconds": 0.037564209080301225,
+            "delta": {
+              "child_user_cpu_seconds": 0.026572999999999958,
+              "child_system_cpu_seconds": 0.00760700000000003,
+              "harness_user_cpu_seconds": 0.00023799999999996047,
+              "harness_system_cpu_seconds": 0.0010239999999999971,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 139264,
+              "write_ops": 13
+            }
+          },
+          {
+            "seconds": 0.03397670795675367,
+            "delta": {
+              "child_user_cpu_seconds": 0.024062999999999946,
+              "child_system_cpu_seconds": 0.006589999999999874,
+              "harness_user_cpu_seconds": 0.00019000000000002348,
+              "harness_system_cpu_seconds": 0.0008610000000000007,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 139264,
+              "write_ops": 13
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.0360421659424901,
+            "delta": {
+              "child_user_cpu_seconds": 0.027038000000000006,
+              "child_system_cpu_seconds": 0.006150000000000044,
+              "harness_user_cpu_seconds": 0.00020100000000000673,
+              "harness_system_cpu_seconds": 0.0008380000000000054,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.037638291949406266,
+            "delta": {
+              "child_user_cpu_seconds": 0.0276320000000001,
+              "child_system_cpu_seconds": 0.006627999999999967,
+              "harness_user_cpu_seconds": 0.00021700000000002273,
+              "harness_system_cpu_seconds": 0.0010290000000000021,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.012245125020854175,
+            "delta": {
+              "child_user_cpu_seconds": 0.004669000000000034,
+              "child_system_cpu_seconds": 0.0043720000000000425,
+              "harness_user_cpu_seconds": 0.00022700000000008824,
+              "harness_system_cpu_seconds": 0.0011230000000000129,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 77824,
+              "write_ops": 8
+            }
+          },
+          {
+            "seconds": 0.03592333395499736,
+            "delta": {
+              "child_user_cpu_seconds": 0.027052999999999994,
+              "child_system_cpu_seconds": 0.006064999999999987,
+              "harness_user_cpu_seconds": 0.00020100000000000673,
+              "harness_system_cpu_seconds": 0.0008740000000000137,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 1.010031917016022,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 4.499999999996174e-05,
+              "harness_system_cpu_seconds": 4.499999999998949e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "maintain": [
+          {
+            "seconds": 0.028165875002741814,
+            "delta": {
+              "child_user_cpu_seconds": 0.0161150000000001,
+              "child_system_cpu_seconds": 0.011871999999999883,
+              "harness_user_cpu_seconds": 0.00024199999999996447,
+              "harness_system_cpu_seconds": 0.0010040000000000049,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 81920,
+              "write_ops": 9
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 8462336,
+        "source": 43057152,
+        "ready": 59916288,
+        "created_0": 60014592,
+        "edited_0": 60026880,
+        "created_1": 60116992,
+        "edited_1": 60252160,
+        "created_2": 60358656,
+        "edited_2": 60493824,
+        "created_3": 60588032,
+        "edited_3": 60723200,
+        "final": 60723200
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 98304,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 1,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 90112,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 2,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 106496,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 3,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 94208,
+          "allocation_below_payload": true
+        }
+      ],
+      "registry": {
+        "excluded": [],
+        "registered": {
+          "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-c17gnaf1/apfs/source/.git": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-c17gnaf1/apfs/source"
+        },
+        "shim_directory": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-c17gnaf1/apfs/state/bin",
+        "state": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-c17gnaf1/apfs/state",
+        "trusted_roots": []
+      },
+      "warm_output": "{\"warm\":true}\n",
+      "maintain_output": "{\"warm\":true}\n",
+      "device": "disk4",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1114112,
+          "write_ops": 8
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 67108864,
+        "read_ops": 2048,
+        "write_bytes": 54181888,
+        "write_ops": 750
+      },
+      "checkout_sha256": [
+        "6ee7f0ca44769d4094608cd13f05e38e87c197a525756b2105ed4bf10a3d2fcf",
+        "6ee7f0ca44769d4094608cd13f05e38e87c197a525756b2105ed4bf10a3d2fcf",
+        "6ee7f0ca44769d4094608cd13f05e38e87c197a525756b2105ed4bf10a3d2fcf",
+        "6ee7f0ca44769d4094608cd13f05e38e87c197a525756b2105ed4bf10a3d2fcf"
+      ]
+    },
+    {
+      "arm": "git",
+      "pair": 0,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.5043947499943897,
+            "delta": {
+              "child_user_cpu_seconds": 0.30508899999999994,
+              "child_system_cpu_seconds": 0.09523900000000007,
+              "harness_user_cpu_seconds": 0.035884999999999945,
+              "harness_system_cpu_seconds": 0.015566999999999998,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 34713600,
+              "write_ops": 349
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.042685292079113424,
+            "delta": {
+              "child_user_cpu_seconds": 0.04006899999999991,
+              "child_system_cpu_seconds": 0.12640099999999999,
+              "harness_user_cpu_seconds": 0.00023200000000000998,
+              "harness_system_cpu_seconds": 0.0009480000000000044,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16969728,
+              "write_ops": 150
+            }
+          },
+          {
+            "seconds": 0.04453941702377051,
+            "delta": {
+              "child_user_cpu_seconds": 0.03921000000000019,
+              "child_system_cpu_seconds": 0.10964599999999991,
+              "harness_user_cpu_seconds": 0.00020200000000003548,
+              "harness_system_cpu_seconds": 0.0009380000000000221,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16969728,
+              "write_ops": 150
+            }
+          },
+          {
+            "seconds": 0.08475570799782872,
+            "delta": {
+              "child_user_cpu_seconds": 0.04004099999999999,
+              "child_system_cpu_seconds": 0.09317500000000001,
+              "harness_user_cpu_seconds": 0.0002529999999998367,
+              "harness_system_cpu_seconds": 0.0010539999999999994,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16982016,
+              "write_ops": 150
+            }
+          },
+          {
+            "seconds": 0.08090974995866418,
+            "delta": {
+              "child_user_cpu_seconds": 0.04042400000000024,
+              "child_system_cpu_seconds": 0.08566099999999999,
+              "harness_user_cpu_seconds": 0.000284000000000173,
+              "harness_system_cpu_seconds": 0.0011639999999999984,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16990208,
+              "write_ops": 151
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.03750579198822379,
+            "delta": {
+              "child_user_cpu_seconds": 0.027752,
+              "child_system_cpu_seconds": 0.006907999999999914,
+              "harness_user_cpu_seconds": 0.00018899999999999473,
+              "harness_system_cpu_seconds": 0.0008989999999999831,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.0367200409527868,
+            "delta": {
+              "child_user_cpu_seconds": 0.027099999999999902,
+              "child_system_cpu_seconds": 0.00696399999999997,
+              "harness_user_cpu_seconds": 0.00018199999999990446,
+              "harness_system_cpu_seconds": 0.0009520000000000084,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.038327542017214,
+            "delta": {
+              "child_user_cpu_seconds": 0.028301000000000354,
+              "child_system_cpu_seconds": 0.006825000000000081,
+              "harness_user_cpu_seconds": 0.0002540000000001985,
+              "harness_system_cpu_seconds": 0.0011029999999999929,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 114688,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.03881216701120138,
+            "delta": {
+              "child_user_cpu_seconds": 0.02884199999999959,
+              "child_system_cpu_seconds": 0.006873000000000129,
+              "harness_user_cpu_seconds": 0.00030900000000011474,
+              "harness_system_cpu_seconds": 0.0011519999999999864,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 106496,
+              "write_ops": 10
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.041893041925504804,
+            "delta": {
+              "child_user_cpu_seconds": 0.0296179999999997,
+              "child_system_cpu_seconds": 0.009314999999999962,
+              "harness_user_cpu_seconds": 0.00020500000000001073,
+              "harness_system_cpu_seconds": 0.0009000000000000119,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04194866702891886,
+            "delta": {
+              "child_user_cpu_seconds": 0.030060999999999893,
+              "child_system_cpu_seconds": 0.008704999999999963,
+              "harness_user_cpu_seconds": 0.00024599999999996847,
+              "harness_system_cpu_seconds": 0.0010779999999999956,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04831145901698619,
+            "delta": {
+              "child_user_cpu_seconds": 0.033564999999999845,
+              "child_system_cpu_seconds": 0.010650999999999744,
+              "harness_user_cpu_seconds": 0.0002649999999999597,
+              "harness_system_cpu_seconds": 0.0012669999999999626,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.0424361249897629,
+            "delta": {
+              "child_user_cpu_seconds": 0.029977999999999838,
+              "child_system_cpu_seconds": 0.00943000000000005,
+              "harness_user_cpu_seconds": 0.00021800000000005149,
+              "harness_system_cpu_seconds": 0.0010360000000000369,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.03421312500722706,
+            "delta": {
+              "child_user_cpu_seconds": 0.02429300000000012,
+              "child_system_cpu_seconds": 0.0065910000000000135,
+              "harness_user_cpu_seconds": 0.00019199999999996997,
+              "harness_system_cpu_seconds": 0.0009270000000000111,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 90112,
+              "write_ops": 11
+            }
+          },
+          {
+            "seconds": 0.036861624917946756,
+            "delta": {
+              "child_user_cpu_seconds": 0.025700999999999752,
+              "child_system_cpu_seconds": 0.008084999999999898,
+              "harness_user_cpu_seconds": 0.00022999999999995246,
+              "harness_system_cpu_seconds": 0.0010100000000000109,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 90112,
+              "write_ops": 11
+            }
+          },
+          {
+            "seconds": 0.03727637499105185,
+            "delta": {
+              "child_user_cpu_seconds": 0.026342999999999783,
+              "child_system_cpu_seconds": 0.00734799999999991,
+              "harness_user_cpu_seconds": 0.00022699999999997722,
+              "harness_system_cpu_seconds": 0.0011150000000000326,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 11
+            }
+          },
+          {
+            "seconds": 0.03431849996559322,
+            "delta": {
+              "child_user_cpu_seconds": 0.024545999999999957,
+              "child_system_cpu_seconds": 0.006747999999999976,
+              "harness_user_cpu_seconds": 0.0001900000000001345,
+              "harness_system_cpu_seconds": 0.0009520000000000084,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 11
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.03574920794926584,
+            "delta": {
+              "child_user_cpu_seconds": 0.027117000000000058,
+              "child_system_cpu_seconds": 0.005973999999999924,
+              "harness_user_cpu_seconds": 0.00020200000000003548,
+              "harness_system_cpu_seconds": 0.0008989999999999831,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03895383304916322,
+            "delta": {
+              "child_user_cpu_seconds": 0.028274999999999828,
+              "child_system_cpu_seconds": 0.007883000000000084,
+              "harness_user_cpu_seconds": 0.00022699999999997722,
+              "harness_system_cpu_seconds": 0.0010450000000000181,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03808145900256932,
+            "delta": {
+              "child_user_cpu_seconds": 0.028003,
+              "child_system_cpu_seconds": 0.00681300000000018,
+              "harness_user_cpu_seconds": 0.00029999999999996696,
+              "harness_system_cpu_seconds": 0.0013009999999999966,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 106496,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.03776983299758285,
+            "delta": {
+              "child_user_cpu_seconds": 0.027495000000000047,
+              "child_system_cpu_seconds": 0.007184000000000079,
+              "harness_user_cpu_seconds": 0.000188000000000077,
+              "harness_system_cpu_seconds": 0.0009579999999999589,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 1.0100597499404103,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 7.2000000000072e-05,
+              "harness_system_cpu_seconds": 6.0000000000004494e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 8462336,
+        "source": 43053056,
+        "ready": 43053056,
+        "created_0": 59940864,
+        "edited_0": 59949056,
+        "created_1": 76828672,
+        "edited_1": 76836864,
+        "created_2": 93728768,
+        "edited_2": 93736960,
+        "created_3": 110628864,
+        "edited_3": 110637056,
+        "final": 110637056
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "git",
+          "allocated_delta_bytes": 16887808,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 1,
+          "path": "git",
+          "allocated_delta_bytes": 16879616,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 2,
+          "path": "git",
+          "allocated_delta_bytes": 16891904,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 3,
+          "path": "git",
+          "allocated_delta_bytes": 16891904,
+          "allocation_below_payload": false
+        }
+      ],
+      "device": "disk4",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1114112,
+          "write_ops": 8
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 103813120,
+        "write_ops": 1070
+      },
+      "checkout_sha256": [
+        "6ee7f0ca44769d4094608cd13f05e38e87c197a525756b2105ed4bf10a3d2fcf",
+        "6ee7f0ca44769d4094608cd13f05e38e87c197a525756b2105ed4bf10a3d2fcf",
+        "6ee7f0ca44769d4094608cd13f05e38e87c197a525756b2105ed4bf10a3d2fcf",
+        "6ee7f0ca44769d4094608cd13f05e38e87c197a525756b2105ed4bf10a3d2fcf"
+      ]
+    },
+    {
+      "arm": "strata",
+      "pair": 1,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.49426983296871185,
+            "delta": {
+              "child_user_cpu_seconds": 0.299852,
+              "child_system_cpu_seconds": 0.09209299999999976,
+              "harness_user_cpu_seconds": 0.03616599999999992,
+              "harness_system_cpu_seconds": 0.014012000000000024,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 34721792,
+              "write_ops": 349
+            }
+          }
+        ],
+        "register": [
+          {
+            "seconds": 0.05074350000359118,
+            "delta": {
+              "child_user_cpu_seconds": 0.011042000000000218,
+              "child_system_cpu_seconds": 0.007971999999999646,
+              "harness_user_cpu_seconds": 0.00019799999999969842,
+              "harness_system_cpu_seconds": 0.0009549999999999836,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 151552,
+              "write_ops": 16
+            }
+          }
+        ],
+        "warmup": [
+          {
+            "seconds": 0.07867004198487848,
+            "delta": {
+              "child_user_cpu_seconds": 0.03623799999999999,
+              "child_system_cpu_seconds": 0.04382300000000017,
+              "harness_user_cpu_seconds": 0.00020700000000006824,
+              "harness_system_cpu_seconds": 0.0009139999999999704,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16936960,
+              "write_ops": 143
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.0825341249583289,
+            "delta": {
+              "child_user_cpu_seconds": 0.03874700000000075,
+              "child_system_cpu_seconds": 0.03765200000000002,
+              "harness_user_cpu_seconds": 0.0002409999999999357,
+              "harness_system_cpu_seconds": 0.0009239999999999804,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 249856,
+              "write_ops": 27
+            }
+          },
+          {
+            "seconds": 0.08450370898935944,
+            "delta": {
+              "child_user_cpu_seconds": 0.043354999999999144,
+              "child_system_cpu_seconds": 0.03940399999999977,
+              "harness_user_cpu_seconds": 0.00025399999999997647,
+              "harness_system_cpu_seconds": 0.0011120000000000019,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 249856,
+              "write_ops": 27
+            }
+          },
+          {
+            "seconds": 0.09259845898486674,
+            "delta": {
+              "child_user_cpu_seconds": 0.046161999999999814,
+              "child_system_cpu_seconds": 0.04236199999999979,
+              "harness_user_cpu_seconds": 0.0003289999999998017,
+              "harness_system_cpu_seconds": 0.0011289999999999911,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 270336,
+              "write_ops": 28
+            }
+          },
+          {
+            "seconds": 0.09346529201138765,
+            "delta": {
+              "child_user_cpu_seconds": 0.046180999999999806,
+              "child_system_cpu_seconds": 0.04411399999999999,
+              "harness_user_cpu_seconds": 0.000256000000000256,
+              "harness_system_cpu_seconds": 0.0011619999999999964,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 274432,
+              "write_ops": 28
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.09259941591881216,
+            "delta": {
+              "child_user_cpu_seconds": 0.028065999999999924,
+              "child_system_cpu_seconds": 0.010249999999999648,
+              "harness_user_cpu_seconds": 0.0001989999999998382,
+              "harness_system_cpu_seconds": 0.0009200000000000319,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.07725808396935463,
+            "delta": {
+              "child_user_cpu_seconds": 0.02921700000000005,
+              "child_system_cpu_seconds": 0.010685000000000056,
+              "harness_user_cpu_seconds": 0.00022300000000008424,
+              "harness_system_cpu_seconds": 0.0010509999999999686,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.07812337495852262,
+            "delta": {
+              "child_user_cpu_seconds": 0.029784000000000255,
+              "child_system_cpu_seconds": 0.011503999999999959,
+              "harness_user_cpu_seconds": 0.0002630000000003463,
+              "harness_system_cpu_seconds": 0.0011759999999999549,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.1459870000835508,
+            "delta": {
+              "child_user_cpu_seconds": 0.0284759999999995,
+              "child_system_cpu_seconds": 0.010863000000000067,
+              "harness_user_cpu_seconds": 0.00022099999999980469,
+              "harness_system_cpu_seconds": 0.0011390000000000011,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.041560707963071764,
+            "delta": {
+              "child_user_cpu_seconds": 0.029301000000000244,
+              "child_system_cpu_seconds": 0.00888700000000009,
+              "harness_user_cpu_seconds": 0.0002149999999998542,
+              "harness_system_cpu_seconds": 0.0009870000000000156,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04408095800317824,
+            "delta": {
+              "child_user_cpu_seconds": 0.031162000000000134,
+              "child_system_cpu_seconds": 0.009485999999999883,
+              "harness_user_cpu_seconds": 0.00022699999999975518,
+              "harness_system_cpu_seconds": 0.0010529999999999706,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.0467752079712227,
+            "delta": {
+              "child_user_cpu_seconds": 0.032868999999999815,
+              "child_system_cpu_seconds": 0.010019000000000222,
+              "harness_user_cpu_seconds": 0.000280000000000058,
+              "harness_system_cpu_seconds": 0.0012599999999999834,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04233691701665521,
+            "delta": {
+              "child_user_cpu_seconds": 0.029442999999999664,
+              "child_system_cpu_seconds": 0.00945700000000027,
+              "harness_user_cpu_seconds": 0.00021799999999982944,
+              "harness_system_cpu_seconds": 0.0009550000000000392,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.03438304201699793,
+            "delta": {
+              "child_user_cpu_seconds": 0.02445400000000042,
+              "child_system_cpu_seconds": 0.006628000000000078,
+              "harness_user_cpu_seconds": 0.0001980000000001425,
+              "harness_system_cpu_seconds": 0.0009469999999999756,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 12
+            }
+          },
+          {
+            "seconds": 0.03592599998228252,
+            "delta": {
+              "child_user_cpu_seconds": 0.02567800000000009,
+              "child_system_cpu_seconds": 0.00694999999999979,
+              "harness_user_cpu_seconds": 0.00023399999999984544,
+              "harness_system_cpu_seconds": 0.0010200000000000209,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 126976,
+              "write_ops": 12
+            }
+          },
+          {
+            "seconds": 0.038679916062392294,
+            "delta": {
+              "child_user_cpu_seconds": 0.02753400000000017,
+              "child_system_cpu_seconds": 0.007448999999999817,
+              "harness_user_cpu_seconds": 0.000328000000000106,
+              "harness_system_cpu_seconds": 0.0012920000000000154,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 139264,
+              "write_ops": 13
+            }
+          },
+          {
+            "seconds": 0.0343382089631632,
+            "delta": {
+              "child_user_cpu_seconds": 0.02396699999999985,
+              "child_system_cpu_seconds": 0.006857000000000113,
+              "harness_user_cpu_seconds": 0.00020500000000023277,
+              "harness_system_cpu_seconds": 0.0009959999999999969,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 139264,
+              "write_ops": 13
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.0357888339785859,
+            "delta": {
+              "child_user_cpu_seconds": 0.027117000000000502,
+              "child_system_cpu_seconds": 0.005914000000000197,
+              "harness_user_cpu_seconds": 0.0001930000000003318,
+              "harness_system_cpu_seconds": 0.0009780000000000344,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03845470806118101,
+            "delta": {
+              "child_user_cpu_seconds": 0.028711000000000375,
+              "child_system_cpu_seconds": 0.006556000000000228,
+              "harness_user_cpu_seconds": 0.00028699999999970416,
+              "harness_system_cpu_seconds": 0.0010990000000000166,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.011979416012763977,
+            "delta": {
+              "child_user_cpu_seconds": 0.004548999999999914,
+              "child_system_cpu_seconds": 0.004453999999999958,
+              "harness_user_cpu_seconds": 0.00026599999999987745,
+              "harness_system_cpu_seconds": 0.0011059999999999959,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 77824,
+              "write_ops": 8
+            }
+          },
+          {
+            "seconds": 0.035834208014421165,
+            "delta": {
+              "child_user_cpu_seconds": 0.02695900000000062,
+              "child_system_cpu_seconds": 0.0060229999999998896,
+              "harness_user_cpu_seconds": 0.0001989999999998382,
+              "harness_system_cpu_seconds": 0.0009279999999999844,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 1.0101002919254825,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 6.199999999978445e-05,
+              "harness_system_cpu_seconds": 6.40000000000085e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "maintain": [
+          {
+            "seconds": 0.027598957996815443,
+            "delta": {
+              "child_user_cpu_seconds": 0.014869000000000021,
+              "child_system_cpu_seconds": 0.011511000000000049,
+              "harness_user_cpu_seconds": 0.0002249999999999197,
+              "harness_system_cpu_seconds": 0.0011530000000000151,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 86016,
+              "write_ops": 9
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 8462336,
+        "source": 43061248,
+        "ready": 59920384,
+        "created_0": 60022784,
+        "edited_0": 60035072,
+        "created_1": 60125184,
+        "edited_1": 60260352,
+        "created_2": 60366848,
+        "edited_2": 60502016,
+        "created_3": 60596224,
+        "edited_3": 60731392,
+        "final": 60731392
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 102400,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 1,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 90112,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 2,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 106496,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 3,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 94208,
+          "allocation_below_payload": true
+        }
+      ],
+      "registry": {
+        "excluded": [],
+        "registered": {
+          "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-p6c1ms43/apfs/source/.git": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-p6c1ms43/apfs/source"
+        },
+        "shim_directory": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-p6c1ms43/apfs/state/bin",
+        "state": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-p6c1ms43/apfs/state",
+        "trusted_roots": []
+      },
+      "warm_output": "{\"warm\":true}\n",
+      "maintain_output": "{\"warm\":true}\n",
+      "device": "disk4",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1114112,
+          "write_ops": 8
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 67108864,
+        "read_ops": 2048,
+        "write_bytes": 54210560,
+        "write_ops": 751
+      },
+      "checkout_sha256": [
+        "a3aa424cf20278785d21c07c2da5e4aa4a10784ee6bbc6f4a6ff41262a3895d2",
+        "a3aa424cf20278785d21c07c2da5e4aa4a10784ee6bbc6f4a6ff41262a3895d2",
+        "a3aa424cf20278785d21c07c2da5e4aa4a10784ee6bbc6f4a6ff41262a3895d2",
+        "a3aa424cf20278785d21c07c2da5e4aa4a10784ee6bbc6f4a6ff41262a3895d2"
+      ]
+    },
+    {
+      "arm": "git",
+      "pair": 1,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.4676812920952216,
+            "delta": {
+              "child_user_cpu_seconds": 0.2783709999999999,
+              "child_system_cpu_seconds": 0.08875699999999975,
+              "harness_user_cpu_seconds": 0.035918000000000117,
+              "harness_system_cpu_seconds": 0.014595000000000025,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 34721792,
+              "write_ops": 349
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.0472039170563221,
+            "delta": {
+              "child_user_cpu_seconds": 0.04068200000000033,
+              "child_system_cpu_seconds": 0.11904700000000012,
+              "harness_user_cpu_seconds": 0.00026100000000006673,
+              "harness_system_cpu_seconds": 0.0010809999999999986,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16973824,
+              "write_ops": 151
+            }
+          },
+          {
+            "seconds": 0.04586104198824614,
+            "delta": {
+              "child_user_cpu_seconds": 0.03901200000000049,
+              "child_system_cpu_seconds": 0.11226499999999984,
+              "harness_user_cpu_seconds": 0.00022900000000003473,
+              "harness_system_cpu_seconds": 0.0009489999999999776,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16969728,
+              "write_ops": 150
+            }
+          },
+          {
+            "seconds": 0.043464999995194376,
+            "delta": {
+              "child_user_cpu_seconds": 0.0403519999999995,
+              "child_system_cpu_seconds": 0.10836300000000065,
+              "harness_user_cpu_seconds": 0.0002639999999995979,
+              "harness_system_cpu_seconds": 0.0011660000000000004,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16990208,
+              "write_ops": 151
+            }
+          },
+          {
+            "seconds": 0.04547691694460809,
+            "delta": {
+              "child_user_cpu_seconds": 0.04004399999999997,
+              "child_system_cpu_seconds": 0.10012199999999982,
+              "harness_user_cpu_seconds": 0.0002729999999999677,
+              "harness_system_cpu_seconds": 0.0011449999999999516,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16986112,
+              "write_ops": 151
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.036968583008274436,
+            "delta": {
+              "child_user_cpu_seconds": 0.027270999999999823,
+              "child_system_cpu_seconds": 0.00679799999999986,
+              "harness_user_cpu_seconds": 0.0001989999999998382,
+              "harness_system_cpu_seconds": 0.0009249999999999536,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.038955458090640604,
+            "delta": {
+              "child_user_cpu_seconds": 0.027851999999999322,
+              "child_system_cpu_seconds": 0.008274999999999366,
+              "harness_user_cpu_seconds": 0.0002409999999999357,
+              "harness_system_cpu_seconds": 0.0011929999999999996,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03880866593681276,
+            "delta": {
+              "child_user_cpu_seconds": 0.029196999999999917,
+              "child_system_cpu_seconds": 0.0066150000000000375,
+              "harness_user_cpu_seconds": 0.00023499999999998522,
+              "harness_system_cpu_seconds": 0.0010909999999999531,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 114688,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.0397805409738794,
+            "delta": {
+              "child_user_cpu_seconds": 0.0294080000000001,
+              "child_system_cpu_seconds": 0.006861999999999924,
+              "harness_user_cpu_seconds": 0.00028600000000000847,
+              "harness_system_cpu_seconds": 0.0012500000000000844,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 106496,
+              "write_ops": 10
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.042097583995200694,
+            "delta": {
+              "child_user_cpu_seconds": 0.02971799999999991,
+              "child_system_cpu_seconds": 0.009043000000000134,
+              "harness_user_cpu_seconds": 0.00021099999999973917,
+              "harness_system_cpu_seconds": 0.0009340000000001014,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04280808300245553,
+            "delta": {
+              "child_user_cpu_seconds": 0.029657999999999518,
+              "child_system_cpu_seconds": 0.009714999999999918,
+              "harness_user_cpu_seconds": 0.00022799999999989495,
+              "harness_system_cpu_seconds": 0.0011590000000000211,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.045165459043346345,
+            "delta": {
+              "child_user_cpu_seconds": 0.03235299999999963,
+              "child_system_cpu_seconds": 0.00928299999999993,
+              "harness_user_cpu_seconds": 0.00025399999999997647,
+              "harness_system_cpu_seconds": 0.0012060000000000404,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.041670292033813894,
+            "delta": {
+              "child_user_cpu_seconds": 0.02942900000000037,
+              "child_system_cpu_seconds": 0.008796000000000248,
+              "harness_user_cpu_seconds": 0.00021500000000029829,
+              "harness_system_cpu_seconds": 0.0009949999999999681,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.03394883393775672,
+            "delta": {
+              "child_user_cpu_seconds": 0.023900999999999506,
+              "child_system_cpu_seconds": 0.006634000000000029,
+              "harness_user_cpu_seconds": 0.00019700000000000273,
+              "harness_system_cpu_seconds": 0.0009239999999999249,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 86016,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.03404666599817574,
+            "delta": {
+              "child_user_cpu_seconds": 0.024125000000000618,
+              "child_system_cpu_seconds": 0.006636000000000308,
+              "harness_user_cpu_seconds": 0.00020599999999992846,
+              "harness_system_cpu_seconds": 0.0009550000000000392,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 86016,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.03701170801650733,
+            "delta": {
+              "child_user_cpu_seconds": 0.026171999999999862,
+              "child_system_cpu_seconds": 0.00727499999999992,
+              "harness_user_cpu_seconds": 0.00022900000000003473,
+              "harness_system_cpu_seconds": 0.0010830000000000561,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 90112,
+              "write_ops": 11
+            }
+          },
+          {
+            "seconds": 0.03428679204080254,
+            "delta": {
+              "child_user_cpu_seconds": 0.02426899999999943,
+              "child_system_cpu_seconds": 0.006599999999999717,
+              "harness_user_cpu_seconds": 0.00019700000000000273,
+              "harness_system_cpu_seconds": 0.0010050000000000336,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 11
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.03591920807957649,
+            "delta": {
+              "child_user_cpu_seconds": 0.027213000000000598,
+              "child_system_cpu_seconds": 0.005946999999999925,
+              "harness_user_cpu_seconds": 0.00018500000000010175,
+              "harness_system_cpu_seconds": 0.0009480000000000599,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.0367184589849785,
+            "delta": {
+              "child_user_cpu_seconds": 0.02703299999999942,
+              "child_system_cpu_seconds": 0.006988999999999912,
+              "harness_user_cpu_seconds": 0.00020100000000011775,
+              "harness_system_cpu_seconds": 0.0009580000000000144,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.04300579195842147,
+            "delta": {
+              "child_user_cpu_seconds": 0.02897300000000058,
+              "child_system_cpu_seconds": 0.007024999999999615,
+              "harness_user_cpu_seconds": 0.000252000000000141,
+              "harness_system_cpu_seconds": 0.0011590000000000211,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 110592,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.036309832939878106,
+            "delta": {
+              "child_user_cpu_seconds": 0.027111999999999803,
+              "child_system_cpu_seconds": 0.006041999999999881,
+              "harness_user_cpu_seconds": 0.0002030000000003973,
+              "harness_system_cpu_seconds": 0.0010329999999999506,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 1.0029424579115584,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 5.200000000016303e-05,
+              "harness_system_cpu_seconds": 5.899999999992023e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 8462336,
+        "source": 43061248,
+        "ready": 43061248,
+        "created_0": 59953152,
+        "edited_0": 59961344,
+        "created_1": 76840960,
+        "edited_1": 76849152,
+        "created_2": 93749248,
+        "edited_2": 93761536,
+        "created_3": 110641152,
+        "edited_3": 110649344,
+        "final": 110649344
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "git",
+          "allocated_delta_bytes": 16891904,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 1,
+          "path": "git",
+          "allocated_delta_bytes": 16879616,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 2,
+          "path": "git",
+          "allocated_delta_bytes": 16900096,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 3,
+          "path": "git",
+          "allocated_delta_bytes": 16879616,
+          "allocation_below_payload": false
+        }
+      ],
+      "device": "disk4",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1114112,
+          "write_ops": 8
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 103817216,
+        "write_ops": 1070
+      },
+      "checkout_sha256": [
+        "a3aa424cf20278785d21c07c2da5e4aa4a10784ee6bbc6f4a6ff41262a3895d2",
+        "a3aa424cf20278785d21c07c2da5e4aa4a10784ee6bbc6f4a6ff41262a3895d2",
+        "a3aa424cf20278785d21c07c2da5e4aa4a10784ee6bbc6f4a6ff41262a3895d2",
+        "a3aa424cf20278785d21c07c2da5e4aa4a10784ee6bbc6f4a6ff41262a3895d2"
+      ]
+    },
+    {
+      "arm": "git",
+      "pair": 2,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.49660437495913357,
+            "delta": {
+              "child_user_cpu_seconds": 0.3012479999999993,
+              "child_system_cpu_seconds": 0.09378200000000003,
+              "harness_user_cpu_seconds": 0.03582300000000016,
+              "harness_system_cpu_seconds": 0.014726000000000017,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 34721792,
+              "write_ops": 349
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.04744641704019159,
+            "delta": {
+              "child_user_cpu_seconds": 0.039680999999999855,
+              "child_system_cpu_seconds": 0.11222300000000018,
+              "harness_user_cpu_seconds": 0.000248000000000026,
+              "harness_system_cpu_seconds": 0.0010310000000000041,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16965632,
+              "write_ops": 150
+            }
+          },
+          {
+            "seconds": 0.04611358302645385,
+            "delta": {
+              "child_user_cpu_seconds": 0.039532000000000345,
+              "child_system_cpu_seconds": 0.11685900000000071,
+              "harness_user_cpu_seconds": 0.0002249999999999197,
+              "harness_system_cpu_seconds": 0.0009649999999999936,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16977920,
+              "write_ops": 150
+            }
+          },
+          {
+            "seconds": 0.046213624998927116,
+            "delta": {
+              "child_user_cpu_seconds": 0.03880999999999979,
+              "child_system_cpu_seconds": 0.1076889999999997,
+              "harness_user_cpu_seconds": 0.00022900000000003473,
+              "harness_system_cpu_seconds": 0.0009350000000000191,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16986112,
+              "write_ops": 151
+            }
+          },
+          {
+            "seconds": 0.04806016699876636,
+            "delta": {
+              "child_user_cpu_seconds": 0.03990399999999994,
+              "child_system_cpu_seconds": 0.08135600000000043,
+              "harness_user_cpu_seconds": 0.0002639999999995979,
+              "harness_system_cpu_seconds": 0.001072000000000073,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16990208,
+              "write_ops": 151
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.0369086250429973,
+            "delta": {
+              "child_user_cpu_seconds": 0.027287999999999535,
+              "child_system_cpu_seconds": 0.006804000000000698,
+              "harness_user_cpu_seconds": 0.00019200000000019202,
+              "harness_system_cpu_seconds": 0.0009750000000000592,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03764362505171448,
+            "delta": {
+              "child_user_cpu_seconds": 0.027762000000000064,
+              "child_system_cpu_seconds": 0.006871999999999545,
+              "harness_user_cpu_seconds": 0.0001939999999995834,
+              "harness_system_cpu_seconds": 0.0009540000000000104,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03736366692464799,
+            "delta": {
+              "child_user_cpu_seconds": 0.027492999999999768,
+              "child_system_cpu_seconds": 0.0069270000000001275,
+              "harness_user_cpu_seconds": 0.0001879999999996329,
+              "harness_system_cpu_seconds": 0.0009980000000000544,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 106496,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.03881033405195922,
+            "delta": {
+              "child_user_cpu_seconds": 0.028993999999999076,
+              "child_system_cpu_seconds": 0.006604999999999528,
+              "harness_user_cpu_seconds": 0.0002519999999996969,
+              "harness_system_cpu_seconds": 0.0012209999999999166,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 106496,
+              "write_ops": 10
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.04177387501113117,
+            "delta": {
+              "child_user_cpu_seconds": 0.02941600000000033,
+              "child_system_cpu_seconds": 0.009090999999999738,
+              "harness_user_cpu_seconds": 0.000204000000000093,
+              "harness_system_cpu_seconds": 0.0009139999999999704,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.041614290908910334,
+            "delta": {
+              "child_user_cpu_seconds": 0.029492000000000296,
+              "child_system_cpu_seconds": 0.008526999999999951,
+              "harness_user_cpu_seconds": 0.00021200000000032304,
+              "harness_system_cpu_seconds": 0.0009299999999999864,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04144254210405052,
+            "delta": {
+              "child_user_cpu_seconds": 0.029434000000000182,
+              "child_system_cpu_seconds": 0.008720999999999535,
+              "harness_user_cpu_seconds": 0.0002149999999998542,
+              "harness_system_cpu_seconds": 0.0009440000000000559,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04719812492839992,
+            "delta": {
+              "child_user_cpu_seconds": 0.0336799999999986,
+              "child_system_cpu_seconds": 0.009822999999999915,
+              "harness_user_cpu_seconds": 0.0002789999999999182,
+              "harness_system_cpu_seconds": 0.0011240000000000139,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.034541500033810735,
+            "delta": {
+              "child_user_cpu_seconds": 0.024643999999999444,
+              "child_system_cpu_seconds": 0.006611000000000367,
+              "harness_user_cpu_seconds": 0.0001980000000001425,
+              "harness_system_cpu_seconds": 0.0009599999999999609,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 86016,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.0335668750340119,
+            "delta": {
+              "child_user_cpu_seconds": 0.023921000000000525,
+              "child_system_cpu_seconds": 0.0063709999999996825,
+              "harness_user_cpu_seconds": 0.00020000000000042206,
+              "harness_system_cpu_seconds": 0.0009060000000000734,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 86016,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.033699166029691696,
+            "delta": {
+              "child_user_cpu_seconds": 0.023987999999999232,
+              "child_system_cpu_seconds": 0.006596999999999298,
+              "harness_user_cpu_seconds": 0.00019499999999972317,
+              "harness_system_cpu_seconds": 0.0009589999999999321,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 90112,
+              "write_ops": 11
+            }
+          },
+          {
+            "seconds": 0.03797012509312481,
+            "delta": {
+              "child_user_cpu_seconds": 0.02659199999999906,
+              "child_system_cpu_seconds": 0.007468000000000252,
+              "harness_user_cpu_seconds": 0.0002459999999997464,
+              "harness_system_cpu_seconds": 0.0015100000000000113,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 11
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.010679458966478705,
+            "delta": {
+              "child_user_cpu_seconds": 0.004107000000000305,
+              "child_system_cpu_seconds": 0.0037890000000002644,
+              "harness_user_cpu_seconds": 0.00018300000000026628,
+              "harness_system_cpu_seconds": 0.0009289999999999576,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 69632,
+              "write_ops": 7
+            }
+          },
+          {
+            "seconds": 0.0359756660182029,
+            "delta": {
+              "child_user_cpu_seconds": 0.02720699999999976,
+              "child_system_cpu_seconds": 0.005879999999999441,
+              "harness_user_cpu_seconds": 0.0001939999999995834,
+              "harness_system_cpu_seconds": 0.0008869999999999711,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.035564832971431315,
+            "delta": {
+              "child_user_cpu_seconds": 0.026870000000000616,
+              "child_system_cpu_seconds": 0.005890999999999202,
+              "harness_user_cpu_seconds": 0.00019299999999944362,
+              "harness_system_cpu_seconds": 0.0009399999999999409,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.012008417048491538,
+            "delta": {
+              "child_user_cpu_seconds": 0.0045770000000011635,
+              "child_system_cpu_seconds": 0.0043199999999998795,
+              "harness_user_cpu_seconds": 0.00023999999999979593,
+              "harness_system_cpu_seconds": 0.0012170000000000236,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 77824,
+              "write_ops": 8
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 1.010054084006697,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 7.09999999992661e-05,
+              "harness_system_cpu_seconds": 3.399999999997849e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 8462336,
+        "source": 43061248,
+        "ready": 43061248,
+        "created_0": 59944960,
+        "edited_0": 59953152,
+        "created_1": 76840960,
+        "edited_1": 76849152,
+        "created_2": 93745152,
+        "edited_2": 93753344,
+        "created_3": 110637056,
+        "edited_3": 110645248,
+        "final": 110645248
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "git",
+          "allocated_delta_bytes": 16883712,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 1,
+          "path": "git",
+          "allocated_delta_bytes": 16887808,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 2,
+          "path": "git",
+          "allocated_delta_bytes": 16896000,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 3,
+          "path": "git",
+          "allocated_delta_bytes": 16883712,
+          "allocation_below_payload": false
+        }
+      ],
+      "device": "disk4",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1114112,
+          "write_ops": 8
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 103759872,
+        "write_ops": 1065
+      },
+      "checkout_sha256": [
+        "53e6e8c3a6f846052a87bad8302cdb78210e434d75501f8c9fa67228f14e3e90",
+        "53e6e8c3a6f846052a87bad8302cdb78210e434d75501f8c9fa67228f14e3e90",
+        "53e6e8c3a6f846052a87bad8302cdb78210e434d75501f8c9fa67228f14e3e90",
+        "53e6e8c3a6f846052a87bad8302cdb78210e434d75501f8c9fa67228f14e3e90"
+      ]
+    },
+    {
+      "arm": "strata",
+      "pair": 2,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.47184658399783075,
+            "delta": {
+              "child_user_cpu_seconds": 0.27811699999999995,
+              "child_system_cpu_seconds": 0.0892059999999999,
+              "harness_user_cpu_seconds": 0.03619299999999992,
+              "harness_system_cpu_seconds": 0.014387999999999956,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 34852864,
+              "write_ops": 362
+            }
+          }
+        ],
+        "register": [
+          {
+            "seconds": 0.04550220794044435,
+            "delta": {
+              "child_user_cpu_seconds": 0.010916999999999177,
+              "child_system_cpu_seconds": 0.007990999999999637,
+              "harness_user_cpu_seconds": 0.00019799999999925433,
+              "harness_system_cpu_seconds": 0.0008810000000000207,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 151552,
+              "write_ops": 16
+            }
+          }
+        ],
+        "warmup": [
+          {
+            "seconds": 0.07868691708426923,
+            "delta": {
+              "child_user_cpu_seconds": 0.03572499999999934,
+              "child_system_cpu_seconds": 0.043394000000000155,
+              "harness_user_cpu_seconds": 0.00019599999999986295,
+              "harness_system_cpu_seconds": 0.0009590000000000432,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16936960,
+              "write_ops": 143
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.07881645893212408,
+            "delta": {
+              "child_user_cpu_seconds": 0.038651000000001545,
+              "child_system_cpu_seconds": 0.0374339999999993,
+              "harness_user_cpu_seconds": 0.0002459999999997464,
+              "harness_system_cpu_seconds": 0.0010289999999999466,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 237568,
+              "write_ops": 27
+            }
+          },
+          {
+            "seconds": 0.08066262502688915,
+            "delta": {
+              "child_user_cpu_seconds": 0.03944800000000015,
+              "child_system_cpu_seconds": 0.037213999999999636,
+              "harness_user_cpu_seconds": 0.0002420000000000755,
+              "harness_system_cpu_seconds": 0.0010869999999999491,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 249856,
+              "write_ops": 27
+            }
+          },
+          {
+            "seconds": 0.09052720898762345,
+            "delta": {
+              "child_user_cpu_seconds": 0.04487400000000008,
+              "child_system_cpu_seconds": 0.04226799999999997,
+              "harness_user_cpu_seconds": 0.00027099999999968816,
+              "harness_system_cpu_seconds": 0.0011550000000000171,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 262144,
+              "write_ops": 27
+            }
+          },
+          {
+            "seconds": 0.08507995901163667,
+            "delta": {
+              "child_user_cpu_seconds": 0.042937000000000225,
+              "child_system_cpu_seconds": 0.03941600000000012,
+              "harness_user_cpu_seconds": 0.000256000000000256,
+              "harness_system_cpu_seconds": 0.0011940000000000284,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 266240,
+              "write_ops": 28
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.07380304206162691,
+            "delta": {
+              "child_user_cpu_seconds": 0.026726000000000028,
+              "child_system_cpu_seconds": 0.009861000000000786,
+              "harness_user_cpu_seconds": 0.00020799999999976393,
+              "harness_system_cpu_seconds": 0.0009520000000000639,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.07242337509524077,
+            "delta": {
+              "child_user_cpu_seconds": 0.026351000000000013,
+              "child_system_cpu_seconds": 0.009805000000000064,
+              "harness_user_cpu_seconds": 0.00020200000000070162,
+              "harness_system_cpu_seconds": 0.0009339999999999904,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.0795498329680413,
+            "delta": {
+              "child_user_cpu_seconds": 0.029970999999999748,
+              "child_system_cpu_seconds": 0.012229999999999741,
+              "harness_user_cpu_seconds": 0.0002779999999997784,
+              "harness_system_cpu_seconds": 0.0012969999999999926,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.07637237501330674,
+            "delta": {
+              "child_user_cpu_seconds": 0.02909000000000006,
+              "child_system_cpu_seconds": 0.010751999999999207,
+              "harness_user_cpu_seconds": 0.0002199999999996649,
+              "harness_system_cpu_seconds": 0.0010919999999999819,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.042304125032387674,
+            "delta": {
+              "child_user_cpu_seconds": 0.02988900000000072,
+              "child_system_cpu_seconds": 0.009056000000000175,
+              "harness_user_cpu_seconds": 0.00021500000000074238,
+              "harness_system_cpu_seconds": 0.0010080000000000089,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04739274992607534,
+            "delta": {
+              "child_user_cpu_seconds": 0.033361000000001084,
+              "child_system_cpu_seconds": 0.010334000000000287,
+              "harness_user_cpu_seconds": 0.00026599999999987745,
+              "harness_system_cpu_seconds": 0.0012650000000000716,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.046824874938465655,
+            "delta": {
+              "child_user_cpu_seconds": 0.03308200000000028,
+              "child_system_cpu_seconds": 0.01036199999999976,
+              "harness_user_cpu_seconds": 0.0002589999999997872,
+              "harness_system_cpu_seconds": 0.0011830000000000451,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04612474993336946,
+            "delta": {
+              "child_user_cpu_seconds": 0.03260500000000022,
+              "child_system_cpu_seconds": 0.010450999999999766,
+              "harness_user_cpu_seconds": 0.000256000000000256,
+              "harness_system_cpu_seconds": 0.0011700000000000044,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.03442558308597654,
+            "delta": {
+              "child_user_cpu_seconds": 0.024157999999999902,
+              "child_system_cpu_seconds": 0.0071229999999999905,
+              "harness_user_cpu_seconds": 0.00019299999999944362,
+              "harness_system_cpu_seconds": 0.0009749999999999481,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 12
+            }
+          },
+          {
+            "seconds": 0.03769058408215642,
+            "delta": {
+              "child_user_cpu_seconds": 0.02672899999999956,
+              "child_system_cpu_seconds": 0.0072390000000002175,
+              "harness_user_cpu_seconds": 0.00025399999999997647,
+              "harness_system_cpu_seconds": 0.0011639999999999429,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 122880,
+              "write_ops": 12
+            }
+          },
+          {
+            "seconds": 0.03807633405085653,
+            "delta": {
+              "child_user_cpu_seconds": 0.025921000000000305,
+              "child_system_cpu_seconds": 0.008373999999999882,
+              "harness_user_cpu_seconds": 0.0002779999999997784,
+              "harness_system_cpu_seconds": 0.0013419999999999543,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 139264,
+              "write_ops": 13
+            }
+          },
+          {
+            "seconds": 0.038682834012433887,
+            "delta": {
+              "child_user_cpu_seconds": 0.026994999999999436,
+              "child_system_cpu_seconds": 0.0074419999999992825,
+              "harness_user_cpu_seconds": 0.00026599999999987745,
+              "harness_system_cpu_seconds": 0.0016129999999999756,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 135168,
+              "write_ops": 13
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.036612332914955914,
+            "delta": {
+              "child_user_cpu_seconds": 0.026977999999999724,
+              "child_system_cpu_seconds": 0.0070589999999999264,
+              "harness_user_cpu_seconds": 0.00020699999999962415,
+              "harness_system_cpu_seconds": 0.0009660000000000224,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.0388014999916777,
+            "delta": {
+              "child_user_cpu_seconds": 0.028909000000000518,
+              "child_system_cpu_seconds": 0.006669999999999732,
+              "harness_user_cpu_seconds": 0.00026400000000048607,
+              "harness_system_cpu_seconds": 0.0012159999999999949,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.037898667040281,
+            "delta": {
+              "child_user_cpu_seconds": 0.02755200000000002,
+              "child_system_cpu_seconds": 0.007425999999999711,
+              "harness_user_cpu_seconds": 0.00020900000000079189,
+              "harness_system_cpu_seconds": 0.0009980000000000544,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.03921341709792614,
+            "delta": {
+              "child_user_cpu_seconds": 0.028832999999998776,
+              "child_system_cpu_seconds": 0.007036000000000264,
+              "harness_user_cpu_seconds": 0.0002520000000005851,
+              "harness_system_cpu_seconds": 0.0011839999999999629,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 11
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 1.0100514160003513,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 7.49999999998252e-05,
+              "harness_system_cpu_seconds": 5.999999999994898e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "maintain": [
+          {
+            "seconds": 0.026812084019184113,
+            "delta": {
+              "child_user_cpu_seconds": 0.01488300000000109,
+              "child_system_cpu_seconds": 0.011219999999999786,
+              "harness_user_cpu_seconds": 0.00018899999999977268,
+              "harness_system_cpu_seconds": 0.0009619999999999074,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 77824,
+              "write_ops": 8
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 8462336,
+        "source": 43061248,
+        "ready": 59920384,
+        "created_0": 60014592,
+        "edited_0": 60026880,
+        "created_1": 60121088,
+        "edited_1": 60256256,
+        "created_2": 60358656,
+        "edited_2": 60493824,
+        "created_3": 60583936,
+        "edited_3": 60719104,
+        "final": 60719104
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 94208,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 1,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 94208,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 2,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 102400,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 3,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 90112,
+          "allocation_below_payload": true
+        }
+      ],
+      "registry": {
+        "excluded": [],
+        "registered": {
+          "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-l3akp7lr/apfs/source/.git": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-l3akp7lr/apfs/source"
+        },
+        "shim_directory": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-l3akp7lr/apfs/state/bin",
+        "state": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-l3akp7lr/apfs/state",
+        "trusted_roots": []
+      },
+      "warm_output": "{\"warm\":true}\n",
+      "maintain_output": "{\"warm\":true}\n",
+      "device": "disk4",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1114112,
+          "write_ops": 8
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 67108864,
+        "read_ops": 2048,
+        "write_bytes": 54321152,
+        "write_ops": 765
+      },
+      "checkout_sha256": [
+        "53e6e8c3a6f846052a87bad8302cdb78210e434d75501f8c9fa67228f14e3e90",
+        "53e6e8c3a6f846052a87bad8302cdb78210e434d75501f8c9fa67228f14e3e90",
+        "53e6e8c3a6f846052a87bad8302cdb78210e434d75501f8c9fa67228f14e3e90",
+        "53e6e8c3a6f846052a87bad8302cdb78210e434d75501f8c9fa67228f14e3e90"
+      ]
+    },
+    {
+      "arm": "git",
+      "pair": 3,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.5104615000309423,
+            "delta": {
+              "child_user_cpu_seconds": 0.3109529999999996,
+              "child_system_cpu_seconds": 0.09597100000000047,
+              "harness_user_cpu_seconds": 0.036239999999999384,
+              "harness_system_cpu_seconds": 0.01619500000000007,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 34701312,
+              "write_ops": 348
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.044595624902285635,
+            "delta": {
+              "child_user_cpu_seconds": 0.039998000000000644,
+              "child_system_cpu_seconds": 0.11226700000000012,
+              "harness_user_cpu_seconds": 0.0002469999999998862,
+              "harness_system_cpu_seconds": 0.0009350000000000191,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16965632,
+              "write_ops": 150
+            }
+          },
+          {
+            "seconds": 0.04445912502706051,
+            "delta": {
+              "child_user_cpu_seconds": 0.03958399999999962,
+              "child_system_cpu_seconds": 0.11655399999999982,
+              "harness_user_cpu_seconds": 0.00021800000000027353,
+              "harness_system_cpu_seconds": 0.0009020000000000694,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16977920,
+              "write_ops": 150
+            }
+          },
+          {
+            "seconds": 0.044479832984507084,
+            "delta": {
+              "child_user_cpu_seconds": 0.03955999999999982,
+              "child_system_cpu_seconds": 0.11167800000000039,
+              "harness_user_cpu_seconds": 0.0002310000000003143,
+              "harness_system_cpu_seconds": 0.0009719999999999729,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16969728,
+              "write_ops": 150
+            }
+          },
+          {
+            "seconds": 0.044233958004042506,
+            "delta": {
+              "child_user_cpu_seconds": 0.040655000000000996,
+              "child_system_cpu_seconds": 0.11086899999999922,
+              "harness_user_cpu_seconds": 0.000280000000000058,
+              "harness_system_cpu_seconds": 0.0012510000000001131,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16990208,
+              "write_ops": 151
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.03750545799266547,
+            "delta": {
+              "child_user_cpu_seconds": 0.027644999999999698,
+              "child_system_cpu_seconds": 0.00679799999999986,
+              "harness_user_cpu_seconds": 0.00021800000000027353,
+              "harness_system_cpu_seconds": 0.0009799999999999809,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03774095792323351,
+            "delta": {
+              "child_user_cpu_seconds": 0.027635999999999328,
+              "child_system_cpu_seconds": 0.006997999999999394,
+              "harness_user_cpu_seconds": 0.00021599999999999397,
+              "harness_system_cpu_seconds": 0.0010799999999999699,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.037212541908957064,
+            "delta": {
+              "child_user_cpu_seconds": 0.02741800000000083,
+              "child_system_cpu_seconds": 0.0067909999999997694,
+              "harness_user_cpu_seconds": 0.00018999999999991246,
+              "harness_system_cpu_seconds": 0.0010710000000000441,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.0386264999397099,
+            "delta": {
+              "child_user_cpu_seconds": 0.028866999999999976,
+              "child_system_cpu_seconds": 0.006605000000000416,
+              "harness_user_cpu_seconds": 0.00023200000000045407,
+              "harness_system_cpu_seconds": 0.0010509999999999131,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 114688,
+              "write_ops": 10
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.04374766699038446,
+            "delta": {
+              "child_user_cpu_seconds": 0.03097300000000125,
+              "child_system_cpu_seconds": 0.009523999999999866,
+              "harness_user_cpu_seconds": 0.00024400000000035504,
+              "harness_system_cpu_seconds": 0.0010999999999999899,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04151237499900162,
+            "delta": {
+              "child_user_cpu_seconds": 0.029588000000000392,
+              "child_system_cpu_seconds": 0.008687000000000111,
+              "harness_user_cpu_seconds": 0.00022400000000022402,
+              "harness_system_cpu_seconds": 0.0009580000000000144,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04182095907162875,
+            "delta": {
+              "child_user_cpu_seconds": 0.029782000000000863,
+              "child_system_cpu_seconds": 0.008561000000000263,
+              "harness_user_cpu_seconds": 0.000248000000000026,
+              "harness_system_cpu_seconds": 0.0011559999999999349,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04589433397632092,
+            "delta": {
+              "child_user_cpu_seconds": 0.03259100000000004,
+              "child_system_cpu_seconds": 0.009638999999999953,
+              "harness_user_cpu_seconds": 0.000236000000000125,
+              "harness_system_cpu_seconds": 0.0011319999999999109,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.036004666006192565,
+            "delta": {
+              "child_user_cpu_seconds": 0.025307999999998998,
+              "child_system_cpu_seconds": 0.007170999999999594,
+              "harness_user_cpu_seconds": 0.00023499999999998522,
+              "harness_system_cpu_seconds": 0.0011490000000000666,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 90112,
+              "write_ops": 11
+            }
+          },
+          {
+            "seconds": 0.03444283304270357,
+            "delta": {
+              "child_user_cpu_seconds": 0.024338999999999444,
+              "child_system_cpu_seconds": 0.006622000000000128,
+              "harness_user_cpu_seconds": 0.0001939999999995834,
+              "harness_system_cpu_seconds": 0.0009939999999999394,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 90112,
+              "write_ops": 11
+            }
+          },
+          {
+            "seconds": 0.03435087506659329,
+            "delta": {
+              "child_user_cpu_seconds": 0.024336999999999165,
+              "child_system_cpu_seconds": 0.006697000000000841,
+              "harness_user_cpu_seconds": 0.00021000000000004349,
+              "harness_system_cpu_seconds": 0.0009969999999999146,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 86016,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.037774208933115005,
+            "delta": {
+              "child_user_cpu_seconds": 0.02683100000000138,
+              "child_system_cpu_seconds": 0.007455999999999463,
+              "harness_user_cpu_seconds": 0.00022799999999989495,
+              "harness_system_cpu_seconds": 0.0010689999999999866,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 11
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.036514584091492,
+            "delta": {
+              "child_user_cpu_seconds": 0.02737100000000048,
+              "child_system_cpu_seconds": 0.006137999999999977,
+              "harness_user_cpu_seconds": 0.00021700000000013375,
+              "harness_system_cpu_seconds": 0.0010129999999999306,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03602279198821634,
+            "delta": {
+              "child_user_cpu_seconds": 0.02712800000000115,
+              "child_system_cpu_seconds": 0.006000000000000227,
+              "harness_user_cpu_seconds": 0.00019100000000005224,
+              "harness_system_cpu_seconds": 0.0010049999999999226,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03797254094388336,
+            "delta": {
+              "child_user_cpu_seconds": 0.02826099999999876,
+              "child_system_cpu_seconds": 0.006723000000000923,
+              "harness_user_cpu_seconds": 0.00021000000000004349,
+              "harness_system_cpu_seconds": 0.0010550000000000281,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.012071375036612153,
+            "delta": {
+              "child_user_cpu_seconds": 0.00463099999999983,
+              "child_system_cpu_seconds": 0.004367000000000232,
+              "harness_user_cpu_seconds": 0.00029199999999995896,
+              "harness_system_cpu_seconds": 0.0011200000000000099,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 77824,
+              "write_ops": 8
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 1.0019250420155004,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 6.90000000007629e-05,
+              "harness_system_cpu_seconds": 3.799999999998249e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 8462336,
+        "source": 43040768,
+        "ready": 43040768,
+        "created_0": 59924480,
+        "edited_0": 59932672,
+        "created_1": 76820480,
+        "edited_1": 76828672,
+        "created_2": 93708288,
+        "edited_2": 93716480,
+        "created_3": 110616576,
+        "edited_3": 110628864,
+        "final": 110628864
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "git",
+          "allocated_delta_bytes": 16883712,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 1,
+          "path": "git",
+          "allocated_delta_bytes": 16887808,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 2,
+          "path": "git",
+          "allocated_delta_bytes": 16879616,
+          "allocation_below_payload": false
+        },
+        {
+          "index": 3,
+          "path": "git",
+          "allocated_delta_bytes": 16900096,
+          "allocation_below_payload": false
+        }
+      ],
+      "device": "disk4",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1114112,
+          "write_ops": 8
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 103735296,
+        "write_ops": 1064
+      },
+      "checkout_sha256": [
+        "badf4028d4451dc8241efb31578326dc6eb67fa91966f34b518840834189888a",
+        "badf4028d4451dc8241efb31578326dc6eb67fa91966f34b518840834189888a",
+        "badf4028d4451dc8241efb31578326dc6eb67fa91966f34b518840834189888a",
+        "badf4028d4451dc8241efb31578326dc6eb67fa91966f34b518840834189888a"
+      ]
+    },
+    {
+      "arm": "strata",
+      "pair": 3,
+      "phases": {
+        "prepare": [
+          {
+            "seconds": 0.47615479200612754,
+            "delta": {
+              "child_user_cpu_seconds": 0.28151699999999913,
+              "child_system_cpu_seconds": 0.09201300000000145,
+              "harness_user_cpu_seconds": 0.03610800000000047,
+              "harness_system_cpu_seconds": 0.014832000000000178,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 34701312,
+              "write_ops": 348
+            }
+          }
+        ],
+        "register": [
+          {
+            "seconds": 0.05059483298100531,
+            "delta": {
+              "child_user_cpu_seconds": 0.012676000000000798,
+              "child_system_cpu_seconds": 0.009254000000000318,
+              "harness_user_cpu_seconds": 0.00026100000000006673,
+              "harness_system_cpu_seconds": 0.0013290000000001356,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 151552,
+              "write_ops": 16
+            }
+          }
+        ],
+        "warmup": [
+          {
+            "seconds": 0.08749254199210554,
+            "delta": {
+              "child_user_cpu_seconds": 0.04005499999999884,
+              "child_system_cpu_seconds": 0.04776700000000034,
+              "harness_user_cpu_seconds": 0.0002699999999995484,
+              "harness_system_cpu_seconds": 0.0012690000000001866,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 16941056,
+              "write_ops": 143
+            }
+          }
+        ],
+        "create": [
+          {
+            "seconds": 0.08982083399314433,
+            "delta": {
+              "child_user_cpu_seconds": 0.0442159999999987,
+              "child_system_cpu_seconds": 0.04156100000000151,
+              "harness_user_cpu_seconds": 0.00028100000000019776,
+              "harness_system_cpu_seconds": 0.0012939999999999063,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 245760,
+              "write_ops": 27
+            }
+          },
+          {
+            "seconds": 0.07712779205758125,
+            "delta": {
+              "child_user_cpu_seconds": 0.038801000000001196,
+              "child_system_cpu_seconds": 0.03529100000000085,
+              "harness_user_cpu_seconds": 0.00024400000000035504,
+              "harness_system_cpu_seconds": 0.0010330000000000616,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 253952,
+              "write_ops": 27
+            }
+          },
+          {
+            "seconds": 0.07837245904374868,
+            "delta": {
+              "child_user_cpu_seconds": 0.03910999999999909,
+              "child_system_cpu_seconds": 0.036286000000000485,
+              "harness_user_cpu_seconds": 0.00021800000000027353,
+              "harness_system_cpu_seconds": 0.0009409999999998586,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 266240,
+              "write_ops": 28
+            }
+          },
+          {
+            "seconds": 0.08813187503255904,
+            "delta": {
+              "child_user_cpu_seconds": 0.044601999999999364,
+              "child_system_cpu_seconds": 0.040903000000000134,
+              "harness_user_cpu_seconds": 0.0002779999999997784,
+              "harness_system_cpu_seconds": 0.0012430000000001051,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 270336,
+              "write_ops": 28
+            }
+          }
+        ],
+        "status_clean": [
+          {
+            "seconds": 0.08020550000946969,
+            "delta": {
+              "child_user_cpu_seconds": 0.029799000000000575,
+              "child_system_cpu_seconds": 0.01220999999999961,
+              "harness_user_cpu_seconds": 0.00027699999999963865,
+              "harness_system_cpu_seconds": 0.001655000000000184,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.07332900003530085,
+            "delta": {
+              "child_user_cpu_seconds": 0.027160000000000295,
+              "child_system_cpu_seconds": 0.009961000000000553,
+              "harness_user_cpu_seconds": 0.00021500000000074238,
+              "harness_system_cpu_seconds": 0.0009859999999999314,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.07490000000689179,
+            "delta": {
+              "child_user_cpu_seconds": 0.02783699999999989,
+              "child_system_cpu_seconds": 0.010163000000000366,
+              "harness_user_cpu_seconds": 0.00019499999999972317,
+              "harness_system_cpu_seconds": 0.0009129999999999416,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.07393854192923754,
+            "delta": {
+              "child_user_cpu_seconds": 0.026985999999999066,
+              "child_system_cpu_seconds": 0.01047599999999882,
+              "harness_user_cpu_seconds": 0.00023399999999984544,
+              "harness_system_cpu_seconds": 0.0010769999999999946,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 16777216,
+              "read_ops": 512,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          }
+        ],
+        "read": [
+          {
+            "seconds": 0.04277820896822959,
+            "delta": {
+              "child_user_cpu_seconds": 0.029853000000001018,
+              "child_system_cpu_seconds": 0.009270000000000778,
+              "harness_user_cpu_seconds": 0.00022099999999980469,
+              "harness_system_cpu_seconds": 0.001072000000000184,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.042166917002759874,
+            "delta": {
+              "child_user_cpu_seconds": 0.02969799999999978,
+              "child_system_cpu_seconds": 0.009130000000000749,
+              "harness_user_cpu_seconds": 0.00021399999999971442,
+              "harness_system_cpu_seconds": 0.0009829999999999561,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04151000001002103,
+            "delta": {
+              "child_user_cpu_seconds": 0.02952999999999939,
+              "child_system_cpu_seconds": 0.008971000000000728,
+              "harness_user_cpu_seconds": 0.00019299999999944362,
+              "harness_system_cpu_seconds": 0.0009120000000000239,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          },
+          {
+            "seconds": 0.04296212503686547,
+            "delta": {
+              "child_user_cpu_seconds": 0.030096000000000345,
+              "child_system_cpu_seconds": 0.009539999999999438,
+              "harness_user_cpu_seconds": 0.00021800000000027353,
+              "harness_system_cpu_seconds": 0.0010859999999999204,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "edit": [
+          {
+            "seconds": 0.035196500015445054,
+            "delta": {
+              "child_user_cpu_seconds": 0.02445200000000014,
+              "child_system_cpu_seconds": 0.006979000000001179,
+              "harness_user_cpu_seconds": 0.00023499999999998522,
+              "harness_system_cpu_seconds": 0.0012369999999999326,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 98304,
+              "write_ops": 12
+            }
+          },
+          {
+            "seconds": 0.03425149992108345,
+            "delta": {
+              "child_user_cpu_seconds": 0.02425799999999967,
+              "child_system_cpu_seconds": 0.006672000000000011,
+              "harness_user_cpu_seconds": 0.00019700000000000273,
+              "harness_system_cpu_seconds": 0.0009619999999999074,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 122880,
+              "write_ops": 12
+            }
+          },
+          {
+            "seconds": 0.034207999939098954,
+            "delta": {
+              "child_user_cpu_seconds": 0.02425799999999967,
+              "child_system_cpu_seconds": 0.006670999999998983,
+              "harness_user_cpu_seconds": 0.000172000000000061,
+              "harness_system_cpu_seconds": 0.0009790000000000632,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 147456,
+              "write_ops": 13
+            }
+          },
+          {
+            "seconds": 0.03437929099891335,
+            "delta": {
+              "child_user_cpu_seconds": 0.02426999999999957,
+              "child_system_cpu_seconds": 0.006899999999999906,
+              "harness_user_cpu_seconds": 0.00019400000000047157,
+              "harness_system_cpu_seconds": 0.0010209999999999386,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 135168,
+              "write_ops": 13
+            }
+          }
+        ],
+        "status_dirty": [
+          {
+            "seconds": 0.035730874980799854,
+            "delta": {
+              "child_user_cpu_seconds": 0.026826999999999046,
+              "child_system_cpu_seconds": 0.006116999999999706,
+              "harness_user_cpu_seconds": 0.00019299999999944362,
+              "harness_system_cpu_seconds": 0.0009879999999999889,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03622241597622633,
+            "delta": {
+              "child_user_cpu_seconds": 0.02722099999999905,
+              "child_system_cpu_seconds": 0.005988999999999578,
+              "harness_user_cpu_seconds": 0.00018999999999991246,
+              "harness_system_cpu_seconds": 0.0010110000000000952,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 94208,
+              "write_ops": 9
+            }
+          },
+          {
+            "seconds": 0.03797454200685024,
+            "delta": {
+              "child_user_cpu_seconds": 0.028491999999999962,
+              "child_system_cpu_seconds": 0.006287000000000376,
+              "harness_user_cpu_seconds": 0.0002519999999996969,
+              "harness_system_cpu_seconds": 0.0013769999999999616,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 102400,
+              "write_ops": 10
+            }
+          },
+          {
+            "seconds": 0.0113067920319736,
+            "delta": {
+              "child_user_cpu_seconds": 0.004141000000000616,
+              "child_system_cpu_seconds": 0.003982000000000596,
+              "harness_user_cpu_seconds": 0.00019900000000028228,
+              "harness_system_cpu_seconds": 0.0010829999999999451,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 77824,
+              "write_ops": 8
+            }
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 1.010051209013909,
+            "delta": {
+              "child_user_cpu_seconds": 0.0,
+              "child_system_cpu_seconds": 0.0,
+              "harness_user_cpu_seconds": 6.500000000020378e-05,
+              "harness_system_cpu_seconds": 4.2000000000097515e-05,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        ],
+        "maintain": [
+          {
+            "seconds": 0.02736154105514288,
+            "delta": {
+              "child_user_cpu_seconds": 0.015283000000000158,
+              "child_system_cpu_seconds": 0.011383999999999617,
+              "harness_user_cpu_seconds": 0.00022699999999975518,
+              "harness_system_cpu_seconds": 0.001086999999999838,
+              "child_input_blocks": 0,
+              "child_output_blocks": 0
+            },
+            "block_io": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 77824,
+              "write_ops": 9
+            }
+          }
+        ]
+      },
+      "allocated": {
+        "empty": 8462336,
+        "source": 43040768,
+        "ready": 59904000,
+        "created_0": 60002304,
+        "edited_0": 60014592,
+        "created_1": 60108800,
+        "edited_1": 60243968,
+        "created_2": 60346368,
+        "edited_2": 60485632,
+        "created_3": 60575744,
+        "edited_3": 60710912,
+        "final": 60710912
+      },
+      "worktrees": [
+        {
+          "index": 0,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 98304,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 1,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 94208,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 2,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 102400,
+          "allocation_below_payload": true
+        },
+        {
+          "index": 3,
+          "path": "seed-hit",
+          "allocated_delta_bytes": 90112,
+          "allocation_below_payload": true
+        }
+      ],
+      "registry": {
+        "excluded": [],
+        "registered": {
+          "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-gytoefjk/apfs/source/.git": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-gytoefjk/apfs/source"
+        },
+        "shim_directory": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-gytoefjk/apfs/state/bin",
+        "state": "/private/tmp/anton-rc-device.lOFXKGSh/strata-device-gytoefjk/apfs/state",
+        "trusted_roots": []
+      },
+      "warm_output": "{\"warm\":true}\n",
+      "maintain_output": "{\"warm\":true}\n",
+      "device": "disk4",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1114112,
+          "write_ops": 8
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 67108864,
+        "read_ops": 2048,
+        "write_bytes": 54173696,
+        "write_ops": 750
+      },
+      "checkout_sha256": [
+        "badf4028d4451dc8241efb31578326dc6eb67fa91966f34b518840834189888a",
+        "badf4028d4451dc8241efb31578326dc6eb67fa91966f34b518840834189888a",
+        "badf4028d4451dc8241efb31578326dc6eb67fa91966f34b518840834189888a",
+        "badf4028d4451dc8241efb31578326dc6eb67fa91966f34b518840834189888a"
+      ]
+    }
+  ]
+}
