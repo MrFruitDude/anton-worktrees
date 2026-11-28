@@ -1,0 +1,431 @@
+--- a/src/seed.rs
++++ b/src/seed.rs
+@@ -6,6 +6,8 @@
+ mod native;
+ #[cfg(target_os = "macos")]
+ mod pages;
++#[cfg(target_os = "macos")]
++mod stream;
+ 
+ use anyhow::{ensure, Context, Result};
+ use sha2::{Digest, Sha256};
+@@ -477,14 +479,25 @@
+     }
+     Ok(())
+ }
++#[derive(Debug)]
++struct UnsupportedPair;
++impl std::fmt::Display for UnsupportedPair {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        write!(f, "unsupported donor/target pair")
++    }
++}
++impl std::error::Error for UnsupportedPair {}
+ pub fn qualify_adjacent(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result<()> {
+-    create_seed_mode(
+-        git,
+-        &repo.canonicalize()?,
+-        &std::path::absolute(cache)?,
+-        reference,
+-        true,
+-    )
++    let repo = repo.canonicalize()?;
++    let cache = std::path::absolute(cache)?;
++    match create_seed_mode(git, &repo, &cache, reference, true) {
++        Err(e) if std::env::var_os("QUALIFY_STREAM").is_some() && e.is::<UnsupportedPair>() => {
++            // This specific refusal happens under the lock, before cloning or publishing.
++            println!("stream_full_git_fallback");
++            create_seed_mode(git, &repo, &cache, reference, false)
++        }
++        other => other,
++    }
+ }
+ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result<()> {
+     create_seed_mode(git, repo, cache, reference, false)
+@@ -562,7 +575,12 @@
+             let (bytes, entries) = read_index(&base)?;
+             donor_bundle = Some(base.clone());
+             let old_tree = checked(private_git(git, repo).args(["ls-tree", "-rz", &parent.tree]))?;
+-            portable_pair(&old_tree, &tree)?;
++            if let Err(e) = portable_pair(&old_tree, &tree) {
++                if std::env::var_os("QUALIFY_STREAM").is_some() {
++                    return Err(e.context(UnsupportedPair));
++                }
++                return Err(e);
++            }
+             native::clone(&base.join("tree"), &root, entries)?;
+             let movement = building.path().join("movement-index");
+             write_new(&movement, &bytes)?;
+@@ -589,6 +607,12 @@
+             } else {
+                 Vec::new()
+             };
++            #[cfg(target_os = "macos")]
++            let streamed = if std::env::var_os("QUALIFY_STREAM").is_some() {
++                stream::prepare(git, repo, &root, &movement, &old_tree, &tree)?
++            } else {
++                Vec::new()
++            };
+             // Reset only the private clone. The source index has zero stat entries.
+             // In two-tree mode Git preserves identical entries and replaces changed ones.
+             checked(command().env("GIT_INDEX_FILE", &movement).args([
+@@ -602,6 +626,8 @@
+             if !reserve.is_empty() {
+                 pages::finish(reserve)?;
+             }
++            #[cfg(target_os = "macos")]
++            stream::verify_unreplaced(&streamed)?;
+             for (path, before) in &witnesses {
+                 let after = path.symlink_metadata()?;
+                 ensure!(
+--- /dev/null
++++ b/src/seed/stream.rs
+@@ -0,0 +1,348 @@
++// Bounded qualification of raw, equal-length blob changes on private APFS clones.
++use super::{checked, native, private_git, Result};
++use anyhow::{ensure, Context};
++use sha1::Sha1;
++use sha2::{Digest, Sha256};
++use std::{
++    collections::HashMap,
++    fs,
++    io::{BufRead, BufReader, Read, Write},
++    os::{
++        fd::AsRawFd,
++        macos::fs::MetadataExt as Mac,
++        unix::{
++            ffi::OsStrExt,
++            fs::{FileExt, MetadataExt, OpenOptionsExt},
++        },
++    },
++    path::{Path, PathBuf},
++    process::{Command, Stdio},
++};
++
++const PAGE: usize = 4096;
++const MAX_FILE: u64 = 16 << 20;
++const MIN_FILE: u64 = 256 << 10;
++const MAX_PATCH: usize = 1 << 20;
++
++struct Blob<'a> {
++    key: &'a [u8],
++    row: &'a [u8],
++    oid: &'a str,
++    mode: &'a [u8],
++}
++fn blobs(tree: &[u8]) -> impl Iterator<Item = Blob<'_>> {
++    tree.split(|x| *x == 0).filter_map(|row| {
++        let tab = row.iter().position(|b| *b == b'\t')?;
++        let head = &row[..tab];
++        if !head.starts_with(b"100644 blob ") && !head.starts_with(b"100755 blob ") {
++            return None;
++        }
++        Some(Blob {
++            key: &row[tab + 1..],
++            row,
++            oid: std::str::from_utf8(&head[12..]).ok()?,
++            mode: &head[..6],
++        })
++    })
++}
++
++enum Hash {
++    Sha1(Sha1),
++    Sha256(Sha256),
++}
++impl Hash {
++    fn new(oid: &str, len: u64) -> Result<Self> {
++        let mut h = match oid.len() {
++            40 => Self::Sha1(Sha1::new()),
++            64 => Self::Sha256(Sha256::new()),
++            _ => anyhow::bail!("unknown object format"),
++        };
++        h.update(format!("blob {len}\0").as_bytes());
++        Ok(h)
++    }
++    fn update(&mut self, bytes: &[u8]) {
++        match self {
++            Self::Sha1(h) => h.update(bytes),
++            Self::Sha256(h) => h.update(bytes),
++        }
++    }
++    fn matches(self, want: &str) -> bool {
++        match self {
++            Self::Sha1(h) => format!("{:x}", h.finalize()) == want,
++            Self::Sha256(h) => format!("{:x}", h.finalize()) == want,
++        }
++    }
++}
++
++struct Candidate<'a> {
++    new: Blob<'a>,
++    old: &'a str,
++    file: fs::File,
++    path: PathBuf,
++    len: u64,
++}
++pub(super) struct Patched {
++    path: PathBuf,
++    stat: (u64, i64, i64, i64, i64),
++}
++fn stamp(m: &fs::Metadata) -> (u64, i64, i64, i64, i64) {
++    (
++        m.ino(),
++        m.ctime(),
++        m.ctime_nsec(),
++        m.mtime(),
++        m.mtime_nsec(),
++    )
++}
++pub(super) fn verify_unreplaced(patched: &[Patched]) -> Result<()> {
++    for p in patched {
++        ensure!(
++            p.stat == stamp(&p.path.symlink_metadata()?),
++            "Git rewrote a streamed inode"
++        );
++    }
++    Ok(())
++}
++fn raw_config(git: &Path, repo: &Path) -> Result<bool> {
++    let conf = checked(private_git(git, repo).args(["config", "--null", "--list"]))?;
++    Ok(!conf.split(|b| *b == 0).any(|r| {
++        let key = r.split(|b| *b == b'\n').next().unwrap_or_default();
++        key.starts_with(b"filter.")
++            || matches!(key, b"core.eol" | b"core.safecrlf" | b"core.attributesfile")
++            || (key == b"core.autocrlf"
++                && !matches!(
++                    r,
++                    b"core.autocrlf\nfalse" | b"core.autocrlf\n0" | b"core.autocrlf\nno"
++                ))
++    }))
++}
++
++fn read_batch<T>(
++    mut cmd: Command,
++    input: &[u8],
++    work: impl FnOnce(&mut BufReader<std::process::ChildStdout>) -> Result<T>,
++) -> Result<T> {
++    let mut child = cmd
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::null())
++        .spawn()?;
++    let result = (|| {
++        child.stdin.take().context("Git stdin")?.write_all(input)?;
++        let mut out = BufReader::new(child.stdout.take().context("Git stdout")?);
++        let v = work(&mut out)?;
++        ensure!(out.fill_buf()?.is_empty(), "unexpected Git batch output");
++        Ok(v)
++    })();
++    if result.is_err() {
++        let _ = child.kill();
++    }
++    let status = child.wait()?;
++    let value = result?;
++    ensure!(status.success(), "private Git batch failed");
++    Ok(value)
++}
++fn header(r: &mut impl BufRead, oid: &str) -> Result<u64> {
++    let mut line = String::new();
++    r.take(192).read_line(&mut line)?;
++    let words: Vec<_> = line.trim_end().split(' ').collect();
++    ensure!(
++        words.len() == 3 && words[0] == oid && words[1] == "blob" && line.ends_with('\n'),
++        "invalid blob header"
++    );
++    Ok(words[2].parse()?)
++}
++fn eligible(file: &fs::File, path: &Path, len: u64) -> Result<bool> {
++    let m = file.metadata()?;
++    let p = std::ffi::CString::new(path.as_os_str().as_bytes())?;
++    let dense = unsafe {
++        libc::lseek(file.as_raw_fd(), 0, libc::SEEK_DATA) == 0
++            && libc::lseek(file.as_raw_fd(), 0, libc::SEEK_HOLE) == len as i64
++    };
++    Ok(m.is_file()
++        && m.nlink() == 1
++        && m.len() == len
++        && m.st_flags() == 0
++        && m.mode() & 0o7000 == 0
++        && dense
++        && unsafe { libc::listxattr(p.as_ptr(), std::ptr::null_mut(), 0, libc::XATTR_NOFOLLOW) }
++            == 0
++        && native::no_acl(path).is_ok())
++}
++
++pub(super) fn prepare(
++    git: &Path,
++    repo: &Path,
++    root: &Path,
++    index: &Path,
++    old: &[u8],
++    new: &[u8],
++) -> Result<Vec<Patched>> {
++    if !raw_config(git, repo)? {
++        println!("stream_config_fallback");
++        return Ok(Vec::new());
++    }
++    let older: HashMap<_, _> = blobs(old).map(|b| (b.key, (b.mode, b.oid))).collect();
++    let mut budget = 64 << 20;
++    let mut all = Vec::new();
++    for b in blobs(new) {
++        let Some(&(mode, oid)) = older.get(b.key) else {
++            continue;
++        };
++        if mode != b.mode || oid == b.oid {
++            continue;
++        }
++        let path = root.join(std::ffi::OsStr::from_bytes(b.key));
++        let m = path.symlink_metadata()?;
++        if !m.is_file() || !(MIN_FILE..=MAX_FILE).contains(&m.len()) || m.len() > budget {
++            continue;
++        }
++        let Ok(file) = fs::OpenOptions::new()
++            .read(true)
++            .write(true)
++            .custom_flags(libc::O_NOFOLLOW)
++            .open(&path)
++        else {
++            continue;
++        };
++        if !eligible(&file, &path, m.len())? {
++            continue;
++        }
++        budget -= m.len();
++        all.push(Candidate {
++            new: b,
++            old: oid,
++            file,
++            path,
++            len: m.len(),
++        });
++        if all.len() == 8 {
++            break;
++        }
++    }
++    if all.is_empty() {
++        return Ok(Vec::new());
++    }
++    let batch = |arg: &str| {
++        let mut c = private_git(git, repo);
++        c.args(["cat-file", arg]);
++        c
++    };
++    let input = |items: &[Candidate<'_>]| {
++        items
++            .iter()
++            .map(|c| format!("{}\n", c.new.oid))
++            .collect::<String>()
++    };
++    let sizes = read_batch(batch("--batch-check"), input(&all).as_bytes(), |r| {
++        all.iter()
++            .map(|c| header(r, c.new.oid))
++            .collect::<Result<Vec<_>>>()
++    })?;
++    let selected: Vec<_> = all
++        .into_iter()
++        .zip(sizes)
++        .filter(|(c, n)| c.len == *n)
++        .map(|(c, _)| c)
++        .collect();
++    if selected.is_empty() {
++        return Ok(Vec::new());
++    }
++    let (patched, rows, bytes, streamed) =
++        read_batch(batch("--batch"), input(&selected).as_bytes(), |r| {
++            let mut patched = Vec::new();
++            let mut rows = Vec::new();
++            let mut bytes = 0;
++            let mut streamed = 0;
++            for c in &selected {
++                ensure!(header(r, c.new.oid)? == c.len, "batch size changed");
++                let file = &c.file;
++                let mut allow = true;
++                let mut old_hash = Hash::new(c.old, c.len)?;
++                let mut new_hash = Hash::new(c.new.oid, c.len)?;
++                let (mut before, mut after) = ([0u8; PAGE], [0u8; PAGE]);
++                let mut runs: Vec<(u64, Vec<u8>)> = Vec::new();
++                let mut changed = 0;
++                for off in (0..c.len).step_by(PAGE) {
++                    let n = (c.len - off).min(PAGE as u64) as usize;
++                    file.read_exact_at(&mut before[..n], off)?;
++                    r.read_exact(&mut after[..n])?;
++                    old_hash.update(&before[..n]);
++                    new_hash.update(&after[..n]);
++                    if allow && before[..n] != after[..n] {
++                        changed += n;
++                        if changed > MAX_PATCH.min(c.len as usize / 4) {
++                            runs.clear();
++                            allow = false;
++                            continue;
++                        }
++                        if let Some((start, data)) = runs.last_mut() {
++                            if *start + data.len() as u64 == off {
++                                data.extend_from_slice(&after[..n]);
++                                continue;
++                            }
++                        }
++                        runs.push((off, after[..n].to_vec()));
++                    }
++                }
++                let mut newline = [0; 1];
++                r.read_exact(&mut newline)?;
++                ensure!(
++                    newline == [b'\n'] && new_hash.matches(c.new.oid),
++                    "target blob integrity mismatch"
++                );
++                ensure!(
++                    old_hash.matches(c.old),
++                    "donor file differs from its Git object"
++                );
++                streamed += c.len;
++                if !allow || runs.is_empty() {
++                    continue;
++                }
++                for (off, data) in &runs {
++                    file.write_all_at(data, *off)?;
++                }
++                let mut verify = Hash::new(c.new.oid, c.len)?;
++                for off in (0..c.len).step_by(PAGE) {
++                    let n = (c.len - off).min(PAGE as u64) as usize;
++                    file.read_exact_at(&mut after[..n], off)?;
++                    verify.update(&after[..n]);
++                }
++                ensure!(
++                    verify.matches(c.new.oid),
++                    "patched inode failed blob verification"
++                );
++                ensure!(eligible(file, &c.path, c.len)?, "private metadata changed");
++                rows.extend_from_slice(c.new.row);
++                rows.push(0);
++                bytes += changed;
++                patched.push(Patched {
++                    path: c.path.clone(),
++                    stat: stamp(&file.metadata()?),
++                });
++            }
++            Ok((patched, rows, bytes, streamed))
++        })?;
++    if !rows.is_empty() {
++        // A second pipe is unnecessary here. The bounded NUL-delimited index batch is
++        // private, carries no blob data, and avoids argv limits on long Git paths.
++        let mut input = tempfile::tempfile_in(index.parent().context("index parent")?)?;
++        use std::io::Seek;
++        input.write_all(&rows)?;
++        input.rewind()?;
++        checked(
++            private_git(git, repo)
++                .env("GIT_WORK_TREE", root)
++                .env("GIT_INDEX_FILE", index)
++                .args(["update-index", "-z", "--index-info"])
++                .stdin(input),
++        )?;
++    }
++    println!(
++        "streamed_files={} blob_bytes={} page_bytes={}",
++        patched.len(),
++        streamed,
++        bytes
++    );
++    Ok(patched)
++}
