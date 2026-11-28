@@ -144,6 +144,35 @@ fn mount_id(file: &File) -> Result<u64> {
 }
 
 fn stamp(file: &File) -> Result<Stamp> {
+    // One query on the already pinned descriptor carries the same mount ID as
+    // fdinfo. Older kernels and restricted processes can still use fdinfo.
+    let mask = libc::STATX_MNT_ID | libc::STATX_UID | libc::STATX_INO;
+    let mut stat = std::mem::MaybeUninit::<libc::statx>::zeroed();
+    let result = unsafe {
+        libc::syscall(
+            libc::SYS_statx,
+            file.as_raw_fd(),
+            c"".as_ptr(),
+            libc::AT_EMPTY_PATH,
+            mask,
+            stat.as_mut_ptr(),
+        )
+    };
+    if result == 0 {
+        let stat = unsafe { stat.assume_init() };
+        if stat.stx_mask & mask == mask {
+            return Ok(Stamp {
+                mount: stat.stx_mnt_id,
+                dev: libc::makedev(stat.stx_dev_major, stat.stx_dev_minor),
+                ino: stat.stx_ino,
+                uid: stat.stx_uid,
+            });
+        }
+    }
+    proc_stamp(file)
+}
+
+fn proc_stamp(file: &File) -> Result<Stamp> {
     let m = file.metadata()?;
     Ok(Stamp {
         mount: mount_id(file)?,
@@ -1026,4 +1055,24 @@ pub fn scan(
         "complete"
     };
     report.value(status)
+}
+
+#[cfg(test)]
+mod stamp_tests {
+    use super::*;
+
+    #[test]
+    fn pinned_descriptors_match_proc_and_distinguish_a_replacement() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path().join("root");
+        fs::create_dir(&root).unwrap();
+        let old = root_dir(&root).unwrap();
+        fs::rename(&root, temp.path().join("moved")).unwrap();
+        fs::create_dir(&root).unwrap();
+        let new = root_dir(&root).unwrap();
+        for fd in [&old, &new, &root_dir(Path::new("/proc")).unwrap()] {
+            assert!(stamp(fd).unwrap() == proc_stamp(fd).unwrap());
+        }
+        assert!(stamp(&old).unwrap() != stamp(&new).unwrap());
+    }
 }
