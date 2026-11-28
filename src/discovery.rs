@@ -40,10 +40,10 @@ struct OpenHow {
 }
 
 #[cfg(target_os = "linux")]
-fn open_path(dir: RawFd, name: &[u8]) -> io::Result<File> {
+fn open_beneath(dir: RawFd, name: impl Into<Vec<u8>>, flags: i32) -> io::Result<File> {
     let name = CString::new(name).map_err(|_| io::Error::from_raw_os_error(libc::EINVAL))?;
     let how = OpenHow {
-        flags: (O_PATH | libc::O_CLOEXEC) as u64,
+        flags: (flags | libc::O_CLOEXEC) as u64,
         mode: 0,
         resolve: RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS | RESOLVE_NO_XDEV,
     };
@@ -64,19 +64,11 @@ fn open_path(dir: RawFd, name: &[u8]) -> io::Result<File> {
 
 #[cfg(target_os = "linux")]
 fn child_dir(parent: RawFd, name: &[u8]) -> io::Result<File> {
-    let pin = open_path(parent, name)?;
-    let dot = CString::new(".").unwrap();
-    let fd = unsafe {
-        libc::openat(
-            pin.as_raw_fd(),
-            dot.as_ptr(),
-            libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC,
-        )
-    };
-    if fd < 0 {
-        return Err(io::Error::last_os_error());
-    }
-    let file = unsafe { File::from_raw_fd(fd) };
+    // Traversing the final dot still requires search permission on the child.
+    let mut path = Vec::with_capacity(name.len() + 3);
+    path.extend_from_slice(name);
+    path.extend_from_slice(b"/.");
+    let file = open_beneath(parent, path, libc::O_RDONLY | libc::O_DIRECTORY)?;
     let m = file.metadata()?;
     if m.uid() != unsafe { libc::getuid() } || m.mode() & 0o022 != 0 {
         return Err(io::Error::from_raw_os_error(libc::EACCES));
@@ -99,7 +91,7 @@ fn open_anchor(path: &Path) -> Result<File> {
 
 #[cfg(target_os = "linux")]
 fn read_metadata(root: RawFd, name: &[u8]) -> Option<Vec<u8>> {
-    let pinned = open_path(root, name).ok()?;
+    let pinned = open_beneath(root, name, O_PATH).ok()?;
     let mut st: libc::stat = unsafe { std::mem::zeroed() };
     if unsafe { libc::fstat(pinned.as_raw_fd(), &mut st) } != 0 {
         return None;
@@ -440,7 +432,7 @@ pub fn discover(
                 work += 1;
                 continue;
             }
-            let mut dir = anchor.try_clone()?;
+            let mut dir = anchor;
             let mut good = true;
             for c in rel.components() {
                 if let std::path::Component::Normal(s) = c {
@@ -523,7 +515,6 @@ pub fn discover(
                 inactive.insert(idx);
             }
             state["next"] = json!((idx + 1) % valid.len());
-            drop(anchor);
         }
         state["scans"] = scans;
         Ok(found)
@@ -534,6 +525,42 @@ pub fn discover(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn child_dirs_require_search_permission_and_safe_type() {
+        use std::os::unix::fs::{symlink, PermissionsExt};
+
+        let root = tempfile::tempdir().unwrap();
+        let trusted = root.path().join("trusted");
+        fs::create_dir(&trusted).unwrap();
+        fs::set_permissions(&trusted, fs::Permissions::from_mode(0o700)).unwrap();
+        let anchor = open_anchor(root.path()).unwrap();
+        let open = |name: &[u8]| child_dir(anchor.as_raw_fd(), name);
+        assert_eq!(
+            open(b"trusted").unwrap().metadata().unwrap().ino(),
+            trusted.metadata().unwrap().ino()
+        );
+        symlink(&trusted, root.path().join("link")).unwrap();
+        assert_eq!(open(b"link").unwrap_err().raw_os_error(), Some(libc::ELOOP));
+        fs::write(root.path().join("regular"), b"data").unwrap();
+        let fifo = CString::new(root.path().join("fifo").as_os_str().as_bytes()).unwrap();
+        assert_eq!(unsafe { libc::mkfifo(fifo.as_ptr(), 0o600) }, 0);
+        for name in [b"regular".as_slice(), b"fifo"] {
+            assert_eq!(open(name).unwrap_err().raw_os_error(), Some(libc::ENOTDIR));
+        }
+        fs::set_permissions(&trusted, fs::Permissions::from_mode(0o770)).unwrap();
+        assert_eq!(
+            open(b"trusted").unwrap_err().raw_os_error(),
+            Some(libc::EACCES)
+        );
+        if unsafe { libc::geteuid() } != 0 {
+            fs::set_permissions(&trusted, fs::Permissions::from_mode(0o400)).unwrap();
+            assert_eq!(
+                open(b"trusted").unwrap_err().raw_os_error(),
+                Some(libc::EACCES)
+            );
+        }
+    }
+
     #[test]
     fn pointer_parent_resolution() {
         assert_eq!(
