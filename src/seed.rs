@@ -1,6 +1,8 @@
 //! Private filesystem seeds for Git worktrees. A miss is safe to replay only
 //! before registration, or after Git has removed the temporary registration.
 
+#[cfg(target_os = "macos")]
+mod apfs_donor;
 #[cfg(target_os = "linux")]
 mod donor;
 mod native;
@@ -437,6 +439,8 @@ const WARM_STAGE_PREFIX: &str = ".warm-building-";
 const WARM_STAGE_ID_LEN: usize = 32;
 const WARM_STAGE_MARKER: &str = ".anton-warm-attempt";
 const WARM_STAGE_SIGNATURE: &[u8] = b"anton-warm-stage-v1\n";
+#[cfg(target_os = "macos")]
+const WARM_STAGE_DONOR: &str = "apfs-donor";
 
 fn warm_stage(directory: &Path) -> Result<TempDir> {
     // A Git child can outlive its worker. Give every attempt an exclusive,
@@ -499,8 +503,23 @@ fn reclaim_warm_stage(entry: &fs::DirEntry) -> Result<bool> {
     } else {
         native::discard(&tree)?;
     }
+    #[cfg(target_os = "macos")]
+    reclaim_donor_stage(&path.join(WARM_STAGE_DONOR))?;
     fs::remove_dir_all(path)?;
     Ok(true)
+}
+
+#[cfg(target_os = "macos")]
+fn reclaim_donor_stage(path: &Path) -> Result<()> {
+    if absent(path) {
+        return Ok(());
+    }
+    if path.symlink_metadata()?.file_type().is_symlink() {
+        return Ok(fs::remove_file(path)?);
+    }
+    private(path)?;
+    apfs_donor::clear_workspace(path)?;
+    Ok(fs::remove_dir(path)?)
 }
 
 fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result<()> {
@@ -554,6 +573,20 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
         checked(command().args(["checkout-index", "--all"]))?;
         #[cfg(target_os = "linux")]
         let _ = donor::share(repo, &root, &tree);
+        #[cfg(target_os = "macos")]
+        {
+            let donor_scratch = building.path().join(WARM_STAGE_DONOR);
+            DirBuilder::new().mode(0o700).create(&donor_scratch)?;
+            let sharing = apfs_donor::share(repo, &root, &donor_scratch, &tree);
+            reclaim_donor_stage(&donor_scratch)?;
+            if sharing.is_err() {
+                // Even a failed post-swap rollback cannot publish an uncertain seed.
+                native::discard(&root)?;
+                native::create(&root)?;
+                fs::set_permissions(&root, fs::Permissions::from_mode(mode))?;
+                checked(command().args(["checkout-index", "--all"]))?;
+            }
+        }
         ensure!(
             inspect(git, repo, reference, mode, &mut attributes, None)? == checkout,
             "checkout inputs changed"
