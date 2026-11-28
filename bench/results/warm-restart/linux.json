@@ -1,0 +1,183 @@
+{
+  "filesystem": "btrfs",
+  "os": "linux",
+  "binaries": {
+    "candidate": "f72a98d972e119eb4eb54d19812be6694cb954bc2969755c297bb0c18d2c5586",
+    "control": "d268a9b39876e0656e7119d5a14db2f81819e238d1bfabf5fbb8a9263072bdc4"
+  },
+  "control_restart": {
+    "killed_signal": "SIGKILL",
+    "claim_survived": false,
+    "requested_warm_after_restart": false,
+    "native_seed_hit": false,
+    "isolated_edit": true,
+    "outside_and_unknown_preserved": false,
+    "seed_inventory": {
+      "after_kill": {
+        "abandoned_probes": 1,
+        "abandoned_builds": 1,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 137,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 0,
+        "completed_sealed": 0
+      },
+      "after_retry": {
+        "abandoned_probes": 1,
+        "abandoned_builds": 1,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 137,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 1,
+        "completed_sealed": 1
+      },
+      "after_clear": {
+        "abandoned_probes": 1,
+        "abandoned_builds": 1,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 137,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 0,
+        "completed_sealed": 0
+      }
+    }
+  },
+  "candidate_restart": {
+    "killed_signal": "SIGKILL",
+    "claim_survived": true,
+    "requested_warm_after_restart": true,
+    "native_seed_hit": true,
+    "isolated_edit": true,
+    "outside_and_unknown_preserved": true,
+    "seed_inventory": {
+      "after_kill": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 1,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 137,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 0,
+        "completed_sealed": 0
+      },
+      "after_retry": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 0,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 0,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 2,
+        "completed_sealed": 2
+      },
+      "after_clear": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 0,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 0,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 0,
+        "completed_sealed": 0
+      }
+    }
+  },
+  "candidate_restart_after_payload": {
+    "killed_signal": "SIGKILL",
+    "claim_survived": true,
+    "requested_warm_after_restart": true,
+    "native_seed_hit": true,
+    "isolated_edit": true,
+    "outside_and_unknown_preserved": true,
+    "seed_inventory": {
+      "after_kill": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 1,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 137,
+        "abandoned_payload_files": 1,
+        "abandoned_payload_bytes": 131072,
+        "completed_seeds": 0,
+        "completed_sealed": 0
+      },
+      "after_retry": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 0,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 0,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 2,
+        "completed_sealed": 2
+      },
+      "after_clear": {
+        "abandoned_probes": 0,
+        "abandoned_builds": 0,
+        "abandoned_sealed": 0,
+        "abandoned_index_bytes": 0,
+        "abandoned_payload_files": 0,
+        "abandoned_payload_bytes": 0,
+        "completed_seeds": 0,
+        "completed_sealed": 0
+      }
+    }
+  },
+  "clear_before_retry": {
+    "claim_survived_clear": true,
+    "outside_and_unknown_preserved": true,
+    "native_seed_hit": true,
+    "before_clear": {
+      "abandoned_probes": 0,
+      "abandoned_builds": 1,
+      "abandoned_sealed": 0,
+      "abandoned_index_bytes": 137,
+      "abandoned_payload_files": 1,
+      "abandoned_payload_bytes": 131072,
+      "completed_seeds": 0,
+      "completed_sealed": 0
+    },
+    "after_clear": {
+      "abandoned_probes": 0,
+      "abandoned_builds": 0,
+      "abandoned_sealed": 0,
+      "abandoned_index_bytes": 0,
+      "abandoned_payload_files": 0,
+      "abandoned_payload_bytes": 0,
+      "completed_seeds": 0,
+      "completed_sealed": 0
+    }
+  },
+  "live_orphan": {
+    "worker_only_killed": true,
+    "late_native_checkout_rejected": true,
+    "attempt_paths_distinct": true,
+    "native_seed_hit": true
+  },
+  "latest_while_warming_then_finish": {
+    "newer_request_survived": true,
+    "latest_seed_hit": true,
+    "old_seed_hit": true,
+    "old_worker_killed": false
+  },
+  "latest_while_warming_then_kill": {
+    "newer_request_survived": true,
+    "latest_seed_hit": true,
+    "old_seed_hit": false,
+    "old_worker_killed": true
+  },
+  "invalid_and_legacy": {
+    "missing_revision_discarded": true,
+    "untrusted_executable_discarded": true,
+    "unsafe_ref_discarded": true,
+    "malformed_json_discarded": true,
+    "symlink_discarded": true,
+    "legacy_request_seed_hit": true
+  },
+  "versions": {
+    "candidate": "strata-worktrees 0.2.0-rc.3",
+    "control": "strata-worktrees 0.2.0-rc.2"
+  }
+}
