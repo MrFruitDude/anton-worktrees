@@ -1,12 +1,12 @@
-# Anton Worktrees (`v0.3.0-alpha.1` preview)
+# Anton Worktrees (`v0.3.0-alpha.2` preview)
 
 <!-- Written by Gemini 4 Neon (High). -->
 
-Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS without decompressing on open. Installing this preview also enables bounded sharing of equal blocks in different revisions of tracked paths on Btrfs. Only the Bun scan needs the environment switch. For the standard release candidate, see [v0.2.0-rc.2](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.2).
+Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS without decompressing on open. Installing this preview also enables bounded sharing of equal blocks in different revisions of tracked paths on Btrfs. The optional Bun and [Cargo output scans](docs/experimental-cargo.md) each have an environment switch. For the standard release candidate, see [v0.2.0-rc.4](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.4).
 
 ## Install
 
-Download an archive and `.sha256` from [v0.3.0-alpha.1](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.3.0-alpha.1), or build from source with `cargo build --release --locked && ./target/release/strata-worktrees install`.
+Download an archive and `.sha256` from [v0.3.0-alpha.2](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.3.0-alpha.2), or build from source with `cargo build --release --locked && ./target/release/strata-worktrees install`.
 
 ```sh
 shasum -a 256 -c anton-worktrees-*.tar.gz.sha256 &&

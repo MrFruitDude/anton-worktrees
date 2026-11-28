@@ -19,11 +19,11 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-#[path = "linux_worker/bun.rs"]
-mod bun;
 #[cfg(test)]
 #[path = "linux_worker/encoded_tests.rs"]
 mod encoded_tests;
+#[path = "linux_worker/outputs.rs"]
+mod outputs;
 #[path = "linux_worker/partial.rs"]
 mod partial;
 
@@ -69,9 +69,9 @@ struct Report {
     bytes_skipped_mapped_shared: u64,
     partial: partial::Report,
     #[serde(skip_serializing_if = "Option::is_none")]
-    bun_outputs: Option<bun::Report>,
+    bun_outputs: Option<outputs::Report>,
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    cargo_outputs: BTreeMap<&'static str, bun::Report>,
+    cargo_outputs: BTreeMap<&'static str, outputs::Report>,
     limited: bool,
     status: &'static str,
 }
@@ -1257,29 +1257,33 @@ pub(crate) fn scan_with_location(
     let exact_bytes = report.bytes_submitted + report.bytes_skipped_mapped_shared;
     let mut remaining_bytes = max_bytes.saturating_sub(exact_bytes);
     let mut remaining_files = max_files.saturating_sub(report.files_checked);
-    let mut directory_budget = bun::MAX_DIR_OPS;
-    let mut scan_outputs = |layout| -> Result<bun::Report> {
-        let result = bun::scan(
+    let mut output_files = remaining_files.min(outputs::MAX_FILES);
+    let mut output_bytes = remaining_bytes.min(outputs::MAX_BYTES);
+    let mut directory_budget = outputs::MAX_DIR_OPS;
+    let mut scan_outputs = |layout| -> Result<outputs::Report> {
+        let result = outputs::scan(
             &tx,
             &roots,
-            remaining_files,
-            remaining_bytes,
+            output_files,
+            output_bytes,
             block,
             layout,
             directory_budget,
         )?;
+        output_files -= result.files_checked;
+        output_bytes -= result.bytes_used();
         remaining_files -= result.files_checked;
         remaining_bytes -= result.bytes_used();
         directory_budget -= result.directory_operations;
         Ok(result)
     };
     if std::env::var_os("STRATA_BUN_OUTPUTS").as_deref() == Some(OsStr::new("1")) {
-        report.bun_outputs = Some(scan_outputs(bun::Layout::Bun)?);
+        report.bun_outputs = Some(scan_outputs(outputs::Layout::Bun)?);
     }
     if std::env::var_os("STRATA_CARGO_OUTPUTS").as_deref() == Some(OsStr::new("1")) {
         for (name, layout) in [
-            ("debug", bun::Layout::CargoDebug),
-            ("release", bun::Layout::CargoRelease),
+            ("debug", outputs::Layout::CargoDebug),
+            ("release", outputs::Layout::CargoRelease),
         ] {
             report.cargo_outputs.insert(name, scan_outputs(layout)?);
         }

@@ -34,9 +34,9 @@ impl Layout {
 }
 
 const MIN_FILE: u64 = 64 << 10;
-const MAX_BYTES: u64 = 16 << 20;
+pub(super) const MAX_BYTES: u64 = 16 << 20;
 const MAX_FILE: u64 = MAX_BYTES / MAX_DONORS as u64;
-const MAX_FILES: usize = 64;
+pub(super) const MAX_FILES: usize = 64;
 pub(super) const MAX_DIR_OPS: usize = 512;
 const MAX_DEPTH: usize = 24;
 const MAX_DONORS: usize = 4;
