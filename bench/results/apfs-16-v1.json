@@ -1,0 +1,93 @@
+{
+  "platform": {
+    "macos": "27.2.1",
+    "machine": "arm64",
+    "git": "git version 2.55.0",
+    "python": "3.14.8"
+  },
+  "protocol": {
+    "allocation": "Fresh 4 GiB sparse APFS image per arm. Container used measured after sync and detach/reattach for empty image, checked-out repo with topic refs, and populated repo including Git worktree indexes and Strata state.",
+    "timing": "Sequentially invoke worktree creation, retaining all linked worktrees. Strata total includes registration and cold seed preparation, then uses strata.py dispatch. Setup, filesystem settlement and verification are untimed.",
+    "verification": "All Git registrations, branch names, commit IDs, index entries, clean statuses, tracked byte hashes, modes and symlink targets checked after remount. In-place edits in two worktrees checked against anchor, siblings and private seed."
+  },
+  "fixture": {
+    "commit": "de42e5db5b1a3fdd07eebf2d87bd0cf6bade2188",
+    "tracked_entries_per_checkout": 882,
+    "logical_bytes_per_checkout": 118141186,
+    "linked_worktrees": 16
+  },
+  "source_sha256": {
+    "seed.py": "6b04b8e2907bc60a258f915b5a2a68d29364d50445d6ba6432d6c08fc088d193",
+    "strata.py": "b8b50b8a15f4b8d1269620e412a059cfca4199d89b12e9a66bc928c9ea0a1c85"
+  },
+  "rounds": [
+    [
+      {
+        "method": "stock",
+        "empty_container_bytes": 16322560,
+        "baseline_container_bytes": 255651840,
+        "populated_container_bytes": 2194399232,
+        "repository_and_worktrees_bytes": 2178076672,
+        "worktree_increment_bytes": 1938747392,
+        "total_creation_seconds": 2.601405,
+        "add_only_seconds": 2.601404,
+        "median_add_seconds": 0.132781,
+        "first_add_seconds": 0.283568,
+        "linked_index_bytes": 1257264,
+        "verified": true
+      },
+      {
+        "method": "strata",
+        "empty_container_bytes": 16322560,
+        "baseline_container_bytes": 255651840,
+        "populated_container_bytes": 383361024,
+        "repository_and_worktrees_bytes": 367038464,
+        "worktree_increment_bytes": 127709184,
+        "total_creation_seconds": 3.190992,
+        "add_only_seconds": 2.704669,
+        "median_add_seconds": 0.166628,
+        "first_add_seconds": 0.171673,
+        "linked_index_bytes": 1257264,
+        "verified": true,
+        "seed_hits": 16,
+        "registry_seconds": 0.07673,
+        "cold_seed_seconds": 0.409594,
+        "seed_index_bytes": 78579
+      }
+    ],
+    [
+      {
+        "method": "strata",
+        "empty_container_bytes": 16322560,
+        "baseline_container_bytes": 255651840,
+        "populated_container_bytes": 383381504,
+        "repository_and_worktrees_bytes": 367058944,
+        "worktree_increment_bytes": 127729664,
+        "total_creation_seconds": 3.330326,
+        "add_only_seconds": 2.832759,
+        "median_add_seconds": 0.177234,
+        "first_add_seconds": 0.184332,
+        "linked_index_bytes": 1257264,
+        "verified": true,
+        "seed_hits": 16,
+        "registry_seconds": 0.068939,
+        "cold_seed_seconds": 0.428629,
+        "seed_index_bytes": 78579
+      },
+      {
+        "method": "stock",
+        "empty_container_bytes": 16322560,
+        "baseline_container_bytes": 255651840,
+        "populated_container_bytes": 2194399232,
+        "repository_and_worktrees_bytes": 2178076672,
+        "worktree_increment_bytes": 1938747392,
+        "total_creation_seconds": 3.487254,
+        "add_only_seconds": 3.487252,
+        "median_add_seconds": 0.159403,
+        "first_add_seconds": 0.445489,
+        "linked_index_bytes": 1257264,
+        "verified": true
+      }
+    ]
+  ]
+}

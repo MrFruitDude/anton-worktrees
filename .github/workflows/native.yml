@@ -1,0 +1,33 @@
+name: Native worktree checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create a disposable Btrfs volume
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y btrfs-progs
+          truncate -s 1G "$RUNNER_TEMP/strata.img"
+          sudo mkfs.btrfs -q "$RUNNER_TEMP/strata.img"
+          mkdir "$RUNNER_TEMP/strata-volume"
+          sudo mount -o loop,user_subvol_rm_allowed "$RUNNER_TEMP/strata.img" "$RUNNER_TEMP/strata-volume"
+          sudo chown "$(id -u):$(id -g)" "$RUNNER_TEMP/strata-volume"
+          echo "STRATA_TEST_TEMP=$RUNNER_TEMP/strata-volume" >> "$GITHUB_ENV"
+          echo "READY_TEST_TMP=$RUNNER_TEMP/strata-volume" >> "$GITHUB_ENV"
+      - name: Test Git dispatch and native seeds
+        run: python -m unittest -v test_seed test_dispatch
+      - name: Test live extent sharing
+        if: runner.os == 'Linux'
+        run: |
+          TMPDIR="$STRATA_TEST_TEMP" STRATA_TEST_NATIVE_DISCOVERY=1 python -m unittest -v test_linux_worker test_discovery

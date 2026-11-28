@@ -1,0 +1,59 @@
+{
+  "platform": {
+    "macos": "27.2.1",
+    "machine": "arm64",
+    "git": "git version 2.55.0",
+    "python": "3.14.8"
+  },
+  "protocol": {
+    "allocation": "Fresh 6 GiB sparse APFS image per arm. Container used measured after sync and detach/reattach for empty image, checked-out repo with topic refs, and populated repo including Git worktree indexes and Strata state.",
+    "timing": "Sequentially invoke worktree creation, retaining all linked worktrees. Strata total includes registration and cold seed preparation, then uses strata.py dispatch. Setup, filesystem settlement and verification are untimed.",
+    "verification": "All Git registrations, branch names, commit IDs, index entries, clean statuses, tracked byte hashes, modes and symlink targets checked after remount. In-place edits in two worktrees checked against anchor, siblings and private seed."
+  },
+  "fixture": {
+    "commit": "de42e5db5b1a3fdd07eebf2d87bd0cf6bade2188",
+    "tracked_entries_per_checkout": 882,
+    "logical_bytes_per_checkout": 118141186,
+    "linked_worktrees": 40
+  },
+  "source_sha256": {
+    "seed.py": "e1f07c3dd27e3c77132db9e3a6a5705d0f8ebfc6e3f8756c094f8842fb251c0a",
+    "strata.py": "d46ebe703d74653ad7f18cacb9d04a633aa627f229bd06ae2ed5dac810fb09a1"
+  },
+  "rounds": [
+    [
+      {
+        "method": "stock",
+        "empty_container_bytes": 21958656,
+        "baseline_container_bytes": 261505024,
+        "populated_container_bytes": 5108264960,
+        "repository_and_worktrees_bytes": 5086306304,
+        "worktree_increment_bytes": 4846759936,
+        "total_creation_seconds": 7.597612,
+        "add_only_seconds": 7.597611,
+        "median_add_seconds": 0.171037,
+        "first_add_seconds": 0.284783,
+        "linked_index_bytes": 3143160,
+        "verified": true
+      },
+      {
+        "method": "strata",
+        "empty_container_bytes": 21958656,
+        "baseline_container_bytes": 261505024,
+        "populated_container_bytes": 398422016,
+        "repository_and_worktrees_bytes": 376463360,
+        "worktree_increment_bytes": 136916992,
+        "total_creation_seconds": 7.714656,
+        "add_only_seconds": 7.081991,
+        "median_add_seconds": 0.17305,
+        "first_add_seconds": 0.161546,
+        "linked_index_bytes": 3143160,
+        "verified": true,
+        "seed_hits": 40,
+        "registry_seconds": 0.094094,
+        "cold_seed_seconds": 0.538571,
+        "seed_index_bytes": 78579
+      }
+    ]
+  ]
+}
