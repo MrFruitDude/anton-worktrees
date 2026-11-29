@@ -1,0 +1,729 @@
+{
+  "git": "git version 2.52.0",
+  "macos": "27.0.1",
+  "filesystem": "APFS",
+  "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "entry_count": 6001,
+  "profiles": [
+    {
+      "relaxed": false,
+      "daemon_start_ms": 11.961,
+      "token_before_materialization": {
+        "token": {
+          "commands_ms": 24.429,
+          "index_entries": 0,
+          "extension_version": 2,
+          "builtin_token": true,
+          "bitmap_bits": 0,
+          "bitmap_serialized_bytes": 20,
+          "token_hash": "7764e0721a6664703d6e07ac5f4c3b4221d5a36dcbc0ac7c09d1ad8c86ed3f6a"
+        },
+        "materialize_ms": 603.122,
+        "proof": {
+          "files": 6001,
+          "bytes": 114354961,
+          "ms": 365.18
+        },
+        "install_ms": 2.487,
+        "installed_FSMN": {
+          "version": 2,
+          "daemon_token": true,
+          "valid_entries": 6001,
+          "dirty_entries": 0
+        },
+        "first_status": {
+          "ms_with_trace": 790.27,
+          "modified_paths": [],
+          "status_codes": [],
+          "full_invalidation": false,
+          "applied_event_count": 6400,
+          "path_invalidations": 6001,
+          "target_invalidated_by_path": true
+        }
+      },
+      "trials": [
+        {
+          "scenario": "clean",
+          "token": {
+            "commands_ms": 29.292,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "702bb7c71069b32284706e9376dc78a3c3a53250e59d77db73fa8a5c49ab31eb"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 366.553,
+            "rejected_paths": []
+          },
+          "install_ms": 2.478,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 21.742,
+            "modified_paths": [],
+            "status_codes": [],
+            "full_invalidation": false,
+            "applied_event_count": 0,
+            "path_invalidations": 0,
+            "target_invalidated_by_path": false
+          },
+          "warm_ms": [
+            14.033,
+            20.235,
+            19.909
+          ]
+        },
+        {
+          "scenario": "before_token",
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "token": {
+            "commands_ms": 37.808,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "c560102b32322e3573e7de7ecca1adc890b7ec2d44daceac399779eb530f9910"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 400.609,
+            "rejected_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ]
+          },
+          "installed": false
+        },
+        {
+          "scenario": "between_token_and_proof",
+          "token": {
+            "commands_ms": 26.053,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "85b1744799bbe2e1e8b09bb08a8b4b89642b59f64845426f8f962d5d8a9eb5dd"
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 384.463,
+            "rejected_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ]
+          },
+          "installed": false
+        },
+        {
+          "scenario": "after_target_verified",
+          "token": {
+            "commands_ms": 28.711,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "d222967d033a781d511f82c73ff1ddae77dbc68511cbabd438d89e59d9f2b4ee"
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 366.955,
+            "rejected_paths": []
+          },
+          "install_ms": 2.48,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 22.075,
+            "modified_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ],
+            "status_codes": [
+              " M"
+            ],
+            "full_invalidation": false,
+            "applied_event_count": 1,
+            "path_invalidations": 1,
+            "target_invalidated_by_path": true
+          }
+        },
+        {
+          "scenario": "after_proof",
+          "token": {
+            "commands_ms": 29.453,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "1773b7469aaa6713ed68daa046073f4ddfed03272562bd0bfa928a87f0e49867"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 366.745,
+            "rejected_paths": []
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "install_ms": 2.424,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 22.13,
+            "modified_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ],
+            "status_codes": [
+              " M"
+            ],
+            "full_invalidation": false,
+            "applied_event_count": 1,
+            "path_invalidations": 1,
+            "target_invalidated_by_path": true
+          }
+        },
+        {
+          "scenario": "mode_after_proof",
+          "token": {
+            "commands_ms": 28.998,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "5166fbad150966c0fb062b9aec9f92d1eb8bda4c85268a01e5f0297d810b549f"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 366.889,
+            "rejected_paths": []
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": false,
+            "mode_changed": true
+          },
+          "install_ms": 2.444,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 21.84,
+            "modified_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ],
+            "status_codes": [
+              " M"
+            ],
+            "full_invalidation": false,
+            "applied_event_count": 1,
+            "path_invalidations": 1,
+            "target_invalidated_by_path": true
+          }
+        },
+        {
+          "scenario": "restart_after_proof",
+          "token": {
+            "commands_ms": 28.35,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "e1a65418c6126a7ac712ba86d3575f8feb9809f36fd46812e097cf0698e85106"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 366.178,
+            "rejected_paths": []
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "daemon_restart_ms": 14.459,
+          "install_ms": 2.725,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 786.313,
+            "modified_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ],
+            "status_codes": [
+              " M"
+            ],
+            "full_invalidation": true,
+            "applied_event_count": 0,
+            "path_invalidations": 0,
+            "target_invalidated_by_path": false
+          }
+        },
+        {
+          "scenario": "stopped_after_proof",
+          "token": {
+            "commands_ms": 26.607,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "46b7fb2e2442866aadea8581279bab802c87a2f062a1173bc5ca38aa4640c18b"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 423.564,
+            "rejected_paths": []
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "install_ms": 2.736,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 808.78,
+            "modified_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ],
+            "status_codes": [
+              " M"
+            ],
+            "full_invalidation": true,
+            "applied_event_count": 0,
+            "path_invalidations": 0,
+            "target_invalidated_by_path": false
+          }
+        }
+      ],
+      "daemon_stopped_confirmed": true
+    },
+    {
+      "relaxed": true,
+      "daemon_start_ms": 12.404,
+      "token_before_materialization": {
+        "token": {
+          "commands_ms": 24.771,
+          "index_entries": 0,
+          "extension_version": 2,
+          "builtin_token": true,
+          "bitmap_bits": 0,
+          "bitmap_serialized_bytes": 20,
+          "token_hash": "91abd6b650ee5d24dfad811f74e00f6f46bf82d116700debbf612e494075de0e"
+        },
+        "materialize_ms": 692.804,
+        "proof": {
+          "files": 6001,
+          "bytes": 114354961,
+          "ms": 364.443
+        },
+        "install_ms": 2.506,
+        "installed_FSMN": {
+          "version": 2,
+          "daemon_token": true,
+          "valid_entries": 6001,
+          "dirty_entries": 0
+        },
+        "first_status": {
+          "ms_with_trace": 788.97,
+          "modified_paths": [],
+          "status_codes": [],
+          "full_invalidation": false,
+          "applied_event_count": 6400,
+          "path_invalidations": 6001,
+          "target_invalidated_by_path": true
+        }
+      },
+      "trials": [
+        {
+          "scenario": "clean",
+          "token": {
+            "commands_ms": 29.337,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "54c99d867f2bf1b3f96e98c1665c574684d1c8f718a106547eeba255941cdc2f"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 365.339,
+            "rejected_paths": []
+          },
+          "install_ms": 2.504,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 21.881,
+            "modified_paths": [],
+            "status_codes": [],
+            "full_invalidation": false,
+            "applied_event_count": 0,
+            "path_invalidations": 0,
+            "target_invalidated_by_path": false
+          },
+          "warm_ms": [
+            14.085,
+            20.259,
+            21.074
+          ]
+        },
+        {
+          "scenario": "before_token",
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "token": {
+            "commands_ms": 38.242,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "496e78b7a87dd3d2097955b22c0d7487d4b2d39e9ebeef6a87ffe10ab6984059"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 365.32,
+            "rejected_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ]
+          },
+          "installed": false
+        },
+        {
+          "scenario": "between_token_and_proof",
+          "token": {
+            "commands_ms": 28.732,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "e63c351d7b44a1f72846b392dc39b63bc1489ae9c08fcb58264425ca87bc9dfb"
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 364.464,
+            "rejected_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ]
+          },
+          "installed": false
+        },
+        {
+          "scenario": "after_target_verified",
+          "token": {
+            "commands_ms": 28.539,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "6cebbe350eda8970a316f1ca01d6cf5fd3473ba964511438698411ed6623d86d"
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 380.306,
+            "rejected_paths": []
+          },
+          "install_ms": 2.546,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 24.876,
+            "modified_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ],
+            "status_codes": [
+              " M"
+            ],
+            "full_invalidation": false,
+            "applied_event_count": 1,
+            "path_invalidations": 1,
+            "target_invalidated_by_path": true
+          }
+        },
+        {
+          "scenario": "after_proof",
+          "token": {
+            "commands_ms": 28.719,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "c8b04c33d58a2a959783d908b774a328490b2d11ca6a051688e4949b9566bae2"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 365.077,
+            "rejected_paths": []
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "install_ms": 2.642,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 22.062,
+            "modified_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ],
+            "status_codes": [
+              " M"
+            ],
+            "full_invalidation": false,
+            "applied_event_count": 1,
+            "path_invalidations": 1,
+            "target_invalidated_by_path": true
+          }
+        },
+        {
+          "scenario": "mode_after_proof",
+          "token": {
+            "commands_ms": 28.569,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "e65049a02aa65b1676ac5ebe95fc30a64d7478806c3d8d0f6cdc921cf7566a57"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 363.816,
+            "rejected_paths": []
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": false,
+            "mode_changed": true
+          },
+          "install_ms": 3.396,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 21.904,
+            "modified_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ],
+            "status_codes": [
+              " M"
+            ],
+            "full_invalidation": false,
+            "applied_event_count": 1,
+            "path_invalidations": 1,
+            "target_invalidated_by_path": true
+          }
+        },
+        {
+          "scenario": "restart_after_proof",
+          "token": {
+            "commands_ms": 28.371,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "7d0075e748e4bf6f7fe5da5482e7ce220a13d114351346d96178f3ebf9221caa"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 363.342,
+            "rejected_paths": []
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "daemon_restart_ms": 13.426,
+          "install_ms": 3.577,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 764.341,
+            "modified_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ],
+            "status_codes": [
+              " M"
+            ],
+            "full_invalidation": true,
+            "applied_event_count": 0,
+            "path_invalidations": 0,
+            "target_invalidated_by_path": false
+          }
+        },
+        {
+          "scenario": "stopped_after_proof",
+          "token": {
+            "commands_ms": 29.43,
+            "index_entries": 0,
+            "extension_version": 2,
+            "builtin_token": true,
+            "bitmap_bits": 0,
+            "bitmap_serialized_bytes": 20,
+            "token_hash": "d81624079af1b06c78bd4bab387befa9ab78e0b6bb970b8c404b20a669871aa0"
+          },
+          "proof": {
+            "files": 6001,
+            "bytes": 114354961,
+            "ms": 364.861,
+            "rejected_paths": []
+          },
+          "mutation": {
+            "same_second": true,
+            "same_size": true,
+            "restored_mtime": true,
+            "mode_changed": false
+          },
+          "install_ms": 3.278,
+          "installed_FSMN": {
+            "version": 2,
+            "daemon_token": true,
+            "valid_entries": 6001,
+            "dirty_entries": 0
+          },
+          "installed": true,
+          "first_status": {
+            "ms_with_trace": 775.123,
+            "modified_paths": [
+              "apps/desktop/src/app/CodexAuthCallback.test.ts"
+            ],
+            "status_codes": [
+              " M"
+            ],
+            "full_invalidation": true,
+            "applied_event_count": 0,
+            "path_invalidations": 0,
+            "target_invalidated_by_path": false
+          }
+        }
+      ],
+      "daemon_stopped_confirmed": true
+    }
+  ]
+}

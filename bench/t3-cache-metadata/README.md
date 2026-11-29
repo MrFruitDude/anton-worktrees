@@ -61,6 +61,10 @@ The larger fixture illustrates why the small control matters. T3’s immediate r
 
 Retaining the index made the repeat-create RPC faster in all four paired blocks on the large fixture, **190 to 172 ms**. The first external status then took **1,561 ms versus 26 ms**. All twelve retained worktree indexes were compressed before that status and ordinary uncompressed indexes afterwards. Median warm thread opens were 30.8 ms on both routes. The older timestamp also changes metadata visible to tools. These probes cover isolated creation and the first status. Concurrent Git writers can race T3’s existing index rename. [Full handoff measurements](results/handoff.json)
 
+## Using Git’s own file monitor
+
+With monitoring already enabled, a follow-up kept a verified APFS copy of the cache and gave each new worktree its own Git monitor token. On the Mac mini this cut repeat checkout plus first clean status from 1.47 s to 0.55 s across two reversed pairs. The checkout request itself grew from 314 to 512 ms, and the cold cache took longer to prepare. [Actual T3 timings, browser opens and device traffic](monitor-app/README.md) · [One-command token setup](fsmonitor/one-command/README.md)
+
 ## Linux comparison
 
 Across 48 native Git indexes on Btrfs, Git’s own version 4 format used **34% fewer logical bytes** than version 2. Both formats passed edit, stage and restore checks. Warm Git commands showed no consistent speed advantage. T3 .5413’s private cache parser accepted all tested v2 indexes and declined every v4 index. [Linux results, scope and runner](git-format/README.md)

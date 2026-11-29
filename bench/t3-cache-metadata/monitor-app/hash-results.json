@@ -1,0 +1,241 @@
+{
+  "git": "git version 2.52.0",
+  "macos": "27.0.1",
+  "status_traced": false,
+  "sessions": [
+    {
+      "arm": "native",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "tracked": 6001,
+      "rows": [
+        {
+          "scenario": "miss",
+          "checkout_ms": 2731.524166,
+          "ws_ms": 2731.337667
+        },
+        {
+          "scenario": "clean",
+          "checkout_ms": 386.121375,
+          "ws_ms": 385.94329199999993,
+          "handoff": {
+            "installed": false
+          },
+          "first_status": {
+            "ms": 1152.052292,
+            "lines": [],
+            "monitor_trace": {}
+          },
+          "combined_ms": 1538.173667,
+          "oracle": [],
+          "status_matches_oracle": true
+        },
+        {
+          "scenario": "edit_and_mode",
+          "checkout_ms": 261.5235,
+          "ws_ms": 261.0786250000001,
+          "handoff": {
+            "installed": false
+          },
+          "first_status": {
+            "ms": 1148.201625,
+            "lines": [
+              " M apps/desktop/gt.config.json"
+            ],
+            "monitor_trace": {}
+          },
+          "combined_ms": 1409.725125,
+          "oracle": [
+            " M .gitattributes",
+            " M apps/desktop/gt.config.json"
+          ],
+          "status_matches_oracle": false
+        }
+      ],
+      "cleanup_daemons_stopped": true
+    },
+    {
+      "arm": "candidate",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "tracked": 6001,
+      "rows": [
+        {
+          "scenario": "miss",
+          "checkout_ms": 2619.34275,
+          "ws_ms": 2619.14475
+        },
+        {
+          "scenario": "clean",
+          "checkout_ms": 1265.719584,
+          "ws_ms": 1265.5583340000003,
+          "handoff": {
+            "daemon_ms": 12.995,
+            "token_ms": 32.556,
+            "files": 6001,
+            "bytes": 114354961,
+            "proof_ms": 884.072,
+            "installed": true,
+            "install_ms": 3.936,
+            "total_ms": 948.706
+          },
+          "first_status": {
+            "ms": 38.982625,
+            "lines": [],
+            "monitor_trace": {}
+          },
+          "combined_ms": 1304.702209,
+          "oracle": [],
+          "status_matches_oracle": true
+        },
+        {
+          "scenario": "edit_and_mode",
+          "checkout_ms": 1264.011458,
+          "ws_ms": 1263.7405420000005,
+          "handoff": {
+            "daemon_ms": 16.961,
+            "token_ms": 36.476,
+            "files": 6001,
+            "bytes": 114354961,
+            "proof_ms": 899.013,
+            "installed": true,
+            "install_ms": 1.115,
+            "total_ms": 971.453
+          },
+          "first_status": {
+            "ms": 27.9,
+            "lines": [
+              " M .gitattributes",
+              " M apps/desktop/gt.config.json"
+            ],
+            "monitor_trace": {}
+          },
+          "combined_ms": 1291.911458,
+          "oracle": [
+            " M .gitattributes",
+            " M apps/desktop/gt.config.json"
+          ],
+          "status_matches_oracle": true
+        }
+      ],
+      "cleanup_daemons_stopped": true
+    },
+    {
+      "arm": "candidate",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "tracked": 6001,
+      "rows": [
+        {
+          "scenario": "miss",
+          "checkout_ms": 2596.709833,
+          "ws_ms": 2596.4652920000003
+        },
+        {
+          "scenario": "clean",
+          "checkout_ms": 1421.516,
+          "ws_ms": 1421.2503329999995,
+          "handoff": {
+            "daemon_ms": 12.944,
+            "token_ms": 32.855,
+            "files": 6001,
+            "bytes": 114354961,
+            "proof_ms": 1007.659,
+            "installed": true,
+            "install_ms": 2.495,
+            "total_ms": 1071.859
+          },
+          "first_status": {
+            "ms": 39.643417,
+            "lines": [],
+            "monitor_trace": {}
+          },
+          "combined_ms": 1461.159417,
+          "oracle": [],
+          "status_matches_oracle": true
+        },
+        {
+          "scenario": "edit_and_mode",
+          "checkout_ms": 1269.931875,
+          "ws_ms": 1269.610291,
+          "handoff": {
+            "daemon_ms": 13.485,
+            "token_ms": 32.857,
+            "files": 6001,
+            "bytes": 114354961,
+            "proof_ms": 943.87,
+            "installed": true,
+            "install_ms": 1.304,
+            "total_ms": 1006.703
+          },
+          "first_status": {
+            "ms": 28.184583,
+            "lines": [
+              " M .gitattributes",
+              " M apps/desktop/gt.config.json"
+            ],
+            "monitor_trace": {}
+          },
+          "combined_ms": 1298.116458,
+          "oracle": [
+            " M .gitattributes",
+            " M apps/desktop/gt.config.json"
+          ],
+          "status_matches_oracle": true
+        }
+      ],
+      "cleanup_daemons_stopped": true
+    },
+    {
+      "arm": "native",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "tracked": 6001,
+      "rows": [
+        {
+          "scenario": "miss",
+          "checkout_ms": 2594.411042,
+          "ws_ms": 2594.232416
+        },
+        {
+          "scenario": "clean",
+          "checkout_ms": 1324.765209,
+          "ws_ms": 1324.5919589999999,
+          "handoff": {
+            "installed": false
+          },
+          "first_status": {
+            "ms": 1099.187833,
+            "lines": [],
+            "monitor_trace": {}
+          },
+          "combined_ms": 2423.953042,
+          "oracle": [],
+          "status_matches_oracle": true
+        },
+        {
+          "scenario": "edit_and_mode",
+          "checkout_ms": 267.454709,
+          "ws_ms": 267.1644580000002,
+          "handoff": {
+            "installed": false
+          },
+          "first_status": {
+            "ms": 1132.705375,
+            "lines": [
+              " M apps/desktop/gt.config.json"
+            ],
+            "monitor_trace": {}
+          },
+          "combined_ms": 1400.160084,
+          "oracle": [
+            " M .gitattributes",
+            " M apps/desktop/gt.config.json"
+          ],
+          "status_matches_oracle": false
+        }
+      ],
+      "cleanup_daemons_stopped": true
+    }
+  ]
+}

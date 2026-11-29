@@ -4,6 +4,8 @@ The target is at least 10× less physical storage on representative repeated Git
 
 ## November 29, 2026
 
+On the Mac mini, comparing newly created APFS files with a verified cache copy and handing Git a fresh worktree-local file monitor token cut repeat checkout plus first clean status from 1,468 to 546 ms. The checkout RPC alone took 512 ms against T3’s 314 ms. With cold preparation included, two repeats finished sooner in both pairs. Warm thread opens were 38 and 39 ms. On the MacBook, the first device series used 365 versus 244 MiB of virtual disk reads. Both routes used Git’s built-in file monitor. Setup, storage and read costs keep this outside the default package and upstream T3. [Chart, costs and public evidence](bench/t3-cache-metadata/monitor-app/README.md)
+
 Inside T3’s native APFS cache, a Rust writer cut two private metadata files from 740 to 296 KiB and their creation writes from 804 to 360 KiB. Across four complete worktrees, mean disk use fell from 412.32 to 411.94 MiB. Batched stat collection plus direct writing reduced server CPU per cache restore from 181 to 83 ms, while median repeat creation rose from 204 to 214 ms. A separate handoff cut creation from 190 to 172 ms but raised first Git status from 26 to 1,561 ms. It detected all 24 same-size, restored-mtime edits on the small fixture. The upstream PR and launch remain pending end-to-end speed and compatibility. [Before and after, device counters and edit controls](bench/t3-cache-metadata/README.md)
 
 Linux Git v4 indexes used 34% fewer logical bytes on the same 6,001-file fixture across eight Btrfs pairs. All 48 indexes passed the Git controls. T3 .5413’s native cache pins v2 and rejected the v4 test indexes. [Native Git comparison](bench/t3-cache-metadata/git-format/README.md)
