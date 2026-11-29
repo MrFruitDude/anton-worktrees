@@ -1,0 +1,214 @@
+{
+  "state": "complete",
+  "host": "x86_64",
+  "kernel": "7.2.15-1-omarchy",
+  "filesystem": "btrfs",
+  "sha256": {
+    "writer": "be19e2cd401e63cf2eca9bfebc1755bff099b0fc5c3a67c8207f68ad389d8963",
+    "packer": "afca548028d072427539a3b16edda57bb799dd75f6052dd08ca15f0af1feb230",
+    "mount": "ff52f949804f966428a2f71318ccac4c64a74c5394e1cc1b1a57af9c7f29dfe4",
+    "t3": "c7af827718066e3ab1b3f060214b8983439dd6248bdb2357f074e665f79c1a07",
+    "inventory": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+    "rustc": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853"
+  },
+  "runner_sha256": "7163dc18661b1a4afe058e4ff20d2b942b69abc00baa783ff1e57f92910a01f8",
+  "terminal_action_sha256": "1ecf8e137a11b2ad75d014bfa135e205416d0614bc2b6b5d8c31a9a60fdcb63e",
+  "sealed_archive": true,
+  "archive_sha256": "dac096cb73b4cad0cb522c2593b5e9da545c4c9aa888955cea84ff154cf39797",
+  "artifact_bytes": 15778882,
+  "base_artifact_sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+  "host_metadata_captured": true,
+  "loopback_only": true,
+  "terminal_commands": [
+    {
+      "label": "seed compile and edit",
+      "terminal": {
+        "terminal_open_ms": 36.619354,
+        "terminal_attach_ms": 7.925461000000013,
+        "shell_ready_ms": 6.608175999999986,
+        "samples": [
+          {
+            "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+            "stdout": "98\n",
+            "compiler_shell_ms": 53.308827,
+            "observed_artifact": {
+              "bytes": 15778882,
+              "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+              "mode": 420,
+              "mtime_ns": "1736500123654320123",
+              "uid": 0,
+              "gid": 0
+            },
+            "edit_ms": 64.454804,
+            "written_artifact": {
+              "bytes": 15778882,
+              "sha256": "2eac429de1de4ecf28409807d80cd5f5a86be9c7900cd8516f9d6e1e54c83be9",
+              "mode": 416,
+              "mtime_ns": "1736500123654337223",
+              "uid": 0,
+              "gid": 0
+            },
+            "command_to_marker_ms": 191.44512699999999
+          }
+        ]
+      }
+    },
+    {
+      "label": "first generation compile",
+      "terminal": {
+        "terminal_open_ms": 44.551306999999994,
+        "terminal_attach_ms": 19.53529500000002,
+        "shell_ready_ms": 5.042940000000016,
+        "samples": [
+          {
+            "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+            "stdout": "98\n",
+            "compiler_shell_ms": 57.081143,
+            "observed_artifact": {
+              "bytes": 15778882,
+              "sha256": "2eac429de1de4ecf28409807d80cd5f5a86be9c7900cd8516f9d6e1e54c83be9",
+              "mode": 416,
+              "mtime_ns": "1736500123654337223",
+              "uid": 0,
+              "gid": 0
+            },
+            "command_to_marker_ms": 131.266306
+          }
+        ]
+      }
+    },
+    {
+      "label": "first generation sibling compile and edit",
+      "terminal": {
+        "terminal_open_ms": 22.852936,
+        "terminal_attach_ms": 5.818353000000002,
+        "shell_ready_ms": 11.842938000000004,
+        "samples": [
+          {
+            "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+            "stdout": "98\n",
+            "compiler_shell_ms": 55.647396,
+            "observed_artifact": {
+              "bytes": 15778882,
+              "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+              "mode": 420,
+              "mtime_ns": "1736500123654320124",
+              "uid": 0,
+              "gid": 0
+            },
+            "edit_ms": 61.418779,
+            "written_artifact": {
+              "bytes": 15778882,
+              "sha256": "a55d8849399f28fd5998b891926de5ab80f4d15594ea38fbaaeee806d64505da",
+              "mode": 384,
+              "mtime_ns": "1736500123654337224",
+              "uid": 0,
+              "gid": 0
+            },
+            "command_to_marker_ms": 190.43105200000002
+          }
+        ]
+      }
+    },
+    {
+      "label": "second generation compile",
+      "terminal": {
+        "terminal_open_ms": 22.90856100000002,
+        "terminal_attach_ms": 5.798124999999999,
+        "shell_ready_ms": 11.486869000000013,
+        "samples": [
+          {
+            "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+            "stdout": "98\n",
+            "compiler_shell_ms": 55.288128,
+            "observed_artifact": {
+              "bytes": 15778882,
+              "sha256": "a55d8849399f28fd5998b891926de5ab80f4d15594ea38fbaaeee806d64505da",
+              "mode": 384,
+              "mtime_ns": "1736500123654337224",
+              "uid": 0,
+              "gid": 0
+            },
+            "command_to_marker_ms": 128.413181
+          }
+        ]
+      }
+    }
+  ],
+  "t3": {
+    "t3_version": "0.1.14-nightly.20261127.5345",
+    "profile_reopen_ms": 1769.7659640014172,
+    "t3_worktree_create_ms": [
+      189.10718500614166,
+      182.03128799796104,
+      177.5133690237999,
+      177.80065101385117
+    ]
+  },
+  "initial": {
+    "sha256_and_file_attrs_verified": 4,
+    "target_root_attrs_verified": 4,
+    "branches": 4,
+    "clean_worktrees": 4
+  },
+  "first_close": {
+    "wall_ms": 305.467293,
+    "outcome": "checkpointed",
+    "captured_files": 1,
+    "checkpoint_bytes": 183,
+    "checkpoint_sha256": "d31dc0391595476d1651b0b402bb76af131dc04d298574f40026a3bd1581f928"
+  },
+  "generation_one_mount_ms": 5.534648,
+  "generation_one_overlay_attach_ms": 6.443198,
+  "generation_one": {
+    "sha256_and_file_attrs_verified": 4,
+    "target_root_attrs_verified": 4,
+    "branches": 4,
+    "clean_worktrees": 4
+  },
+  "open_descriptor": {
+    "normal_unmount_refused": true,
+    "foreign_close": {
+      "exit_code": 1,
+      "expected_diagnostic": "another session holds the layers directory lock",
+      "output_absent": true,
+      "cloned_namespace_mounts_detached": true
+    }
+  },
+  "close_next": {
+    "wall_ms": 308.979705,
+    "outcome": "checkpointed",
+    "captured_files": 1,
+    "checkpoint_bytes": 290,
+    "checkpoint_sha256": "71440859112a1e5ea91feab795e3b0c8d2b364c1dc48667ac3304efc6b9ea447"
+  },
+  "generation_two_mount_ms": 5.545307,
+  "generation_two_overlay_attach_ms": 6.459954,
+  "generation_two": {
+    "sha256_and_file_attrs_verified": 4,
+    "target_root_attrs_verified": 4,
+    "branches": 4,
+    "clean_worktrees": 4
+  },
+  "stale_layers": {
+    "close": {
+      "exit_code": 1,
+      "expected_diagnostic": "reopen writable layers changed",
+      "output_absent": true
+    },
+    "mount": {
+      "exit_code": 1,
+      "expected_diagnostic": "reopen writable layers changed",
+      "output_absent": true
+    },
+    "original_layer_inode_restored": true
+  },
+  "restored_after_stale_control": {
+    "sha256_and_file_attrs_verified": 4,
+    "target_root_attrs_verified": 4,
+    "branches": 4,
+    "clean_worktrees": 4
+  },
+  "verified_verity_mounts": 3,
+  "scratch_removed": true
+}

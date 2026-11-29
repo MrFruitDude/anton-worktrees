@@ -1,0 +1,472 @@
+{
+  "state": "complete",
+  "architecture": "x86_64",
+  "kernel": "7.2.15-1-omarchy",
+  "base_bytes": 77833562,
+  "base_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+  "tool_sha256": {
+    "stock_packer": "41f2e4a324a1f4ec68317c6ef73db4e233e06498d68b1ec6ab41b3572d45796d",
+    "stock_mount": "67dc3b6ed679bafa820673dd452ba91e49cb74bb6f8c5ef6d113d6c8a3126ca4",
+    "candidate_packer": "afca548028d072427539a3b16edda57bb799dd75f6052dd08ca15f0af1feb230",
+    "candidate_mount": "ff52f949804f966428a2f71318ccac4c64a74c5394e1cc1b1a57af9c7f29dfe4",
+    "inventory": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97"
+  },
+  "runner_sha256": "4d549d05b5a0efe61f44c6580f3aed5f9c5e0432aaf46b3e814ae7efa41d81dd",
+  "seal": {
+    "copy_ms": 371.410773,
+    "enable_ms": 190.012903,
+    "verity_sha256": "a19d0b605c75d8bebf5e81c2200eb972994c51e9ed504489ae411bf18cbb183c",
+    "before_inode_allocated_bytes": 77836288,
+    "after_inode_allocated_bytes": 77836288,
+    "merkle_tree": {
+      "bytes": 622592
+    },
+    "descriptor": {
+      "bytes": 256
+    }
+  },
+  "full_close_proof_ms": 622.069667,
+  "captured_matching_bound_verity_proof": true,
+  "pairs": [
+    {
+      "temperature": "cold",
+      "number": 1,
+      "arms": [
+        {
+          "mode": "stock",
+          "temperature": "cold",
+          "conditioning_ms": 0.434782,
+          "mount_ready_ms": 370.554346,
+          "startup": {
+            "characters_read": 81525786,
+            "storage_read_bytes": 77787136,
+            "main_thread_cpu_ns": 366180841
+          },
+          "first_open_us": 172.134,
+          "first_read_4k_us": 161.081,
+          "first_open_read_4k_us": 333.215,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 187852
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": false
+        },
+        {
+          "mode": "verity",
+          "temperature": "cold",
+          "conditioning_ms": 0.487367,
+          "mount_ready_ms": 23.528436,
+          "startup": {
+            "characters_read": 3692224,
+            "storage_read_bytes": 4046848,
+            "main_thread_cpu_ns": 20967252
+          },
+          "first_open_us": 108.326,
+          "first_read_4k_us": 723.302,
+          "first_open_read_4k_us": 831.628,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 20480,
+            "main_thread_cpu_ns": 283475
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": true
+        }
+      ]
+    },
+    {
+      "temperature": "cold",
+      "number": 2,
+      "arms": [
+        {
+          "mode": "verity",
+          "temperature": "cold",
+          "conditioning_ms": 1.492035,
+          "mount_ready_ms": 24.071011,
+          "startup": {
+            "characters_read": 3692224,
+            "storage_read_bytes": 4046848,
+            "main_thread_cpu_ns": 20959457
+          },
+          "first_open_us": 85.439,
+          "first_read_4k_us": 684.069,
+          "first_open_read_4k_us": 769.508,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 20480,
+            "main_thread_cpu_ns": 280976
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": true
+        },
+        {
+          "mode": "stock",
+          "temperature": "cold",
+          "conditioning_ms": 0.131468,
+          "mount_ready_ms": 384.79554,
+          "startup": {
+            "characters_read": 81525786,
+            "storage_read_bytes": 77787136,
+            "main_thread_cpu_ns": 365253551
+          },
+          "first_open_us": 137.941,
+          "first_read_4k_us": 163.164,
+          "first_open_read_4k_us": 301.105,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 184344
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": false
+        }
+      ]
+    },
+    {
+      "temperature": "cold",
+      "number": 3,
+      "arms": [
+        {
+          "mode": "stock",
+          "temperature": "cold",
+          "conditioning_ms": 0.539667,
+          "mount_ready_ms": 368.050803,
+          "startup": {
+            "characters_read": 81525786,
+            "storage_read_bytes": 77787136,
+            "main_thread_cpu_ns": 363991692
+          },
+          "first_open_us": 404.354,
+          "first_read_4k_us": 187.348,
+          "first_open_read_4k_us": 591.702,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 210996
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": false
+        },
+        {
+          "mode": "verity",
+          "temperature": "cold",
+          "conditioning_ms": 0.592045,
+          "mount_ready_ms": 23.396051,
+          "startup": {
+            "characters_read": 3692224,
+            "storage_read_bytes": 4046848,
+            "main_thread_cpu_ns": 20651987
+          },
+          "first_open_us": 146.797,
+          "first_read_4k_us": 755.998,
+          "first_open_read_4k_us": 902.795,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 20480,
+            "main_thread_cpu_ns": 286923
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": true
+        }
+      ]
+    },
+    {
+      "temperature": "cold",
+      "number": 4,
+      "arms": [
+        {
+          "mode": "verity",
+          "temperature": "cold",
+          "conditioning_ms": 0.190568,
+          "mount_ready_ms": 29.866234,
+          "startup": {
+            "characters_read": 3692224,
+            "storage_read_bytes": 4046848,
+            "main_thread_cpu_ns": 20896184
+          },
+          "first_open_us": 108.581,
+          "first_read_4k_us": 752.345,
+          "first_open_read_4k_us": 860.926,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 20480,
+            "main_thread_cpu_ns": 266095
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": true
+        },
+        {
+          "mode": "stock",
+          "temperature": "cold",
+          "conditioning_ms": 0.202454,
+          "mount_ready_ms": 368.012023,
+          "startup": {
+            "characters_read": 81525786,
+            "storage_read_bytes": 77787136,
+            "main_thread_cpu_ns": 364400305
+          },
+          "first_open_us": 335.155,
+          "first_read_4k_us": 163.365,
+          "first_open_read_4k_us": 498.52,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 199115
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": false
+        }
+      ]
+    },
+    {
+      "temperature": "warm",
+      "number": 1,
+      "arms": [
+        {
+          "mode": "stock",
+          "temperature": "warm",
+          "conditioning_ms": 6.111105,
+          "mount_ready_ms": 359.125721,
+          "startup": {
+            "characters_read": 81525786,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 356534118
+          },
+          "first_open_us": 487.11,
+          "first_read_4k_us": 195.244,
+          "first_open_read_4k_us": 682.354,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 225696
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": false
+        },
+        {
+          "mode": "verity",
+          "temperature": "warm",
+          "conditioning_ms": 5.760522,
+          "mount_ready_ms": 21.402981,
+          "startup": {
+            "characters_read": 3692224,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 19872082
+          },
+          "first_open_us": 363.106,
+          "first_read_4k_us": 194.503,
+          "first_open_read_4k_us": 557.609,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 223335
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": true
+        }
+      ]
+    },
+    {
+      "temperature": "warm",
+      "number": 2,
+      "arms": [
+        {
+          "mode": "verity",
+          "temperature": "warm",
+          "conditioning_ms": 5.746251,
+          "mount_ready_ms": 21.481274,
+          "startup": {
+            "characters_read": 3692224,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 20388924
+          },
+          "first_open_us": 494.797,
+          "first_read_4k_us": 186.825,
+          "first_open_read_4k_us": 681.622,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 213366
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": true
+        },
+        {
+          "mode": "stock",
+          "temperature": "warm",
+          "conditioning_ms": 5.790411,
+          "mount_ready_ms": 361.233461,
+          "startup": {
+            "characters_read": 81525786,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 359709014
+          },
+          "first_open_us": 407.216,
+          "first_read_4k_us": 156.974,
+          "first_open_read_4k_us": 564.19,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 203821
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": false
+        }
+      ]
+    },
+    {
+      "temperature": "warm",
+      "number": 3,
+      "arms": [
+        {
+          "mode": "stock",
+          "temperature": "warm",
+          "conditioning_ms": 5.435681,
+          "mount_ready_ms": 356.805526,
+          "startup": {
+            "characters_read": 81525786,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 355610147
+          },
+          "first_open_us": 400.787,
+          "first_read_4k_us": 153.183,
+          "first_open_read_4k_us": 553.97,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 203070
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": false
+        },
+        {
+          "mode": "verity",
+          "temperature": "warm",
+          "conditioning_ms": 5.780749,
+          "mount_ready_ms": 21.310199,
+          "startup": {
+            "characters_read": 3692224,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 20371574
+          },
+          "first_open_us": 355.271,
+          "first_read_4k_us": 195.919,
+          "first_open_read_4k_us": 551.19,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 245533
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": true
+        }
+      ]
+    },
+    {
+      "temperature": "warm",
+      "number": 4,
+      "arms": [
+        {
+          "mode": "verity",
+          "temperature": "warm",
+          "conditioning_ms": 5.457678,
+          "mount_ready_ms": 21.429148,
+          "startup": {
+            "characters_read": 3692224,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 20230760
+          },
+          "first_open_us": 393.526,
+          "first_read_4k_us": 182.427,
+          "first_open_read_4k_us": 575.953,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 216489
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": true
+        },
+        {
+          "mode": "stock",
+          "temperature": "warm",
+          "conditioning_ms": 5.459629,
+          "mount_ready_ms": 354.778892,
+          "startup": {
+            "characters_read": 81525786,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 353237929
+          },
+          "first_open_us": 286.751,
+          "first_read_4k_us": 154.81,
+          "first_open_read_4k_us": 441.561,
+          "first_open_read_process": {
+            "characters_read": 10509,
+            "storage_read_bytes": 0,
+            "main_thread_cpu_ns": 195512
+          },
+          "first_fuse_payload": 16384,
+          "first_fuse_reads": 1,
+          "used_verity_fast_path": false
+        }
+      ]
+    }
+  ],
+  "reopen": {
+    "edit_hash": "c7e686b35680f46d9172b5367a09823bbef6b63aacfef74b7f7084593b8f266b",
+    "unchanged_sibling_hash": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+    "fast_and_stock_verified": true,
+    "full_close_next_recaptured_proof": true
+  },
+  "controls": {
+    "legacy_receipt_full_hash": true,
+    "changed_receipt": {
+      "exit_code": 1,
+      "expected_diagnostic": "reopen receipt checksum mismatch",
+      "mount_absent": true
+    },
+    "mismatched_measurement_full_hash": true,
+    "default_preserved_full_byte_hash": true,
+    "changed_checkpoint_same_trailer": {
+      "exit_code": 1,
+      "expected_diagnostic": "sidecar checksum",
+      "mount_absent": true
+    },
+    "identical_unsealed_substitute_full_hash": true,
+    "identical_sealed_substitute_full_hash": true,
+    "altered_sealed_substitute": {
+      "exit_code": 1,
+      "expected_diagnostic": "wrong base digest",
+      "mount_absent": true
+    },
+    "symlink_substitute": {
+      "exit_code": 1,
+      "expected_diagnostic": "Too many levels of symbolic links",
+      "mount_absent": true
+    },
+    "original_restored_and_full_hash_reopened": true,
+    "archive_without_read_permission": {
+      "exit_code": 1,
+      "expected_diagnostic": "Permission denied",
+      "mount_absent": true
+    }
+  },
+  "scratch_removed": true
+}

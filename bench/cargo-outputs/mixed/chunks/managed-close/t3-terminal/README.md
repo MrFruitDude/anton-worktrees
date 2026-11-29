@@ -34,3 +34,5 @@ python3 -B verify.py --t3 "$T3" --inventory "$INVENTORY" \
   --writer "$ARCHIVE_WRITER" --packer "$CHECKPOINT_PACKER" --mount "$CHECKPOINT_MOUNT" \
   --rustc "$(rustup which rustc)" --scratch "$SCRATCH" --output result-new.json
 ```
+
+The release harness also accepts `--verity-fast` on scratch storage supporting Linux fs-verity. It seals the fresh private archive, requires kernel verification on each generation reopen, and repeats the same compiler, attribute and independent-edit checks. [Published alpha.5 result](../../../../../results/checkpoint-tools/alpha5/t3.json)

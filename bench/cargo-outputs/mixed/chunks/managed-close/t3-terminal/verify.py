@@ -1,6 +1,7 @@
 """Run packaged T3 across two managed checkpoint generations."""
 import argparse
 from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
@@ -8,6 +9,7 @@ from pathlib import Path
 import runpy
 import shlex
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -68,6 +70,11 @@ def prepare(args, root, report):
     control.write_text(json.dumps(dict(groups=groups)))
     archive, meta, layers, seed = (root/name for name in ("base.anton","base-meta","original-layers","seed.side"))
     run(args.writer, "create-indexed", control, archive)
+    if getattr(args, "verity_fast", False):
+        # Enable fs-verity only on this test's freshly created, private archive.
+        with archive.open("rb") as handle:
+            fcntl.ioctl(handle, 0x40806685, struct.pack("=IIII112x", 1, 1, 4096, 0))
+        report["sealed_archive"] = True
     base_meta = json.loads(run(args.packer, "capture-base-metadata", archive, meta, *trees))
     assert base_meta["files"] == FILE_COUNT
     layers.mkdir()
@@ -153,8 +160,9 @@ def generation_mount(args, root, generation, label):
     lower, sock = root/"lower", root/f"{label}.sock"
     lower.mkdir(exist_ok=True)
     started = time.monotonic_ns()
+    flags = ["--verity-fast"] if getattr(args, "verity_fast", False) else []
     with (root/f"{label}.log").open("wb") as logs:
-        child = subprocess.Popen([args.mount,"--generation",generation,lower,sock,"--no-open"],
+        child = subprocess.Popen([args.mount,"--generation",generation,lower,sock,"--no-open",*flags],
                                  stdout=logs,stderr=logs)
         try:
             deadline = time.monotonic()+12
@@ -172,6 +180,8 @@ def generation_mount(args, root, generation, label):
                 child.kill()
                 child.wait(timeout=5)
     assert child.returncode == 0 and not os.path.ismount(lower)
+    if flags:
+        assert "base verification: fs-verity" in (root/f"{label}.log").read_text()
 
 
 def rejection(argv, dest, text, root):
@@ -277,6 +287,8 @@ def exercise(args, root, report, save):
                 report["restored_after_stale_control"] = verified(trees,lower,relative,expected,dirs,heads)
     assert len({row["terminal"]["samples"][0]["executable_sha256"] for row in report["terminal_commands"]})==1
     assert not any(os.path.ismount(t/"target") for t in trees)
+    if getattr(args, "verity_fast", False):
+        report["verified_verity_mounts"] = 3
 
 
 def main():
@@ -286,6 +298,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("t3","inventory","writer","packer","mount","rustc","scratch","output"):
         parser.add_argument("--"+key,type=Path,required=True)
+    parser.add_argument("--verity-fast",action="store_true",help="Seal the disposable base and require kernel verification on all three reopens")
     parser.add_argument("--private-root",type=Path,help=argparse.SUPPRESS)
     args=parser.parse_args()
     for key,value in vars(args).items():
