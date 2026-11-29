@@ -19,6 +19,7 @@ pub(crate) mod managed_close;
 #[path = "../../metadata/src/metadata.rs"]
 pub(crate) mod metadata;
 mod recipe;
+pub(crate) mod verity;
 #[cfg(test)]
 mod tests;
 use archive::Archive;
@@ -162,17 +163,33 @@ fn bound_archive(path: &Path) -> Result<([u8; 32], Archive)> {
 fn bound_archive_with_identity(
     path: &Path,
 ) -> Result<([u8; 32], Archive, managed_close::FileIdentity)> {
-    let mut file = source(path)?;
+    let (digest, archive, identity, _) = full_archive_from_file(source(path)?, false)?;
+    Ok((digest, archive, identity))
+}
+
+// The verity measurement must already exist before we stream the digest. A
+// proof can only be written if the very descriptor read by SHA-256 was sealed.
+fn full_archive_from_file(
+    mut file: File,
+    capture_verity: bool,
+) -> Result<([u8; 32], Archive, managed_close::FileIdentity, Option<verity::Proof>)> {
     let meta = file.metadata()?;
     ensure!(meta.is_file(), "base must be a regular file");
     let original = managed_close::FileIdentity::from(&meta);
+    let verity_sha256 = capture_verity.then(|| verity::measure(&file)).flatten();
     let digest = digest_reader(&mut file)?;
     ensure!(
         managed_close::FileIdentity::from(&file.metadata()?) == original,
         "base changed while hashing"
     );
-    Ok((digest, Archive::open(file)?, original))
+    let proof = verity_sha256.map(|verity_sha256| verity::Proof {
+        byte_sha256: digest,
+        verity_sha256,
+        identity: original.clone(),
+    });
+    Ok((digest, Archive::open(file)?, original, proof))
 }
+
 pub fn source(path: &Path) -> Result<File> {
     Ok(OpenOptions::new()
         .read(true)
@@ -830,6 +847,34 @@ pub struct ReadView {
 impl ReadView {
     pub fn open(base: &Path, sidecar: &Path) -> Result<Self> {
         let (digest, archive) = bound_archive(base)?;
+        Self::from_archive(digest, archive, sidecar)
+    }
+
+    pub(crate) fn open_with_verity(
+        base: &Path,
+        sidecar: &Path,
+        expected_sha256: &str,
+        proof: Option<&verity::Proof>,
+    ) -> Result<(Self, bool)> {
+        let file = source(base)?;
+        let info = file.metadata()?;
+        ensure!(info.is_file(), "base must be a regular file");
+        if let Some(proof) = proof {
+            if hex(proof.byte_sha256) == expected_sha256
+                && managed_close::FileIdentity::from(&info) == proof.identity
+                && verity::measure(&file) == Some(proof.verity_sha256)
+            {
+                let view = Self::from_archive(proof.byte_sha256, Archive::open(file)?, sidecar)?;
+                return Ok((view, true));
+            }
+        }
+        // Always fall back on the same descriptor. No path lookup can switch the
+        // archive after the measurement or between the hash and Archive::open.
+        let (digest, archive, _, _) = full_archive_from_file(file, false)?;
+        Ok((Self::from_archive(digest, archive, sidecar)?, false))
+    }
+
+    fn from_archive(digest: [u8; 32], archive: Archive, sidecar: &Path) -> Result<Self> {
         let entries = load(sidecar, digest, &archive)?;
         Ok(Self {
             archive,

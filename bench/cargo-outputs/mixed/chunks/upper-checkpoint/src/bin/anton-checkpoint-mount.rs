@@ -370,10 +370,11 @@ fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().collect();
     ensure!(
         args.len() >= 5,
-        "usage: anton-checkpoint-mount ARCHIVE CHECKPOINT EMPTY_MOUNT SOCKET [--no-open] [--base-metadata FILE] [--block-cache] [--decode-stats]\n       anton-checkpoint-mount --generation GENERATION EMPTY_MOUNT SOCKET [--no-open] [--block-cache] [--decode-stats]"
+        "usage: anton-checkpoint-mount ARCHIVE CHECKPOINT EMPTY_MOUNT SOCKET [--no-open] [--base-metadata FILE] [--block-cache] [--decode-stats]\n       anton-checkpoint-mount --generation GENERATION EMPTY_MOUNT SOCKET [--no-open] [--block-cache] [--decode-stats] [--verity-fast]"
     );
     let generation_mode = args[1] == "--generation";
     let mut no_open = false;
+    let mut verity_fast = false;
     let mut block_cache = false;
     let mut decode_stats = false;
     let mut base_metadata = None;
@@ -385,6 +386,9 @@ fn main() -> Result<()> {
             block_cache = true;
         } else if flag == "--decode-stats" && !decode_stats {
             decode_stats = true;
+        } else if flag == "--verity-fast" && !verity_fast {
+            ensure!(generation_mode, "--verity-fast requires --generation");
+            verity_fast = true;
         } else if flag == "--base-metadata" && base_metadata.is_none() {
             ensure!(
                 !generation_mode,
@@ -414,7 +418,23 @@ fn main() -> Result<()> {
         })
         .map(metadata::Sidecar::open)
         .transpose()?;
-    let mut archive = ReadView::open(archive_path, checkpoint_path)?;
+    let mut archive = if verity_fast {
+        let generation = saved.as_ref().context("missing generation")?;
+        let (view, used_fast_path) = ReadView::open_with_verity(
+            archive_path,
+            checkpoint_path,
+            &generation.base_sha256,
+            generation.verity_proof.as_ref(),
+        )?;
+        if used_fast_path {
+            eprintln!("base verification: fs-verity");
+        } else {
+            eprintln!("base verification: full SHA-256");
+        }
+        view
+    } else {
+        ReadView::open(archive_path, checkpoint_path)?
+    };
     if let Some(generation) = &saved {
         ensure!(
             checkpoint::hex(archive.base_digest) == generation.base_sha256,

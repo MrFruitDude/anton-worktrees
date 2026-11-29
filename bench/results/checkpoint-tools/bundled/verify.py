@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import random
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -78,10 +79,12 @@ def fixture(root):
 
 
 @contextmanager
-def lower_mount(root, binary, attempt, generation=None):
+def lower_mount(root, binary, attempt, generation=None, verify_on_read=False):
     lower = root / "lower"
     lower.mkdir(exist_ok=True)
     flags = ["--block-cache"] if attempt == "reopen" else []
+    if verify_on_read:
+        flags.append("--verity-fast")
     inputs = (["--generation", generation, lower, f"{attempt}.sock"] if generation is not None
               else [root / "base.anton", root / "empty.side", lower, f"{attempt}.sock",
                     "--base-metadata", root / "base-metadata"])
@@ -172,6 +175,12 @@ def managed_generations(root, mount, changed, peer, first_hash):
             raise
 
     assert result["outcome"] == "checkpointed" and stat.S_IMODE(first.stat().st_mode) == 0o700
+    with lower_mount(root, mount, "verity", first, verify_on_read=True) as lower:
+        assert digest(lower / "tree-00" / RELATIVES[0]) == first_hash
+    sealed = bool(result.get("verity_proof"))
+    assert sealed == (root / "seal-requested").exists()
+    expected_label = "fs-verity" if sealed else "full SHA-256"
+    assert "base verification: " + expected_label in (root / "mount.log").read_text()
     rollback = store / "rollback"
     recovery = json.loads(run(checkpoint, "fork", first, rollback))
     assert recovery["capture"]["forked"] and recovery["layers_id"] != result["layers_id"]
@@ -249,7 +258,7 @@ def managed_generations(root, mount, changed, peer, first_hash):
         side.write_bytes(saved)
     return {"checkpointed": 3, "native_retained": 1, "unchanged": 1, "namespace_changes_reopened": True,
             "cross_namespace_lease": True, "wrong_predecessor_refused": True, "atomic_store_advance": True,
-            "idle_archive_check_reused": True, "writable_rollback_isolated": True}
+            "idle_archive_check_reused": True, "writable_rollback_isolated": True, "verified_mount_route": expected_label}
 
 
 def mounted(root, binary, previous_ns):
@@ -311,6 +320,8 @@ def main():
     parser.add_argument("--bin-dir", type=lambda value: Path(value).resolve(), required=True)
     parser.add_argument("--scratch", type=lambda value: Path(value).resolve(), required=True)
     parser.add_argument("--output", type=lambda value: Path(value).resolve())
+    parser.add_argument("--seal-test-archive", action="store_true",
+                        help="Exercise fs-verity on the disposable fixture using a compatible backing filesystem")
     args = parser.parse_args()
     tools = {name: args.bin_dir / name for name in ("anton-archive", "anton-checkpoint", "anton-checkpoint-mount")}
     assert all(path.is_file() and os.access(path, os.X_OK) for path in tools.values())
@@ -322,6 +333,11 @@ def main():
         archive, metadata, side = (root / name for name in ("base.anton", "base-metadata", "empty.side"))
         writer, checkpoint = tools["anton-archive"], tools["anton-checkpoint"]
         report["create"] = json.loads(run(writer, "create-indexed", root / "inventory.json", archive))
+        if args.seal_test_archive:
+            # Linux UAPI fsverity_enable_arg version 1, SHA-256, 4 KiB blocks.
+            with archive.open("rb") as owned_archive:
+                fcntl.ioctl(owned_archive, 0x40806685, struct.pack("=IIII112x", 1, 1, 4096, 0))
+            (root / "seal-requested").touch()
         report["archive_magic"] = archive.read_bytes()[-8:].decode("ascii")
         assert report["archive_magic"] in ("ANTLAB03", "ANTLAB05")
         report["check"] = json.loads(run(checkpoint, "verify-base", archive))

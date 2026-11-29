@@ -6,11 +6,11 @@ The mounted checkpoint is suitable for build outputs whose readers close before 
 
 ## Install
 
-Download the bundle and its adjacent SHA-256 file from the release, or use the GitHub CLI below in an empty directory. Linux x86-64 and ARM64 packages include all six executables. [Download the Linux bundle](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.4)
+Download the bundle and its adjacent SHA-256 file from the release, or use the GitHub CLI below in an empty directory. Linux x86-64 and ARM64 packages include all six executables. [Download the Linux bundle](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.5)
 
 ```sh
 file="anton-checkpoint-tools-$(uname -m)-unknown-linux-gnu.tar.gz"
-gh release download checkpoint-v0.1.0-alpha.4 --repo MrFruitDude/anton-worktrees --pattern "$file*"
+gh release download checkpoint-v0.1.0-alpha.5 --repo MrFruitDude/anton-worktrees --pattern "$file*"
 sha256sum -c "$file.sha256" &&
 mkdir -p anton-checkpoint-tools &&
 tar -xzf "$file" -C anton-checkpoint-tools
@@ -68,6 +68,19 @@ Automatic compaction checks ordinary dense ext4 and Btrfs upper files. Sparse fi
 ### Idle sessions
 
 After a verified close, a receipt can record the archive identity and the attributes of its writable roots. When those roots are empty, `advance` can verify the small sidecars and root state and keep the current generation without reading the archive payload. It holds both the store and layer locks. Receipts from alpha.3 and archives whose identity changed take the full verification path. Mounting still verifies the complete archive. A changed file also takes the normal capture path. [Measured idle closes](../bench/cargo-outputs/mixed/chunks/managed-close/idle/README.md)
+
+### Mounting a sealed base archive
+
+On a Linux filesystem that supports fs-verity, the optional `--verity-fast` mount can verify a previously sealed base without scanning all its data again. The first full close records the kernel's SHA-256 fs-verity digest together with the ordinary SHA-256 of the archive bytes. On reopen, the mount checks that pair and the file identity, then gives the same open file to the archive reader. Older receipts and unsealed or replaced archives take the existing full scan. Each checkpoint and metadata sidecar still gets verified.
+
+Use the Linux `fsverity` utility only on a **new, app-owned base archive** that is intended to stay read-only. Enabling it makes that file permanently read-only. Do this before the first full `close`. The data files in the worktrees retain their writable layers. The second line below applies when reopening the resulting generation.
+
+```sh
+fsverity enable --hash-alg=sha256 "$new_base"
+anton-checkpoint-mount --generation "$store/current" "$empty_lower" "$socket" --verity-fast
+```
+
+The kernel checks file pages as they are read. Media corruption in an unread archive page can therefore surface later than with the default full scan. Sealing also consumes space for the hash tree. In the measured 77.83 MB fixture, mounting became faster while the first cold 4 KiB read took longer. [Kernel fs-verity documentation](https://docs.kernel.org/filesystems/fsverity.html) · [Mount and first-read measurements](../bench/cargo-outputs/mixed/chunks/managed-close/verified-mount/README.md)
 
 ### Keep an independently writable rollback
 

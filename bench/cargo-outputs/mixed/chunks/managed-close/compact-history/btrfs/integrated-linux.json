@@ -1,0 +1,208 @@
+{
+  "kernel": "7.2.15-1-omarchy",
+  "compression": "compress=zstd:3",
+  "profiles": {
+    "Data": "single",
+    "System": "DUP",
+    "Metadata": "DUP"
+  },
+  "docker_base_image": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+  "binaries": {
+    "writer": "be19e2cd401e63cf2eca9bfebc1755bff099b0fc5c3a67c8207f68ad389d8963",
+    "packer": "14f06540458b1ae168b6f38c705e0e42b1480bdad5210637e932e6b4ff6eeac1",
+    "candidate": "2719d2b46d8324801e6da7f4568d19854d47c209a1f532e0057a95d5488744aa",
+    "mount": "874426816fd0a1f7f71cd441bea20d54ef5994385c8d355794843c702643d935",
+    "study": "4d0927a1ef9854f1adcd015d628cb9999e524575b6cd871c41523fe851513238",
+    "rustc": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853",
+    "probe": "f4912e143bc5c4655ba78da0fc37ec6cc3418f1aa5e030016944d84325579eab",
+    "inventory": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97"
+  },
+  "runner_sha256": "43e7409b9b8bbd6e357c22e3b0227f09f45a107aec445d259e88a56ee96897a2",
+  "extent_reader_sha256": "0b8785028ba5d4f91975b8d9bdf0bae4b3c25278e11b2e6c9b22365dc99c9480",
+  "build": {
+    "native": {
+      "compile_ms": 53.239254,
+      "executable_sha256": "bc99549a19aa287758433738d3f467b2c037373b3e865f89b9d966cfee54ec6b",
+      "stdout": "98\n"
+    },
+    "anton": {
+      "rollback-0": {
+        "compile_ms": 73.768399,
+        "executable_sha256": "bc99549a19aa287758433738d3f467b2c037373b3e865f89b9d966cfee54ec6b",
+        "stdout": "98\n",
+        "profile_bytes": 706,
+        "profile_files": 1
+      },
+      "rollback-1": {
+        "compile_ms": 92.384449,
+        "executable_sha256": "bc99549a19aa287758433738d3f467b2c037373b3e865f89b9d966cfee54ec6b",
+        "stdout": "98\n",
+        "profile_bytes": 706,
+        "profile_files": 1
+      },
+      "latest": {
+        "compile_ms": 75.61298,
+        "executable_sha256": "bc99549a19aa287758433738d3f467b2c037373b3e865f89b9d966cfee54ec6b",
+        "stdout": "98\n",
+        "profile_bytes": 702,
+        "profile_files": 1
+      }
+    },
+    "distinct_native_file_inodes": 12,
+    "actual_native_reflinks": 11,
+    "fork_storage": [
+      "hardlink",
+      "copy"
+    ]
+  },
+  "native_three_views": {
+    "on_disk": {
+      "unique_data_bytes": 5443584,
+      "compressed_data_bytes": 3284992,
+      "extent_reference_bytes": 65155072,
+      "extent_references": 1327,
+      "unique_data_extents": 114,
+      "inline_items": 63,
+      "inline_encoded_bytes": 11809,
+      "private_tree_logical_metadata_bytes": 229376,
+      "nodesize": 16384,
+      "sectorsize": 4096,
+      "private_tree_physical_metadata_bytes": 458752,
+      "scoped_physical_bytes": 5902336
+    },
+    "fiemap": {
+      "total": 189399040,
+      "exclusive": 16384,
+      "set_shared": 12812288
+    },
+    "logical_unique_inode_file_bytes": 189377015,
+    "regular_file_paths": 77,
+    "regular_file_inodes": 77
+  },
+  "anton_coexistence": {
+    "on_disk": {
+      "unique_data_bytes": 15093760,
+      "compressed_data_bytes": 6561792,
+      "extent_reference_bytes": 15093760,
+      "extent_references": 225,
+      "unique_data_extents": 225,
+      "inline_items": 79,
+      "inline_encoded_bytes": 16165,
+      "private_tree_logical_metadata_bytes": 147456,
+      "nodesize": 16384,
+      "sectorsize": 4096,
+      "private_tree_physical_metadata_bytes": 294912,
+      "scoped_physical_bytes": 15388672
+    },
+    "fiemap": {
+      "total": 35803136,
+      "exclusive": 35803136,
+      "set_shared": 0
+    },
+    "logical_unique_inode_file_bytes": 35817933,
+    "regular_file_paths": 85,
+    "regular_file_inodes": 84
+  },
+  "retirement": {
+    "verified_views": 3,
+    "files_each": 4,
+    "directories_each": 12
+  },
+  "anton_compact_three_views": {
+    "on_disk": {
+      "unique_data_bytes": 4231168,
+      "compressed_data_bytes": 8192,
+      "extent_reference_bytes": 4231168,
+      "extent_references": 3,
+      "unique_data_extents": 3,
+      "inline_items": 76,
+      "inline_encoded_bytes": 15552,
+      "private_tree_logical_metadata_bytes": 114688,
+      "nodesize": 16384,
+      "sectorsize": 4096,
+      "private_tree_physical_metadata_bytes": 229376,
+      "scoped_physical_bytes": 4460544
+    },
+    "fiemap": {
+      "total": 4239360,
+      "exclusive": 4239360,
+      "set_shared": 0
+    },
+    "logical_unique_inode_file_bytes": 4259006,
+    "regular_file_paths": 79,
+    "regular_file_inodes": 79
+  },
+  "private_write": {
+    "native": {
+      "compile_ms": 53.405576,
+      "executable_sha256": "bc99549a19aa287758433738d3f467b2c037373b3e865f89b9d966cfee54ec6b",
+      "stdout": "98\n"
+    },
+    "anton": {
+      "compile_ms": 54.228219,
+      "executable_sha256": "bc99549a19aa287758433738d3f467b2c037373b3e865f89b9d966cfee54ec6b",
+      "stdout": "98\n"
+    },
+    "native_isolated": true,
+    "anton_isolated": true,
+    "independent_rollback_reopened": true,
+    "latest_and_siblings_unchanged": true
+  },
+  "native_after_private_write": {
+    "on_disk": {
+      "unique_data_bytes": 5447680,
+      "compressed_data_bytes": 3284992,
+      "extent_reference_bytes": 65155072,
+      "extent_references": 1327,
+      "unique_data_extents": 115,
+      "inline_items": 63,
+      "inline_encoded_bytes": 11809,
+      "private_tree_logical_metadata_bytes": 229376,
+      "nodesize": 16384,
+      "sectorsize": 4096,
+      "private_tree_physical_metadata_bytes": 458752,
+      "scoped_physical_bytes": 5906432
+    },
+    "fiemap": {
+      "total": 189399040,
+      "exclusive": 24576,
+      "set_shared": 12808192
+    },
+    "logical_unique_inode_file_bytes": 189377015,
+    "regular_file_paths": 77,
+    "regular_file_inodes": 77
+  },
+  "anton_after_private_write": {
+    "on_disk": {
+      "unique_data_bytes": 9662464,
+      "compressed_data_bytes": 3284992,
+      "extent_reference_bytes": 9662464,
+      "extent_references": 114,
+      "unique_data_extents": 114,
+      "inline_items": 76,
+      "inline_encoded_bytes": 15552,
+      "private_tree_logical_metadata_bytes": 131072,
+      "nodesize": 16384,
+      "sectorsize": 4096,
+      "private_tree_physical_metadata_bytes": 262144,
+      "scoped_physical_bytes": 9924608
+    },
+    "fiemap": {
+      "total": 20021248,
+      "exclusive": 20021248,
+      "set_shared": 0
+    },
+    "logical_unique_inode_file_bytes": 20037888,
+    "regular_file_paths": 80,
+    "regular_file_inodes": 80
+  },
+  "state": "complete",
+  "fixture": {
+    "archive_sha256": "dac096cb73b4cad0cb522c2593b5e9da545c4c9aa888955cea84ff154cf39797",
+    "artifact_bytes": 15778882,
+    "base_artifact_sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+    "host_metadata_captured": true
+  },
+  "private_subvolumes_removed": true,
+  "same_btrfs_filesystem": true
+}

@@ -13,3 +13,5 @@ Counts sum allocated file and directory blocks on ext4, once per inode. They inc
 ## Forking a clean generation
 
 The fork command creates an independent writable recovery receipt from a clean generation. The follow-up reopens latest and two writable rollbacks, with both hardlinked and copied checkpoint cases. [Fork procedure and qualification](fork/README.md)
+
+On a second filesystem, native Btrfs reflinks also shared blocks across all three writable views. The measured gap was smaller and temporarily reversed after an edit. [Same-filesystem Btrfs comparison](btrfs/README.md)

@@ -94,6 +94,17 @@ jobs:
           mkdir "$RUNNER_TEMP/unpacked"
           tar -xzf "dist/$archive" -C "$RUNNER_TEMP/unpacked"
           python3 -B bench/results/checkpoint-tools/bundled/verify.py --bin-dir "$RUNNER_TEMP/unpacked" --scratch "$RUNNER_TEMP"
+      - name: Verify sealed mounts on a disposable ext4 volume
+        run: |
+          set -eu
+          image="$RUNNER_TEMP/checkpoint-verity.ext4"
+          directory=$(mktemp -d "$RUNNER_TEMP/verity-volume.XXXXXXXX")
+          truncate -s 256M "$image"
+          mkfs.ext4 -q -O verity "$image"
+          sudo mount -o loop,nodev,nosuid "$image" "$directory"
+          trap 'sudo umount "$directory"' EXIT
+          sudo chown "$(id -u):$(id -g)" "$directory"
+          python3 -B bench/results/checkpoint-tools/bundled/verify.py --bin-dir "$RUNNER_TEMP/unpacked" --scratch "$directory" --seal-test-archive
       - uses: actions/upload-artifact@v4
         with:
           name: checkpoint-${{ matrix.target }}
@@ -117,4 +128,4 @@ jobs:
         run: |
           cd dist
           for checksum in *.sha256; do sha256sum -c "$checksum"; done
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Anton Checkpoint Tools ${TAG#checkpoint-v}" --notes "Linux research kit for applications managing writable Cargo worktrees. A post-stop hook can capture supported edits, keep native layers for other changes, and publish the next generation. Includes the archive writer, checkpoint mount, file pinning and learned page profiles. See docs/checkpoint-tools.md in this tag for install and integration." ./*.tar.gz ./*.sha256
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Anton Checkpoint Tools ${TAG#checkpoint-v}" --notes "Linux research kit for applications managing writable Cargo worktrees. A post-stop hook can capture supported edits, keep native layers for other changes, and publish the next generation. Fork a clean generation for an independently writable rollback. On supported Linux filesystems the optional fs-verity mount can start from a sealed base and verify pages on read. Includes six commands and SHA-256 files for both architectures. [Install and integration](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/docs/checkpoint-tools.md)." ./*.tar.gz ./*.sha256

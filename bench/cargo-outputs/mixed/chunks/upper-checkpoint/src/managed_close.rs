@@ -1,4 +1,4 @@
-use super::{auto_capture, bound_archive_with_identity, check_xattrs, compose, put, read_records};
+use super::{auto_capture, check_xattrs, compose, put, read_records};
 use anyhow::{ensure, Context, Result};
 use rustix::fs::{flock, renameat_with, FlockOperation, RenameFlags};
 use serde::{Deserialize, Serialize};
@@ -77,6 +77,8 @@ pub(crate) struct Reopen {
     pub(crate) layers: PathBuf,
     layers_id: (u64, u64),
     idle_proof: Option<IdleProof>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) verity_proof: Option<super::verity::Proof>,
     #[serde(skip)]
     store_lease: Option<File>,
 }
@@ -354,7 +356,8 @@ fn close_locked(
         .permissions(fs::Permissions::from_mode(0o700))
         .tempdir_in(&parent)?;
     let delta = stage.path().join("delta");
-    let (digest, mut archive, archive_identity) = bound_archive_with_identity(base)?;
+    let (digest, mut archive, archive_identity, verity_proof) =
+        super::full_archive_from_file(super::source(base)?, true)?;
     let base_sha256 = super::hex(digest);
     ensure!(
         expected_digest.is_none_or(|expected| expected == base_sha256),
@@ -412,7 +415,7 @@ fn close_locked(
     });
     let receipt = json!({
         "format": 1, "outcome": outcome, "idle_proof": idle_proof, "archive": base, "base_metadata": base_metadata,
-        "base_sha256": base_sha256, "metadata_checksum": base_metadata.map(trailer).transpose()?,
+        "base_sha256": base_sha256, "verity_proof": verity_proof, "metadata_checksum": base_metadata.map(trailer).transpose()?,
         "checkpoint": selected, "checkpoint_checksum": trailer(&side_path)?,
         "layers": writable, "layers_id": [identity.dev(), identity.ino()], "capture": detail,
     });
@@ -535,7 +538,8 @@ pub(super) fn fork(current: &Path, destination: &Path) -> Result<()> {
         Ok(_) => anyhow::bail!("generation already exists"),
         Err(error) => return Err(error.into()),
     }
-    let (digest, archive, archive_identity) = bound_archive_with_identity(&saved.archive)?;
+    let (digest, archive, archive_identity, verity_proof) =
+        super::full_archive_from_file(super::source(&saved.archive)?, true)?;
     ensure!(
         super::hex(digest) == saved.base_sha256,
         "reopen archive changed"
@@ -574,7 +578,7 @@ pub(super) fn fork(current: &Path, destination: &Path) -> Result<()> {
     });
     let receipt = json!({
         "format": 1, "outcome": "unchanged", "archive": saved.archive, "idle_proof": idle_proof,
-        "base_metadata": saved.base_metadata, "base_sha256": saved.base_sha256,
+        "base_metadata": saved.base_metadata, "base_sha256": saved.base_sha256, "verity_proof": verity_proof,
         "metadata_checksum": saved.metadata_checksum,
         "checkpoint": published.join("checkpoint"), "checkpoint_checksum": checkpoint_checksum,
         "layers": published.join("layers"), "layers_id": [layers.dev(), layers.ino()],
