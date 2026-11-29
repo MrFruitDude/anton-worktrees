@@ -1,0 +1,98 @@
+--- a/bulk/src/lib.rs
++++ b/bulk/src/lib.rs
+@@ -1,6 +1,6 @@
+ //! APFS metadata reader for T3's own private index. Any unsupported lookup
+ //! returns failure and the caller runs its original lstat implementation.
+-use std::collections::{HashMap, HashSet};
++use std::collections::HashMap;
+ use std::ffi::{CStr, CString, OsStr};
+ use std::fs::OpenOptions;
+ use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
+@@ -85,7 +85,7 @@
+     };
+     let mut buf = vec![0u8; 64 * 1024];
+     let mut pending = Vec::new();
+-    let mut seen = HashSet::with_capacity(tree.children.len());
++    let mut seen = 0;
+     loop {
+         let count = unsafe {
+             libc::getattrlistbulk(
+@@ -125,9 +125,7 @@
+             if u32_at(r, 4)? != COMMON {
+                 return Err(());
+             }
+-            if !seen.insert(*key) {
+-                return Err(());
+-            }
++            seen += 1;
+             let kind = u32_at(r, 36)?;
+             if let Some(index) = child.index {
+                 // Symlink size, directory st_size and unusual types use T3's existing lstat path.
+@@ -148,7 +146,7 @@
+         }
+     }
+     // Includes missing entries, APFS case folding and alternate Unicode spellings.
+-    if seen.len() != tree.children.len() {
++    if seen != tree.children.len() {
+         return Err(());
+     }
+     drop(buf);
+@@ -168,9 +166,6 @@
+     let mut tree = Node::default();
+     let mut count = 0;
+     for path in names.split(|&b| b == 0) {
+-        if path.len() >= libc::PATH_MAX as usize || path.split(|&b| b == b'/').count() > 128 {
+-            return Err(());
+-        }
+         let mut node = &mut tree;
+         for component in path.split(|&b| b == b'/') {
+             if component.is_empty() || matches!(component, b"." | b"..") {
+--- a/tools/patch_direct.py
++++ b/tools/patch_direct.py
+@@ -9,31 +9,22 @@
+     mark = 'const restate = fn$1("WorktreeCheckoutCache.restate")'
+     writer = """
+         let directMeta;
+-        const writePrivateMetadata = (target, data) => {
+-            if (data.length < 16384 || data.length > 1048576) return fileSystem.writeFile(target,data);
+-            return tryPromise({
+-                try: async () => {
+-                    let folder;
+-                    try {
+-                        if (!directMeta) directMeta = requireForFfi("koffi").load(LIBRARY)
+-                            .func("int anton_write_meta(const char*, const void*, size_t, uint32_t)");
+-                        folder = await NodeFSP.mkdtemp(target + ".direct-");
+-                        const staged = path.join(folder,"file");
+-                        const result = await new Promise((resolve,reject) => directMeta.async(
+-                            staged,data,data.length,0o666,(err,rc) => err ? reject(err) : resolve(rc)));
+-                        if (result !== 0) return false;
+-                        await NodeFSP.rename(staged,target);
+-                        return true;
+-                    } catch { return false; }
+-                    finally {
+-                        // The file has already moved on success. Cache pruning also
+-                        // removes abandoned private folders after interrupted writes.
+-                        if (folder) await NodeFSP.rm(folder,{recursive:true,force:true}).catch(() => {});
++        const writePrivateMetadata = (target, data) => promise(async () => {
++            const staged = target + ".direct-" + Crypto.randomUUID();
++            if (data.length >= 16384 && data.length <= 1048576) {
++                try {
++                    if (!directMeta) directMeta = requireForFfi("koffi").load(LIBRARY)
++                        .func("int anton_write_meta(const char*, const void*, size_t, uint32_t)");
++                    const result = await new Promise((resolve,reject) => directMeta.async(
++                        staged,data,data.length,0o666,(err,rc) => err ? reject(err) : resolve(rc)));
++                    if (result === 0) {
++                        try { await NodeFSP.rename(staged,target); } finally { await NodeFSP.rm(staged,{force:true}); }
++                        return;
+                     }
+-                },
+-                catch: cause => new WorktreeCheckoutCacheError({detail:String(cause)})
+-            }).pipe(flatMap$3(installed => installed ? void_$2 : fileSystem.writeFile(target,data)));
+-        };
++                } catch {}
++            }
++            await NodeFSP.writeFile(target,data);
++        });
+         """.replace("LIBRARY", json.dumps(str(library)))
+     s = once(s, mark, writer + mark)
+     begin = s.index(mark)

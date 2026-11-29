@@ -1,0 +1,62 @@
+--- a/bench/t3_builtin_cache.py
++++ b/bench/t3_builtin_cache.py
+@@ -56,0 +57,3 @@
++    # Compressed private sidecars may have a zero stream refcount. They are
++    # measured on remounted volumes. Keep every tracked payload proof intact.
++    sidecars = {root.parent / n for root in payload for n in ("index", "directories")}
+@@ -58 +61 @@
+-        apfs_stream(f) for f in cache.rglob("*") if not f.is_symlink() and f.is_file()
++        apfs_stream(f) for f in cache.rglob("*") if not f.is_symlink() and f.is_file() and f not in sidecars
+@@ -72 +75,2 @@
+-        "cache_regular_files": len(cache_rows),
++        "cache_regular_files": len(cache_rows) + len(sidecars),
++        "private_sidecars_excluded_from_stream_bytes": len(sidecars),
+@@ -188,0 +193,2 @@
++    if a.variant == "writer":
++        env.update(ANTON_BENCH_RETAIN_WRITER="1", ANTON_BENCH_STANDBY="1")
+@@ -279,0 +286,5 @@
++    # The same authenticated socket serves all four requests in each private profile.
++    from t3_large_linux import PersistentRpc, NODE_RPC
++    rpc_script = root / "connection.mjs"
++    rpc_script.write_text(NODE_RPC)
++    client = None
+@@ -281,9 +292,4 @@
+-        req = {"port": server_port, "token": token, "tag": tag, "payload": payload}
+-        response = json.loads(
+-            output(a.node, BENCH / "rpc.mjs", input=json.dumps(req), env=env)
+-        )
+-        if response["_tag"] != "Success":
+-            raise RuntimeError(
+-                f"{tag} returned {response['_tag']}: {str(response.get('cause', ''))[:280]}"
+-            )
+-        return response["value"]
++        nonlocal client
++        if client is None:
++            client = PersistentRpc(a.node, server_port, token, env, rpc_script)
++        return client.request(tag, payload)[0]
+@@ -351,0 +358,5 @@
++            writer_inode = None
++            if a.variant == "writer" and before:
++                ready_file = before[0].with_name("benchmark-slot") / "tree" / paths[0]
++                if ready_file.exists():
++                    writer_inode = ready_file.stat().st_ino
+@@ -360,0 +372,10 @@
++            read_start = time.monotonic_ns()
++            sample_bytes = (path / paths[len(paths)//2]).read_bytes()
++            read_ms = (time.monotonic_ns() - read_start) / 1e6
++            assert sample_bytes == (repo / paths[len(paths)//2]).read_bytes()
++            pointer = (path/".git").read_text().strip().removeprefix("gitdir: ")
++            idx = (path / pointer / "index").resolve(strict=True)
++            def index_state():
++                info=idx.stat()
++                return {"compressed":bool(info.st_flags & 0x20),"mtime_ns":info.st_mtime_ns,"length":info.st_size}
++            before_status=index_state()
+@@ -371,0 +393 @@
++            after_status=index_state()
+@@ -423,0 +446,2 @@
++                    "worktree_index_before_status":before_status, "worktree_index_after_status":after_status,
++                    "first_file_ms": read_ms, "first_file_bytes": len(sample_bytes),
+@@ -426,0 +451 @@
++                    "writer_claim": writer_inode is not None and (path / paths[0]).stat().st_ino == writer_inode,
+@@ -434,0 +460 @@
++        client.close()

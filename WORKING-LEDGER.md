@@ -4,6 +4,10 @@ The target is at least 10× less physical storage on representative repeated Git
 
 ## November 29, 2026
 
+Inside T3’s native APFS cache, a Rust writer cut two private metadata files from 740 to 296 KiB and their creation writes from 804 to 360 KiB. Across four complete worktrees, mean disk use fell from 412.32 to 411.94 MiB. Batched stat collection plus direct writing reduced server CPU per cache restore from 181 to 83 ms, while median repeat creation rose from 204 to 214 ms. A separate handoff cut creation from 190 to 172 ms but raised first Git status from 26 to 1,561 ms. It detected all 24 same-size, restored-mtime edits on the small fixture. The upstream PR and launch remain pending end-to-end speed and compatibility. [Before and after, device counters and edit controls](bench/t3-cache-metadata/README.md)
+
+Linux Git v4 indexes used 34% fewer logical bytes on the same 6,001-file fixture across eight Btrfs pairs. All 48 indexes passed the Git controls. T3 .5413’s native cache pins v2 and rejected the v4 test indexes. [Native Git comparison](bench/t3-cache-metadata/git-format/README.md)
+
 On APFS, handing the first worktree Git’s freshly prepared files reduced the first 32 MiB read from 28.3 to 2.7 ms. Including seed preparation, the first checkout, read and status took 492 ms versus 551 ms with plain Anton. Virtual-device reads fell from 128 to 96 MiB. A remount erased the benefit. In packaged T3, the first repeat took 890 ms with the handoff, 1,545 ms with plain Anton, 885 ms with stock Git and 197 ms with T3’s cache. The upstream speed target remains open. [Chart, raw trials and Rust patches](bench/first-reads/README.md)
 
 Bounded read-ahead accelerated reads on both Btrfs and APFS, while spending 128 MiB of device reads across four worktrees before anyone opened a file. The experiment remains outside the default package. [Before first use, CPU and I/O](bench/first-reads/README.md#asking-the-kernel-to-read-ahead)
