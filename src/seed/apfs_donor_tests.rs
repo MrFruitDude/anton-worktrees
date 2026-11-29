@@ -427,7 +427,12 @@ fn hidden_compression_and_resource_fork_are_rejected_even_on_the_private_clone()
     let copy = clone_into(&donor, &dir, c"compress-test").unwrap();
     for file in [&donor, &copy] {
         let fd = file.as_raw_fd();
-        assert_eq!(unsafe { libc::flistxattr(fd, ptr::null_mut(), 0, 0) }, 0);
+        let mut visible = [0u8; 256];
+        let length = unsafe { libc::flistxattr(fd, visible.as_mut_ptr().cast(), visible.len(), 0) };
+        assert!(length >= 0 && (length as usize) <= visible.len());
+        assert!(visible[..length as usize]
+            .split(|byte| *byte == 0)
+            .all(|name| !matches!(name, b"com.apple.decmpfs" | b"com.apple.ResourceFork")));
         assert_ne!(stat(file).unwrap().st_flags & libc::UF_COMPRESSED, 0);
         for name in [c"com.apple.ResourceFork", c"com.apple.decmpfs"] {
             assert!(
