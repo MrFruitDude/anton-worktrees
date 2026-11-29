@@ -1,6 +1,6 @@
 # Anton Worktrees
 
-<!-- README narrative drafted by Gemini 4 Neon (High). The alpha.5 compatibility and measurement paragraphs were written by Gemini 4 Neon via Google AI Studio. -->
+<!-- README narrative drafted by Gemini 4 Neon (High). The alpha.5 and two-hop measurement paragraphs were written by Gemini 4 Neon via Google AI Studio. -->
 
 Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS. Applications read files directly. Edits allocate private blocks for the changed copy. The Rust release candidate is `v0.2.0-rc.4`.
 
@@ -50,6 +50,8 @@ Existing worktrees stay usable.
 ## Benchmarks
 
 On the released alpha.5 optional Linux Btrfs Cargo worker, replaying all 1,480 eligible Rust build outputs from 12 repository worktrees across two reversed pairs on fresh zstd-compressed Btrfs volumes used 353 MB with Anton versus 890 to 892 MB stock, 60% less. Cold maintenance read 649 MB and wrote 82 to 83 MB. A separate scaling fixture dominated by four copied Rust outputs per tree reached 11.02× less storage. See [Mixed worktrees](bench/cargo-outputs/mixed/README.md) and [Duplicate-heavy fixture](bench/cargo-outputs/large/README.md).
+
+This two-hop Rust prototype is experimental. In a matched offline Btrfs replay, stock usage was 850.74 MB, while the prototype used 76.28 MB fresh and 155.07 MB after 165 one-byte edits to artifacts. These totals include Git and private writable layers, as shown in [Two-hop results](bench/cargo-outputs/mixed/chunks/two-hop/README.md).
 
 On a separate 128 MiB binary fixture, prepared CLI create dropped from 277 to 42 ms, while create + first status went from 982 to 1,426 ms. Runs also recorded 96 successful warm T3 thread opens with mixed latency. See [Alpha.5 measurements](bench/results/package-alpha5/README.md).
 

@@ -9,16 +9,14 @@ All arms ran the executable, hashed an mmap of the executable and library, and p
 | Measurement | Ordinary APFS copies | Native APFS clones | Compressed base and two shadows |
 | --- | ---: | ---: | ---: |
 | Payload prep, two trees or reusable image | 12.0 ms | 7.1 ms | 5.73 s |
-| First pair attaches | — | — | 4.19 s and 139 ms |
-| Reattaches | — | — | 161 ms and 151 ms |
+| First pair attaches | n/a | n/a | 4.19 s and 139 ms |
+| Reattaches | n/a | n/a | 161 ms and 151 ms |
 | Payload allocation for two worktrees, or all image files after registration | 30.83 MB | 15.42 MB | 39.00 MB |
 | Same storage figure including a source payload donor | 46.25 MB | 15.42 MB | 39.00 MB |
 
 The controls count allocated payload data by distinct APFS clone ID, excluding directory and filesystem metadata. The image count uses host file blocks and includes the compressed base and both shadow files, including metadata they carry. The common Git administration files are separate in every arm. The 4.85 MB base plus shadows occupied 10.16 MB immediately after both attaches and 39.00 MB by the registration, first status and app-run snapshot. The latter grew before edits and stayed allocated after worktree removal. This test does not isolate which action caused the growth.
 
 The first measured shadow library mmap and hash took 14–17 ms, versus about 7 ms on immediate reread. These reads were already touched by verification. The repeat timings are warm, and the first timings did not force a device-cold cache. Native APFS clones were smaller and quicker to prepare for this test. The image workflow is independent of the Rust read-only archive format.
-
-
 
 ## Reproduction
 

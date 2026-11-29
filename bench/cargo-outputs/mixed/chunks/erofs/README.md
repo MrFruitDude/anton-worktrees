@@ -20,7 +20,7 @@ OverlayFS mounts two different private upper/work pairs over the same native ERO
 | Measurement | Native EROFS | Stock compressed Btrfs |
 | --- | ---: | ---: |
 | Image logical bytes or whole-volume growth | 143,929,344 | 889,724,928 |
-| Image file allocation on ext4 | 143,933,440 | — |
+| Image file allocation on ext4 | 143,933,440 | n/a |
 | Full hash-verified artifacts | 1,480 | 1,480 |
 | Warm open + random range p50 / p95 | 14.1 / 57.7 µs | 12.9 / 60.6 µs |
 | Guest-cold open + random range p50 / p95 | 1.65 / 11.54 ms | 1.56 / 7.08 ms |

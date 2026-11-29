@@ -12,6 +12,14 @@ Both trial orders produced the same occupied bytes in all six cells. The two arc
 
 ![Storage reductions after zero, 12 and 165 edited Cargo artifacts](capacity.png)
 
+## Reopening edited worktrees
+
+Once every client closed the original mounts, a Rust checkpoint recorded the 165 one-byte edits in a 10,141-byte sidecar. The new mount served the archive and the sidecar through the original file names. All 12 worktrees reopened for further independent writes. At that point they occupied **76.29 MB**, including all writable layers. A Rust compiler linked and ran a program from one of the mounted libraries. Verification checked all 1,480 files before and after another edit and reattachment. Starting the checked filesystem took 373 ms and attaching its 12 writable layers took another 75 ms. This test covered equal-length content changes and required a quiet handoff. [Mount, restoration costs and scope](../upper-checkpoint/README.md)
+
+![The edited Cargo outputs occupied 155.1 MB before checkpointing and 76.3 MB when reopened](checkpoint.png)
+
+## How it works
+
 The writer considers up to two directly decodable donors and two single-reference donors. A two-reference candidate must beat a directly decodable or single-reference choice by at least 49 bytes after accounting for its index entry. A read can decode at most three blocks along a chain. Of 50,617 distinct blocks in this corpus, 20,312 used a two-reference chain. The decoder checks that references go backwards, limits their depth and rejects a three-block chain if any block is larger than 1 MiB. It continues to read version 3. If a new archive needs no second reference, the writer emits version 3 and the old reader can still open it.
 
 On one shared Linux host the first two-hop encode took 237 seconds wall and 191 seconds CPU. The portable one-hop run took 175 and 127 seconds. Direct 4 KiB warm range reads took 36 µs median and 104 µs p95 with two hops, versus 30 µs median and 72 µs p95 with one. These were separate trials on the same mixed corpus. Repeated reads already in the kernel page cache follow a different path. [One-hop run](../portable/linux-results.json)
