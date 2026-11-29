@@ -1,0 +1,298 @@
+{
+  "real": [
+    {
+      "status": "COMPLETE",
+      "mode": "explicit-open",
+      "fixture_paths": 64,
+      "checksums": 64,
+      "sample_paths": 64,
+      "samples": 512,
+      "read_bytes": 4096,
+      "latency": {
+        "native_advised_cold": {
+          "p50_us": 279.112,
+          "p95_us": 3019.276
+        },
+        "native_reopened_warm": {
+          "p50_us": 10.854,
+          "p95_us": 19.287
+        },
+        "mounted_first": {
+          "p50_us": 323.245,
+          "p95_us": 1832.361
+        },
+        "mounted_reopened_warm": {
+          "p50_us": 22.4,
+          "p95_us": 32.246
+        }
+      },
+      "mounted_first_fuse": {
+        "bytes": 3992930,
+        "decode_errors": 0,
+        "opens": 512,
+        "reads": 483
+      },
+      "mounted_warm_fuse": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 512,
+        "reads": 0
+      },
+      "archive_sha256": "ad293086346764ddf96135f3296c9299f3b3950354b30fd24c195cdff5885c29",
+      "binary_sha256": "7e88eb8e24e2f2b68225e5bee4710fcf3039dd342a7dca789ca61b23bd502d12",
+      "native_ar": {
+        "rlib_member_count": 3,
+        "member_extract": true
+      },
+      "seek_and_eof": true,
+      "malformed_parent_path_rejected": true,
+      "read_only_errno": "EROFS",
+      "clean_unmount": true,
+      "overlay": {
+        "status": "PASS",
+        "private_uppers": 2,
+        "native_copyup": true,
+        "git_detected_staged_change": true,
+        "lower_hash_unchanged": true
+      },
+      "rust_consumer": {
+        "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "library": "tree-00/target/debug/deps/libzerocopy-c62c4d5a692811d4.rlib",
+        "native_and_mounted_executables_passed": true,
+        "compile_wall_s": {
+          "native": 0.18369389799772762,
+          "mounted": 0.07752583600813523
+        }
+      },
+      "service_lifetime": {
+        "uncached_preopened_read_errno": "EIO",
+        "cached_preopened_read": "cache hit",
+        "cached_reopen_read": "ENOTCONN",
+        "close_errno": "ENOTCONN",
+        "unmounted_after_disconnect": true
+      },
+      "kernel": "7.2.15-1-omarchy"
+    },
+    {
+      "status": "COMPLETE",
+      "mode": "no-open",
+      "fixture_paths": 64,
+      "checksums": 64,
+      "sample_paths": 64,
+      "samples": 512,
+      "read_bytes": 4096,
+      "latency": {
+        "native_advised_cold": {
+          "p50_us": 211.092,
+          "p95_us": 261.362
+        },
+        "native_reopened_warm": {
+          "p50_us": 10.687,
+          "p95_us": 11.498
+        },
+        "mounted_first": {
+          "p50_us": 280.2,
+          "p95_us": 1285.32
+        },
+        "mounted_reopened_warm": {
+          "p50_us": 12.184,
+          "p95_us": 13.141
+        }
+      },
+      "mounted_first_fuse": {
+        "bytes": 3992930,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 483
+      },
+      "mounted_warm_fuse": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "archive_sha256": "ad293086346764ddf96135f3296c9299f3b3950354b30fd24c195cdff5885c29",
+      "binary_sha256": "7e88eb8e24e2f2b68225e5bee4710fcf3039dd342a7dca789ca61b23bd502d12",
+      "native_ar": {
+        "rlib_member_count": 3,
+        "member_extract": true
+      },
+      "seek_and_eof": true,
+      "malformed_parent_path_rejected": true,
+      "read_only_errno": "EROFS",
+      "clean_unmount": true,
+      "overlay": {
+        "status": "PASS",
+        "private_uppers": 2,
+        "native_copyup": true,
+        "git_detected_staged_change": true,
+        "lower_hash_unchanged": true
+      },
+      "rust_consumer": {
+        "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "library": "tree-00/target/debug/deps/libzerocopy-c62c4d5a692811d4.rlib",
+        "native_and_mounted_executables_passed": true,
+        "compile_wall_s": {
+          "native": 0.1002896639984101,
+          "mounted": 0.07203580398345366
+        }
+      },
+      "service_lifetime": {
+        "uncached_preopened_read_errno": "EIO",
+        "cached_preopened_read": "cache hit",
+        "cached_reopen_read": "cache hit",
+        "close_errno": "ENOTCONN",
+        "unmounted_after_disconnect": true
+      },
+      "kernel": "7.2.15-1-omarchy"
+    }
+  ],
+  "generated": [
+    {
+      "status": "COMPLETE",
+      "mode": "explicit-open",
+      "fixture_paths": 2,
+      "checksums": 2,
+      "sample_paths": 2,
+      "samples": 16,
+      "read_bytes": 4096,
+      "latency": {
+        "native_advised_cold": {
+          "p50_us": 376.331,
+          "p95_us": 1084748.579
+        },
+        "native_reopened_warm": {
+          "p50_us": 11.269,
+          "p95_us": 53.082
+        },
+        "mounted_first": {
+          "p50_us": 42.348,
+          "p95_us": 713798.772
+        },
+        "mounted_reopened_warm": {
+          "p50_us": 29.029,
+          "p95_us": 78.323
+        }
+      },
+      "mounted_first_fuse": {
+        "bytes": 135168,
+        "decode_errors": 0,
+        "opens": 16,
+        "reads": 16
+      },
+      "mounted_warm_fuse": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 16,
+        "reads": 0
+      },
+      "archive_sha256": "eb607620eafe7ac65b8961fbf507d97d589f8378997f53bb3d2aa6567b753789",
+      "binary_sha256": "7e88eb8e24e2f2b68225e5bee4710fcf3039dd342a7dca789ca61b23bd502d12",
+      "native_ar": {
+        "rlib_member_count": 3,
+        "member_extract": true
+      },
+      "seek_and_eof": true,
+      "malformed_parent_path_rejected": true,
+      "read_only_errno": "EROFS",
+      "clean_unmount": true,
+      "overlay": {
+        "status": "PASS",
+        "private_uppers": 2,
+        "native_copyup": true,
+        "git_detected_staged_change": true,
+        "lower_hash_unchanged": true
+      },
+      "rust_consumer": {
+        "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "library": "tree-00/target/debug/deps/libzerocopy-smoke.rlib",
+        "native_and_mounted_executables_passed": true,
+        "compile_wall_s": {
+          "native": 1.173673876997782,
+          "mounted": 0.2635105330264196
+        }
+      },
+      "service_lifetime": {
+        "uncached_preopened_read_errno": "EIO",
+        "cached_preopened_read": "cache hit",
+        "cached_reopen_read": "ENOTCONN",
+        "close_errno": "ENOTCONN",
+        "unmounted_after_disconnect": true
+      },
+      "kernel": "7.2.15-1-omarchy"
+    },
+    {
+      "status": "COMPLETE",
+      "mode": "no-open",
+      "fixture_paths": 2,
+      "checksums": 2,
+      "sample_paths": 2,
+      "samples": 16,
+      "read_bytes": 4096,
+      "latency": {
+        "native_advised_cold": {
+          "p50_us": 22498.26,
+          "p95_us": 958703.869
+        },
+        "native_reopened_warm": {
+          "p50_us": 10.483,
+          "p95_us": 34.769
+        },
+        "mounted_first": {
+          "p50_us": 83.581,
+          "p95_us": 88669.854
+        },
+        "mounted_reopened_warm": {
+          "p50_us": 11.801,
+          "p95_us": 47.088
+        }
+      },
+      "mounted_first_fuse": {
+        "bytes": 135168,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 16
+      },
+      "mounted_warm_fuse": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "archive_sha256": "eb607620eafe7ac65b8961fbf507d97d589f8378997f53bb3d2aa6567b753789",
+      "binary_sha256": "7e88eb8e24e2f2b68225e5bee4710fcf3039dd342a7dca789ca61b23bd502d12",
+      "native_ar": {
+        "rlib_member_count": 3,
+        "member_extract": true
+      },
+      "seek_and_eof": true,
+      "malformed_parent_path_rejected": true,
+      "read_only_errno": "EROFS",
+      "clean_unmount": true,
+      "overlay": {
+        "status": "PASS",
+        "private_uppers": 2,
+        "native_copyup": true,
+        "git_detected_staged_change": true,
+        "lower_hash_unchanged": true
+      },
+      "rust_consumer": {
+        "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+        "library": "tree-00/target/debug/deps/libzerocopy-smoke.rlib",
+        "native_and_mounted_executables_passed": true,
+        "compile_wall_s": {
+          "native": 2.532915347983362,
+          "mounted": 0.06408288699458353
+        }
+      },
+      "service_lifetime": {
+        "uncached_preopened_read_errno": "EIO",
+        "cached_preopened_read": "cache hit",
+        "cached_reopen_read": "cache hit",
+        "close_errno": "ENOTCONN",
+        "unmounted_after_disconnect": true
+      },
+      "kernel": "7.2.15-1-omarchy"
+    }
+  ]
+}

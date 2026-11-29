@@ -11,7 +11,8 @@ import subprocess
 
 
 def sha(file):
-    with os.fdopen(os.open(file, os.O_RDONLY | os.O_NOATIME | os.O_NOFOLLOW), "rb") as stream:
+    flags = os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_NOATIME", 0)
+    with os.fdopen(os.open(file, flags), "rb") as stream:
         before = os.fstat(stream.fileno())
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
         after = os.fstat(stream.fileno())

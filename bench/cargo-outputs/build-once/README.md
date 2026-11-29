@@ -56,6 +56,8 @@ A separate build-script control showed exactly why unrestricted reuse changes be
 
 A subsequent Linux prototype waited for sccache itself to decide which Rust builds were reusable. It restored two compiled objects from verified, sealed copies on Btrfs. Median warm builds improved in both reversed pairs. Paying for the first restore and creating the sealed copies made the first four hits slower in both pairs. The path-sensitive builds compiled normally and reported each worktree’s own output path. [Verified compiler-cache integration](sccache-reflink/README.md)
 
+On an M1 Mac, macOS also mounted one compressed APFS image twice with independently writable disk-image shadows. The tested app and Git checks passed. The image and its two shadows reached 39.00 MB, compared with 15.42 MB for two ordinary APFS clones and their donor. The first image attach took 4.19 seconds. [Native Mac image comparison and accounting boundaries](mac/shadows/README.md)
+
 ## Reproduce
 
 Use a disposable directory on Btrfs and a local registry cache containing the locked crate archives. Set `CARGO` to the compiler toolchain's Cargo executable and `REGISTRY_HOME` to the existing Cargo home. The runners copy registry inputs into a temporary home. From this directory run

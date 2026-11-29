@@ -1,0 +1,73 @@
+{
+  "status": "COMPLETE",
+  "mode": "explicit-open",
+  "fixture_paths": 64,
+  "checksums": 64,
+  "sample_paths": 64,
+  "samples": 512,
+  "read_bytes": 4096,
+  "latency": {
+    "native_advised_cold": {
+      "p50_us": 176.191,
+      "p95_us": 290.971
+    },
+    "native_reopened_warm": {
+      "p50_us": 10.725,
+      "p95_us": 11.238
+    },
+    "mounted_first": {
+      "p50_us": 183.24,
+      "p95_us": 687.139
+    },
+    "mounted_reopened_warm": {
+      "p50_us": 21.362,
+      "p95_us": 23.846
+    }
+  },
+  "mounted_first_fuse": {
+    "bytes": 3992930,
+    "decode_errors": 0,
+    "opens": 512,
+    "reads": 483
+  },
+  "mounted_warm_fuse": {
+    "bytes": 0,
+    "decode_errors": 0,
+    "opens": 512,
+    "reads": 0
+  },
+  "archive_sha256": "ad293086346764ddf96135f3296c9299f3b3950354b30fd24c195cdff5885c29",
+  "binary_sha256": "bed2daf4509b60bc154e32589e3ce351d518b35174ac45c7ebb7ab95cb99fe55",
+  "native_ar": {
+    "rlib_member_count": 3,
+    "member_extract": true
+  },
+  "seek_and_eof": true,
+  "malformed_parent_path_rejected": true,
+  "read_only_errno": "EROFS",
+  "clean_unmount": true,
+  "overlay": {
+    "status": "PASS",
+    "private_uppers": 2,
+    "native_copyup": true,
+    "git_detected_staged_change": true,
+    "lower_hash_unchanged": true
+  },
+  "rust_consumer": {
+    "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "library": "tree-00/target/debug/deps/libzerocopy-c62c4d5a692811d4.rlib",
+    "native_and_mounted_executables_passed": true,
+    "compile_wall_s": {
+      "native": 0.0791538670018781,
+      "mounted": 0.05373735600733198
+    }
+  },
+  "service_lifetime": {
+    "uncached_preopened_read_errno": "EIO",
+    "cached_preopened_read": "cache hit",
+    "cached_reopen_read": "ENOTCONN",
+    "close_errno": "ENOTCONN",
+    "unmounted_after_disconnect": true
+  },
+  "kernel": "7.2.15-1-omarchy"
+}

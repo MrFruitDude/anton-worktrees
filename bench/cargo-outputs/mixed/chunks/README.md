@@ -28,6 +28,14 @@ A second encoder tries compressing each new block against at most two similar bl
 
 For context, encrypted restic repositories for the identical inputs occupied **205.78 MB with auto compression and 197.17 MB with max** on ext4. Each included a snapshot, index, config and keys and passed an authenticated pack check and complete independent restore. Restic max took 28 seconds to back up this corpus. The Rust experiment stores content and paths and offers direct range reads. [Restic comparison](restic/README.md)
 
+## Using the archive from an application
+
+The [portable Rust packer and reader](portable/README.md) build on Linux and macOS. They reproduced the 88,266,513-byte reference on Linux and emitted identical small archives on both systems. A full verification reads every file and checks it against the input manifest.
+
+On Linux a [read-only FUSE mount](mount/README.md) served Rust libraries by their regular paths. A real Rust compiler linked a working program from a mounted library. Two OverlayFS workspaces kept writes private. On 512 repeated 4 KiB reads the optimized mount took 12.6 µs median per open, read and close, against 10.0 µs on native files. The repeated reads needed zero trips to the daemon. An uncached read failed when the daemon stopped. The mount reconstructs names and bytes with synthetic metadata and is experimental.
+
+On macOS a [separate native disk-image test](../../build-once/mac/shadows/README.md) gave two Cargo worktrees independent writable shadows. Mount setup and space after first use both favored ordinary APFS clones on this fixture.
+
 ## Reproduction
 
 Generate a local manifest with the [Cargo artifact inventory](../inventory.py). It contains file paths and expected content hashes. On a Unix-like host with Rust, run
