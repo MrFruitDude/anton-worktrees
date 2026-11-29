@@ -24,6 +24,10 @@ On 1,024 ordinary files of 8 KiB each, eight host pairs per layout yielded media
 
 Two additional matched guest pairs per layout preserved identical maintenance reports, dirty edits and checksums. Device writes differed by at most 32 KiB per pair. Median CPU fell from 147 to 113 ms on independent copies and from 106 to 87 ms on reflinked copies. The guest runs used the production worker with normal Linux idle I/O priority. [Device controls](device/README.md)
 
+## Packaged T3 thread opens
+
+Four isolated Linux T3 profiles completed all 96 warm browser opens while the two workers shared the same data in the background. Median thread-open time fell from 152 to 95 ms in the first pair and from 103 to 97 ms in the reversed pair. Two paired profiles per route provide limited precision for the UI result. [Actual click overlap, worker CPU and raw timings](ui/README.md) · [Public package checks](packages.md)
+
 ## Reproduction
 
 Use RC5 and RC6 release binaries, a disposable Btrfs scratch directory and the [pinned public fixture builder](../../results/checkout-macos-rc2/harness/build_t3_fixture.py). The original comparisons used source builds with identical package versions. Their executable hashes are recorded in each dataset. Run the following from the repository root.

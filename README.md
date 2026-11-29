@@ -51,6 +51,8 @@ Existing worktrees stay usable.
 
 ## Benchmarks
 
+[RC6 package measurements on Linux and macOS](bench/btrfs-ranges/worker-cost/packages.md)
+
 On the released alpha.5 optional Linux Btrfs Cargo worker, replaying all 1,480 eligible Rust build outputs from 12 repository worktrees across two reversed pairs on fresh zstd-compressed Btrfs volumes used 353 MB with Anton versus 890 to 892 MB stock, 60% less. Cold maintenance read 649 MB and wrote 82 to 83 MB. A separate scaling fixture dominated by four copied Rust outputs per tree reached 11.02× less storage. See [Mixed worktrees](bench/cargo-outputs/mixed/README.md) and [Duplicate-heavy fixture](bench/cargo-outputs/large/README.md).
 
 Anton Worktrees provides a Rust Linux checkpoint kit that bundles an archive writer, captures original modes and mtimes, and reopens selected Cargo files as writable paths after closing active layers. A Btrfs replay of 155 recorded size changes across 1,480 artifacts in twelve Git worktrees used 76.25 MB vs 848.61 MB stock. A separate packaged T3 terminal test had 72 verified builds. Preloading eliminated FUSE reads during all 24 builds in that group, though only three of six pairs finished sooner including preparation. [Linux kit](docs/checkpoint-tools.md) · [T3 build measurements](bench/cargo-outputs/mixed/chunks/t3-compiler/README.md)

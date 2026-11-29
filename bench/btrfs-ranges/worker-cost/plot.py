@@ -20,6 +20,42 @@ def medians(data, layout=None):
     ]
 
 
+def released_figure():
+    device = json.loads((ROOT / "device/released-source.json").read_text())
+    storage = json.loads((ROOT / "package-t3.json").read_text())
+    assert device["status"] == "COMPLETE" and storage["git_index_branch_status_and_bytes_preserved"]
+    cpu = medians(device)
+    elapsed = [median(sum(p["wall_ns"] for p in r["phases"]) / 1e6 for r in device["runs"]
+                      if r["arm"] == arm) for arm in ("git", "strata")]
+    data = [storage["unique_tracked_data_bytes_" + key] / 2**20 for key in ("before", "after")]
+    fig, axes = plt.subplots(1, 2, figsize=(9.8, 3.9), gridspec_kw={"width_ratios": [1.3, 1]})
+    fig.subplots_adjust(left=0.10, right=0.96, top=0.70, bottom=0.24, wspace=0.55)
+    a, b = axes
+    for y, column, color, label in ((0.17, 0, "#777e88", "RC5"), (-0.17, 1, "#08726b", "RC6")):
+        bars = a.barh([1+y, y], [elapsed[column], cpu[column]], height=0.27, color=color, label=label)
+        a.bar_label(bars, labels=[f"{v[column]:,.0f}" for v in (elapsed, cpu)], padding=4)
+    a.set_yticks([1, 0], ["Elapsed", "CPU"])
+    a.set_xlim(0, 1400)
+    a.set_xlabel("Median milliseconds per sweep")
+    a.set_title("Maintenance on 6,001 T3 files", loc="left", fontsize=12, pad=12)
+    a.legend(frameon=False, ncol=2, bbox_to_anchor=(0, -0.27), loc="upper left", borderaxespad=0)
+    bars = b.barh([1, 0], data, height=0.42, color=["#777e88", "#08726b"])
+    b.bar_label(bars, labels=[f"{v:.2f}" for v in data], padding=4)
+    b.set_xlim(0, 66)
+    b.set_xlabel("Unique tracked data (MiB)")
+    b.set_title("12 T3 worktrees plus source", loc="left", fontsize=12, pad=12)
+    b.set_yticks([1, 0], ["Stock Git", "RC6"])
+    for axis in axes:
+        axis.spines[["top", "right", "left"]].set_visible(False)
+        axis.tick_params(axis="y", length=0, pad=6)
+        axis.set_axisbelow(True)
+        axis.grid(axis="x", color="#dfdfdf", linewidth=0.6)
+    fig.text(0.035, 0.91, "Anton Worktrees RC6 on Linux Btrfs", fontsize=17, fontweight="bold")
+    fig.text(0.035, 0.825, "Four matched pairs on isolated devices (left). A separate repeated-checkout fixture (right).", fontsize=10)
+    fig.savefig(ROOT / "released.png", dpi=145)
+    plt.close(fig)
+
+
 def main():
     source = json.loads((ROOT / "device/source-results.json").read_text())
     small = json.loads((ROOT / "device/results.json").read_text())
@@ -49,3 +85,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    released_figure()
