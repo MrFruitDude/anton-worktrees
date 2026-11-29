@@ -1,0 +1,20 @@
+--- a/bench/results/checkout-macos-rc2/harness/cli_bench.py
++++ b/bench/results/checkout-macos-rc2/harness/cli_bench.py
+@@ -93,7 +93,7 @@
+     expected = manifest(repo, env)
+     victim = repo / ("pnpm-lock.yaml" if args.workload=="source" else "d0/f0")
+     victim.write_bytes(b"dirty primary")
+-    result = dict(host=platform.node(), os=platform.platform(), git=run(GIT,"--version").decode().strip(),
++    result = dict(architecture=platform.machine(), os=platform.platform(), git=run(GIT,"--version").decode().strip(),
+                   fixture=expected, workload=args.workload, rounds=args.rounds, mode=args.mode,
+                   binaries={k: hashlib.sha256(p.read_bytes()).hexdigest() for k,p in bins.items()},
+                   warm=[], runs=[])
+@@ -105,7 +105,7 @@
+             if arm=="stock":
+                 continue
+             timed([bins[arm], "register", repo], ae)
+-        for warm_trial in range(6 if args.mode=="bench" else 1):
++        for warm_trial in range(1):
+             arms = [a for a in bins if a!="stock"]
+             if warm_trial % 2: arms.reverse()
+             for arm in arms:

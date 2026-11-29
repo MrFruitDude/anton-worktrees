@@ -1,0 +1,207 @@
+--- a/src/seed/native.rs
++++ b/src/seed/native.rs
+@@ -279,7 +279,7 @@
+         use std::os::macos::fs::MetadataExt as MacMetadataExt;
+         ensure!(metadata.st_flags() & 2 != 0, "unsealed seed");
+         check(unsafe { libc::clonefile(c(source)?.as_ptr(), c(target)?.as_ptr(), 3) })?;
+-        native_mac::prepare(target)
++        native_mac::prepare(target, _entries)
+     }
+ }
+ 
+--- a/src/seed/native_mac.rs
++++ b/src/seed/native_mac.rs
+@@ -29,7 +29,7 @@
+     Ok(flags & !libc::UF_IMMUTABLE)
+ }
+ 
+-pub(super) fn prepare(root: &Path) -> Result<()> {
++pub(super) fn prepare(root: &Path, entries: u32) -> Result<()> {
+     use std::os::macos::fs::MetadataExt;
+     let root_flags = unlock(root, root.symlink_metadata()?.st_flags())?;
+     let mut now = libc::timespec {
+@@ -37,8 +37,58 @@
+         tv_nsec: 0,
+     };
+     check(unsafe { libc::clock_gettime(libc::CLOCK_REALTIME, &mut now) })?;
+-    let mut pending = vec![(PathBuf::from(root), root_flags)];
++    let initial = (root.to_path_buf(), root_flags);
++    if entries < 1024 {
++        return visit(initial, now);
++    }
++    // Unseal each ancestor before assigning its independent subtrees to workers.
++    let mut frontier = std::collections::VecDeque::from([initial]);
+     let mut buf = vec![0u8; 32 * 1024];
++    while frontier.len() < 8 {
++        let Some((dir, flags)) = frontier.pop_front() else {
++            return Ok(());
++        };
++        scan(&dir, flags, now, &mut buf, |child| {
++            frontier.push_back(child)
++        })?;
++    }
++    let jobs = std::sync::Mutex::new(frontier);
++    let work = || -> Result<()> {
++        loop {
++            let job = jobs
++                .lock()
++                .map_err(|_| anyhow::anyhow!("directory queue failed"))?
++                .pop_front();
++            let Some(dir) = job else { return Ok(()) };
++            visit(dir, now)?;
++        }
++    };
++    std::thread::scope(|scope| -> Result<()> {
++        let second = std::thread::Builder::new().spawn_scoped(scope, work)?;
++        let first = work();
++        let second = second
++            .join()
++            .map_err(|_| anyhow::anyhow!("directory worker failed"))?;
++        first.and(second)
++    })
++}
++
++fn visit(root: (PathBuf, u32), now: libc::timespec) -> Result<()> {
++    let mut pending = vec![root];
++    let mut buf = vec![0u8; 32 * 1024];
++    while let Some((dir, flags)) = pending.pop() {
++        scan(&dir, flags, now, &mut buf, |child| pending.push(child))?;
++    }
++    Ok(())
++}
++
++fn scan(
++    dir: &Path,
++    dir_flags: u32,
++    now: libc::timespec,
++    buf: &mut [u8],
++    mut directory: impl FnMut((PathBuf, u32)),
++) -> Result<()> {
+     let mut list = libc::attrlist {
+         bitmapcount: libc::ATTR_BIT_MAP_COUNT,
+         reserved: 0,
+@@ -48,67 +98,64 @@
+         fileattr: 0,
+         forkattr: 0,
+     };
+-    while let Some((dir, dir_flags)) = pending.pop() {
+-        let file = OpenOptions::new()
+-            .read(true)
+-            .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW)
+-            .open(&dir)?;
+-        loop {
+-            let count = unsafe {
+-                libc::getattrlistbulk(
+-                    file.as_raw_fd(),
+-                    std::ptr::from_mut(&mut list).cast(),
+-                    buf.as_mut_ptr().cast(),
+-                    buf.len(),
+-                    0,
+-                )
+-            };
+-            if count < 0 {
+-                return Err(std::io::Error::last_os_error().into());
++    let file = OpenOptions::new()
++        .read(true)
++        .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW)
++        .open(dir)?;
++    loop {
++        let count = unsafe {
++            libc::getattrlistbulk(
++                file.as_raw_fd(),
++                std::ptr::from_mut(&mut list).cast(),
++                buf.as_mut_ptr().cast(),
++                buf.len(),
++                0,
++            )
++        };
++        if count < 0 {
++            return Err(std::io::Error::last_os_error().into());
++        }
++        if count == 0 {
++            break;
++        }
++        let mut remaining = &buf[..];
++        for _ in 0..count {
++            // length(4), attribute_set_t(20), attrreference_t(8), type(4), flags(4).
++            let length = word(remaining, 0)? as usize;
++            let record = remaining
++                .get(..length)
++                .context("truncated APFS attributes")?;
++            ensure!(word(record, 4)? == REQUESTED, "missing APFS attributes");
++            let offset = 24usize
++                .checked_add(word(record, 24)? as usize)
++                .context("invalid name offset")?;
++            let bytes = record
++                .get(offset..)
++                .and_then(|tail| tail.get(..word(record, 28).ok()? as usize))
++                .and_then(|name| name.strip_suffix(&[0]))
++                .context("invalid APFS name")?;
++            ensure!(
++                offset >= 40
++                    && !bytes.is_empty()
++                    && bytes != b"."
++                    && bytes != b".."
++                    && !bytes.contains(&b'/')
++                    && !bytes.contains(&0),
++                "invalid APFS component"
++            );
++            let path = dir.join(OsStr::from_bytes(bytes));
++            let flags = unlock(&path, word(record, 36)?)?;
++            match word(record, 32)? {
++                2 => {
++                    // VDIR
++                    directory((path, flags));
++                }
++                1 | 5 => unseal_and_stamp(&path, flags, now)?, // VREG, VLNK
++                _ => anyhow::bail!("unexpected APFS seed entry"),
+             }
+-            if count == 0 {
+-                break;
+-            }
+-            let mut remaining = &buf[..];
+-            for _ in 0..count {
+-                // length(4), attribute_set_t(20), attrreference_t(8), type(4), flags(4).
+-                let length = word(remaining, 0)? as usize;
+-                let record = remaining
+-                    .get(..length)
+-                    .context("truncated APFS attributes")?;
+-                ensure!(word(record, 4)? == REQUESTED, "missing APFS attributes");
+-                let offset = 24usize
+-                    .checked_add(word(record, 24)? as usize)
+-                    .context("invalid name offset")?;
+-                let bytes = record
+-                    .get(offset..)
+-                    .and_then(|tail| tail.get(..word(record, 28).ok()? as usize))
+-                    .and_then(|name| name.strip_suffix(&[0]))
+-                    .context("invalid APFS name")?;
+-                ensure!(
+-                    offset >= 40
+-                        && !bytes.is_empty()
+-                        && bytes != b"."
+-                        && bytes != b".."
+-                        && !bytes.contains(&b'/')
+-                        && !bytes.contains(&0),
+-                    "invalid APFS component"
+-                );
+-                let path = dir.join(OsStr::from_bytes(bytes));
+-                let flags = unlock(&path, word(record, 36)?)?;
+-                match word(record, 32)? {
+-                    2 => {
+-                        // VDIR
+-                        pending.push((path, flags));
+-                    }
+-                    1 | 5 => unseal_and_stamp(&path, flags, now)?, // VREG, VLNK
+-                    _ => anyhow::bail!("unexpected APFS seed entry"),
+-                }
+-                remaining = &remaining[length..];
+-            }
++            remaining = &remaining[length..];
+         }
+-        // Enumeration can update directory atime. Stamp after the final read.
+-        unseal_and_stamp(&dir, dir_flags, now)?;
+     }
+-    Ok(())
++    // Enumeration can update directory atime. Stamp after the final read.
++    unseal_and_stamp(dir, dir_flags, now)
+ }

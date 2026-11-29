@@ -1,0 +1,26 @@
+--- a/src/seed.rs
++++ b/src/seed.rs
+@@ -187,6 +187,7 @@
+         "info/attributes",
+         &revision,
+         &tree,
++        "--glob=refs/replace/*",
+     ];
+     if branch.is_some() {
+         paths_query.extend(["--symbolic-full-name", reference]);
+@@ -245,15 +246,6 @@
+     }
+     for relative in ["refs/replace", "info/grafts", "config.worktree", "shallow"] {
+         ensure!(absent(&common.join(relative)), "unsupported Git metadata");
+-    }
+-    let packed = common.join("packed-refs");
+-    if !absent(&packed) {
+-        ensure!(
+-            !fs::read(packed)?
+-                .windows(b" refs/replace/".len())
+-                .any(|row| row == b" refs/replace/"),
+-            "packed replacements"
+-        );
+     }
+     ensure!(absent(&absolute(rows[2])?), "local attributes");
+     // core.attributesFile overrides are rejected below. With the same Git

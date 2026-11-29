@@ -12,6 +12,10 @@ Sharing just the 230 files of at least 64 KiB inside T3’s cache saved 61 MB ac
 
 A follow-up on unmodified T3 .5413 isolated the edit-detection difference. Of 24 same-size edits with their original timestamps restored on each route, ordinary Git detected 24, T3’s built-in cache detected 15 and the released Anton alpha.3 adapter detected 24. With a fresh alternate Git index on the identical files, all 72 edits appeared. [Packaged edit-detection study](bench/apfs-native-source-sharing/edit-detection/README.md)
 
+A bounded search for Git replacement refs reduced median checkout on a 100,000-tag repository from 36.8 to 20.4 ms on Btrfs and 49.0 to 42.8 ms on APFS. It won all 12 pairs on each filesystem. Stock Git still completed creation plus first status faster on both. The tag-count benchmark includes 216 checkouts on the two hosts and eight replacement-ref fallback controls. In 18 remounted APFS images, alpha.4 used 7.6% less CPU than alpha.3 across two creates and their first statuses, with nearly identical device traffic. [Packaged device I/O](bench/packed-refs/device.md). [Raw runs and chart](bench/packed-refs/README.md) · [Verified alpha.4 package](bench/results/package-alpha4/README.md)
+
+Two-worker APFS metadata preparation reduced standalone checkout of 6,001 public T3 files from 340 to 281 ms across six pairs. Median packaged T3 creation remained about 1.59 s for both Anton variants and 0.28 s with T3’s cache. Git detected all 24 preserved-timestamp edits on the experimental path. This change remains a research patch. [CLI, packaged T3 and edit controls](bench/checkout-parallel-apfs/README.md)
+
 ## Requirements
 
 | Requirement | Evidence or remaining work |

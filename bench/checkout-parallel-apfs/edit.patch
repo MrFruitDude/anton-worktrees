@@ -1,0 +1,11 @@
+--- a/bench/apfs-native-source-sharing/edit-detection/probe.py
++++ b/bench/apfs-native-source-sharing/edit-detection/probe.py
+@@ -244,7 +244,7 @@
+         data["anton_sha256"] = hashlib.sha256(a.anton.read_bytes()).hexdigest()
+         assert (
+             data["anton_sha256"]
+-            == "6164b38ee25dfcf8f33a9a74f2a9c31b4414ae3a9cd61a1fc8eb98b3cc312315"
++            == "e05bc25597455f8ce7aaf65b05b447b627c016baf7a5421246e932f5775ee8ef"
+         )
+     for profile in range(2 if a.anton else 4):
+         with tempfile.TemporaryDirectory(dir=a.scratch) as path:

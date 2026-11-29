@@ -21,6 +21,8 @@ The holdout used disposable profiles, four real Git worktrees per profile and sy
 
 ## Upstream decision
 
+In two reversed .5413 blocks, parallel APFS metadata preparation cut standalone creation from 340 to 281 ms on 6,001 files. In the actual app, repeat requests took 1,590 ms with alpha.3, 1,587 ms with two workers and 281 ms with T3’s cache. Source sharing reduced distinct regular-file storage to 254.6 MiB versus 366.0 MiB with the built-in cache. The two-worker path detected all 24 preserved-timestamp edits in a separate packaged trial. These measurements keep the upstream integration on hold. [Matched checkout and edit results](../bench/checkout-parallel-apfs/README.md)
+
 On nightly .5413, the built-in cache missed nine same-size edits with restored modification times when Anton was absent. Ordinary Git and the released Anton adapter detected all edits in their respective controls. A fresh alternate Git index detected the same changed bytes in every case. Any upstream candidate must pass this check on its own final indexes as well as the checkout and latency comparisons. [Matched edit-detection controls](../bench/apfs-native-source-sharing/edit-detection/README.md)
 
 A separate trial limited extra source sharing to files of at least 64 KiB. Both orders cut APFS growth by around 22.5% across four worktrees. Median repeat checkout and cache readiness varied with order. One prototype checkout also missed a same-size edit with its original mtime restored, while ordinary Git detected it. Bytes remained intact and the affected file was below the threshold. [Packaged T3 results and edit controls](../bench/apfs-native-source-sharing/large-files/README.md)
