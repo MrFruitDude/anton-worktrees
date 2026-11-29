@@ -7,6 +7,8 @@ on:
       - 'src/**'
       - 'tests/*.rs'
       - 'tests/cargo_maintain.py'
+      - 'tests/cargo_large_maintain.py'
+      - 'tests/bun_large_rescan.py'
       - 'tests/warm_restart.py'
       - '.github/workflows/native-package.yml'
     tags: ['v[0-9]*']
@@ -47,7 +49,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y btrfs-progs
-          truncate -s 1G "$RUNNER_TEMP/test.img"
+          truncate -s 2G "$RUNNER_TEMP/test.img"
           sudo mkfs.btrfs -q "$RUNNER_TEMP/test.img"
           mkdir "$RUNNER_TEMP/worktrees"
           sudo mount -o loop,user_subvol_rm_allowed "$RUNNER_TEMP/test.img" "$RUNNER_TEMP/worktrees"
@@ -74,6 +76,11 @@ jobs:
           for probe in partial_maintain bun_maintain bun_hint_maintain bun_verified_maintain cargo_maintain; do
             python3 "tests/$probe.py" --binary "$binary" --parent "$READY_TEST_TMP"
           done
+      - name: Relink a Cargo application after sharing large dependencies
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: |
+          python3 tests/cargo_large_maintain.py --binary "target/$TARGET/release/strata-worktrees" \
+            --scratch "$READY_TEST_TMP" --output "$RUNNER_TEMP/cargo-large.json"
       - name: Resume an interrupted native cache warm
         run: |
           filesystem=apfs

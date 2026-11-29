@@ -508,7 +508,7 @@ fn check_file(
     relative: &Path,
     report: &mut Report,
     budget: Budget,
-    large_progress: Option<&mut Option<large::Progress>>,
+    large_progress: &mut Option<large::Progress>,
 ) -> Result<bool> {
     let (destination, pinned) = destination;
     let Some(dst) = pinned.open_file(relative)? else {
@@ -517,18 +517,16 @@ fn check_file(
     let dst_metadata = dst.metadata()?;
     let size = dst_metadata.size();
     if size > MAX_FILE {
-        if let Some(pending) = large_progress {
-            if size <= large::MAX_FILE {
-                return check_large(
-                    destination,
-                    lookup,
-                    relative,
-                    &dst_metadata,
-                    report,
-                    budget,
-                    pending,
-                );
-            }
+        if size <= large::MAX_FILE {
+            return check_large(
+                destination,
+                lookup,
+                relative,
+                &dst_metadata,
+                report,
+                budget,
+                large_progress,
+            );
         }
         return Ok(true);
     }
@@ -685,7 +683,11 @@ pub(super) fn scan(
         .filter(|cursor| {
             cursor.valid()
                 && (matches!(layout, Layout::Bun)
-                    || (cursor.frames.len() == 1 && cursor.pending.is_none()))
+                    || (cursor.frames.len() == 1
+                        && cursor
+                            .pending
+                            .as_ref()
+                            .is_none_or(|p| layout.accepts(&p.name))))
         })
         .or_else(|| next_root(roots, None));
     let mut stream = None;
@@ -788,7 +790,7 @@ pub(super) fn scan(
                 &relative.join(path(&name)),
                 &mut report,
                 budget,
-                matches!(layout, Layout::Bun).then_some(&mut current.pending),
+                &mut current.pending,
             )?
         {
             break;
