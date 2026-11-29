@@ -16,6 +16,10 @@ Each platform used two reversed pairs on fresh volumes. Linux sccache ran twice 
 
 All 16-worktree Btrfs routes yielded the same library SHA-256. On APFS a separate same-path test found matching library, metadata and executable hashes in two stock runs and one seeded run. The image driver registered a 4 MiB uncached read and zero writes in a separate positive control. The Mac trials used Cargo 1.93.0 and the Linux trials used 1.100.1. [Same-path builds](mac/zerocopy/same-path-control.json) · [APFS counter control](mac/zerocopy/read-control.json) · [Twelve-worktree Mac trials](mac/zerocopy/trial.json)
 
+## Packaged T3
+
+In packaged T3 on an M1 Mac mini, the first checkout was cold and its three repeats used the native T3 cache in every arm. Four real checkouts, builds and app launches took 3.65 and 3.80 seconds with a private dependency seed, versus 11.27 and 9.73 seconds with stock Cargo. The first seeded worktree was slower in one pair. Subsequent worktrees reached runnable in 0.31–0.36 seconds versus 2.40–2.64 seconds. [Paired T3 results and chart](t3-native-mac/README.md)
+
 ## Two-worktree comparison
 
 A second Linux worktree built in **78 to 91 ms** from the private cache, including cloning. Stock Cargo took 2,744 to 2,923 ms and sccache took 609 to 621 ms. [Raw host comparison](zerocopy-control.json)
