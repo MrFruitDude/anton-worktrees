@@ -1,0 +1,163 @@
+--- a/src/seed/native.rs
++++ b/src/seed/native.rs
+@@ -110,7 +110,12 @@
+ }
+
+ #[cfg(target_os = "macos")]
+-fn unseal_and_stamp(path: &Path, flags: u32, now: libc::timespec) -> Result<()> {
++fn unseal_and_stamp(
++    directory: std::os::fd::BorrowedFd<'_>,
++    name: &std::ffi::CStr,
++    flags: u32,
++    now: libc::timespec,
++) -> Result<()> {
+     // Darwin attribute buffers use four-byte alignment and bitmap order.
+     #[repr(C, packed(4))]
+     struct Attributes {
+@@ -138,8 +143,9 @@
+         flags,
+     };
+     check(unsafe {
+-        libc::setattrlist(
+-            c(path)?.as_ptr(),
++        libc::setattrlistat(
++            std::os::fd::AsRawFd::as_raw_fd(&directory),
++            name.as_ptr(),
+             std::ptr::from_mut(&mut list).cast(),
+             std::ptr::from_mut(&mut data).cast(),
+             std::mem::size_of::<Attributes>(),
+@@ -321,9 +327,11 @@
+         tv_sec: 1_700_000_000,
+         tv_nsec: 1234,
+     };
+-    unseal_and_stamp(&link, 0, now).unwrap();
++    let directory = fs::File::open(dir.path()).unwrap();
++    use std::os::fd::AsFd;
++    unseal_and_stamp(directory.as_fd(), c"link", 0, now).unwrap();
+     assert_eq!(fs::read_link(&link).unwrap(), missing);
+-    let error = unseal_and_stamp(&missing, 0, now)
++    let error = unseal_and_stamp(directory.as_fd(), c"missing", 0, now)
+         .unwrap_err()
+         .downcast::<io::Error>()
+         .unwrap();
+--- a/src/seed/native_mac.rs
++++ b/src/seed/native_mac.rs
+@@ -2,9 +2,9 @@
+ //! getattrlistbulk returns names, types and BSD flags in one directory read.
+ use super::{check, unseal_and_stamp};
+ use anyhow::{ensure, Context, Result};
+-use std::ffi::OsStr;
++use std::ffi::{CStr, OsStr};
+ use std::fs::OpenOptions;
+-use std::os::fd::AsRawFd;
++use std::os::fd::{AsFd, AsRawFd};
+ use std::os::unix::{ffi::OsStrExt, fs::OpenOptionsExt};
+ use std::path::{Path, PathBuf};
+
+@@ -20,18 +20,18 @@
+     Ok(u32::from_ne_bytes(bytes.try_into()?))
+ }
+
+-fn unlock(path: &Path, flags: u32) -> Result<u32> {
++fn unlock(name: &std::ffi::OsStr, flags: u32) -> Result<u32> {
+     ensure!(
+         flags & libc::UF_IMMUTABLE != 0,
+         "unsealed APFS entry: {}",
+-        path.display()
++        name.to_string_lossy()
+     );
+     Ok(flags & !libc::UF_IMMUTABLE)
+ }
+
+ pub(super) fn prepare(root: &Path) -> Result<()> {
+     use std::os::macos::fs::MetadataExt;
+-    let root_flags = unlock(root, root.symlink_metadata()?.st_flags())?;
++    let root_flags = unlock(root.as_os_str(), root.symlink_metadata()?.st_flags())?;
+     let mut now = libc::timespec {
+         tv_sec: 0,
+         tv_nsec: 0,
+@@ -80,35 +80,35 @@
+                 let offset = 24usize
+                     .checked_add(word(record, 24)? as usize)
+                     .context("invalid name offset")?;
+-                let bytes = record
++                let name = record
+                     .get(offset..)
+                     .and_then(|tail| tail.get(..word(record, 28).ok()? as usize))
+-                    .and_then(|name| name.strip_suffix(&[0]))
++                    .and_then(|name| CStr::from_bytes_with_nul(name).ok())
+                     .context("invalid APFS name")?;
++                let bytes = name.to_bytes();
+                 ensure!(
+                     offset >= 40
+                         && !bytes.is_empty()
+                         && bytes != b"."
+                         && bytes != b".."
+-                        && !bytes.contains(&b'/')
+-                        && !bytes.contains(&0),
++                        && !bytes.contains(&b'/'),
+                     "invalid APFS component"
+                 );
+-                let path = dir.join(OsStr::from_bytes(bytes));
+-                let flags = unlock(&path, word(record, 36)?)?;
++                let component = OsStr::from_bytes(bytes);
++                let flags = unlock(component, word(record, 36)?)?;
+                 match word(record, 32)? {
+                     2 => {
+                         // VDIR
+-                        pending.push((path, flags));
++                        pending.push((dir.join(component), flags));
+                     }
+-                    1 | 5 => unseal_and_stamp(&path, flags, now)?, // VREG, VLNK
++                    1 | 5 => unseal_and_stamp(file.as_fd(), name, flags, now)?, // VREG, VLNK
+                     _ => anyhow::bail!("unexpected APFS seed entry"),
+                 }
+                 remaining = &remaining[length..];
+             }
+         }
+         // Enumeration can update directory atime. Stamp after the final read.
+-        unseal_and_stamp(&dir, dir_flags, now)?;
++        unseal_and_stamp(file.as_fd(), c".", dir_flags, now)?;
+     }
+     Ok(())
+ }
+--- a/tests/native_cli.rs
++++ b/tests/native_cli.rs
+@@ -474,7 +474,7 @@
+     .map(Path::new)
+     .find(|p| p.is_file())
+     .unwrap();
+-    for syscall in ["getattrlistbulk", "setattrlist"] {
++    for syscall in ["getattrlistbulk", "setattrlistat"] {
+         let mark = f.temp.path().join(syscall);
+         ok(f.cmd(BINARY)
+             .arg("dispatch")
+--- a/tests/fixtures/fail_apfs.c
++++ b/tests/fixtures/fail_apfs.c
+@@ -6,6 +6,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/attr.h>
++#include <sys/unistd.h>
+ #include <unistd.h>
+
+ static int fail(const char *op) {
+@@ -30,14 +31,14 @@
+     return -1;
+   return getattrlistbulk(fd, a, b, s, flags);
+ }
+-static int change(const char *p, void *a, void *b, size_t n, u_int32_t f) {
+-  if (fail("setattrlist"))
++static int change(int fd, const char *p, void *a, void *b, size_t n, u_int32_t f) {
++  if (fail("setattrlistat"))
+     return -1;
+-  return setattrlist(p, a, b, n, f);
++  return setattrlistat(fd, p, a, b, n, f);
+ }
+ #define HOOK(f, g)                                                             \
+   __attribute__((used, section("__DATA,__interpose"))) static struct {         \
+     const void *r, *o;                                                         \
+   } h_##g = {f, g};
+ HOOK(bulk, getattrlistbulk)
+-HOOK(change, setattrlist)
++HOOK(change, setattrlistat)
