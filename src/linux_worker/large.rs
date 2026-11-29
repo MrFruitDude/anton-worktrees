@@ -1,4 +1,4 @@
-//! Resumable kernel-verified ranges for opt-in large Bun files.
+//! Resumable kernel-verified ranges for large dependency files in the opt-in Btrfs scans.
 
 use super::*;
 

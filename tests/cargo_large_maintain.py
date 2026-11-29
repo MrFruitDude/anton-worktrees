@@ -96,18 +96,23 @@ fn main() {
             "CARGO_ENCODED_RUSTFLAGS": "\x1f".join(flags),
         }
 
-        def cargo_cmd(root, profile, action):
-            return cmd(
+        def build_reader(work, profile):
+            lines = cmd(
                 cargo,
-                action,
+                "build",
                 "--offline",
-                "--quiet",
+                "--message-format=json",
                 *(["--release"] if profile == "release" else []),
                 "-p",
                 "reader",
-                cwd=root,
+                cwd=work,
                 extra=build,
             )
+            return {
+                msg["target"]["name"]: msg
+                for line in lines.splitlines()
+                if (msg := json.loads(line))["reason"] == "compiler-artifact"
+            }
 
         files = []
 
@@ -116,14 +121,20 @@ fn main() {
                 return hashlib.file_digest(f, "sha256").hexdigest()
 
         for profile in PROFILES:
+            artifacts = []
             for work in (repo, peer):
-                cargo_cmd(work, profile, "build")
-            for ext in ("rlib", "rmeta"):
-                (path,) = (repo / "target" / profile / "deps").glob(
-                    f"libpayload-*.{ext}"
+                build_result = build_reader(work, profile)["payload"]
+                artifacts.append(
+                    {
+                        Path(name).suffix: Path(name).relative_to(work)
+                        for name in build_result["filenames"]
+                    }
                 )
-                rel = path.relative_to(repo)
-                other = peer / rel
+            assert artifacts[0] == artifacts[1], artifacts
+            assert {".rlib", ".rmeta"} <= artifacts[0].keys(), artifacts[0]
+            for ext in (".rlib", ".rmeta"):
+                rel = artifacts[0][ext]
+                path, other = repo / rel, peer / rel
                 assert path.stat().st_nlink == other.stat().st_nlink == 1
                 assert path.stat().st_size > LIMIT and digest(path) == digest(other)
                 files.append(
@@ -187,21 +198,9 @@ fn main() {
                 source = work / "app/src/main.rs"
                 original = source.read_bytes()
                 source.write_bytes(original + b"// force the downstream relink\n")
-                lines = cmd(
-                    cargo,
-                    "build",
-                    "--offline",
-                    "--message-format=json",
-                    *(["--release"] if profile == "release" else []),
-                    "-p",
-                    "reader",
-                    cwd=work,
-                    extra=build,
-                )
                 artifacts = {
-                    msg["target"]["name"]: msg["fresh"]
-                    for line in lines.splitlines()
-                    if (msg := json.loads(line))["reason"] == "compiler-artifact"
+                    name: msg["fresh"]
+                    for name, msg in build_reader(work, profile).items()
                 }
                 assert artifacts["reader"] is False and artifacts["payload"] is True, (
                     artifacts
@@ -232,6 +231,8 @@ fn main() {
             "cargo_runs": len(relinks),
             "relinks": relinks,
             "worker_sha256": digest(binary),
+            "cargo": cmd(cargo, "--version"),
+            "rustc": cmd(rustc, "--version"),
         }
 
 

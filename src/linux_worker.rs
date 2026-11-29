@@ -1304,8 +1304,14 @@ pub(crate) fn scan_with_location(
         for (name, layout) in [
             ("debug", outputs::Layout::CargoDebug),
             ("release", outputs::Layout::CargoRelease),
+            ("debug", outputs::Layout::CargoDebugUnits),
+            ("release", outputs::Layout::CargoReleaseUnits),
         ] {
-            report.cargo_outputs.insert(name, scan_outputs(layout)?);
+            report
+                .cargo_outputs
+                .entry(name)
+                .or_default()
+                .merge(scan_outputs(layout)?);
         }
     }
     if !report.limited {

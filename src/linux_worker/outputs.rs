@@ -11,6 +11,8 @@ pub(super) enum Layout {
     Bun,
     CargoDebug,
     CargoRelease,
+    CargoDebugUnits,
+    CargoReleaseUnits,
 }
 
 impl Layout {
@@ -19,11 +21,60 @@ impl Layout {
             Self::Bun => "node_modules/.bun",
             Self::CargoDebug => "target/debug/deps",
             Self::CargoRelease => "target/release/deps",
+            Self::CargoDebugUnits => "target/debug/build",
+            Self::CargoReleaseUnits => "target/release/build",
         }
     }
 
-    fn accepts(self, name: &[u8]) -> bool {
-        matches!(self, Self::Bun) || name.ends_with(b".rlib") || name.ends_with(b".rmeta")
+    fn accepts_dir(self, depth: usize, name: &[u8]) -> bool {
+        match self {
+            Self::Bun => depth < MAX_DEPTH,
+            Self::CargoDebug | Self::CargoRelease => false,
+            Self::CargoDebugUnits | Self::CargoReleaseUnits => match depth {
+                1 => std::str::from_utf8(name).is_ok_and(|package| {
+                    package
+                        .chars()
+                        .all(|ch| ch.is_alphanumeric() || matches!(ch, '-' | '_'))
+                }),
+                2 => {
+                    name.len() == 16 && name.iter().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+                }
+                3 => name == b"out",
+                _ => false,
+            },
+        }
+    }
+
+    fn accepts_file(self, parents: &[Frame], name: &[u8]) -> bool {
+        if matches!(self, Self::Bun) {
+            return true;
+        }
+        let Some(stem) = name
+            .strip_suffix(b".rlib")
+            .or_else(|| name.strip_suffix(b".rmeta"))
+        else {
+            return false;
+        };
+        match self {
+            Self::Bun => unreachable!(),
+            Self::CargoDebug | Self::CargoRelease => parents.is_empty(),
+            Self::CargoDebugUnits | Self::CargoReleaseUnits => {
+                let [_, _, unit] = parents else {
+                    return false;
+                };
+                // Cargo uses the same hash for the unit directory and rustc's extra filename.
+                stem.strip_prefix(b"lib")
+                    .and_then(|stem| stem.strip_suffix(unit.name.as_slice()))
+                    .and_then(|stem| stem.strip_suffix(b"-"))
+                    .and_then(|crate_name| std::str::from_utf8(crate_name).ok())
+                    .is_some_and(|crate_name| {
+                        !crate_name.is_empty()
+                            && crate_name
+                                .chars()
+                                .all(|ch| ch.is_alphanumeric() || ch == '_')
+                    })
+            }
+        }
     }
 
     fn cursor(self) -> (&'static str, i32) {
@@ -31,6 +82,8 @@ impl Layout {
             Self::Bun => ("bun_cursor", 1),
             Self::CargoDebug => ("cargo_artifact_cursor", 1),
             Self::CargoRelease => ("cargo_artifact_cursor", 2),
+            Self::CargoDebugUnits => ("cargo_artifact_cursor", 3),
+            Self::CargoReleaseUnits => ("cargo_artifact_cursor", 4),
         }
     }
 }
@@ -122,6 +175,26 @@ impl Report {
     pub(super) fn bytes_used(&self) -> u64 {
         self.bytes_submitted + self.bytes_skipped_mapped_shared + self.bytes_skipped_verified_pair
     }
+
+    pub(super) fn merge(&mut self, other: Self) {
+        self.files_checked += other.files_checked;
+        self.limited |= other.limited;
+        self.directory_operations += other.directory_operations;
+        self.donor_checks += other.donor_checks;
+        self.hint_matches += other.hint_matches;
+        self.hints_added += other.hints_added;
+        self.bytes_submitted += other.bytes_submitted;
+        self.bytes_accepted += other.bytes_accepted;
+        self.bytes_skipped_mapped_shared += other.bytes_skipped_mapped_shared;
+        self.bytes_skipped_verified_pair += other.bytes_skipped_verified_pair;
+        self.ioctl_calls += other.ioctl_calls;
+        self.large_different_ranges += other.large_different_ranges;
+        self.large_max_window_bytes = self
+            .large_max_window_bytes
+            .max(other.large_max_window_bytes);
+        self.large_invalidated_pairs += other.large_invalidated_pairs;
+        self.large_unavailable_ranges += other.large_unavailable_ranges;
+    }
 }
 
 #[derive(Deserialize, Serialize)]
@@ -162,18 +235,28 @@ fn valid_name(name: &[u8]) -> bool {
 }
 
 impl Cursor {
-    fn valid(&self) -> bool {
-        self.frames.first().is_some_and(|base| base.name.is_empty())
-            && self.frames.len() <= MAX_DEPTH
-            && self.frames.iter().skip(1).all(|f| valid_name(&f.name))
-            && self.frames.iter().all(|f| {
-                f.resumed.len() <= MAX_RESUMED_NAMES
-                    && f.resumed.iter().all(|name| valid_name(name))
-            })
+    fn valid(&self, layout: Layout) -> bool {
+        let Some((_, parents)) = self.frames.split_last() else {
+            return false;
+        };
+        self.frames[0].name.is_empty()
             && self
-                .pending
-                .as_ref()
-                .is_none_or(|p| valid_name(&p.name) && p.donor.len() <= MAX_DONOR_KEY_BYTES)
+                .frames
+                .iter()
+                .enumerate()
+                .skip(1)
+                .all(|(depth, f)| valid_name(&f.name) && layout.accepts_dir(depth, &f.name))
+            && self.frames.iter().enumerate().all(|(depth, f)| {
+                f.resumed.len() <= MAX_RESUMED_NAMES
+                    && f.resumed.iter().all(|name| {
+                        valid_name(name) && layout.accepts_file(&self.frames[..depth], name)
+                    })
+            })
+            && self.pending.as_ref().is_none_or(|p| {
+                valid_name(&p.name)
+                    && layout.accepts_file(parents, &p.name)
+                    && p.donor.len() <= MAX_DONOR_KEY_BYTES
+            })
     }
 
     fn relative(&self, layout: Layout) -> PathBuf {
@@ -680,15 +763,7 @@ pub(super) fn scan(
     let boot_id = boot.as_deref().and_then(boot_id);
     let saved: Option<Cursor> = saved.and_then(|data| serde_json::from_slice(&data).ok());
     let mut cursor = saved
-        .filter(|cursor| {
-            cursor.valid()
-                && (matches!(layout, Layout::Bun)
-                    || (cursor.frames.len() == 1
-                        && cursor
-                            .pending
-                            .as_ref()
-                            .is_none_or(|p| layout.accepts(&p.name))))
-        })
+        .filter(|cursor| cursor.valid(layout))
         .or_else(|| next_root(roots, None));
     let mut stream = None;
     let mut pinned_destination = None;
@@ -718,7 +793,7 @@ pub(super) fn scan(
             continue;
         }
         let relative = current.relative(layout);
-        let frame = current.frames.last_mut().expect("active frame");
+        let (frame, parents) = current.frames.split_last_mut().expect("active frame");
         report.directory_operations += 1;
         let lookup = DonorLookup {
             db,
@@ -783,7 +858,7 @@ pub(super) fn scan(
         }
         if resumed.is_none()
             && matches!(kind, libc::DT_REG | libc::DT_UNKNOWN)
-            && layout.accepts(&name)
+            && layout.accepts_file(parents, &name)
             && !check_file(
                 (destination, pinned),
                 &lookup,
@@ -796,9 +871,8 @@ pub(super) fn scan(
             break;
         }
         frame.cookie = cookie;
-        if matches!(layout, Layout::Bun)
-            && matches!(kind, libc::DT_DIR | libc::DT_UNKNOWN)
-            && current.frames.len() < MAX_DEPTH
+        if matches!(kind, libc::DT_DIR | libc::DT_UNKNOWN)
+            && layout.accepts_dir(parents.len() + 1, &name)
         {
             current.frames.push(Frame::new(name));
             stream = None;
