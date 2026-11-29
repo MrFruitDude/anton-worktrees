@@ -109,8 +109,7 @@ fn git_shim_selects_first_unique_executable_after_itself() {
     let native = git();
     std::os::unix::fs::symlink(native, before.join("git")).unwrap();
     let shim = shim_dir.join("git");
-    fs::copy(env!("CARGO_BIN_EXE_strata-worktrees"), &shim).unwrap();
-    fs::set_permissions(&shim, fs::Permissions::from_mode(0o755)).unwrap();
+    std::os::unix::fs::symlink(env!("CARGO_BIN_EXE_strata-worktrees"), &shim).unwrap();
     std::os::unix::fs::symlink(&shim, alias.join("git")).unwrap();
     let custom_git = after.join("git");
     fs::write(&custom_git, "#!/bin/sh\nprintf 'after-shim-git\\n'\n").unwrap();
