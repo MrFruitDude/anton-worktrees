@@ -1,0 +1,1221 @@
+{
+  "state": "complete",
+  "source": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+  "archive_sha256": "ce8272a81a2b0e7cfb9c84dd9de94c232e4bb99f2f5042851ad50ee5c712eb86",
+  "archive_bytes": 4220534,
+  "writer": {
+    "bytes": 4220534,
+    "delta": true,
+    "delta_chunks": 892,
+    "delta_probes": 2375,
+    "dictionary_bytes": 12779,
+    "dictionary_sha256": "15f30bbd3adce86b22c2a1fec6951a1bd412f5ed0e9686008843e91e7ee314f3",
+    "files": 1,
+    "level": 12,
+    "logical": 15778882,
+    "net_delta_bytes_saved": 337155,
+    "pack_s": 3.6142888920000003,
+    "payload": 4112657,
+    "reused_file_recipes": 0,
+    "sample_bytes": 21504,
+    "sample_count": 21,
+    "second_hop_chunks": 527,
+    "train_s": 0.177268504,
+    "unique_chunks": 1808,
+    "unique_plaintext_bytes": 13173826,
+    "unique_recipes": 1
+  },
+  "host_images": {
+    "corpus": {
+      "wall_s": 0.19701520999660715,
+      "logical_bytes": 201326592,
+      "allocated_bytes": 25358336
+    },
+    "rust_toolchain": {
+      "wall_s": 12.259559666999849,
+      "logical_bytes": 805306368,
+      "allocated_bytes": 553058304
+    },
+    "boot_copy": {
+      "wall_s": 25.216969417000655,
+      "logical_bytes": 2147483648,
+      "allocated_bytes": 1225490432
+    }
+  },
+  "arm_order": [
+    "native",
+    "mounted",
+    "primed",
+    "mounted-reclaimed",
+    "primed-reclaimed"
+  ],
+  "qemu": "QEMU emulator version 11.1.1",
+  "kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "boot_sha256": "82ff15e18bea9028d020856c22e11ddbda3efe0cb06942ce642b5123f8a7fd9c",
+  "rustc_sha256": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853",
+  "binary_sha256": {
+    "anton-checkpoint": "9683e896e8c0402cc3e2408fd2752b2a102c454e21c0645a6ed7047bbc810d28",
+    "anton-checkpoint-mount": "27f80855b14c905f8b70a7db442a891ca9416034101f1871bf2abaa09b2566a2",
+    "anton-working-set-study": "2fc44f94f1c51942f9cb529ade8f174c3d6937bfb2307384ae7710d8a107da02"
+  },
+  "runner_sha256": "7ecdb0f88218614aa9aa49776391a54b87302322d7a2312f4e6410a80bd825cd",
+  "runs": [
+    {
+      "arm": "native",
+      "control": {
+        "bytes": 1048576,
+        "resident_pages_before_read": 0,
+        "read": {
+          "wall_s": 0.02905034399999984,
+          "cpu_s": {
+            "supervisor_user": 0.0,
+            "supervisor_system": 0.0013340000000000019,
+            "waited_children_user": 0.0,
+            "waited_children_system": 0.0
+          },
+          "io": {
+            "vdb": {
+              "read_bytes": 1048576,
+              "read_ops": 2,
+              "write_bytes": 0,
+              "write_ops": 1
+            },
+            "vdc": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        },
+        "write": {
+          "wall_s": 0.014847219000000411,
+          "cpu_s": {
+            "supervisor_user": 0.0,
+            "supervisor_system": 0.0019970000000000265,
+            "waited_children_user": 0.0,
+            "waited_children_system": 0.0
+          },
+          "io": {
+            "vdb": {
+              "read_bytes": 9216,
+              "read_ops": 9,
+              "write_bytes": 1065984,
+              "write_ops": 10
+            },
+            "vdc": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        }
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "provision": {
+        "wall_s": 0.21592656399999965,
+        "cpu_s": {
+          "supervisor_user": 0.0,
+          "supervisor_system": 0.03936499999999998,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 5120,
+            "read_ops": 5,
+            "write_bytes": 15817728,
+            "write_ops": 18
+          },
+          "vdc": {
+            "read_bytes": 12740608,
+            "read_ops": 33,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "backing_resident_before_start": 0,
+      "compile_link": {
+        "wall_s": 1.7009215870000003,
+        "cpu_s": {
+          "supervisor_user": 0.0,
+          "supervisor_system": 0.0009349999999999636,
+          "waited_children_user": 0.166789,
+          "waited_children_system": 0.8273220000000001
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 15779840,
+            "read_ops": 5,
+            "write_bytes": 4569088,
+            "write_ops": 17
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "execute": {
+        "wall_s": 0.006817701999999315,
+        "cpu_s": {
+          "supervisor_user": 0.0,
+          "supervisor_system": 0.0005260000000000264,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0007169999999998566
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "executable_sha256": "ca56123cd9bd717282c31081b9b31b6c9d8992362c6d0f57b06f30b19b59b88e",
+      "stdout": "98",
+      "verified_artifact": {
+        "size": 15778882,
+        "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+        "mode": 420,
+        "uid": 0,
+        "gid": 0,
+        "mtime_ns": 0
+      },
+      "whole_path": {
+        "phases": [
+          "provision",
+          "compile_link",
+          "execute"
+        ],
+        "io": {
+          "vdb": {
+            "read_bytes": 15784960,
+            "read_ops": 10,
+            "write_bytes": 20386816,
+            "write_ops": 36
+          },
+          "vdc": {
+            "read_bytes": 12740608,
+            "read_ops": 33,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "host_fixture_image": {
+        "wall_s": 0.016637515975162387,
+        "logical_bytes": 268435456,
+        "allocated_bytes": 9076736
+      }
+    },
+    {
+      "arm": "mounted",
+      "control": {
+        "bytes": 1048576,
+        "resident_pages_before_read": 0,
+        "read": {
+          "wall_s": 0.007101468000000111,
+          "cpu_s": {
+            "supervisor_user": 0.0,
+            "supervisor_system": 0.001468999999999998,
+            "waited_children_user": 0.0,
+            "waited_children_system": 0.0
+          },
+          "io": {
+            "vdb": {
+              "read_bytes": 1048576,
+              "read_ops": 2,
+              "write_bytes": 0,
+              "write_ops": 1
+            },
+            "vdc": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        },
+        "write": {
+          "wall_s": 0.012996981999999768,
+          "cpu_s": {
+            "supervisor_user": 0.0,
+            "supervisor_system": 0.0021680000000000033,
+            "waited_children_user": 0.0,
+            "waited_children_system": 0.0
+          },
+          "io": {
+            "vdb": {
+              "read_bytes": 9216,
+              "read_ops": 9,
+              "write_bytes": 1065984,
+              "write_ops": 10
+            },
+            "vdc": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        }
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "provision": {
+        "wall_s": 0.04260596999999944,
+        "cpu_s": {
+          "supervisor_user": 0.0,
+          "supervisor_system": 0.011222999999999983,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 5120,
+            "read_ops": 5,
+            "write_bytes": 4257792,
+            "write_ops": 18
+          },
+          "vdc": {
+            "read_bytes": 4222976,
+            "read_ops": 7,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "backing_resident_before_start": 0,
+      "overlay_driver": {
+        "wall_s": 0.01814565099999932,
+        "cpu_s": {
+          "supervisor_user": 0.0,
+          "supervisor_system": 0.007940000000000003,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 582656,
+            "read_ops": 4,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "mount": {
+        "wall_s": 0.05386504900000055,
+        "cpu_s": {
+          "supervisor_user": 0.0,
+          "supervisor_system": 0.002018999999999993,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 4220928,
+            "read_ops": 6,
+            "write_bytes": 18432,
+            "write_ops": 8
+          },
+          "vdc": {
+            "read_bytes": 2298880,
+            "read_ops": 7,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "fuse_daemon_cpu_s": {
+          "user": 0.01,
+          "system": 0.0
+        }
+      },
+      "compile_link": {
+        "wall_s": 3.237897331,
+        "cpu_s": {
+          "supervisor_user": 0.0004609999999999892,
+          "supervisor_system": 0.0011900000000000244,
+          "waited_children_user": 0.17635299999999998,
+          "waited_children_system": 1.139984
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4571136,
+            "write_ops": 16
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "fuse_daemon_cpu_s": {
+          "user": 0.019999999999999997,
+          "system": 0.02
+        }
+      },
+      "compiler_fuse": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 51
+      },
+      "execute": {
+        "wall_s": 0.004823756000000401,
+        "cpu_s": {
+          "supervisor_user": 0.0007679999999999909,
+          "supervisor_system": 1.2000000000012001e-05,
+          "waited_children_user": 0.0007390000000000174,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "executable_sha256": "ca56123cd9bd717282c31081b9b31b6c9d8992362c6d0f57b06f30b19b59b88e",
+      "stdout": "98",
+      "verified_artifact": {
+        "size": 15778882,
+        "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+        "mode": 420,
+        "uid": 0,
+        "gid": 0,
+        "mtime_ns": 0
+      },
+      "whole_path": {
+        "phases": [
+          "provision",
+          "overlay_driver",
+          "mount",
+          "compile_link",
+          "execute"
+        ],
+        "io": {
+          "vdb": {
+            "read_bytes": 4226048,
+            "read_ops": 11,
+            "write_bytes": 8847360,
+            "write_ops": 44
+          },
+          "vdc": {
+            "read_bytes": 7104512,
+            "read_ops": 18,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "host_fixture_image": {
+        "wall_s": 0.21731842501321808,
+        "logical_bytes": 268435456,
+        "allocated_bytes": 9076736
+      }
+    },
+    {
+      "arm": "primed",
+      "control": {
+        "bytes": 1048576,
+        "resident_pages_before_read": 0,
+        "read": {
+          "wall_s": 0.014070811999999933,
+          "cpu_s": {
+            "supervisor_user": 0.0004109999999999947,
+            "supervisor_system": 0.0015189999999999926,
+            "waited_children_user": 0.0,
+            "waited_children_system": 0.0
+          },
+          "io": {
+            "vdb": {
+              "read_bytes": 1048576,
+              "read_ops": 2,
+              "write_bytes": 0,
+              "write_ops": 1
+            },
+            "vdc": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        },
+        "write": {
+          "wall_s": 0.022640527000000077,
+          "cpu_s": {
+            "supervisor_user": 0.0006889999999999952,
+            "supervisor_system": 0.0016259999999999886,
+            "waited_children_user": 0.0,
+            "waited_children_system": 0.0
+          },
+          "io": {
+            "vdb": {
+              "read_bytes": 2048,
+              "read_ops": 2,
+              "write_bytes": 1065984,
+              "write_ops": 10
+            },
+            "vdc": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        }
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "profile_bytes": 5895234,
+      "training": {
+        "wall_s": 18.009566969,
+        "cpu_s": {
+          "supervisor_user": 0.002342999999999984,
+          "supervisor_system": 0.00336800000000001,
+          "waited_children_user": 0.26700399999999996,
+          "waited_children_system": 1.041498
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 7239680,
+            "read_ops": 19,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "provision": {
+        "wall_s": 0.07080466900000104,
+        "cpu_s": {
+          "supervisor_user": 0.005199000000000009,
+          "supervisor_system": 0.007536999999999988,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4255744,
+            "write_ops": 17
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "backing_resident_before_start": 0,
+      "overlay_driver": {
+        "wall_s": 0.022365649000001042,
+        "cpu_s": {
+          "supervisor_user": 0.0006140000000000034,
+          "supervisor_system": 0.01095299999999999,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 581632,
+            "read_ops": 3,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "mount": {
+        "wall_s": 0.07135351699999859,
+        "cpu_s": {
+          "supervisor_user": 0.0007289999999999797,
+          "supervisor_system": 0.0007469999999999977,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 4220928,
+            "read_ops": 6,
+            "write_bytes": 18432,
+            "write_ops": 8
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "fuse_daemon_cpu_s": {
+          "user": 0.01,
+          "system": 0.0
+        }
+      },
+      "prewarm": {
+        "wall_s": 0.030240619000000635,
+        "cpu_s": {
+          "supervisor_user": 0.0004269999999999552,
+          "supervisor_system": 0.0003389999999999782,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.005223999999999895
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "fuse_daemon_cpu_s": {
+          "user": 0.019999999999999997,
+          "system": 0.0
+        }
+      },
+      "compile_link": {
+        "wall_s": 0.28915410999999835,
+        "cpu_s": {
+          "supervisor_user": 0.0005390000000000117,
+          "supervisor_system": 0.0004190000000000027,
+          "waited_children_user": 0.09948000000000001,
+          "waited_children_system": 0.22145500000000018
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4573184,
+            "write_ops": 17
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "fuse_daemon_cpu_s": {
+          "user": 0.0,
+          "system": 0.0
+        }
+      },
+      "compiler_fuse": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "execute": {
+        "wall_s": 0.008738133999997899,
+        "cpu_s": {
+          "supervisor_user": 0.0,
+          "supervisor_system": 0.0005410000000000137,
+          "waited_children_user": 0.0007220000000000004,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "executable_sha256": "ca56123cd9bd717282c31081b9b31b6c9d8992362c6d0f57b06f30b19b59b88e",
+      "stdout": "98",
+      "verified_artifact": {
+        "size": 15778882,
+        "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+        "mode": 420,
+        "uid": 0,
+        "gid": 0,
+        "mtime_ns": 0
+      },
+      "whole_path": {
+        "phases": [
+          "training",
+          "provision",
+          "overlay_driver",
+          "mount",
+          "prewarm",
+          "compile_link",
+          "execute"
+        ],
+        "io": {
+          "vdb": {
+            "read_bytes": 4220928,
+            "read_ops": 6,
+            "write_bytes": 8847360,
+            "write_ops": 46
+          },
+          "vdc": {
+            "read_bytes": 7821312,
+            "read_ops": 22,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "host_fixture_image": {
+        "wall_s": 0.5712515240011271,
+        "logical_bytes": 268435456,
+        "allocated_bytes": 9076736
+      }
+    },
+    {
+      "arm": "mounted-reclaimed",
+      "control": {
+        "bytes": 1048576,
+        "resident_pages_before_read": 0,
+        "read": {
+          "wall_s": 0.0081162960000003,
+          "cpu_s": {
+            "supervisor_user": 0.0,
+            "supervisor_system": 0.0014379999999999948,
+            "waited_children_user": 0.0,
+            "waited_children_system": 0.0
+          },
+          "io": {
+            "vdb": {
+              "read_bytes": 1048576,
+              "read_ops": 2,
+              "write_bytes": 0,
+              "write_ops": 1
+            },
+            "vdc": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        },
+        "write": {
+          "wall_s": 0.025126925999999994,
+          "cpu_s": {
+            "supervisor_user": 0.0,
+            "supervisor_system": 0.0015379999999999838,
+            "waited_children_user": 0.0,
+            "waited_children_system": 0.0
+          },
+          "io": {
+            "vdb": {
+              "read_bytes": 9216,
+              "read_ops": 9,
+              "write_bytes": 1065984,
+              "write_ops": 10
+            },
+            "vdc": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        }
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "provision": {
+        "wall_s": 0.05498429699999985,
+        "cpu_s": {
+          "supervisor_user": 0.0,
+          "supervisor_system": 0.008645999999999987,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 5120,
+            "read_ops": 5,
+            "write_bytes": 4257792,
+            "write_ops": 18
+          },
+          "vdc": {
+            "read_bytes": 4222976,
+            "read_ops": 7,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "backing_resident_before_start": 0,
+      "overlay_driver": {
+        "wall_s": 0.08163520499999999,
+        "cpu_s": {
+          "supervisor_user": 0.03131499999999998,
+          "supervisor_system": 0.04200699999999996,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 582656,
+            "read_ops": 4,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "mount": {
+        "wall_s": 0.04941764099999979,
+        "cpu_s": {
+          "supervisor_user": 0.0016280000000000183,
+          "supervisor_system": 0.00010199999999999099,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 4220928,
+            "read_ops": 6,
+            "write_bytes": 18432,
+            "write_ops": 8
+          },
+          "vdc": {
+            "read_bytes": 2298880,
+            "read_ops": 7,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "fuse_daemon_cpu_s": {
+          "user": 0.01,
+          "system": 0.0
+        }
+      },
+      "backing_resident_after_reclaim": 0,
+      "compile_link": {
+        "wall_s": 1.8589977869999994,
+        "cpu_s": {
+          "supervisor_user": 0.0009250000000000091,
+          "supervisor_system": 0.0,
+          "waited_children_user": 0.11532999999999999,
+          "waited_children_system": 0.737438
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 3635200,
+            "read_ops": 64,
+            "write_bytes": 4573184,
+            "write_ops": 17
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "fuse_daemon_cpu_s": {
+          "user": 0.019999999999999997,
+          "system": 0.02
+        }
+      },
+      "compiler_fuse": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 51
+      },
+      "execute": {
+        "wall_s": 0.022848885000000152,
+        "cpu_s": {
+          "supervisor_user": 0.0007690000000000197,
+          "supervisor_system": 0.0,
+          "waited_children_user": 0.0009119999999999961,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "executable_sha256": "ca56123cd9bd717282c31081b9b31b6c9d8992362c6d0f57b06f30b19b59b88e",
+      "stdout": "98",
+      "verified_artifact": {
+        "size": 15778882,
+        "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+        "mode": 420,
+        "uid": 0,
+        "gid": 0,
+        "mtime_ns": 0
+      },
+      "whole_path": {
+        "phases": [
+          "provision",
+          "overlay_driver",
+          "mount",
+          "compile_link",
+          "execute"
+        ],
+        "io": {
+          "vdb": {
+            "read_bytes": 7861248,
+            "read_ops": 75,
+            "write_bytes": 8849408,
+            "write_ops": 45
+          },
+          "vdc": {
+            "read_bytes": 7104512,
+            "read_ops": 18,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "host_fixture_image": {
+        "wall_s": 0.03035714101861231,
+        "logical_bytes": 268435456,
+        "allocated_bytes": 9076736
+      }
+    },
+    {
+      "arm": "primed-reclaimed",
+      "control": {
+        "bytes": 1048576,
+        "resident_pages_before_read": 0,
+        "read": {
+          "wall_s": 0.012736685999999997,
+          "cpu_s": {
+            "supervisor_user": 0.0,
+            "supervisor_system": 0.0015180000000000193,
+            "waited_children_user": 0.0,
+            "waited_children_system": 0.0
+          },
+          "io": {
+            "vdb": {
+              "read_bytes": 1048576,
+              "read_ops": 1,
+              "write_bytes": 0,
+              "write_ops": 1
+            },
+            "vdc": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        },
+        "write": {
+          "wall_s": 0.04158570000000017,
+          "cpu_s": {
+            "supervisor_user": 9.900000000001574e-05,
+            "supervisor_system": 0.0019569999999999865,
+            "waited_children_user": 0.0,
+            "waited_children_system": 0.0
+          },
+          "io": {
+            "vdb": {
+              "read_bytes": 9216,
+              "read_ops": 9,
+              "write_bytes": 1065984,
+              "write_ops": 10
+            },
+            "vdc": {
+              "read_bytes": 0,
+              "read_ops": 0,
+              "write_bytes": 0,
+              "write_ops": 0
+            }
+          }
+        }
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "profile_bytes": 5895234,
+      "training": {
+        "wall_s": 1.6874588849999999,
+        "cpu_s": {
+          "supervisor_user": 0.0020519999999999983,
+          "supervisor_system": 0.0022030000000000105,
+          "waited_children_user": 0.135494,
+          "waited_children_system": 0.85527
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 7239680,
+            "read_ops": 19,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "provision": {
+        "wall_s": 0.11667097800000015,
+        "cpu_s": {
+          "supervisor_user": 0.00013499999999999623,
+          "supervisor_system": 0.008278000000000008,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 5120,
+            "read_ops": 5,
+            "write_bytes": 4257792,
+            "write_ops": 18
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "backing_resident_before_start": 0,
+      "overlay_driver": {
+        "wall_s": 0.016186049999999952,
+        "cpu_s": {
+          "supervisor_user": 0.0006599999999999939,
+          "supervisor_system": 0.006394000000000011,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 581632,
+            "read_ops": 3,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "mount": {
+        "wall_s": 0.03564367199999996,
+        "cpu_s": {
+          "supervisor_user": 0.00146099999999999,
+          "supervisor_system": 0.0,
+          "waited_children_user": 0.0,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 4220928,
+            "read_ops": 6,
+            "write_bytes": 18432,
+            "write_ops": 8
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "fuse_daemon_cpu_s": {
+          "user": 0.01,
+          "system": 0.0
+        }
+      },
+      "backing_resident_after_reclaim": 0,
+      "prewarm": {
+        "wall_s": 0.04030369999999994,
+        "cpu_s": {
+          "supervisor_user": 0.0003009999999999957,
+          "supervisor_system": 0.0002610000000000112,
+          "waited_children_user": 0.0006659999999999999,
+          "waited_children_system": 0.002663000000000082
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 4007936,
+            "read_ops": 26,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "fuse_daemon_cpu_s": {
+          "user": 0.019999999999999997,
+          "system": 0.0
+        }
+      },
+      "compile_link": {
+        "wall_s": 0.11571653500000023,
+        "cpu_s": {
+          "supervisor_user": 0.0006999999999999784,
+          "supervisor_system": 0.0,
+          "waited_children_user": 0.037293999999999994,
+          "waited_children_system": 0.06089499999999992
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4573184,
+            "write_ops": 17
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "fuse_daemon_cpu_s": {
+          "user": 0.0,
+          "system": 0.0
+        }
+      },
+      "compiler_fuse": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "execute": {
+        "wall_s": 0.0040923370000003345,
+        "cpu_s": {
+          "supervisor_user": 0.0003009999999999957,
+          "supervisor_system": 0.0002789999999999737,
+          "waited_children_user": 0.0007079999999999864,
+          "waited_children_system": 0.0
+        },
+        "io": {
+          "vdb": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 1
+          },
+          "vdc": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "executable_sha256": "ca56123cd9bd717282c31081b9b31b6c9d8992362c6d0f57b06f30b19b59b88e",
+      "stdout": "98",
+      "verified_artifact": {
+        "size": 15778882,
+        "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+        "mode": 420,
+        "uid": 0,
+        "gid": 0,
+        "mtime_ns": 0
+      },
+      "whole_path": {
+        "phases": [
+          "training",
+          "provision",
+          "overlay_driver",
+          "mount",
+          "prewarm",
+          "compile_link",
+          "execute"
+        ],
+        "io": {
+          "vdb": {
+            "read_bytes": 8233984,
+            "read_ops": 37,
+            "write_bytes": 8849408,
+            "write_ops": 47
+          },
+          "vdc": {
+            "read_bytes": 7821312,
+            "read_ops": 22,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "host_fixture_image": {
+        "wall_s": 0.028605538012925535,
+        "logical_bytes": 268435456,
+        "allocated_bytes": 9076736
+      }
+    }
+  ],
+  "scratch_removed": true
+}

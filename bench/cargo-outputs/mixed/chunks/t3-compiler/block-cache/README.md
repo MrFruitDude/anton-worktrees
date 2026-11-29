@@ -39,3 +39,5 @@ python3 -B verify.py --t3 "$T3" --inventory "$INVENTORY" --archive "$ARCHIVE" \
   --tool "$CHECKPOINT_PACKER" --mount-binary "$CHECKPOINT_MOUNT" \
   --rustc "$(rustup which rustc)" --scratch "$SCRATCH" --output result-new.json
 ```
+
+The public x86-64 binaries reproduced the read and decode counts in a second set of 32 builds. [Downloaded package, compiler timings and checksums](downloaded.md)

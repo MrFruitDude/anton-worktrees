@@ -1,4 +1,5 @@
 """Exercise the existing two-hop archive and checkpoint tools in a private namespace."""
+from contextlib import chdir
 import hashlib
 import json
 import os
@@ -142,6 +143,13 @@ def prepare(root, binaries):
 
 
 def demo(root, binaries, original_namespace):
+    root, binaries = root.resolve(), binaries.resolve()
+    # AF_UNIX limits the bind name even when the scratch filesystem accepts a long path.
+    with chdir(root):
+        run_mounted(root, binaries, original_namespace)
+
+
+def run_mounted(root, binaries, original_namespace):
     assert os.readlink("/proc/self/ns/mnt") != original_namespace
     compare.command("mount", "--make-rprivate", "/")
     for setting in list(os.environ):
@@ -169,17 +177,17 @@ def demo(root, binaries, original_namespace):
     generation = before_archive + compare.digest(root / "empty-checkpoint")
     projection = lower / "tree-01/target"
     with mount_lower(compare, binaries / "mount-checkpoint", archive, root / "empty-checkpoint",
-                     lower, root / "base.sock", base_args):
+                     lower, Path("base.sock"), base_args):
         with compare.connect(layers, trees, lower):
             assert not json.loads(compare.command(study, "scan", projection, generation))["files"]
-            assert telemetry(root / "base.sock")["reads"] == 0
+            assert telemetry(Path("base.sock"))["reads"] == 0
             executable_hash = compile_and_run(root / "compiler", trees[1])
-            first_reads = telemetry(root / "base.sock")["reads"]
+            first_reads = telemetry(Path("base.sock"))["reads"]
             assert first_reads > 0
             profile.write_text(compare.command(study, "scan", projection, generation))
             files = json.loads(profile.read_text())["files"]
             assert str(LIBRARY.relative_to("target")) in [file["path"] for file in files]
-            assert telemetry(root / "base.sock")["reads"] == first_reads
+            assert telemetry(Path("base.sock"))["reads"] == first_reads
             assert compare.verify(rows, trees, {}) == len(rows)
             edited = edit(trees[0] / RELATIVE, 8192 + 21, contents)
             peer = (trees[1] / RESIZED).read_bytes()
@@ -202,13 +210,13 @@ def demo(root, binaries, original_namespace):
                                            expected, sidecar))
     assert captured["files"] == 3 and captured["peer_files"] == 1 and captured["sidecar_version"] == 3
     with mount_lower(compare, binaries / "mount-checkpoint", archive, root / "empty-checkpoint",
-                     lower, root / "touch.sock", base_args):
+                     lower, Path("touch.sock"), base_args):
         with compare.connect(layers, trees, lower):
             assert int(compare.command(study, "warm-exact", projection, generation, profile)) >= 4096
-            ready = telemetry(root / "touch.sock")
+            ready = telemetry(Path("touch.sock"))
             assert ready["reads"] > 0
             assert compile_and_run(root / "compiler", trees[1]) == executable_hash
-            assert telemetry(root / "touch.sock")["reads"] == ready["reads"]
+            assert telemetry(Path("touch.sock"))["reads"] == ready["reads"]
             stamped = trees[0] / STAMPED
             os.utime(stamped, ns=(1_749_000_000_321_654_987,) * 2)
             assert stamped.read_bytes() == contents
@@ -236,7 +244,7 @@ def demo(root, binaries, original_namespace):
     layers.mkdir()
 
     with mount_lower(compare, binaries / "mount-checkpoint", archive, sidecar, lower,
-                     root / "checkpoint.sock", base_args):
+                     Path("checkpoint.sock"), base_args):
         with compare.connect(layers, trees, lower):
             assert not any(path.is_file() for path in layers.rglob("*"))
             assert compare.verify(rows, trees, first_edits) == len(rows)

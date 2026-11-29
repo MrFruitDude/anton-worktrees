@@ -1,0 +1,224 @@
+{
+  "tag": "checkpoint-v0.1.0-alpha.2",
+  "commit": "5c8637ef807f5e36b68f1f32d19ae7ccfa83ac87",
+  "release": "https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.2",
+  "published_utc": "2026-11-29T21:36:22Z",
+  "archives": [
+    {
+      "name": "anton-checkpoint-tools-aarch64-unknown-linux-gnu.tar.gz",
+      "bytes": 3034684,
+      "sha256": "b15417962aaabf297b4b915b9a525e718b8cad1a776ac92f5f9f0e7d28c85580",
+      "members": [
+        "anton-archive",
+        "anton-checkpoint",
+        "anton-checkpoint-mount",
+        "anton-pin",
+        "anton-working-set-study",
+        "anton-read-session",
+        "LICENSE",
+        "checkpoint-tools.md"
+      ]
+    },
+    {
+      "name": "anton-checkpoint-tools-x86_64-unknown-linux-gnu.tar.gz",
+      "bytes": 3169524,
+      "sha256": "39f87dc99a8e60a0f9b160708edcd1d2743fea4155693e88131ee7912aac1b90",
+      "members": [
+        "anton-archive",
+        "anton-checkpoint",
+        "anton-checkpoint-mount",
+        "anton-pin",
+        "anton-working-set-study",
+        "anton-read-session",
+        "LICENSE",
+        "checkpoint-tools.md"
+      ]
+    }
+  ],
+  "ci": {
+    "url": "https://github.com/MrFruitDude/anton-worktrees/actions/runs/46312903415",
+    "jobs": {
+      "package (ubuntu-24.04-arm, aarch64-unknown-linux-gnu)": "success",
+      "package (ubuntu-22.04, x86_64-unknown-linux-gnu)": "success",
+      "reopen": "success",
+      "release": "success"
+    }
+  },
+  "x86_64_download": {
+    "tested_demo_source": "tag export",
+    "demo_checks": [
+      "PASS: verified archive, existing peer and novel resize checkpoint, two remounted Git worktrees",
+      "PASS: private edit, hashes, base and edited file attributes and projected directory mtimes verified",
+      "PASS: a real rustc recompile used learned pages, issued zero new FUSE reads and ran the same executable"
+    ],
+    "bundle_smoke": {
+      "archive_version": "anton-archive 0.1.0-alpha.2",
+      "binary_sha256": {
+        "anton-archive": "be19e2cd401e63cf2eca9bfebc1755bff099b0fc5c3a67c8207f68ad389d8963",
+        "anton-checkpoint": "29bbc00be44c6db465937e2b50615a236d4acd6f32f8cc8a9f302fede7863f3c",
+        "anton-checkpoint-mount": "ac138ede136756ed4e9990af67e6fa8a2f5bde46e8dcba10198a9da9e2aaeff2"
+      },
+      "create": {
+        "bytes": 400119,
+        "delta": true,
+        "delta_chunks": 0,
+        "delta_probes": 0,
+        "dictionary_bytes": 81049,
+        "dictionary_sha256": "96441edfeec303bafc04671bac02c16e6a19791839e6bf3f5dca608c8a10739a",
+        "files": 4,
+        "level": 12,
+        "logical": 385024,
+        "net_delta_bytes_saved": 0,
+        "pack_s": 0.096624945,
+        "payload": 314855,
+        "reused_file_recipes": 0,
+        "sample_bytes": 98304,
+        "sample_count": 96,
+        "second_hop_chunks": 0,
+        "train_s": 0.080267106,
+        "unique_chunks": 77,
+        "unique_plaintext_bytes": 385024,
+        "unique_recipes": 4
+      },
+      "archive_magic": "ANTLAB03",
+      "check": {
+        "archive_sha256": "af032152500189004328ec05a89305caf4937d5829960ba2d9e9c3c1548b926f",
+        "files_verified": 4,
+        "logical_bytes": 385024,
+        "verify_s": 0.003749651
+      },
+      "metadata": {
+        "archive_sha256": "af032152500189004328ec05a89305caf4937d5829960ba2d9e9c3c1548b926f",
+        "bytes": 208,
+        "directories": 8,
+        "files": 4
+      },
+      "empty_checkpoint": {
+        "base_sha256": "af032152500189004328ec05a89305caf4937d5829960ba2d9e9c3c1548b926f",
+        "compared_logical_bytes": 0,
+        "files": 0,
+        "metadata": "mode-uid-gid-mtime-empty-xattrs",
+        "metadata_only_files": 0,
+        "pack_s": 0.004887462,
+        "peer_files": 0,
+        "peer_logical_bytes": 0,
+        "recipe_pieces": 0,
+        "sidecar_logical_bytes": 76,
+        "sidecar_version": 4,
+        "spans": 0,
+        "stored_changed_bytes": 0
+      },
+      "created_sha256": {
+        "archive": "af032152500189004328ec05a89305caf4937d5829960ba2d9e9c3c1548b926f",
+        "metadata": "d3756ba7373bbf5f9a03fad5667f8b8679ca11e1bea84710a8ff687a9acfcb1b",
+        "checkpoint": "52953577c098a68ddc25704c13e99bc4b96994c3fa4fa7ed78e7056c243dedcd"
+      },
+      "runtime": {
+        "files": {
+          "tree-00/target/debug/deps/libfixture0.rlib": {
+            "bytes": 90112,
+            "sha256": "56eb3f2bb0b64a5bb35fd60922a225f7457aa29807475707de2e66df06129762",
+            "mode": 384,
+            "mtime_ns": 1700000000123456789,
+            "uid": 1000,
+            "gid": 1000
+          },
+          "tree-00/target/debug/deps/libfixture1.rlib": {
+            "bytes": 98304,
+            "sha256": "b63a2927d643a0d147aea45a7111eb36a30d4041aaa26b43de69a71d732c2b32",
+            "mode": 416,
+            "mtime_ns": 1700000000123456790,
+            "uid": 1000,
+            "gid": 1000
+          },
+          "tree-01/target/debug/deps/libfixture0.rlib": {
+            "bytes": 94208,
+            "sha256": "8193f537886b5fe79bb9dbc318fd5d9c434a0ca2b689742a4bf46f44fb62c4f7",
+            "mode": 384,
+            "mtime_ns": 1700000000123456799,
+            "uid": 1000,
+            "gid": 1000
+          },
+          "tree-01/target/debug/deps/libfixture1.rlib": {
+            "bytes": 102400,
+            "sha256": "07a5f84c6483f0b6b29222beee372ecc0ec893ecbd483f5aef909d12752423c5",
+            "mode": 416,
+            "mtime_ns": 1700000000123456800,
+            "uid": 1000,
+            "gid": 1000
+          }
+        },
+        "directories": {
+          "tree-00/target/debug/deps": {
+            "mode": 493,
+            "mtime_ns": 1701000000987654321,
+            "uid": 1000,
+            "gid": 1000
+          },
+          "tree-00/target/debug": {
+            "mode": 493,
+            "mtime_ns": 1701000000987654322,
+            "uid": 1000,
+            "gid": 1000
+          },
+          "tree-00/target": {
+            "mode": 493,
+            "mtime_ns": 1701000000987654323,
+            "uid": 1000,
+            "gid": 1000
+          },
+          "tree-00": {
+            "mode": 493,
+            "mtime_ns": 1701000000987654324,
+            "uid": 1000,
+            "gid": 1000
+          },
+          "tree-01/target/debug/deps": {
+            "mode": 493,
+            "mtime_ns": 1701000000987654331,
+            "uid": 1000,
+            "gid": 1000
+          },
+          "tree-01/target/debug": {
+            "mode": 493,
+            "mtime_ns": 1701000000987654332,
+            "uid": 1000,
+            "gid": 1000
+          },
+          "tree-01/target": {
+            "mode": 493,
+            "mtime_ns": 1701000000987654333,
+            "uid": 1000,
+            "gid": 1000
+          },
+          "tree-01": {
+            "mode": 493,
+            "mtime_ns": 1701000000987654334,
+            "uid": 1000,
+            "gid": 1000
+          }
+        },
+        "mounts_closed": true,
+        "verified_files_per_mount": 4,
+        "verified_lower_dirs_per_mount": 8,
+        "block_cache_on_reopen": true,
+        "independent_write": {
+          "path": "tree-00/target/debug/deps/libfixture0.rlib",
+          "before_sha256": "56eb3f2bb0b64a5bb35fd60922a225f7457aa29807475707de2e66df06129762",
+          "after_sha256": "71817aa18acff9077d22198d9cec0cfa67e9b6bcf743eaed2081d83b425286a1",
+          "persisted_after_reopen": true,
+          "peer_and_native_source_unchanged": true
+        }
+      },
+      "state": "complete",
+      "scratch_removed": true,
+      "verifier_sha256": "884760123392d39b71c0a27c782f7ffbbd773a03f844a8d0225e3243bf1470db"
+    }
+  },
+  "demo_scratch_regression": {
+    "tagged_long_absolute_socket": "SUN_LEN error",
+    "tagged_retry": "passed with canonical short TMPDIR",
+    "revised_demo": "relative Unix socket inside private scratch",
+    "long_path_bundled_smoke": "complete"
+  }
+}

@@ -83,8 +83,8 @@ def lower_mount(root, binary, attempt):
     flags = ["--block-cache"] if attempt == "reopen" else []
     with (root / "mount.log").open("w") as log:
         child = subprocess.Popen([binary, root / "base.anton", root / "empty.side", lower,
-                                  root / f"{attempt}.sock", "--base-metadata", root / "base-metadata", "--no-open", *flags],
-                                 stdout=log, stderr=log)
+                                  f"{attempt}.sock", "--base-metadata", root / "base-metadata", "--no-open", *flags],
+                                 cwd=root, stdout=log, stderr=log)
         try:
             deadline = time.monotonic() + 12
             while not os.path.ismount(lower):

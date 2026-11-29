@@ -1,0 +1,467 @@
+--- a/crates/anton-archive/src/main.rs
++++ b/crates/anton-archive/src/main.rs
+@@ -2,6 +2,8 @@
+ mod check_cache;
+ mod commands;
+ mod publish;
++#[cfg(target_os = "linux")]
++mod single_pass;
+ use anyhow::{ensure, Context, Result};
+ use serde::{Deserialize, Serialize};
+ use serde_json::json;
+@@ -167,7 +169,7 @@
+ 
+ // Sample evenly across authenticated, distinct input files. Training sees a
+ // bounded number of bytewise-distinct spans without loading all inputs at once.
+-fn train(inventory: &Inventory, capacity: usize) -> Result<(Vec<u8>, usize, usize)> {
++fn train(inventory: &Inventory, capacity: usize, strict: bool) -> Result<(Vec<u8>, usize, usize)> {
+     const SAMPLE: usize = 1024;
+     const PER_FILE: usize = 24;
+     if capacity == 0 {
+@@ -190,7 +192,17 @@
+     let mut samples = HashMap::new();
+     let mut ordered = Vec::new();
+     for (root, relative, size) in sources.into_values().take(512) {
+-        let file = commands::input_at(root, relative)?;
++        #[cfg(target_os = "linux")]
++        let file = if strict {
++            single_pass::training_input(root, relative)?
++        } else {
++            commands::input_at(root, relative)?
++        };
++        #[cfg(not(target_os = "linux"))]
++        let file = {
++            let _ = strict;
++            commands::input_at(root, relative)?
++        };
+         for segment in 0..PER_FILE {
+             let offset = (size - SAMPLE) * segment / (PER_FILE - 1);
+             let mut data = vec![0; SAMPLE];
+@@ -246,6 +258,20 @@
+ }
+ 
+ fn pack_files(inventory: Inventory, dest: &Path, capacity: usize) -> Result<()> {
++    let stats = pack_with_reader(&inventory, dest, capacity, false, |_, tree, path, bytes| {
++        commands::read_input(&tree.root, path, bytes)
++    })?;
++    println!("{stats}");
++    Ok(())
++}
++
++fn pack_with_reader(
++    inventory: &Inventory,
++    dest: &Path,
++    capacity: usize,
++    strict: bool,
++    mut read: impl FnMut(usize, &Tree, &Path, usize) -> Result<Vec<u8>>,
++) -> Result<serde_json::Value> {
+     const LEVEL: i32 = 12;
+     let start = Instant::now();
+     let staging = publish::PendingFile::new(dest)?;
+@@ -259,7 +285,7 @@
+     let mut originals: Vec<Vec<u8>> = vec![];
+     let mut index = Index::default();
+     let training = Instant::now();
+-    let (dictionary, sample_count, sample_bytes) = train(&inventory, capacity)?;
++    let (dictionary, sample_count, sample_bytes) = train(inventory, capacity, strict)?;
+     let train_s = training.elapsed().as_secs_f64();
+     writer.write_all(&dictionary)?;
+     let mut codec = zstd::bulk::Compressor::with_dictionary(LEVEL, &dictionary)?;
+@@ -279,7 +305,7 @@
+                 .components()
+                 .all(|c| matches!(c, Component::Normal(_))));
+             ensure!(file.bytes <= MAX_FILE);
+-            let plaintext = commands::read_input(&tree.root, relative, file.bytes)?;
++            let plaintext = read(number, tree, relative, file.bytes)?;
+             let sha256 = format!("{:x}", Sha256::digest(&plaintext));
+             ensure!(
+                 plaintext.len() == file.bytes
+@@ -452,16 +478,14 @@
+     let archive_bytes = writer.get_ref().metadata()?.len();
+     drop(writer);
+     staging.publish()?;
+-    println!(
+-        "{}",
++    Ok(
+         json!({"files":index.items.len(),"unique_chunks":index.chunks.len(),"unique_recipes":index.recipes.len(),
+         "logical":logical,"payload":offset-dictionary.len() as u64,"bytes":archive_bytes,
+         "reused_file_recipes":reused_file_recipes,"unique_plaintext_bytes":unique_bytes,
+         "level":LEVEL,"dictionary_bytes":dictionary.len(),"dictionary_sha256":format!("{:x}", Sha256::digest(&dictionary)),
+         "delta":true,"delta_chunks":delta_chunks,"second_hop_chunks":second_hop_chunks,"delta_probes":delta_probes,"net_delta_bytes_saved":net_delta_bytes_saved,
+-        "sample_count":sample_count,"sample_bytes":sample_bytes,"train_s":train_s,"pack_s":start.elapsed().as_secs_f64()})
+-    );
+-    Ok(())
++        "sample_count":sample_count,"sample_bytes":sample_bytes,"train_s":train_s,"pack_s":start.elapsed().as_secs_f64()}),
++    )
+ }
+ 
+ struct Archive {
+--- a/crates/anton-archive/src/commands.rs
++++ b/crates/anton-archive/src/commands.rs
+@@ -39,6 +39,10 @@
+             Path::new(&args[2]),
+             114688,
+         ),
++        #[cfg(target_os = "linux")]
++        (Some("create-indexed-pair"), 3) => {
++            super::single_pass::run(Path::new(&args[1]), Path::new(&args[2]))
++        }
+         (Some("list"), 2) => list(Path::new(&args[1])),
+         (Some("check"), 2) if args[1] != "--cache" => check(Path::new(&args[1]), false),
+         (Some("check"), 3) if args[1] != "--cache" && args[2] == "--cache" => {
+--- /dev/null
++++ b/crates/anton-archive/src/single_pass.rs
+@@ -0,0 +1,353 @@
++//! Scratch implementation: publish archive and verified ANTMETA1 together.
++use super::{inventory, pack_with_reader, Inventory};
++use anyhow::{ensure, Context, Result};
++use rustix::fs::{
++    fsync, openat, openat2, renameat_with, statat, AtFlags, Mode, OFlags, RenameFlags,
++    ResolveFlags, CWD,
++};
++use rustix::io::Errno;
++use sha2::{Digest, Sha256};
++use std::{
++    collections::{BTreeMap, HashSet},
++    fs::{File, Metadata, OpenOptions, Permissions},
++    io::{Read, Write},
++    os::{
++        fd::AsRawFd,
++        unix::fs::{MetadataExt, OpenOptionsExt, PermissionsExt},
++    },
++    path::{Path, PathBuf},
++};
++
++const FILE: OFlags = OFlags::RDONLY
++    .union(OFlags::NOFOLLOW)
++    .union(OFlags::NOATIME)
++    .union(OFlags::NONBLOCK)
++    .union(OFlags::CLOEXEC);
++const DIRECTORY: OFlags = FILE.union(OFlags::DIRECTORY);
++const NO_LINKS: ResolveFlags = ResolveFlags::NO_SYMLINKS;
++
++#[derive(PartialEq)]
++struct State {
++    device: u64,
++    inode: u64,
++    permissions: u32,
++    uid: u32,
++    gid: u32,
++    links: u64,
++    bytes: u64,
++    mtime: (i64, i64),
++    ctime: (i64, i64),
++}
++
++impl From<Metadata> for State {
++    fn from(m: Metadata) -> Self {
++        Self {
++            device: m.dev(),
++            inode: m.ino(),
++            permissions: m.mode(),
++            uid: m.uid(),
++            gid: m.gid(),
++            links: m.nlink(),
++            bytes: m.len(),
++            mtime: (m.mtime(), m.mtime_nsec()),
++            ctime: (m.ctime(), m.ctime_nsec()),
++        }
++    }
++}
++
++fn uid() -> u32 {
++    unsafe { libc::geteuid() }
++}
++fn gid() -> u32 {
++    unsafe { libc::getegid() }
++}
++
++impl State {
++    fn capture(file: &File, directory: bool) -> Result<Self> {
++        let m = file.metadata()?;
++        ensure!(
++            if directory {
++                m.is_dir()
++            } else {
++                m.is_file() && m.nlink() == 1
++            },
++            "expected an independent regular file or directory"
++        );
++        ensure!(
++            m.uid() == uid() && m.gid() == gid(),
++            "unsupported owner or group"
++        );
++        ensure!(m.mode() & 0o7000 == 0, "special mode bits");
++        let attributes = unsafe { libc::flistxattr(file.as_raw_fd(), std::ptr::null_mut(), 0) };
++        if attributes < 0 {
++            return Err(std::io::Error::last_os_error().into());
++        }
++        ensure!(
++            attributes == 0,
++            "ACL or extended attributes require native retention"
++        );
++        let state: Self = m.into();
++        state.mtime_ns()?;
++        Ok(state)
++    }
++
++    fn mtime_ns(&self) -> Result<i64> {
++        ensure!(
++            self.mtime.0 >= 0 && (0..1_000_000_000).contains(&self.mtime.1),
++            "unsupported time"
++        );
++        self.mtime
++            .0
++            .checked_mul(1_000_000_000)
++            .and_then(|value| value.checked_add(self.mtime.1))
++            .context("mtime out of range")
++    }
++
++    fn append(&self, out: &mut Vec<u8>) -> Result<()> {
++        out.extend_from_slice(&((self.permissions & 0o777) as u16).to_le_bytes());
++        out.extend_from_slice(&self.mtime_ns()?.to_le_bytes());
++        Ok(())
++    }
++}
++
++pub(super) fn training_input(root: &Path, path: &Path) -> Result<File> {
++    let root = openat2(CWD, root, DIRECTORY, Mode::empty(), NO_LINKS)?;
++    let file = File::from(openat2(
++        &root,
++        path,
++        FILE,
++        Mode::empty(),
++        NO_LINKS | ResolveFlags::BENEATH,
++    )?);
++    State::capture(&file, false)?;
++    Ok(file)
++}
++
++type Rows = BTreeMap<String, (usize, PathBuf, State)>;
++
++struct Capture {
++    roots: Vec<File>,
++    canonical: Vec<PathBuf>,
++    root_states: Vec<State>,
++    directories: Rows,
++    files: Rows,
++    inodes: HashSet<(u64, u64)>,
++}
++
++impl Capture {
++    fn new(input: &Inventory, destination_parent: &Path) -> Result<Self> {
++        ensure!(
++            (1..=100).contains(&input.groups.len()),
++            "expected 1 to 100 source trees"
++        );
++        let mut capture = Self {
++            roots: vec![],
++            canonical: vec![],
++            root_states: vec![],
++            directories: BTreeMap::new(),
++            files: BTreeMap::new(),
++            inodes: HashSet::new(),
++        };
++        for (i, tree) in input.groups.iter().enumerate() {
++            ensure!(!tree.files.is_empty(), "empty source tree");
++            let root = File::from(openat2(
++                CWD,
++                &tree.root,
++                DIRECTORY,
++                Mode::empty(),
++                NO_LINKS,
++            )?);
++            let path = std::fs::canonicalize(&tree.root)?;
++            ensure!(
++                !destination_parent.starts_with(&path),
++                "destination is inside a source tree"
++            );
++            ensure!(
++                capture
++                    .canonical
++                    .iter()
++                    .all(|prior| !prior.starts_with(&path) && !path.starts_with(prior)),
++                "overlapping source roots"
++            );
++            let state = State::capture(&root, true)?;
++            ensure!(
++                capture.inodes.insert((state.device, state.inode)),
++                "aliased root"
++            );
++            let name = format!("tree-{i:02}");
++            capture.root_states.push(State::capture(&root, true)?);
++            capture.directories.insert(name, (i, PathBuf::new(), state));
++            capture.canonical.push(path);
++            capture.roots.push(root);
++        }
++        Ok(capture)
++    }
++
++    fn read(&mut self, tree: usize, path: &Path, size: usize) -> Result<Vec<u8>> {
++        let name = path.to_str().context("non-UTF-8 archive path")?;
++        let parts: Vec<_> = name.split('/').collect();
++        ensure!(
++            matches!(
++                parts.as_slice(),
++                ["target", "debug" | "release", "deps", _]
++                    | ["target", "debug" | "release", "build", _, _, "out", _]
++            ) && parts.iter().all(|part| !matches!(*part, "" | "." | ".."))
++                && (name.ends_with(".rmeta") || name.ends_with(".rlib"))
++                && (64 << 10..=256 << 20).contains(&size),
++            "outside Cargo capture policy"
++        );
++        let (leaf, ancestors) = parts.split_last().context("empty artifact path")?;
++        let mut dir = self.roots[tree].try_clone()?;
++        let mut relative = PathBuf::new();
++        for part in ancestors {
++            relative.push(part);
++            dir = File::from(openat(&dir, *part, DIRECTORY, Mode::empty())?);
++            let key = format!("tree-{tree:02}/{}", relative.display());
++            let now = State::capture(&dir, true)?;
++            if let Some((_, _, prior)) = self.directories.get(&key) {
++                ensure!(*prior == now, "source directory changed");
++            } else {
++                ensure!(
++                    self.inodes.insert((now.device, now.inode)),
++                    "aliased directory"
++                );
++                self.directories.insert(key, (tree, relative.clone(), now));
++            }
++        }
++        let file = File::from(openat(&dir, *leaf, FILE, Mode::empty())?);
++        let state = State::capture(&file, false)?;
++        ensure!(state.bytes == size as u64, "file size mismatch");
++        ensure!(
++            self.inodes.insert((state.device, state.inode)),
++            "aliased file"
++        );
++        let mut data = Vec::with_capacity(size);
++        (&file).take(size as u64 + 1).read_to_end(&mut data)?;
++        ensure!(
++            data.len() == size && State::capture(&file, false)? == state,
++            "source changed during read"
++        );
++        let key = format!("tree-{tree:02}/{name}");
++        ensure!(
++            self.files
++                .insert(key, (tree, path.to_owned(), state))
++                .is_none(),
++            "duplicate artifact"
++        );
++        Ok(data)
++    }
++
++    fn recheck(&self) -> Result<()> {
++        for (i, path) in self.canonical.iter().enumerate() {
++            let file = File::from(openat2(CWD, path, DIRECTORY, Mode::empty(), NO_LINKS)?);
++            ensure!(
++                State::capture(&file, true)? == self.root_states[i],
++                "source root changed"
++            );
++        }
++        for (rows, directory) in [(&self.directories, true), (&self.files, false)] {
++            for (tree, path, prior) in rows.values() {
++                if path.as_os_str().is_empty() {
++                    continue;
++                }
++                let flags = if directory { DIRECTORY } else { FILE };
++                let now = File::from(openat2(
++                    &self.roots[*tree],
++                    path,
++                    flags,
++                    Mode::empty(),
++                    ResolveFlags::NO_SYMLINKS | ResolveFlags::BENEATH,
++                )?);
++                ensure!(
++                    State::capture(&now, directory)? == *prior,
++                    "source changed since capture"
++                );
++            }
++        }
++        Ok(())
++    }
++
++    fn write_sidecar(&self, archive: &Path, side: &Path) -> Result<()> {
++        ensure!(
++            self.directories.len() + self.files.len() <= 100_000,
++            "metadata entry limit exceeded"
++        );
++        let mut archive = File::from(openat2(
++            CWD,
++            archive,
++            FILE,
++            Mode::empty(),
++            ResolveFlags::empty(),
++        )?);
++        let mut archive_hash = Sha256::new();
++        std::io::copy(&mut archive, &mut archive_hash)?;
++        let mut data = b"ANTMETA1".to_vec();
++        data.extend_from_slice(&(self.directories.len() as u32).to_le_bytes());
++        data.extend_from_slice(&(self.files.len() as u32).to_le_bytes());
++        data.extend_from_slice(&uid().to_le_bytes());
++        data.extend_from_slice(&gid().to_le_bytes());
++        data.extend_from_slice(&archive_hash.finalize());
++        for (_, _, state) in self.directories.values().chain(self.files.values()) {
++            state.append(&mut data)?;
++        }
++        data.extend_from_slice(&Sha256::digest(&data));
++        let mut output = OpenOptions::new()
++            .write(true)
++            .create_new(true)
++            .mode(0o600)
++            .open(side)?;
++        output.write_all(&data)?;
++        output.sync_all()?;
++        Ok(())
++    }
++}
++
++pub(super) fn run(index: &Path, dest: &Path) -> Result<()> {
++    let input = inventory(index)?;
++    let name = dest
++        .file_name()
++        .context("destination must name a new directory")?;
++    let parent = dest
++        .parent()
++        .filter(|p| !p.as_os_str().is_empty())
++        .unwrap_or(Path::new("."));
++    let pinned = File::from(openat2(CWD, parent, DIRECTORY, Mode::empty(), NO_LINKS)?);
++    ensure!(
++        matches!(
++            statat(&pinned, name, AtFlags::SYMLINK_NOFOLLOW),
++            Err(Errno::NOENT)
++        ),
++        "destination exists or cannot be opened"
++    );
++    let mut capture = Capture::new(&input, &std::fs::canonicalize(parent)?)?;
++    let pinned_path = PathBuf::from(format!("/proc/self/fd/{}", pinned.as_raw_fd()));
++    let stage = tempfile::Builder::new()
++        .prefix(".anton-pair-")
++        .permissions(Permissions::from_mode(0o700))
++        .tempdir_in(&pinned_path)?;
++    let directory = File::open(stage.path())?;
++    let mode = directory.metadata()?;
++    ensure!(
++        mode.uid() == uid() && mode.mode() & 0o777 == 0o700,
++        "staging directory is not private"
++    );
++    let archive = stage.path().join("base.anton");
++    let stats = pack_with_reader(&input, &archive, 114688, true, |tree, _, path, size| {
++        capture.read(tree, path, size)
++    })?;
++    capture.write_sidecar(&archive, &stage.path().join("base.meta"))?;
++    capture.recheck()?;
++    fsync(&directory)?;
++    renameat_with(
++        &pinned,
++        stage.path().file_name().context("missing staging name")?,
++        &pinned,
++        name,
++        RenameFlags::NOREPLACE,
++    )
++    .context("publish archive and metadata together")?;
++    let _ = stage.keep();
++    fsync(&pinned).context("pair published, parent sync failed")?;
++    println!("{stats}");
++    Ok(())
++}

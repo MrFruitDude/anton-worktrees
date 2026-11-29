@@ -26,3 +26,5 @@ python3 -B verify.py --bin-dir "$BIN" --scratch "$SCRATCH" --output "$RESULT"
 ```
 
 The candidate run captured all four files and eight directories across two private Git worktrees. It checked hashes, permission modes, mapped ownership, nanosecond mtimes and empty extended attributes. One byte written through the first overlay survived reopen. The second worktree, archive and original native files kept their bytes. The fixture selected no depth-two donor chunks, so the writer emitted `ANTLAB03`. The [released V5 archive smoke](../base-writer/README.md) covers a depth-two base. [Candidate measurements and binary hashes](linux-candidate.json)
+
+The public alpha.2 release job unpacked and mounted the binaries on native ARM64 and x86-64 Linux. Both downloaded archives matched their published SHA-256. On x86-64 the tagged demo and the separate initial and reopened worktree smoke both passed. The tagged demo needs a short scratch pathname for its Unix socket. The main-branch runner now binds the socket relative to its private directory and also passed with a scratch pathname over 108 bytes. [Download receipt and independent file checks](downloaded-alpha2.json)

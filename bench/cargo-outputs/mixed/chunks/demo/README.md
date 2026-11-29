@@ -17,3 +17,5 @@ The fixture is synthetic. The demo captures the base metadata in the owning acco
 The demo also builds an actual Rust library from generated input. It compiles and runs a consumer from one worktree, learns the resident library pages, and primes those ranges on a fresh mount. It checks the executable hash and output again and requires the second compiler invocation to issue zero additional FUSE payload reads. This test runs locally with your Rust compiler and needs no private data. [Measured compiler workload](../working-set/README.md)
 
 With the Linux checkpoint alpha.2 bundle, point `ANTON_CHECKPOINT_BIN` at the extracted directory. The demo uses its published archive writer and all checkout operations run from the downloaded executables. Only the fixture and assertions use Python. The bundled archive can choose a shallower block chain for this small input. The source-only case also exercises a two-level chain deliberately.
+
+When running the source at the alpha.2 release tag, keep the scratch path short enough for a Linux Unix-domain socket. The default `/var/tmp` works. Current main uses a socket name relative to the private demonstration directory.
