@@ -77,14 +77,17 @@ jobs:
           tar czf "dist/$archive" -C "$bins" anton-archive anton-checkpoint anton-checkpoint-mount anton-pin anton-working-set-study anton-read-session -C "$GITHUB_WORKSPACE" LICENSE -C "$GITHUB_WORKSPACE/docs" checkpoint-tools.md
           (cd dist && sha256sum "$archive" > "$archive.sha256")
       - uses: actions/setup-python@v5
-        if: matrix.target == 'x86_64-unknown-linux-gnu'
         with:
           python-version: '3.12'
       - name: Reopen native Git worktrees using the packaged binaries
-        if: matrix.target == 'x86_64-unknown-linux-gnu'
         run: |
           command -v fusermount3 >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y fuse3; }
           test -c /dev/fuse || sudo modprobe fuse
+          # On the ephemeral Ubuntu 24 runner, enable the namespace required by
+          # this test if the runner image restricts unprivileged user namespaces.
+          if ! unshare -Ur true && test -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
           archive="anton-checkpoint-tools-$TARGET.tar.gz"
           (cd dist && sha256sum -c "$archive.sha256")
           mkdir "$RUNNER_TEMP/unpacked"
