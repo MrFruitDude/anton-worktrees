@@ -238,10 +238,15 @@ fn read_registry(state: &Path) -> Result<BTreeMap<String, Option<String>>> {
     }
     Ok(result)
 }
-fn atomic_json(state: &Path, path: &Path, value: &Value) -> Result<()> {
+fn json_tempfile(state: &Path, value: &Value) -> Result<tempfile::NamedTempFile> {
     let mut f = tempfile::NamedTempFile::new_in(state)?;
     serde_json::to_writer(&mut f, value)?;
     f.write_all(b"\n")?;
+    Ok(f)
+}
+
+fn atomic_json(state: &Path, path: &Path, value: &Value) -> Result<()> {
+    let f = json_tempfile(state, value)?;
     f.as_file().sync_all()?;
     f.persist(path)?;
     std::fs::File::open(state)?.sync_all()?;
@@ -416,7 +421,10 @@ fn maintenance(warm_only: bool, git: &Path, state: &Path) -> Result<()> {
             }
         }
         if cursor != previous {
-            atomic_json(state, &state.join("discovery.json"), &cursor)?;
+            // This cursor is a restart hint. Publish a complete file to live
+            // readers, but let normal writeback persist it. After power loss
+            // discovery can replay a pass; enrollment is separately synced.
+            json_tempfile(state, &cursor)?.persist(state.join("discovery.json"))?;
         }
         read_registry(state)?
     } else {

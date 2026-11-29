@@ -12,6 +12,7 @@ use std::process::{Command, Stdio};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 const MAX_ENTRIES: usize = 128;
+const ENTRIES_PER_ROOT_TURN: usize = 16;
 const MAX_CANDIDATES: usize = 8;
 const MAX_DEPTH: usize = 2;
 const MAX_SECONDS: Duration = Duration::from_millis(500);
@@ -275,10 +276,26 @@ fn wait_timeout(mut child: std::process::Child, timeout: Duration) -> Result<std
     }
 }
 
+fn leaf_marker_missing(parent: RawFd, child: &str) -> bool {
+    let mut marker = Vec::with_capacity(child.len() + 5);
+    marker.extend_from_slice(child.as_bytes());
+    marker.extend_from_slice(b"/.git");
+    matches!(
+        open_beneath(parent, marker, O_PATH | libc::O_NOFOLLOW),
+        Err(error) if error.raw_os_error() == Some(libc::ENOENT)
+    )
+}
+
 // linux_dirent64 has d_off at byte 8, d_reclen at 16, d_type at 18
 // and a variable-length name at 19. A Rust struct's tail padding is not
 // part of that header, and the userspace buffer need not be aligned.
-fn next_child(fd: RawFd, cookie: i64, budget: usize) -> Result<(Option<String>, i64, usize, bool)> {
+fn next_child(
+    fd: RawFd,
+    cookie: i64,
+    budget: usize,
+    at_leaf: bool,
+    deadline: Instant,
+) -> Result<(Option<String>, i64, usize, bool)> {
     if unsafe { libc::lseek(fd, cookie as libc::off_t, libc::SEEK_SET) } < 0 {
         return Err(io::Error::last_os_error().into());
     }
@@ -319,6 +336,17 @@ fn next_child(fd: RawFd, cookie: i64, budget: usize) -> Result<(Option<String>, 
             && !name.starts_with('.')
             && !SKIP.contains(&name)
         {
+            // At maximum depth only the marker can make this directory relevant.
+            // Charge its visit and reuse this directory page only for a definite
+            // negative. Every other result gets the full path and Git checks.
+            if at_leaf
+                && used < budget
+                && Instant::now() < deadline
+                && leaf_marker_missing(fd, name)
+            {
+                used += 1;
+                continue;
+            }
             return Ok((Some(name.to_owned()), next, used, false));
         }
     }
@@ -346,10 +374,9 @@ pub fn discover(
     #[cfg(target_os = "linux")]
     {
         let depth = MAX_DEPTH;
-        if !state.is_object() {
-            *state = json!({});
-        }
-        if state.get("depth").and_then(Value::as_u64) != Some(depth as u64) {
+        if state.get("depth").and_then(Value::as_u64) != Some(depth as u64)
+            || !state.get("scans").is_some_and(Value::is_object)
+        {
             *state = json!({"depth":depth,"scans":{},"next":0});
         }
         let valid: Vec<PathBuf> = roots
@@ -368,7 +395,8 @@ pub fn discover(
             return Ok(Vec::new());
         }
         let mut scans = state.get("scans").cloned().unwrap_or_else(|| json!({}));
-        let next = state.get("next").and_then(Value::as_u64).unwrap_or(0) as usize % valid.len();
+        let mut next =
+            state.get("next").and_then(Value::as_u64).unwrap_or(0) as usize % valid.len();
         let deadline = Instant::now() + MAX_SECONDS;
         let mut work = 0usize;
         let mut probes = 0usize;
@@ -379,7 +407,8 @@ pub fn discover(
             && inactive.len() < valid.len()
             && Instant::now() < deadline
         {
-            let idx = (next + work) % valid.len();
+            let idx = next;
+            next = (idx + 1) % valid.len();
             if inactive.contains(&idx) {
                 work += 1;
                 continue;
@@ -390,6 +419,9 @@ pub fn discover(
                 .context("discovery scans invalid")?
                 .entry(root.to_string_lossy().to_string())
                 .or_insert_with(|| json!({}));
+            if !scan.is_object() {
+                *scan = json!({});
+            }
             if scan.get("rescan_at").and_then(Value::as_u64).unwrap_or(0) > now_secs() {
                 inactive.insert(idx);
                 work += 1;
@@ -493,7 +525,17 @@ pub fn discover(
                 }
             } else {
                 let cookie = frame["cookie"].as_i64().unwrap_or(0);
-                match next_child(dir.as_raw_fd(), cookie, MAX_ENTRIES - work) {
+                let mut budget = MAX_ENTRIES - work;
+                if valid.len() - inactive.len() > 1 {
+                    budget = budget.min(ENTRIES_PER_ROOT_TURN);
+                }
+                match next_child(
+                    dir.as_raw_fd(),
+                    cookie,
+                    budget,
+                    rel.components().count() + 1 == depth,
+                    deadline,
+                ) {
                     Ok((name, cookie, used, done)) => {
                         work += used.max(1);
                         frame["cookie"] = json!(cookie);
@@ -514,8 +556,8 @@ pub fn discover(
                 scan["rescan_at"] = json!(now_secs() + RESCAN_SECONDS);
                 inactive.insert(idx);
             }
-            state["next"] = json!((idx + 1) % valid.len());
         }
+        state["next"] = json!(next);
         state["scans"] = scans;
         Ok(found)
     }
@@ -525,6 +567,44 @@ pub fn discover(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn invalid_cursor_shapes_restart_discovery() {
+        let root = tempfile::tempdir().unwrap();
+        let roots = vec![root.path().to_owned()];
+        let known = HashSet::new();
+        let invalid = json!({root.path().to_str().unwrap(): 4});
+        for scans in [json!(false), invalid] {
+            let mut cursor = json!({"depth": MAX_DEPTH, "scans": scans});
+            let found = discover(Path::new("/usr/bin/git"), &roots, &known, &mut cursor).unwrap();
+            assert!(found.is_empty());
+            assert!(cursor["scans"][root.path().to_str().unwrap()].is_object());
+        }
+    }
+
+    #[test]
+    fn leaf_lookahead_handles_only_missing_markers() {
+        use std::os::unix::fs::symlink;
+
+        let root = tempfile::tempdir().unwrap();
+        let child = root.path().join("work");
+        fs::create_dir(&child).unwrap();
+        let parent = open_anchor(root.path()).unwrap();
+        let missing = || leaf_marker_missing(parent.as_raw_fd(), "work");
+        assert!(missing());
+        let marker = child.join(".git");
+        symlink("missing-target", &marker).unwrap();
+        assert!(!missing());
+        fs::remove_file(&marker).unwrap();
+        fs::write(&marker, b"gitdir: ../elsewhere").unwrap();
+        assert!(!missing());
+        fs::remove_file(&marker).unwrap();
+        fs::create_dir(&marker).unwrap();
+        assert!(!missing());
+
+        symlink("work", root.path().join("alias")).unwrap();
+        assert!(!leaf_marker_missing(parent.as_raw_fd(), "alias"));
+    }
+
     #[test]
     fn child_dirs_require_search_permission_and_safe_type() {
         use std::os::unix::fs::{symlink, PermissionsExt};
