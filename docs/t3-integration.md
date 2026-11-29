@@ -21,6 +21,8 @@ The holdout used disposable profiles, four real Git worktrees per profile and sy
 
 ## Upstream decision
 
+On nightly .5413, the built-in cache missed nine same-size edits with restored modification times when Anton was absent. Ordinary Git and the released Anton adapter detected all edits in their respective controls. A fresh alternate Git index detected the same changed bytes in every case. Any upstream candidate must pass this check on its own final indexes as well as the checkout and latency comparisons. [Matched edit-detection controls](../bench/apfs-native-source-sharing/edit-detection/README.md)
+
 A separate trial limited extra source sharing to files of at least 64 KiB. Both orders cut APFS growth by around 22.5% across four worktrees. Median repeat checkout and cache readiness varied with order. One prototype checkout also missed a same-size edit with its original mtime restored, while ordinary Git detected it. Bytes remained intact and the affected file was below the threshold. [Packaged T3 results and edit controls](../bench/apfs-native-source-sharing/large-files/README.md)
 
 T3 already has an optional checkout cache that clones a private checkout on APFS. Its worktree driver selects that path only when fast checkout is enabled and the checkout is eligible. An upstream proposal needs to demonstrate an advantage over that path as well as stock Git. [T3 checkout cache](https://github.com/pingdotgg/t3code/blob/c48413adf9ccba9aace252012155bdc8e99b9e5a/apps/server/src/vcs/worktreeCheckoutCache.ts#L96) · [T3 worktree driver](https://github.com/pingdotgg/t3code/blob/c48413adf9ccba9aace252012155bdc8e99b9e5a/apps/server/src/vcs/GitVcsDriverCore.ts#L6698)

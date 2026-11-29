@@ -10,6 +10,8 @@ Putting the same sharing logic directly inside T3’s cache cut four-checkout vo
 
 Sharing just the 230 files of at least 64 KiB inside T3’s cache saved 61 MB across four worktrees in each trial order. The extra post-Git stage took about 0.58 s. Across six separate staging trials the large-file policy took 0.71 CPU seconds and read 123 MB versus 3.22 s and 234 MB for full sharing. Native Git took 0.52 CPU seconds with zero measured device reads on the warm fixture. One candidate probe missed a same-size edit with its mtime restored. Its 6,018-byte file was below the threshold and ordinary Git detected the edit. The prototype remains experimental. [Results, edit controls and source patch](bench/apfs-native-source-sharing/large-files/README.md)
 
+A follow-up on unmodified T3 .5413 isolated the edit-detection difference. Of 24 same-size edits with their original timestamps restored on each route, ordinary Git detected 24, T3’s built-in cache detected 15 and the released Anton alpha.3 adapter detected 24. With a fresh alternate Git index on the identical files, all 72 edits appeared. [Packaged edit-detection study](bench/apfs-native-source-sharing/edit-detection/README.md)
+
 ## Requirements
 
 | Requirement | Evidence or remaining work |

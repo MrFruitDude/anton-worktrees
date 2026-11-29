@@ -19,7 +19,7 @@ Checking only the 230 larger files saved 61.34 and 61.65 MB, about 22.5% in each
 
 ## Compatibility
 
-Both arms passed the byte, mode, branch, index, clean-status and normal-edit checks. The edit on a verified source-shared file stayed isolated in each candidate arm. One additional candidate worktree reported clean after changing the bytes of a 6,018-byte file and restoring its original nanosecond mtime. All four ordinary Git controls, both native T3 cache probes and the other candidate probe detected this edit. The affected file was below the threshold. This trial establishes a mismatch with native Git but does not establish its cause. The result rules out enabling this prototype by default.
+Both arms passed the byte, mode, branch, index, clean-status and normal-edit checks. The edit on a verified source-shared file stayed isolated in each candidate arm. One additional candidate worktree reported clean after changing the bytes of a 6,018-byte file and restoring its original nanosecond mtime. All four ordinary Git controls, both native T3 cache probes and the other candidate probe detected this edit. The affected file was below the threshold. This trial establishes a mismatch with native Git but does not establish its cause. The result rules out enabling this prototype by default. A subsequent trial reproduced the mismatch with the unmodified T3 cache and no Anton on its Git path. [Follow-up against the released adapter and native Git](../edit-detection/README.md)
 
 ## Reproduce
 
