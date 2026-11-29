@@ -42,6 +42,10 @@ All 34 Rust tests passed. The [small Bun controls](small-bun-controls.json) pass
 
 An [interruption control](interrupted-control.json) killed the worker just after a 4 MiB kernel comparison completed. SQLite retained its prior cursor. The restarted worker skipped exactly the already-shared 4 MiB window and logged 61,928,816 bytes accepted across all committed passes. The [interruption test](https://github.com/MrFruitDude/anton-worktrees/blob/0cf9d604ae6c8c76912ee19535a933694e8559e6/tests/bun_large_maintain.py) checks the skipped interval and the remaining submitted bytes separately.
 
+## Downloaded package
+
+All six Linux and macOS builds passed. The downloaded static Linux x86-64 archive passed its SHA-256 check. Its binary ran the same native controls in a fresh Btrfs fixture. Both unchanged file formats submitted zero bytes, and every restored-timestamp edit was detected, including the encoded-slice control. This additional run used one pair per format. [Package hashes and observations](downloaded-package.json) · [CI builds and downloadable artifacts](https://github.com/MrFruitDude/anton-worktrees/actions/runs/46237842518)
+
 ## Reproduce
 
 Build the [base](https://github.com/MrFruitDude/anton-worktrees/tree/43c076f8bf1844b6910ace92d296c232da91c0a3) and [candidate](https://github.com/MrFruitDude/anton-worktrees/tree/0cf9d604ae6c8c76912ee19535a933694e8559e6) separately with `cargo build --release --locked`. From the candidate checkout, run its [native harness](https://github.com/MrFruitDude/anton-worktrees/blob/0cf9d604ae6c8c76912ee19535a933694e8559e6/tests/bun_large_rescan.py) on private Btrfs scratch space. It advances the hourly scan schedule only inside each disposable profile.
