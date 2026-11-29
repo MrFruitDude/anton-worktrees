@@ -1,5 +1,7 @@
 # Rust compile through a packaged T3 terminal
 
+![First builds and the six paired changes after including preload time](terminal-builds.png)
+
 ## Results
 
 Packaged T3 `0.1.14-nightly.20261127.5345` completed six triplets covering all arm orders on Linux ext4. Each arm used six independent profiles, with one first build and three repeats per profile. Times are medians in milliseconds.

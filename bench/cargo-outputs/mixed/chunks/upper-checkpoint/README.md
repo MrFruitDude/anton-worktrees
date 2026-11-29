@@ -12,6 +12,8 @@ The offline reader verifies all 1,480 complete file hashes and validates both th
 
 These measurements use the original same-size regular-file checkpoint. The current reader and writer also support resized content. Additions, deletions, OverlayFS whiteouts, user metadata changes, open writers, and crash-atomic replacement of a mounted overlay are outside scope. Live writes require native staging and retain copy-up costs. An exited daemon did not prevent offline recovery from the archive and sidecar. The study does not restore service for existing open kernel handles or keep a live mount usable through daemon failure.
 
+Use the optional `--block-cache` mount flag for repeated reads across worktrees. `--decode-stats` exposes decoded-block counters. [Workload, memory cost and measured limits](../t3-compiler/block-cache/README.md)
+
 ## Measurements
 
 The actual two-hop archive plus checkpoint and fixture metadata occupied **76.23 MB** after retiring native uppers, against **850.74 MB** for the full native stock fixture under the same compressed Btrfs sizing method. That is **11.16×** less occupied storage at the quiescent checkpoint. The corresponding edited working store still occupied **155.07 MB** with native copy-ups. [Stock control](../capacity/reverse.json)

@@ -54,6 +54,12 @@ fn archive_peer_and_novel_replacements() -> Result<()> {
         peer
     );
 
+    let mut cached_peer = ReadView::open(&base, &side)?;
+    let stats = cached_peer.configure_block_cache(true, true).unwrap();
+    assert_eq!(cached_peer.read(0, 0, peer.len())?, peer);
+    assert_eq!(cached_peer.read(1, 0, peer.len())?, peer);
+    assert_eq!(stats.hits.load(std::sync::atomic::Ordering::Relaxed), 1);
+
     let mut encoded = fs::read(&side)?;
     assert_eq!(&encoded[..8], PEER_MAGIC);
     let mut view = ReadView::open(&base, &side)?;
@@ -90,5 +96,17 @@ fn archive_peer_and_novel_replacements() -> Result<()> {
         ReadView::open(&base, &side)?.read(0, 0, novel.len())?,
         novel
     );
+    let mut cached_novel = ReadView::open(&base, &side)?;
+    cached_novel.configure_block_cache(true, false);
+    assert_eq!(cached_novel.read(0, 2, 4)?, novel[2..6]);
+    assert_eq!(cached_novel.read(0, novel.len(), 0)?, b"");
+
+    stage(b"")?;
+    let empty = root.join("empty");
+    pack(&base, &upper, &manifest, &empty, PackMode::Automatic)?;
+    let mut cached_empty = ReadView::open(&base, &empty)?;
+    cached_empty.configure_block_cache(true, false);
+    assert_eq!(cached_empty.read(0, 0, 0)?, b"");
+    assert!(cached_empty.read(0, 0, 1).is_err());
     Ok(())
 }

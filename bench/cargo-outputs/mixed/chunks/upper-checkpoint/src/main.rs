@@ -16,6 +16,7 @@ mod recipe;
 #[cfg(test)]
 mod tests;
 use archive::Archive;
+pub use archive::DecodeStats;
 const MAGIC: &[u8; 8] = b"ANTUPP01";
 const RECIPE_MAGIC: &[u8; 8] = b"ANTUPP02";
 const PEER_MAGIC: &[u8; 8] = b"ANTUPP03";
@@ -745,6 +746,14 @@ impl ReadView {
             entries,
             base_digest: digest,
         })
+    }
+
+    pub fn configure_block_cache(
+        &mut self,
+        enabled: bool,
+        collect: bool,
+    ) -> Option<std::sync::Arc<DecodeStats>> {
+        self.archive.configure_cache(enabled, collect)
     }
 
     pub fn require_edit_metadata(&self) -> Result<()> {

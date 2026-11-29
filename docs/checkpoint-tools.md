@@ -4,12 +4,13 @@ This research kit lets a Linux application reopen selected Cargo build artifacts
 
 ## Install
 
-Download the archive for your Linux architecture and its adjacent SHA-256 file. From the download directory, run the following with your archive name. The tools can run from that directory. Keep all six executables together. [Checkpoint kit release](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.2)
+Download the bundle and its adjacent SHA-256 file from the release, or use the GitHub CLI below in an empty directory. Linux x86-64 and ARM64 packages include all six executables. [Download the Linux bundle](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.2)
 
 ```sh
-file=anton-checkpoint-tools-x86_64-unknown-linux-gnu.tar.gz
-sha256sum -c "$file.sha256"
-mkdir -p anton-checkpoint-tools
+file="anton-checkpoint-tools-$(uname -m)-unknown-linux-gnu.tar.gz"
+gh release download checkpoint-v0.1.0-alpha.2 --repo MrFruitDude/anton-worktrees --pattern "$file*"
+sha256sum -c "$file.sha256" &&
+mkdir -p anton-checkpoint-tools &&
 tar -xzf "$file" -C anton-checkpoint-tools
 ```
 
@@ -51,3 +52,5 @@ The supported file projection consists of caller-owned regular build artifacts w
 Use `anton-archive create-indexed` with the worktree roots and selected `target/…` paths. That preserves the path the compiler will open. With the source trees quiescent, run `anton-checkpoint capture-base-metadata BASE NEW_METADATA TREE [TREE ...]` in the source account, in the same tree order as the inventory. It verifies file bytes against the archive, rejects unsupported attributes and writes a new sidecar outside the source roots. For an empty starting checkpoint, use `pack-metadata` with an empty layer directory and an empty JSON array. [Copyable bundle-only recipe](../bench/results/checkpoint-tools/bundled/README.md)
 
 Use `warm-missing` when repeated consumers are expected to have populated the kernel page cache. On the measured fully resident workload it skipped 49 userspace reads. The cold and partly resident workload took longer to prime with that option. A service running in the mount owner's namespace can prime independently, though racing a compiler increased FUSE traffic in both measured runs. [Working-set measurements](../bench/cargo-outputs/mixed/chunks/working-set/resident/README.md) · [Systemd integration experiment](../bench/cargo-outputs/mixed/chunks/t3-compiler/background/README.md)
+
+For several worktrees reading the same dependency, `anton-checkpoint-mount … --block-cache` can reuse decoded archive blocks across distinct files. The mount keeps up to 8 MiB of charged entries, capped at 1,024 blocks. Decoder scratch, kernel cache and allocator overhead are separate. `--decode-stats` adds counters to the private telemetry socket. The default mount serves data on demand. [Four-worktree T3 measurements](../bench/cargo-outputs/mixed/chunks/t3-compiler/block-cache/README.md)

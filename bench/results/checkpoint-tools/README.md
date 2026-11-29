@@ -26,3 +26,5 @@ python3 -B bench/results/checkpoint-tools/verify.py \
 On a host without `/dev/fuse` or unprivileged namespaces, the runner still verifies the installed archive reader and the real native command fallback, and records the mounted checks as skipped.
 
 [Raw package receipt, binary hashes and smoke results](linux-source-install.json)
+
+The public alpha.1 x86-64 bundle passed the two-worktree demo after download. Both published architecture archives matched their checksums. [Download receipt and package contents](downloaded-alpha1.json)

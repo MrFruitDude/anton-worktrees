@@ -20,7 +20,7 @@ use std::{
 #[allow(dead_code)]
 #[path = "../main.rs"]
 mod checkpoint;
-use checkpoint::ReadView;
+use checkpoint::{DecodeStats, ReadView};
 
 #[allow(dead_code)]
 #[path = "../../../metadata/src/metadata.rs"]
@@ -36,17 +36,33 @@ struct Counters {
     decode_errors: AtomicU64,
 }
 
-fn telemetry(path: &Path, counters: Arc<Counters>) -> Result<()> {
+fn telemetry(
+    path: &Path,
+    counters: Arc<Counters>,
+    decoder: Option<Arc<DecodeStats>>,
+) -> Result<()> {
     let listener = UnixListener::bind(path)?;
     std::thread::spawn(move || {
         for stream in listener.incoming() {
             let Ok(mut stream) = stream else { break };
-            let stats = json!({
+            let mut stats = json!({
                 "opens": counters.opens.load(Ordering::Relaxed),
                 "reads": counters.reads.load(Ordering::Relaxed),
                 "bytes": counters.bytes.load(Ordering::Relaxed),
                 "decode_errors": counters.decode_errors.load(Ordering::Relaxed),
             });
+            if let Some(decoder) = &decoder {
+                stats["cache_hits"] = decoder.hits.load(Ordering::Relaxed).into();
+                stats["cross_item_hits"] = decoder.cross_item_hits.load(Ordering::Relaxed).into();
+                stats["block_loads"] = decoder.block_loads.load(Ordering::Relaxed).into();
+                stats["zstd_decodes"] = decoder.zstd_decodes.load(Ordering::Relaxed).into();
+                stats["archive_stored_bytes"] =
+                    decoder.archive_stored_bytes.load(Ordering::Relaxed).into();
+                stats["cache_evictions"] = decoder.evictions.load(Ordering::Relaxed).into();
+                stats["cache_charge"] = decoder.cache_charge.load(Ordering::Relaxed).into();
+                stats["cache_high_water"] = decoder.cache_high_water.load(Ordering::Relaxed).into();
+                stats["cache_entries"] = decoder.cache_entries.load(Ordering::Relaxed).into();
+            }
             let _ = writeln!(stream, "{stats}");
         }
     });
@@ -356,13 +372,19 @@ impl Filesystem for Mount {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().collect();
-    ensure!(args.len() >= 5, "usage: anton-checkpoint-mount ARCHIVE CHECKPOINT EMPTY_MOUNT SOCKET [--no-open] [--base-metadata FILE]");
+    ensure!(args.len() >= 5, "usage: anton-checkpoint-mount ARCHIVE CHECKPOINT EMPTY_MOUNT SOCKET [--no-open] [--base-metadata FILE] [--block-cache] [--decode-stats]");
     let mut no_open = false;
+    let mut block_cache = false;
+    let mut decode_stats = false;
     let mut base_metadata = None;
     let mut flags = args[5..].iter();
     while let Some(flag) = flags.next() {
         if flag == "--no-open" && !no_open {
             no_open = true;
+        } else if flag == "--block-cache" && !block_cache {
+            block_cache = true;
+        } else if flag == "--decode-stats" && !decode_stats {
+            decode_stats = true;
         } else if flag == "--base-metadata" && base_metadata.is_none() {
             let path = flags.next().context("--base-metadata requires a file")?;
             base_metadata = Some(metadata::Sidecar::open(Path::new(path))?);
@@ -370,7 +392,8 @@ fn main() -> Result<()> {
             anyhow::bail!("unknown or repeated option: {}", flag.to_string_lossy());
         }
     }
-    let archive = ReadView::open(Path::new(&args[1]), Path::new(&args[2]))?;
+    let mut archive = ReadView::open(Path::new(&args[1]), Path::new(&args[2]))?;
+    let decoder = archive.configure_block_cache(block_cache, decode_stats);
     let mount = Path::new(&args[3]);
     ensure!(
         mount.is_dir() && mount.read_dir()?.next().is_none(),
@@ -378,7 +401,7 @@ fn main() -> Result<()> {
     );
     let counters = Arc::new(Counters::default());
     let filesystem = Mount::new(archive, counters.clone(), no_open, base_metadata)?;
-    telemetry(Path::new(&args[4]), counters)?;
+    telemetry(Path::new(&args[4]), counters, decoder)?;
     fuser::mount2(
         filesystem,
         mount,

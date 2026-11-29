@@ -80,9 +80,10 @@ def fixture(root):
 def lower_mount(root, binary, attempt):
     lower = root / "lower"
     lower.mkdir(exist_ok=True)
+    flags = ["--block-cache"] if attempt == "reopen" else []
     with (root / "mount.log").open("w") as log:
         child = subprocess.Popen([binary, root / "base.anton", root / "empty.side", lower,
-                                  root / f"{attempt}.sock", "--base-metadata", root / "base-metadata", "--no-open"],
+                                  root / f"{attempt}.sock", "--base-metadata", root / "base-metadata", "--no-open", *flags],
                                  stdout=log, stderr=log)
         try:
             deadline = time.monotonic() + 12
@@ -177,6 +178,7 @@ def mounted(root, binary, previous_ns):
         scoped_metadata(path, expected)
     print(json.dumps(dict(files=files, directories=directories, mounts_closed=True,
                           verified_files_per_mount=len(files), verified_lower_dirs_per_mount=len(directories),
+                          block_cache_on_reopen=True,
                           independent_write=dict(path=changed_name, before_sha256=files[changed_name]["sha256"],
                                                  after_sha256=after_hash, persisted_after_reopen=True,
                                                  peer_and_native_source_unchanged=True))))
