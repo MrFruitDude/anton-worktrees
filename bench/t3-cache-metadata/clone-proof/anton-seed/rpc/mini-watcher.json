@@ -1,0 +1,757 @@
+{
+  "t3_sha256": "d87544dd9f34ec6337c74e01a684a2dd97de10f75b37e9d8f8d4d7aca5c2a1fe",
+  "anton_sha256": "9df7c7412c5bd1b185e5dccf791e13247bc976107e2fd3fbbf603a1d2c05cb31",
+  "status": "COMPLETE",
+  "client_monitor": true,
+  "profiles": [
+    {
+      "block": 0,
+      "arm": "watcher",
+      "requests": [
+        {
+          "index": 0,
+          "rpc_ms": 1605.17625,
+          "status_ms": 32.772167,
+          "verified_hit": false,
+          "refresh": [
+            {
+              "ms": 1050.467,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "6001",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": false,
+            "same_daemon": null,
+            "child_commands": [],
+            "monitor_regions_ms": [
+              0.77
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "rpc_ms": 280.63825,
+          "status_ms": 39.173083,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 22.499,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": false,
+            "same_daemon": null,
+            "child_commands": [],
+            "monitor_regions_ms": [
+              11.19
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "rpc_ms": 274.396625,
+          "status_ms": 38.674083,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 23.443,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": false,
+            "same_daemon": null,
+            "child_commands": [],
+            "monitor_regions_ms": [
+              11.3
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "rpc_ms": 265.162708,
+          "status_ms": 38.063083,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 28.015,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": false,
+            "same_daemon": null,
+            "child_commands": [],
+            "monitor_regions_ms": [
+              11.2
+            ]
+          }
+        }
+      ],
+      "readiness_ms": 33.355584,
+      "handoffs": [],
+      "monitor_epochs": [
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        }
+      ],
+      "warm_receipts": null,
+      "restored_mtime_detected": {
+        "default": true
+      },
+      "full_fixture_verified": true,
+      "independent_edit_verified": true,
+      "watcher_events": [
+        {
+          "worktree": "bench-0-2fa8d8f1db42c96f",
+          "started": true,
+          "running": true,
+          "ms": 31.559
+        },
+        {
+          "worktree": "bench-1-c95ba2c9503e744e",
+          "started": true,
+          "running": true,
+          "ms": 35.674
+        },
+        {
+          "worktree": "bench-2-28915b4840aaec40",
+          "started": true,
+          "running": true,
+          "ms": 32.672
+        },
+        {
+          "worktree": "bench-3-f757a30d28f3da3b",
+          "started": true,
+          "running": true,
+          "ms": 29.502
+        }
+      ]
+    },
+    {
+      "block": 0,
+      "arm": "builtin",
+      "requests": [
+        {
+          "index": 0,
+          "rpc_ms": 2563.717375,
+          "status_ms": 1100.809833,
+          "verified_hit": false,
+          "refresh": [
+            {
+              "ms": 2051.817,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "6001",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": true,
+            "same_daemon": false,
+            "child_commands": [
+              [
+                "fsmonitor--daemon",
+                "start"
+              ]
+            ],
+            "monitor_regions_ms": [
+              1067.5
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "rpc_ms": 269.863666,
+          "status_ms": 1105.975084,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 34.792,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": true,
+            "same_daemon": false,
+            "child_commands": [
+              [
+                "fsmonitor--daemon",
+                "start"
+              ]
+            ],
+            "monitor_regions_ms": [
+              1067.08
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "rpc_ms": 273.677041,
+          "status_ms": 1102.642334,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 34.184,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": true,
+            "same_daemon": false,
+            "child_commands": [
+              [
+                "fsmonitor--daemon",
+                "start"
+              ]
+            ],
+            "monitor_regions_ms": [
+              1063.73
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "rpc_ms": 308.390542,
+          "status_ms": 1100.015834,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 38.496,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": true,
+            "same_daemon": false,
+            "child_commands": [
+              [
+                "fsmonitor--daemon",
+                "start"
+              ]
+            ],
+            "monitor_regions_ms": [
+              1066.09
+            ]
+          }
+        }
+      ],
+      "readiness_ms": 1101.177584,
+      "handoffs": [],
+      "monitor_epochs": [
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": false,
+          "full_invalidation": true
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": false,
+          "full_invalidation": true
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": false,
+          "full_invalidation": true
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": false,
+          "full_invalidation": true
+        }
+      ],
+      "warm_receipts": null,
+      "restored_mtime_detected": {
+        "default": true
+      },
+      "full_fixture_verified": true,
+      "independent_edit_verified": true
+    },
+    {
+      "block": 1,
+      "arm": "builtin",
+      "requests": [
+        {
+          "index": 0,
+          "rpc_ms": 2634.277583,
+          "status_ms": 1148.936125,
+          "verified_hit": false,
+          "refresh": [
+            {
+              "ms": 2111.721,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "6001",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": true,
+            "same_daemon": false,
+            "child_commands": [
+              [
+                "fsmonitor--daemon",
+                "start"
+              ]
+            ],
+            "monitor_regions_ms": [
+              1101.66
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "rpc_ms": 263.68675,
+          "status_ms": 1128.035834,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 33.941,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": true,
+            "same_daemon": false,
+            "child_commands": [
+              [
+                "fsmonitor--daemon",
+                "start"
+              ]
+            ],
+            "monitor_regions_ms": [
+              1087.52
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "rpc_ms": 258.619375,
+          "status_ms": 1152.969916,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 34.803,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": true,
+            "same_daemon": false,
+            "child_commands": [
+              [
+                "fsmonitor--daemon",
+                "start"
+              ]
+            ],
+            "monitor_regions_ms": [
+              1098.12
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "rpc_ms": 250.720875,
+          "status_ms": 1148.231625,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 33.68,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": true,
+            "same_daemon": false,
+            "child_commands": [
+              [
+                "fsmonitor--daemon",
+                "start"
+              ]
+            ],
+            "monitor_regions_ms": [
+              1098.91
+            ]
+          }
+        }
+      ],
+      "readiness_ms": 1149.3505,
+      "handoffs": [],
+      "monitor_epochs": [
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": false,
+          "full_invalidation": true
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": false,
+          "full_invalidation": true
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": false,
+          "full_invalidation": true
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": false,
+          "full_invalidation": true
+        }
+      ],
+      "warm_receipts": null,
+      "restored_mtime_detected": {
+        "default": true
+      },
+      "full_fixture_verified": true,
+      "independent_edit_verified": true
+    },
+    {
+      "block": 1,
+      "arm": "watcher",
+      "requests": [
+        {
+          "index": 0,
+          "rpc_ms": 2406.516375,
+          "status_ms": 1117.127541,
+          "verified_hit": false,
+          "refresh": [
+            {
+              "ms": 1886.912,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "4810",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": true,
+            "same_daemon": false,
+            "child_commands": [
+              [
+                "fsmonitor--daemon",
+                "start"
+              ]
+            ],
+            "monitor_regions_ms": [
+              1083.68
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "rpc_ms": 278.942958,
+          "status_ms": 38.061375,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 22.807,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": false,
+            "same_daemon": null,
+            "child_commands": [],
+            "monitor_regions_ms": [
+              9.61
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "rpc_ms": 247.015083,
+          "status_ms": 36.865667,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 21.415,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": false,
+            "same_daemon": null,
+            "child_commands": [],
+            "monitor_regions_ms": [
+              10.08
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "rpc_ms": 266.313541,
+          "status_ms": 36.270167,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 21.521,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ],
+          "status_trace": {
+            "refresh_scans": "0",
+            "refresh_lstat": "0",
+            "monitor_invalidated": false,
+            "same_daemon": null,
+            "child_commands": [],
+            "monitor_regions_ms": [
+              10.11
+            ]
+          }
+        }
+      ],
+      "readiness_ms": 1117.541708,
+      "handoffs": [],
+      "monitor_epochs": [
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": false,
+          "full_invalidation": true
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        }
+      ],
+      "warm_receipts": null,
+      "restored_mtime_detected": {
+        "default": true
+      },
+      "full_fixture_verified": true,
+      "independent_edit_verified": true,
+      "watcher_events": [
+        {
+          "worktree": "bench-0-dc09541aed8ab83a",
+          "started": true,
+          "running": true,
+          "ms": 30.608
+        },
+        {
+          "worktree": "bench-1-b62fe72ff55c7086",
+          "started": true,
+          "running": true,
+          "ms": 31.409
+        },
+        {
+          "worktree": "bench-2-fbd99b6e106be8a0",
+          "started": true,
+          "running": true,
+          "ms": 29.857
+        },
+        {
+          "worktree": "bench-3-21f483a702282d3d",
+          "started": true,
+          "running": true,
+          "ms": 30.263
+        }
+      ]
+    }
+  ]
+}

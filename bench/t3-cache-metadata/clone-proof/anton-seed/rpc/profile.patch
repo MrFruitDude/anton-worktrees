@@ -1,0 +1,76 @@
+--- t3_builtin_cache.py
++++ measured.py
+@@ -19,0 +20,5 @@
++
++import resident
++import edit
++from adapter import HERE, prepare, profile_config
++import sys
+@@ -188,0 +194,3 @@
++    materializer = profile_config(a, root, home, env)
++    if a.variant == "writer":
++        env.update(ANTON_BENCH_RETAIN_WRITER="1", ANTON_BENCH_STANDBY="1")
+@@ -211 +219 @@
+-        output(a.rust, "register", repo, env=env)
++        output(a.rust, "register", repo, env=materializer)
+@@ -214,0 +223,2 @@
++        if a.variant in ("token", "service"):
++            prepare(a, root, shim, env)
+@@ -215,0 +226,4 @@
++    if a.variant == "watcher":
++        resident.watch(a, root, env)
++    if a.variant == "resident":
++        resident.prepare(a, root, env)
+@@ -279,0 +294,5 @@
++    # The same authenticated socket serves all four requests in each private profile.
++    from t3_large_linux import PersistentRpc, NODE_RPC
++    rpc_script = root / "connection.mjs"
++    rpc_script.write_text(NODE_RPC)
++    client = None
+@@ -281,9 +300,4 @@
+-        req = {"port": server_port, "token": token, "tag": tag, "payload": payload}
+-        response = json.loads(
+-            output(a.node, BENCH / "rpc.mjs", input=json.dumps(req), env=env)
+-        )
+-        if response["_tag"] != "Success":
+-            raise RuntimeError(
+-                f"{tag} returned {response['_tag']}: {str(response.get('cause', ''))[:280]}"
+-            )
+-        return response["value"]
++        nonlocal client
++        if client is None:
++            client = PersistentRpc(a.node, server_port, token, env, rpc_script)
++        return client.request(tag, payload)[0]
+@@ -351,0 +366,6 @@
++            writer_inode = None
++            if a.variant == "writer" and before:
++                ready_file = before[0].with_name("benchmark-slot") / "tree" / paths[0]
++                if ready_file.exists():
++                    writer_inode = ready_file.stat().st_ino
++            wall_start = time.time_ns() // 1000
+@@ -357,0 +378 @@
++            wall_end = time.time_ns() // 1000
+@@ -358,0 +380,7 @@
++            if a.immediate_edit and i:
++                config = ([], ["-c", "core.trustctime=false"], ["-c", "core.checkStat=minimal"])[i - 1]
++                sample = Path(edit.SAMPLE)
++                same_before = bool(before) and apfs_stream(before[0] / sample)[0] == apfs_stream(path / sample)[0]
++                case = edit.control(path, env, config)
++                same_after = bool(before) and apfs_stream(before[0] / sample)[0] == apfs_stream(path / sample)[0]
++                a.edit_cases.append({**case, "shared_before_edit": same_before, "shared_after_restore": same_after})
+@@ -369 +397,2 @@
+-                env=env,
++                env={**env, "GIT_TRACE2_EVENT": str(root / f"status-{i}.jsonl")}
++                if a.status_trace else env,
+@@ -378 +407 @@
+-                        for s in output(a.rust, "warm", env=env).splitlines()
++                        for s in output(a.rust, "warm", env=materializer).splitlines()
+@@ -379,0 +409,2 @@
++                if a.variant in ("token", "service"):
++                    output(sys.executable, HERE / "helper.py", "certify", env=env)
+@@ -426,0 +458,3 @@
++                    "start_us": wall_start,
++                    "end_us": wall_end,
++                    "writer_claim": writer_inode is not None and (path / paths[0]).stat().st_ino == writer_inode,
+@@ -434,0 +469 @@
++        client.close()
