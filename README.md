@@ -20,6 +20,8 @@ tar -xzf anton-worktrees-*.tar.gz &&
 
 To build from source, run `cargo build --release --locked && ./target/release/strata-worktrees install`. The installer adds `~/.local/bin/anton-worktrees`, preserves existing `strata-worktrees` paths and services, and schedules maintenance every 15 minutes. [Install guide](docs/native-install.md)
 
+The separate Anton Archive preview is available for Linux and macOS. Its Rust CLI creates archives of regular build file contents, verifies them, and extracts individual files. Original files remain in place. See [archive tools](docs/archive-tools.md).
+
 ## Quick start
 
 ```sh

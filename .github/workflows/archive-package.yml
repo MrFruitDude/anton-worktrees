@@ -1,0 +1,65 @@
+name: Archive packages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'crates/anton-archive/**'
+      - '.github/workflows/archive-package.yml'
+    tags: ['archive-v*']
+  pull_request:
+    paths:
+      - 'crates/anton-archive/**'
+      - '.github/workflows/archive-package.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
+          - { os: macos-15, target: aarch64-apple-darwin }
+          - { os: macos-15-intel, target: x86_64-apple-darwin }
+    runs-on: ${{ matrix.os }}
+    env:
+      TARGET: ${{ matrix.target }}
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test the native executable and pack the distribution
+        run: |
+          cargo test --release --locked --manifest-path crates/anton-archive/Cargo.toml --target "$TARGET"
+          cargo build --release --locked --manifest-path crates/anton-archive/Cargo.toml --target "$TARGET"
+          mkdir -p dist
+          archive="anton-archive-$TARGET.tar.gz"
+          tar czf "dist/$archive" -C "target/$TARGET/release" anton-archive -C "$GITHUB_WORKSPACE" LICENSE -C "$GITHUB_WORKSPACE/docs" archive-tools.md
+          (cd dist && shasum -a 256 "$archive" > "$archive.sha256")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+  release:
+    if: startsWith(github.ref, 'refs/tags/archive-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish archive tools preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist
+          for checksum in *.sha256; do shasum -a 256 -c "$checksum"; done
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Anton Archive ${TAG#archive-v}" --notes "Standalone Rust archive tools for Linux and macOS. Create, list, verify and extract regular-file contents. For installation and format limits see docs/archive-tools.md in this tag." ./*.tar.gz ./*.sha256
