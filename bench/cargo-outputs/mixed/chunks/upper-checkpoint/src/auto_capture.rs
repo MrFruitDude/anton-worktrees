@@ -280,12 +280,13 @@ fn confirm_dense(file: &File, length: u64) -> Result<()> {
     Ok(())
 }
 
-struct Plan {
+pub(super) struct Plan {
     root_path: PathBuf,
     root: File,
     filesystem: UpperFilesystem,
     snapshots: BTreeMap<PathBuf, Identity>,
     changes: Vec<PackEntry>,
+    roots: IdleRoots,
 }
 
 impl Plan {
@@ -300,6 +301,7 @@ impl Plan {
             filesystem,
             snapshots: BTreeMap::new(),
             changes: Vec::new(),
+            roots: BTreeMap::new(),
         };
         let root_meta = plan.root.metadata()?;
         ensure!(
@@ -308,7 +310,6 @@ impl Plan {
         );
         check_xattrs(&plan.root, true, false)?;
         plan.snapshots.insert(PathBuf::new(), root_meta.into());
-        let mut layers = BTreeSet::new();
         let mut work = Vec::new();
         for name in names(&plan.root)? {
             let name = name?;
@@ -319,7 +320,8 @@ impl Plan {
                 let relative = Path::new(&name);
                 let projected = format!("tree-{number}/target");
                 plan.scan_upper(relative, &projected, projection, 0)?;
-                layers.insert(number.to_owned());
+                let attrs = projection.directories[&projected];
+                plan.roots.insert(projected, (attrs.mode, attrs.mtime));
             } else if ordinal(name_str, "work-").is_some() {
                 work.push(name);
             } else {
@@ -328,7 +330,10 @@ impl Plan {
         }
         for name in work {
             let label = name.to_str().unwrap();
-            if !layers.contains(&label[5..]) {
+            if !plan
+                .roots
+                .contains_key(&format!("tree-{}/target", &label[5..]))
+            {
                 return Err(unsupported(format!("work directory has no upper: {label}")));
             }
             plan.scan_work(Path::new(&name))?;
@@ -505,7 +510,7 @@ impl Plan {
         Ok(file)
     }
 
-    fn confirm(&self) -> Result<()> {
+    pub(super) fn confirm(&self) -> Result<()> {
         self.inspect_mounts()?;
         ensure!(
             self.snapshots.get(Path::new(""))
@@ -524,6 +529,64 @@ impl Plan {
         }
         Ok(())
     }
+
+    fn empty_uppers(&self) -> bool {
+        !self.roots.is_empty()
+            && self.snapshots.keys().all(|path| {
+                let mut components = path.iter();
+                !components
+                    .next()
+                    .and_then(OsStr::to_str)
+                    .is_some_and(|name| {
+                        ordinal(name, "upper-").is_some() && components.next().is_some()
+                    })
+            })
+    }
+
+    pub(super) fn roots(&self) -> &IdleRoots {
+        &self.roots
+    }
+}
+
+pub(super) type IdleRoots = BTreeMap<String, (u16, SystemTime)>;
+
+pub(super) struct Capture {
+    pub(super) stats: serde_json::Value,
+    pub(super) roots: IdleRoots,
+    pub(super) empty_uppers: bool,
+}
+
+pub(super) fn clean_layers(
+    digest: &[u8; 32],
+    archive: &Archive,
+    layers: &Path,
+    base_metadata: Option<&Path>,
+) -> Result<Plan> {
+    let projection = Projection::new(archive, digest, base_metadata)?;
+    let plan = Plan::new(layers, &projection)?;
+    ensure!(
+        plan.changes.is_empty(),
+        "source generation has native payload; run close-next first"
+    );
+    Ok(plan)
+}
+
+pub(super) fn still_idle(layers: &Path, roots: &IdleRoots) -> Result<bool> {
+    // An empty file projection makes any upper payload or child directory take the
+    // ordinary path. Plan also checks mountinfo, ownership, flags, xattrs, and workdirs.
+    let projection = Projection {
+        directories: roots
+            .iter()
+            .map(|(name, &(mode, mtime))| (name.clone(), metadata::Metadata { mode, mtime }))
+            .collect(),
+        files: BTreeMap::new(),
+    };
+    let plan = Plan::new(layers, &projection)?;
+    if !plan.empty_uppers() || plan.roots != *roots {
+        return Ok(false);
+    }
+    plan.confirm()?;
+    Ok(true)
 }
 
 pub(super) fn run_bound(
@@ -532,7 +595,7 @@ pub(super) fn run_bound(
     upper: &Path,
     output: &Path,
     base_metadata: Option<&Path>,
-) -> Result<serde_json::Value> {
+) -> Result<Capture> {
     let start = Instant::now();
     let name = output
         .file_name()
@@ -572,7 +635,7 @@ pub(super) fn run_bound(
         |entry| plan.open_edit(entry),
         || plan.confirm(),
     );
-    stats.map_err(|error| {
+    let stats = stats.map_err(|error| {
         if matches!(
             error.to_string().as_str(),
             "checkpoint exceeds size cap" | "checkpoint exceeds recipe reference limit"
@@ -581,6 +644,11 @@ pub(super) fn run_bound(
         } else {
             error
         }
+    })?;
+    Ok(Capture {
+        stats,
+        empty_uppers: plan.changes.is_empty() && plan.empty_uppers(),
+        roots: plan.roots,
     })
 }
 
@@ -591,8 +659,8 @@ pub(super) fn run(
     base_metadata: Option<&Path>,
 ) -> Result<()> {
     let (digest, mut archive) = bound_archive(base)?;
-    let stats = run_bound(digest, &mut archive, upper, output, base_metadata)?;
-    println!("{stats}");
+    let captured = run_bound(digest, &mut archive, upper, output, base_metadata)?;
+    println!("{}", captured.stats);
     Ok(())
 }
 

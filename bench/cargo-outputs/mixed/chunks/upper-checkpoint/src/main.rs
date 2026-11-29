@@ -155,25 +155,23 @@ fn digest_reader(file: &mut File) -> Result<[u8; 32]> {
     Ok(hasher.finalize().into())
 }
 fn bound_archive(path: &Path) -> Result<([u8; 32], Archive)> {
+    let (digest, archive, _) = bound_archive_with_identity(path)?;
+    Ok((digest, archive))
+}
+
+fn bound_archive_with_identity(
+    path: &Path,
+) -> Result<([u8; 32], Archive, managed_close::FileIdentity)> {
     let mut file = source(path)?;
     let meta = file.metadata()?;
     ensure!(meta.is_file(), "base must be a regular file");
-    let identity = |m: fs::Metadata| {
-        (
-            m.len(),
-            m.mtime(),
-            m.mtime_nsec(),
-            m.ctime(),
-            m.ctime_nsec(),
-        )
-    };
-    let original = identity(meta);
+    let original = managed_close::FileIdentity::from(&meta);
     let digest = digest_reader(&mut file)?;
     ensure!(
-        identity(file.metadata()?) == original,
+        managed_close::FileIdentity::from(&file.metadata()?) == original,
         "base changed while hashing"
     );
-    Ok((digest, Archive::open(file)?))
+    Ok((digest, Archive::open(file)?, original))
 }
 pub fn source(path: &Path) -> Result<File> {
     Ok(OpenOptions::new()
@@ -1085,12 +1083,13 @@ fn main() -> Result<()> {
             managed_close::close(Path::new(&a[2]), Path::new(&a[3]), Path::new(&a[4]),
                                  Path::new(&a[5]), a.get(7).map(Path::new)),
         Some("close-next") if a.len() == 4 => managed_close::close_next(a[2].as_ref(), a[3].as_ref()),
+        Some("fork") if a.len() == 4 => managed_close::fork(a[2].as_ref(), a[3].as_ref()),
         Some("advance") if a.len() == 3 => managed_close::advance(a[2].as_ref()),
         Some("verify-restore") if a.len()==7 => verified(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(),a[5].as_ref(),a[6].as_ref()),
         Some("restore") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(), false),
         Some("restore-all") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(), true),
         Some("capture-base-metadata") if a.len()>=5 => base_capture::run(a[2].as_ref(), a[3].as_ref(), &a[4..]),
         Some("verify-base") if a.len()==3 => verify_base(a[2].as_ref()),
-        _ => bail!("expected pack[-v2|-v4|-metadata] BASE LAYERS EXPECTED NEW_SIDECAR, pack-auto BASE LAYERS NEW_SIDECAR [--base-metadata FILE], compose BASE OLD NEW NEW_SIDECAR, close BASE CURRENT LAYERS NEW_GENERATION [--base-metadata FILE], close-next PREVIOUS_GENERATION NEW_GENERATION, advance STORE, verify-restore BASE SIDECAR LAYERS EXPECTED NEW_STAGING, restore[-all] BASE SIDECAR NEW_STAGING, verify-base BASE, or capture-base-metadata BASE NEW_METADATA TREE [TREE ...]"),
+        _ => bail!("expected pack[-v2|-v4|-metadata] BASE LAYERS EXPECTED NEW_SIDECAR, pack-auto BASE LAYERS NEW_SIDECAR [--base-metadata FILE], compose BASE OLD NEW NEW_SIDECAR, close BASE CURRENT LAYERS NEW_GENERATION [--base-metadata FILE], close-next PREVIOUS_GENERATION NEW_GENERATION, advance STORE, fork GENERATION NEW_GENERATION, verify-restore BASE SIDECAR LAYERS EXPECTED NEW_STAGING, restore[-all] BASE SIDECAR NEW_STAGING, verify-base BASE, or capture-base-metadata BASE NEW_METADATA TREE [TREE ...]"),
     }
 }

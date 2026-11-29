@@ -4,11 +4,11 @@ This research kit lets a Linux application reopen selected Cargo build artifacts
 
 ## Install
 
-Download the bundle and its adjacent SHA-256 file from the release, or use the GitHub CLI below in an empty directory. Linux x86-64 and ARM64 packages include all six executables. [Download the Linux bundle](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.3)
+Download the bundle and its adjacent SHA-256 file from the release, or use the GitHub CLI below in an empty directory. Linux x86-64 and ARM64 packages include all six executables. [Download the Linux bundle](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.4)
 
 ```sh
 file="anton-checkpoint-tools-$(uname -m)-unknown-linux-gnu.tar.gz"
-gh release download checkpoint-v0.1.0-alpha.3 --repo MrFruitDude/anton-worktrees --pattern "$file*"
+gh release download checkpoint-v0.1.0-alpha.4 --repo MrFruitDude/anton-worktrees --pattern "$file*"
 sha256sum -c "$file.sha256" &&
 mkdir -p anton-checkpoint-tools &&
 tar -xzf "$file" -C anton-checkpoint-tools
@@ -62,6 +62,21 @@ After the app has detached its mounts, its stop hook can run `anton-checkpoint a
 Keep the input generations until the application has drained every client and retired them. Retained generations continue to occupy space. A busy lock, damaged input or existing output name stops publication. A process killed before publication may leave a hidden staging directory. The previous generation can reopen and the same unused output name can be retried. A cooperative lock covers clients using the generation mount command. Manual mounts and external processes still require coordination. [Native fallback](../bench/cargo-outputs/mixed/chunks/managed-close/native-fallback/README.md) · [Crash and concurrency tests](../bench/cargo-outputs/mixed/chunks/managed-close/recovery/README.md)
 
 Automatic compaction checks ordinary dense ext4 and Btrfs upper files. Sparse files, inode policies such as `nodump`, and unknown backing filesystems stay in the native layer. Use an ext4 or Btrfs `TMPDIR` for the native Cargo test fixtures.
+
+### Idle sessions
+
+After a verified close, a receipt can record the archive identity and the attributes of its writable roots. When those roots are empty, `advance` can verify the small sidecars and root state and keep the current generation without reading the archive payload. It holds both the store and layer locks. Receipts from alpha.3 and archives whose identity changed take the full verification path. Mounting still verifies the complete archive. A changed file also takes the normal capture path. [Measured idle closes](../bench/cargo-outputs/mixed/chunks/managed-close/idle/README.md)
+
+### Keep an independently writable rollback
+
+After a supported close, fork the clean generation before starting the next app session.
+
+```sh
+anton-checkpoint fork "$store/current" "$store/rollback-1"
+anton-checkpoint-mount --generation "$store/rollback-1" "$rollback_lower" "$rollback_socket"
+```
+
+The fork has its own writable layers and a verified local checkpoint file. It shares the immutable base archive and optional base metadata, which the app must keep. A copy-up in the rollback is private. A busy or dirty generation must finish its normal close first. The fork leaves every original input in place. A caller retiring a native predecessor must own its lifecycle and first verify the replacement. [Measured space with two rollback views](../bench/cargo-outputs/mixed/chunks/managed-close/compact-history/README.md)
 
 ### Commands
 

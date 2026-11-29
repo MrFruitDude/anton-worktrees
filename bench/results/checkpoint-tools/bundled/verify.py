@@ -172,6 +172,17 @@ def managed_generations(root, mount, changed, peer, first_hash):
             raise
 
     assert result["outcome"] == "checkpointed" and stat.S_IMODE(first.stat().st_mode) == 0o700
+    rollback = store / "rollback"
+    recovery = json.loads(run(checkpoint, "fork", first, rollback))
+    assert recovery["capture"]["forked"] and recovery["layers_id"] != result["layers_id"]
+    assert recovery["checkpoint_checksum"] == result["checkpoint_checksum"]
+    with reopen("rollback", rollback, recovery):
+        assert digest(changed) == first_hash
+        changed.write_bytes(b"private rollback edit")
+    dirty = subprocess.run([checkpoint, "fork", rollback, store / "dirty-fork"], capture_output=True)
+    assert dirty.returncode != 0 and not (store / "dirty-fork").exists()
+    with reopen("rollback-again", rollback, recovery):
+        assert changed.read_bytes() == b"private rollback edit"
     idle = root / "idle-generation"
     unchanged = json.loads(run(checkpoint, "close-next", first, idle))
     assert unchanged["outcome"] == "unchanged" and unchanged["checkpoint"] == result["checkpoint"]
@@ -207,7 +218,8 @@ def managed_generations(root, mount, changed, peer, first_hash):
     third = current.resolve()
     assert third != second and third.parent == store
     before = set(store.iterdir())
-    assert json.loads(run(checkpoint, "advance", store))["outcome"] == "unchanged"
+    no_changes = json.loads(run(checkpoint, "advance", store))
+    assert no_changes["outcome"] == "unchanged" and no_changes["capture"]["idle_fast_path"]
     assert current.resolve() == third and set(store.iterdir()) == before
     with reopen("generation2", current, result):
         assert changed.read_bytes() == b"third generation"
@@ -236,7 +248,8 @@ def managed_generations(root, mount, changed, peer, first_hash):
     finally:
         side.write_bytes(saved)
     return {"checkpointed": 3, "native_retained": 1, "unchanged": 1, "namespace_changes_reopened": True,
-            "cross_namespace_lease": True, "wrong_predecessor_refused": True, "atomic_store_advance": True}
+            "cross_namespace_lease": True, "wrong_predecessor_refused": True, "atomic_store_advance": True,
+            "idle_archive_check_reused": True, "writable_rollback_isolated": True}
 
 
 def mounted(root, binary, previous_ns):

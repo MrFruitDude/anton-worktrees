@@ -1,8 +1,9 @@
-use super::{auto_capture, bound_archive, check_xattrs, compose, put, read_records, source};
+use super::{auto_capture, bound_archive_with_identity, check_xattrs, compose, put, read_records};
 use anyhow::{ensure, Context, Result};
 use rustix::fs::{flock, renameat_with, FlockOperation, RenameFlags};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::json;
+use sha2::{Digest, Sha256};
 use std::collections::HashSet;
 use std::ffi::OsStr;
 use std::fs::{self, DirBuilder, File, FileTimes, OpenOptions};
@@ -30,7 +31,40 @@ fn private_dir(path: &Path) -> Result<()> {
     Ok(DirBuilder::new().mode(0o700).create(path)?)
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+pub(super) struct FileIdentity {
+    dev: u64,
+    ino: u64,
+    size: u64,
+    mode: u32,
+    uid: u32,
+    gid: u32,
+    mtime: (i64, i64),
+    ctime: (i64, i64),
+}
+
+impl From<&fs::Metadata> for FileIdentity {
+    fn from(info: &fs::Metadata) -> Self {
+        Self {
+            dev: info.dev(),
+            ino: info.ino(),
+            size: info.size(),
+            mode: info.mode(),
+            uid: info.uid(),
+            gid: info.gid(),
+            mtime: (info.mtime(), info.mtime_nsec()),
+            ctime: (info.ctime(), info.ctime_nsec()),
+        }
+    }
+}
+
+#[derive(Deserialize, Serialize)]
+struct IdleProof {
+    archive: FileIdentity,
+    roots: auto_capture::IdleRoots,
+}
+
+#[derive(Deserialize, Serialize)]
 pub(crate) struct Reopen {
     format: u32,
     outcome: String,
@@ -42,6 +76,7 @@ pub(crate) struct Reopen {
     checkpoint_checksum: String,
     pub(crate) layers: PathBuf,
     layers_id: (u64, u64),
+    idle_proof: Option<IdleProof>,
     #[serde(skip)]
     store_lease: Option<File>,
 }
@@ -232,36 +267,29 @@ pub(super) fn check_detached(layers: &Path) -> Result<()> {
 
 // OverlayFS exposes the upper root's attributes at the merged root. An
 // ordinary mkdir here would change its mtime, even with a perfect checkpoint.
-fn fresh_layers(previous: &Path, destination: &Path) -> Result<()> {
+fn fresh_layers(roots: &auto_capture::IdleRoots, destination: &Path) -> Result<()> {
     private_dir(destination)?;
-    for entry in previous.read_dir()? {
-        let entry = entry?;
-        let name = entry.file_name();
-        let Some(ordinal) = name.as_bytes().strip_prefix(b"upper-") else {
-            continue;
-        };
-        ensure!(
-            ordinal.len() == 2 && ordinal.iter().all(u8::is_ascii_digit),
-            "unexpected layer name"
-        );
-        let src = source(&entry.path())?;
-        let attr = src.metadata()?;
-        let path = destination.join(&name);
+    for (projected, &(mode, mtime)) in roots {
+        let ordinal = projected
+            .strip_prefix("tree-")
+            .and_then(|path| path.strip_suffix("/target"))
+            .context("invalid validated upper root")?;
+        let path = destination.join(format!("upper-{ordinal}"));
         private_dir(&path)?;
         let dir = File::open(&path)?;
-        dir.set_permissions(fs::Permissions::from_mode(attr.mode() & 0o777))?;
-        dir.set_times(FileTimes::new().set_modified(attr.modified()?))?;
+        dir.set_permissions(fs::Permissions::from_mode(mode.into()))?;
+        dir.set_times(FileTimes::new().set_modified(mtime))?;
         let made = dir.metadata()?;
         ensure!(
-            made.uid() == attr.uid()
-                && made.gid() == attr.gid()
-                && made.mode() == attr.mode()
-                && made.modified()? == attr.modified()?,
+            made.uid() == unsafe { libc::geteuid() }
+                && made.gid() == unsafe { libc::getegid() }
+                && made.mode() & 0o7777 == u32::from(mode)
+                && made.modified()? == mtime,
             "new upper cannot represent original root attributes"
         );
         check_xattrs(&dir, true, true)?;
         dir.sync_all()?;
-        let work = destination.join(format!("work-{}", std::str::from_utf8(ordinal)?));
+        let work = destination.join(format!("work-{ordinal}"));
         private_dir(&work)?;
         File::open(work)?.sync_all()?;
     }
@@ -326,16 +354,16 @@ fn close_locked(
         .permissions(fs::Permissions::from_mode(0o700))
         .tempdir_in(&parent)?;
     let delta = stage.path().join("delta");
-    let (digest, mut archive) = bound_archive(base)?;
+    let (digest, mut archive, archive_identity) = bound_archive_with_identity(base)?;
     let base_sha256 = super::hex(digest);
     ensure!(
         expected_digest.is_none_or(|expected| expected == base_sha256),
         "reopen archive changed"
     );
     let capture = auto_capture::run_bound(digest, &mut archive, layers, &delta, base_metadata);
-    let compacted = capture.and_then(|stats| {
-        if stats["files"].as_u64() == Some(0) {
-            return Ok(None);
+    let compacted = capture.and_then(|captured| {
+        if captured.stats["files"].as_u64() == Some(0) {
+            return Ok((None, captured.empty_uppers.then_some(captured.roots)));
         }
         compose::combine(
             digest,
@@ -344,17 +372,17 @@ fn close_locked(
             &delta,
             &stage.path().join("checkpoint"),
         )?;
-        fresh_layers(layers, &stage.path().join("layers"))?;
-        Ok(Some(stats))
+        fresh_layers(&captured.roots, &stage.path().join("layers"))?;
+        Ok((Some(captured.stats), Some(captured.roots)))
     });
     if delta.try_exists()? {
         fs::remove_file(&delta)?;
     }
-    let (outcome, detail) = match compacted {
-        Ok(Some(stats)) => ("checkpointed", stats),
-        Ok(None) => ("unchanged", json!({"files": 0})),
+    let (outcome, detail, idle_roots) = match compacted {
+        Ok((Some(stats), roots)) => ("checkpointed", stats, roots),
+        Ok((None, roots)) => ("unchanged", json!({"files": 0}), roots),
         Err(e) if auto_capture::is_unsupported(&e) => {
-            ("retained", json!({"reason": e.to_string()}))
+            ("retained", json!({"reason": e.to_string()}), None)
         }
         Err(e) => return Err(e),
     };
@@ -378,8 +406,12 @@ fn close_locked(
         (selected.clone(), writable.clone())
     };
     let identity = layers_path.symlink_metadata()?;
+    let idle_proof = idle_roots.map(|roots| IdleProof {
+        archive: archive_identity,
+        roots,
+    });
     let receipt = json!({
-        "format": 1, "outcome": outcome, "archive": base, "base_metadata": base_metadata,
+        "format": 1, "outcome": outcome, "idle_proof": idle_proof, "archive": base, "base_metadata": base_metadata,
         "base_sha256": base_sha256, "metadata_checksum": base_metadata.map(trailer).transpose()?,
         "checkpoint": selected, "checkpoint_checksum": trailer(&side_path)?,
         "layers": writable, "layers_id": [identity.dev(), identity.ino()], "capture": detail,
@@ -387,13 +419,28 @@ fn close_locked(
     if outcome != "checkpointed" && !publish_if_unchanged {
         return Ok(receipt);
     }
-    let encoded = serde_json::to_vec_pretty(&receipt)?;
+    publish_receipt(stage, &parent, name, &receipt, || Ok(()))?;
+    Ok(receipt)
+}
+
+fn publish_receipt(
+    stage: tempfile::TempDir,
+    parent: &Path,
+    name: &OsStr,
+    receipt: &serde_json::Value,
+    ready: impl FnOnce() -> Result<()>,
+) -> Result<()> {
+    let encoded = serde_json::to_vec_pretty(receipt)?;
     put(&stage.path().join("reopen.json"), &encoded)?;
     put(&stage.path().join("reopen.sha256"), &super::hash(&encoded))?;
-    let parent_fd = File::open(&parent)?;
+    let parent_fd = File::open(parent)?;
+    ready()?;
     renameat_with(
         &parent_fd,
-        stage.path().file_name().unwrap(),
+        stage
+            .path()
+            .file_name()
+            .context("missing staging directory name")?,
         &parent_fd,
         name,
         RenameFlags::NOREPLACE,
@@ -401,8 +448,196 @@ fn close_locked(
     // After rename the old name belongs to nobody. Disarm TempDir so its
     // destructor cannot touch a new directory another closer puts there.
     let _ = stage.keep();
-    parent_fd.sync_all()?;
-    Ok(receipt)
+    parent_fd
+        .sync_all()
+        .context("generation published, syncing parent directory")?;
+    Ok(())
+}
+
+fn materialize_checkpoint(source: &Path, destination: &Path) -> Result<&'static str> {
+    let input = regular(source)?;
+    let metadata = input.metadata()?;
+    ensure!(
+        metadata.len() <= super::RECIPE_SIDE_MAX as u64,
+        "checkpoint exceeds size cap"
+    );
+    // Sharing is appropriate for an app-managed read-only checkpoint on the same filesystem.
+    if metadata.mode() & 0o222 == 0 && metadata.uid() == unsafe { libc::geteuid() } {
+        match fs::hard_link(source, destination) {
+            Ok(()) => {
+                let shared = regular(destination)?;
+                let current = shared.metadata()?;
+                ensure!(
+                    (
+                        current.dev(),
+                        current.ino(),
+                        current.mode(),
+                        current.len(),
+                        current.modified()?
+                    ) == (
+                        metadata.dev(),
+                        metadata.ino(),
+                        metadata.mode(),
+                        metadata.len(),
+                        metadata.modified()?
+                    ),
+                    "source checkpoint changed while linking"
+                );
+                shared.sync_all()?;
+                return Ok("hardlink");
+            }
+            Err(error)
+                if error.raw_os_error().is_some_and(|code| {
+                    matches!(
+                        code,
+                        libc::EXDEV | libc::EMLINK | libc::EPERM | libc::EOPNOTSUPP
+                    )
+                }) => {}
+            Err(error) => return Err(error).context("linking immutable checkpoint"),
+        }
+    }
+    let mut output = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o400)
+        .open(destination)?;
+    let copied = std::io::copy(
+        &mut input.take((super::RECIPE_SIDE_MAX + 1) as u64),
+        &mut output,
+    )?;
+    ensure!(
+        copied == metadata.len(),
+        "source checkpoint changed size while copying"
+    );
+    output.set_permissions(fs::Permissions::from_mode(0o400))?;
+    output.sync_all()?;
+    Ok("copy")
+}
+
+pub(super) fn fork(current: &Path, destination: &Path) -> Result<()> {
+    let saved = Reopen::load(current)?;
+    let _lock = saved.lock(FlockOperation::NonBlockingLockExclusive)?;
+    let name = destination
+        .file_name()
+        .context("fork destination needs a directory name")?;
+    let parent = destination
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."))
+        .canonicalize()?;
+    let published = parent.join(name);
+    ensure!(
+        !parent.starts_with(&saved.layers) && !parent.starts_with(fs::canonicalize(current)?),
+        "fork destination must be outside the source generation and writable layers"
+    );
+    match published.symlink_metadata() {
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Ok(_) => anyhow::bail!("generation already exists"),
+        Err(error) => return Err(error.into()),
+    }
+    let (digest, archive, archive_identity) = bound_archive_with_identity(&saved.archive)?;
+    ensure!(
+        super::hex(digest) == saved.base_sha256,
+        "reopen archive changed"
+    );
+    let plan = auto_capture::clean_layers(
+        &digest,
+        &archive,
+        &saved.layers,
+        saved.base_metadata.as_deref(),
+    )?;
+    let stage = tempfile::Builder::new()
+        .prefix(".anton-fork-")
+        .permissions(fs::Permissions::from_mode(0o700))
+        .tempdir_in(&parent)?;
+    let staged_sidecar = stage.path().join("checkpoint");
+    let backing = materialize_checkpoint(&saved.checkpoint, &staged_sidecar)?;
+    let checkpoint_identity = FileIdentity::from(&regular(&staged_sidecar)?.metadata()?);
+    let checkpoint_checksum = trailer(&staged_sidecar)?;
+    ensure!(
+        checkpoint_checksum == saved.checkpoint_checksum,
+        "fork checkpoint checksum changed"
+    );
+    read_records(&staged_sidecar, digest, &archive, |entry, _| {
+        ensure!(
+            saved.base_metadata.is_none() || entry.metadata.is_some(),
+            "fork checkpoint lacks edit metadata"
+        );
+        Ok(())
+    })?;
+    let staged_layers = stage.path().join("layers");
+    fresh_layers(plan.roots(), &staged_layers)?;
+    let layers = staged_layers.symlink_metadata()?;
+    let idle_proof = (!plan.roots().is_empty()).then(|| IdleProof {
+        archive: archive_identity.clone(),
+        roots: plan.roots().clone(),
+    });
+    let receipt = json!({
+        "format": 1, "outcome": "unchanged", "archive": saved.archive, "idle_proof": idle_proof,
+        "base_metadata": saved.base_metadata, "base_sha256": saved.base_sha256,
+        "metadata_checksum": saved.metadata_checksum,
+        "checkpoint": published.join("checkpoint"), "checkpoint_checksum": checkpoint_checksum,
+        "layers": published.join("layers"), "layers_id": [layers.dev(), layers.ino()],
+        "capture": {"files": 0, "forked": true, "checkpoint_storage": backing},
+    });
+    publish_receipt(stage, &parent, name, &receipt, || {
+        ensure!(
+            FileIdentity::from(&regular(&saved.archive)?.metadata()?) == archive_identity,
+            "fork archive changed during verification"
+        );
+        ensure!(
+            FileIdentity::from(&regular(&staged_sidecar)?.metadata()?) == checkpoint_identity,
+            "fork checkpoint changed during verification"
+        );
+        if let (Some(path), Some(expected)) = (&saved.base_metadata, &saved.metadata_checksum) {
+            ensure!(
+                small_sidecar_matches(path, expected)?,
+                "fork base metadata changed during verification"
+            );
+        }
+        plan.confirm()
+    })?;
+    println!("{receipt}");
+    Ok(())
+}
+
+// Revalidate the bounded sidecar payloads as well as the pinned trailer values.
+fn small_sidecar_matches(path: &Path, expected: &str) -> Result<bool> {
+    const MAX_IDLE_SIDECAR: u64 = 4 << 20;
+    let mut file = regular(path)?;
+    let before = FileIdentity::from(&file.metadata()?);
+    if !(32..=MAX_IDLE_SIDECAR).contains(&before.size) {
+        return Ok(false);
+    }
+    let payload = before.size - 32;
+    let mut hasher = Sha256::new();
+    let size = std::io::copy(&mut (&mut file).take(payload), &mut hasher)?;
+    let mut ending = [0; 32];
+    file.read_exact(&mut ending)?;
+    Ok(size == payload
+        && <[u8; 32]>::from(hasher.finalize()) == ending
+        && super::hex(ending) == expected
+        && FileIdentity::from(&file.metadata()?) == before)
+}
+
+fn unchanged_idle(saved: &Reopen) -> Result<bool> {
+    let Some(proof) = &saved.idle_proof else {
+        return Ok(false);
+    };
+    let current_base = || -> Result<FileIdentity> {
+        Ok(FileIdentity::from(&regular(&saved.archive)?.metadata()?))
+    };
+    if current_base()? != proof.archive
+        || !small_sidecar_matches(&saved.checkpoint, &saved.checkpoint_checksum)?
+    {
+        return Ok(false);
+    }
+    if let (Some(path), Some(expected)) = (&saved.base_metadata, &saved.metadata_checksum) {
+        if !small_sidecar_matches(path, expected)? {
+            return Ok(false);
+        }
+    }
+    Ok(current_base()? == proof.archive && auto_capture::still_idle(&saved.layers, &proof.roots)?)
 }
 
 fn store_lock(store: &Path, operation: FlockOperation) -> Result<File> {
@@ -433,6 +668,13 @@ pub(super) fn advance(store: &Path) -> Result<()> {
     let current = current_folder(&store)?;
     let saved = Reopen::load(&current)?;
     let _layers = saved.lock(FlockOperation::NonBlockingLockExclusive)?;
+    if unchanged_idle(&saved).unwrap_or(false) {
+        let mut response = serde_json::to_value(&saved)?;
+        response["outcome"] = json!("unchanged");
+        response["capture"] = json!({"files": 0, "idle_fast_path": true});
+        println!("{response}");
+        return Ok(());
+    }
 
     // A terminated writer may leave one complete, unselected generation.
     // Skip existing names; neither a retry nor a second writer may reuse one.
