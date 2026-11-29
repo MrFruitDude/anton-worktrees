@@ -1,0 +1,1464 @@
+{
+  "kernel": "7.2.15-1-omarchy",
+  "page_size": 4096,
+  "process_read_bytes_source": "Linux getrusage(RUSAGE_CHILDREN).ru_inblock delta * 512",
+  "cases": [
+    {
+      "case": "warm",
+      "cached_before": [
+        [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1
+        ],
+        [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1
+        ]
+      ],
+      "cached_after": [
+        [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1
+        ],
+        [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1
+        ]
+      ],
+      "totals": {
+        "bytes_submitted": 20971541,
+        "bytes_accepted": 20971541,
+        "bytes_skipped_mapped_shared": 0,
+        "bytes_skipped_verified_pair": 0,
+        "ioctl_calls": 6,
+        "large_different_ranges": 0,
+        "large_bytes_skipped_cold": 0,
+        "large_files_deferred_cold": 0,
+        "large_file_bytes_deferred_cold": 0,
+        "large_bytes_deferred_cache_probe": 0,
+        "donor_checks": 2,
+        "large_max_window_bytes": 4194304
+      },
+      "process_read_bytes": 0,
+      "passes": [
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 16777216,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 16777216,
+                "directory_operations": 11,
+                "donor_checks": 1,
+                "files_checked": 2,
+                "hint_matches": 0,
+                "hints_added": 1,
+                "ioctl_calls": 4,
+                "large_max_window_bytes": 4194304,
+                "limited": true
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 0,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": true,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          }
+        },
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 4194325,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 4194325,
+                "directory_operations": 9,
+                "donor_checks": 1,
+                "files_checked": 1,
+                "hint_matches": 1,
+                "hints_added": 0,
+                "ioctl_calls": 2,
+                "large_max_window_bytes": 4194304,
+                "limited": false
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 8,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": false,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          }
+        }
+      ],
+      "rewarm_accepted": null
+    },
+    {
+      "case": "cold",
+      "cached_before": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cached_after": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "totals": {
+        "bytes_submitted": 0,
+        "bytes_accepted": 0,
+        "bytes_skipped_mapped_shared": 0,
+        "bytes_skipped_verified_pair": 0,
+        "ioctl_calls": 0,
+        "large_different_ranges": 0,
+        "large_bytes_skipped_cold": 0,
+        "large_files_deferred_cold": 1,
+        "large_file_bytes_deferred_cold": 20971541,
+        "large_bytes_deferred_cache_probe": 0,
+        "donor_checks": 1,
+        "large_max_window_bytes": 0
+      },
+      "process_read_bytes": 0,
+      "passes": [
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 16,
+                "donor_checks": 1,
+                "files_checked": 2,
+                "hint_matches": 0,
+                "hints_added": 1,
+                "ioctl_calls": 0,
+                "large_file_bytes_deferred_cold": 20971541,
+                "large_files_deferred_cold": 1,
+                "limited": false
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 8,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": false,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          }
+        }
+      ],
+      "rewarm_accepted": 20971541
+    },
+    {
+      "case": "cold_many",
+      "cached_before": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cached_after": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "totals": {
+        "bytes_submitted": 0,
+        "bytes_accepted": 0,
+        "bytes_skipped_mapped_shared": 0,
+        "bytes_skipped_verified_pair": 0,
+        "ioctl_calls": 0,
+        "large_different_ranges": 0,
+        "large_bytes_skipped_cold": 0,
+        "large_files_deferred_cold": 3,
+        "large_file_bytes_deferred_cold": 62914623,
+        "large_bytes_deferred_cache_probe": 0,
+        "donor_checks": 3,
+        "large_max_window_bytes": 0
+      },
+      "process_read_bytes": 0,
+      "passes": [
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 48,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 48,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 32,
+                "donor_checks": 3,
+                "files_checked": 4,
+                "hint_matches": 0,
+                "hints_added": 1,
+                "ioctl_calls": 0,
+                "large_file_bytes_deferred_cold": 62914623,
+                "large_files_deferred_cold": 3,
+                "limited": false
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 16,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 2,
+            "limited": false,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 4,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 2,
+            "status": "complete",
+            "worktrees": 4
+          }
+        }
+      ],
+      "rewarm_accepted": null
+    },
+    {
+      "case": "partial",
+      "cached_before": [
+        [
+          1024,
+          0,
+          0,
+          0,
+          1024,
+          1
+        ],
+        [
+          1024,
+          0,
+          1024,
+          0,
+          1024,
+          1
+        ]
+      ],
+      "cached_after": [
+        [
+          1024,
+          0,
+          0,
+          0,
+          1024,
+          1
+        ],
+        [
+          1024,
+          0,
+          1024,
+          0,
+          1024,
+          1
+        ]
+      ],
+      "totals": {
+        "bytes_submitted": 8388629,
+        "bytes_accepted": 8388629,
+        "bytes_skipped_mapped_shared": 0,
+        "bytes_skipped_verified_pair": 0,
+        "ioctl_calls": 3,
+        "large_different_ranges": 0,
+        "large_bytes_skipped_cold": 12582912,
+        "large_files_deferred_cold": 0,
+        "large_file_bytes_deferred_cold": 0,
+        "large_bytes_deferred_cache_probe": 0,
+        "donor_checks": 2,
+        "large_max_window_bytes": 4194304
+      },
+      "process_read_bytes": 0,
+      "passes": [
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 4194304,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 4194304,
+                "directory_operations": 11,
+                "donor_checks": 1,
+                "files_checked": 2,
+                "hint_matches": 0,
+                "hints_added": 1,
+                "ioctl_calls": 1,
+                "large_bytes_skipped_cold": 12582912,
+                "large_max_window_bytes": 4194304,
+                "limited": true
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 0,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": true,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          }
+        },
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 4194325,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 4194325,
+                "directory_operations": 9,
+                "donor_checks": 1,
+                "files_checked": 1,
+                "hint_matches": 1,
+                "hints_added": 0,
+                "ioctl_calls": 2,
+                "large_max_window_bytes": 4194304,
+                "limited": false
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 8,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": false,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          }
+        }
+      ],
+      "rewarm_accepted": null
+    },
+    {
+      "case": "different",
+      "cached_before": [
+        [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1
+        ],
+        [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1
+        ]
+      ],
+      "cached_after": [
+        [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1
+        ],
+        [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1
+        ]
+      ],
+      "totals": {
+        "bytes_submitted": 20971541,
+        "bytes_accepted": 16777237,
+        "bytes_skipped_mapped_shared": 0,
+        "bytes_skipped_verified_pair": 0,
+        "ioctl_calls": 6,
+        "large_different_ranges": 1,
+        "large_bytes_skipped_cold": 0,
+        "large_files_deferred_cold": 0,
+        "large_file_bytes_deferred_cold": 0,
+        "large_bytes_deferred_cache_probe": 0,
+        "donor_checks": 2,
+        "large_max_window_bytes": 4194304
+      },
+      "process_read_bytes": 0,
+      "passes": [
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 12582912,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 16777216,
+                "directory_operations": 11,
+                "donor_checks": 1,
+                "files_checked": 2,
+                "hint_matches": 0,
+                "hints_added": 1,
+                "ioctl_calls": 4,
+                "large_different_ranges": 1,
+                "large_max_window_bytes": 4194304,
+                "limited": true
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 0,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": true,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          }
+        },
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 4194325,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 4194325,
+                "directory_operations": 9,
+                "donor_checks": 1,
+                "files_checked": 1,
+                "hint_matches": 1,
+                "hints_added": 0,
+                "ioctl_calls": 2,
+                "large_max_window_bytes": 4194304,
+                "limited": false
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 8,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": false,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          }
+        }
+      ],
+      "rewarm_accepted": null
+    },
+    {
+      "case": "eacces",
+      "cached_before": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cached_after": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "totals": {
+        "bytes_submitted": 0,
+        "bytes_accepted": 0,
+        "bytes_skipped_mapped_shared": 0,
+        "bytes_skipped_verified_pair": 0,
+        "ioctl_calls": 0,
+        "large_different_ranges": 0,
+        "large_bytes_skipped_cold": 0,
+        "large_files_deferred_cold": 0,
+        "large_file_bytes_deferred_cold": 0,
+        "large_bytes_deferred_cache_probe": 20971541,
+        "donor_checks": 2,
+        "large_max_window_bytes": 0
+      },
+      "process_read_bytes": 0,
+      "passes": [
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 11,
+                "donor_checks": 1,
+                "files_checked": 2,
+                "hint_matches": 0,
+                "hints_added": 1,
+                "ioctl_calls": 0,
+                "large_bytes_deferred_cache_probe": 16777216,
+                "limited": true
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 0,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": true,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          }
+        },
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 9,
+                "donor_checks": 1,
+                "files_checked": 1,
+                "hint_matches": 0,
+                "hints_added": 1,
+                "ioctl_calls": 0,
+                "large_bytes_deferred_cache_probe": 4194325,
+                "limited": false
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 8,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": false,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          }
+        }
+      ],
+      "rewarm_accepted": null
+    },
+    {
+      "case": "enosys",
+      "cached_before": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cached_after": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "totals": {
+        "bytes_submitted": 0,
+        "bytes_accepted": 0,
+        "bytes_skipped_mapped_shared": 0,
+        "bytes_skipped_verified_pair": 0,
+        "ioctl_calls": 0,
+        "large_different_ranges": 0,
+        "large_bytes_skipped_cold": 0,
+        "large_files_deferred_cold": 0,
+        "large_file_bytes_deferred_cold": 0,
+        "large_bytes_deferred_cache_probe": 20971541,
+        "donor_checks": 2,
+        "large_max_window_bytes": 0
+      },
+      "process_read_bytes": 0,
+      "passes": [
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 11,
+                "donor_checks": 1,
+                "files_checked": 2,
+                "hint_matches": 0,
+                "hints_added": 1,
+                "ioctl_calls": 0,
+                "large_bytes_deferred_cache_probe": 16777216,
+                "limited": true
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 0,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": true,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          }
+        },
+        {
+          "read_bytes": 0,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 9,
+                "donor_checks": 1,
+                "files_checked": 1,
+                "hint_matches": 0,
+                "hints_added": 1,
+                "ioctl_calls": 0,
+                "large_bytes_deferred_cache_probe": 4194325,
+                "limited": false
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 8,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": false,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          }
+        }
+      ],
+      "rewarm_accepted": null
+    },
+    {
+      "case": "eager",
+      "cached_before": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cached_after": [
+        [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1
+        ],
+        [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1
+        ]
+      ],
+      "totals": {
+        "bytes_submitted": 20971541,
+        "bytes_accepted": 20971541,
+        "bytes_skipped_mapped_shared": 0,
+        "bytes_skipped_verified_pair": 0,
+        "ioctl_calls": 6,
+        "large_different_ranges": 0,
+        "large_bytes_skipped_cold": 0,
+        "large_files_deferred_cold": 0,
+        "large_file_bytes_deferred_cold": 0,
+        "large_bytes_deferred_cache_probe": 0,
+        "donor_checks": 2,
+        "large_max_window_bytes": 4194304
+      },
+      "process_read_bytes": 41951232,
+      "passes": [
+        {
+          "read_bytes": 33554432,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 16777216,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 16777216,
+                "directory_operations": 11,
+                "donor_checks": 1,
+                "files_checked": 2,
+                "hint_matches": 0,
+                "hints_added": 1,
+                "ioctl_calls": 4,
+                "large_max_window_bytes": 4194304,
+                "limited": true
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 0,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": true,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          }
+        },
+        {
+          "read_bytes": 8396800,
+          "row": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 4194325,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 4194325,
+                "directory_operations": 9,
+                "donor_checks": 1,
+                "files_checked": 1,
+                "hint_matches": 1,
+                "hints_added": 0,
+                "ioctl_calls": 2,
+                "large_max_window_bytes": 4194304,
+                "limited": false
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 8,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": false,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          }
+        }
+      ],
+      "rewarm_accepted": null
+    },
+    {
+      "case": "scoped",
+      "cached_before": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cached_after": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "totals": {
+        "bytes_submitted": 131072,
+        "bytes_accepted": 131072,
+        "bytes_skipped_mapped_shared": 0,
+        "bytes_skipped_verified_pair": 0,
+        "ioctl_calls": 1,
+        "large_different_ranges": 0,
+        "large_bytes_skipped_cold": 0,
+        "large_files_deferred_cold": 1,
+        "large_file_bytes_deferred_cold": 20971541,
+        "large_bytes_deferred_cache_probe": 0,
+        "donor_checks": 2,
+        "large_max_window_bytes": 0
+      },
+      "process_read_bytes": 0,
+      "passes": [
+        {
+          "read_bytes": 0,
+          "row": {
+            "bun_outputs": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 41,
+              "donor_checks": 1,
+              "files_checked": 2,
+              "hint_matches": 0,
+              "hints_added": 1,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 0,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 0,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": true,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          }
+        },
+        {
+          "read_bytes": 0,
+          "row": {
+            "bun_outputs": {
+              "bytes_accepted": 4194325,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 4194325,
+              "directory_operations": 11,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 1,
+              "hints_added": 0,
+              "ioctl_calls": 2,
+              "large_max_window_bytes": 4194304,
+              "limited": false
+            },
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "cargo_outputs": {
+              "debug": {
+                "bytes_accepted": 131072,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 131072,
+                "directory_operations": 18,
+                "donor_checks": 2,
+                "files_checked": 4,
+                "hint_matches": 1,
+                "hints_added": 2,
+                "ioctl_calls": 1,
+                "large_file_bytes_deferred_cold": 20971541,
+                "large_files_deferred_cold": 1,
+                "limited": false
+              },
+              "release": {
+                "bytes_accepted": 0,
+                "bytes_skipped_mapped_shared": 0,
+                "bytes_skipped_verified_pair": 0,
+                "bytes_submitted": 0,
+                "directory_operations": 8,
+                "donor_checks": 0,
+                "files_checked": 0,
+                "hint_matches": 0,
+                "hints_added": 0,
+                "ioctl_calls": 0,
+                "limited": false
+              }
+            },
+            "files_checked": 0,
+            "limited": false,
+            "partial": {
+              "bailed_pairs": 0,
+              "bytes_accepted": 0,
+              "bytes_submitted": 0,
+              "cached_pairs": 0,
+              "comparison_read_bytes": 0,
+              "files_checked": 0,
+              "index_rows_examined": 0,
+              "ioctl_calls": 0,
+              "limited": false,
+              "short_files": 0,
+              "unavailable_pairs": 0
+            },
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          }
+        }
+      ],
+      "rewarm_accepted": null
+    }
+  ]
+}

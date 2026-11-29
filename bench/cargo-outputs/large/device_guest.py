@@ -33,7 +33,10 @@ def run():
         v.split("=", 1) for v in Path("/proc/cmdline").read_text().split() if "=" in v
     )
     arm = params["arm"]
-    assert arm in ("stock", "control", "candidate") and params["root"] == "/dev/vda"
+    assert (
+        arm in ("stock", "control", "candidate", "eager", "resident")
+        and params["root"] == "/dev/vda"
+    )
     dev.device_mount()
     dev.remount()
     empty = dev.capacity()
@@ -88,6 +91,16 @@ def run():
             ):
                 shutil.copyfileobj(src, dst)
     worker = f"/usr/bin/{arm}" if arm != "stock" else None
+    if arm == "eager":
+        worker = "/usr/bin/candidate"
+    if arm == "resident":
+        worker = "/usr/bin/control"
+    resident_only = arm == "resident" or (
+        arm == "candidate" and params["policy"] == "resident"
+    )
+    enable = {"STRATA_CARGO_OUTPUTS": "1"}
+    if resident_only:
+        enable["STRATA_CARGO_LARGE_RESIDENT_ONLY"] = "1"
     if worker:
         cmd(worker, "register", repo)
     dev.dio.flush(dev.ROOT, True)
@@ -129,17 +142,17 @@ def run():
     for _ in range(256):
         if arm == "stock":
             break
-        report = json.loads(
-            check(worker, "maintain", env=env | {"STRATA_CARGO_OUTPUTS": "1"})
-        )
+        report = json.loads(check(worker, "maintain", env=env | enable))
         outputs = report["cargo_outputs"]
         used = sum(
-            r[k]
+            r.get(k, 0)
             for r in outputs.values()
             for k in (
                 "bytes_submitted",
                 "bytes_skipped_verified_pair",
                 "bytes_skipped_mapped_shared",
+                "large_bytes_skipped_cold",
+                "large_bytes_deferred_cache_probe",
             )
         )
         assert used <= 16 << 20 and all(
@@ -148,12 +161,16 @@ def run():
         passes.append(
             {
                 k: {
-                    h: r[h]
+                    h: r.get(h, 0)
                     for h in (
                         "bytes_submitted",
                         "bytes_accepted",
                         "bytes_skipped_verified_pair",
                         "bytes_skipped_mapped_shared",
+                        "large_bytes_skipped_cold",
+                        "large_bytes_deferred_cache_probe",
+                        "large_file_bytes_deferred_cold",
+                        "large_files_deferred_cold",
                         "ioctl_calls",
                         "limited",
                     )
@@ -190,15 +207,31 @@ def run():
         )
     after = witness()
     accepted = sum(p["bytes_accepted"] for row in passes for p in row.values())
-    assert accepted == (
-        (count - 1) * sum(f["size"] for f in files) if arm == "candidate" else 0
-    ), (accepted, passes)
+    shares = arm in ("candidate", "eager", "resident") and not (
+        resident_only and params["cache"] == "cold"
+    )
+    if resident_only:
+        assert not any(
+            p["large_bytes_deferred_cache_probe"]
+            for row in passes
+            for p in row.values()
+        )
+        cold = sum(
+            p["large_bytes_skipped_cold"] + p["large_file_bytes_deferred_cold"]
+            for row in passes
+            for p in row.values()
+        )
+        assert (cold > 0) == (params["cache"] == "cold")
+    assert accepted == ((count - 1) * sum(f["size"] for f in files) if shares else 0), (
+        accepted,
+        passes,
+    )
     archives = 0
     for row in files:
         rel = row["rel"]
         assert initial[rel]["inodes"] == after[rel]["inodes"]
         assert initial[rel]["shared_extra_logical"] == 0
-        if arm == "candidate":
+        if shares:
             assert after[rel]["shared_extra_logical"] > 0, (rel, after[rel])
         else:
             assert (

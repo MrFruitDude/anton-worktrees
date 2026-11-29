@@ -29,6 +29,14 @@ The first consumer pass read and SHA-256 verified 732,649,236 logical bytes from
 
 The first CI run exposed a real coverage gap. Cargo 1.100.1 moved these intermediate files from `target/<profile>/deps` to `target/<profile>/build/<package>/<unit>/out`. On four independently compiled file pairs, the flat-directory worker accepted zero bytes. The follow-up scans both formats with the same work budget, keeps separate cursors, and checks each new library's filename against its unit ID. Six native Linux and macOS builds passed, including a real downstream Cargo relink with the static Linux package. [Rust implementation](https://github.com/MrFruitDude/anton-worktrees/tree/68ee15519285595944d65fbd210db58dd6536db4) · [Six-target CI](https://github.com/MrFruitDude/anton-worktrees/actions/runs/46291046969) · [Cargo's build layout](https://doc.rust-lang.org/cargo/reference/build-cache.html)
 
+On Cargo 1.100.1 the same two-worktree consumer test accepted 346,034,706 bytes of large library ranges. Each of four downstream applications relinked with its dependency marked fresh, then ran correctly. A downloaded, checksum-verified x86-64 static Linux package also passed the four relinks using Cargo 1.99.1. The same archive shared a real 1.100.1 debug library when launched by a transient systemd user service. Afterward both worktrees were clean, and changing one file preserved the other's original checksum. [Current Cargo](exact-modern.json) · [Downloaded package with classic Cargo](package-classic.json) · [Service run](package-service.json) · [Scheduler harness](service.py)
+
+A second volume experiment rebuilt the four zerocopy artifacts with Cargo 1.100.1 and placed them in their actual build-unit paths. All 48 worktrees passed. Both pairs retained 246,120,448 bytes with stock Git and 22,331,392 bytes with Anton, **11.02× less storage**. Both arms recorded zero maintenance device reads on warm files. Anton wrote 270.3–270.6 MB from setup through remount, versus 249.6–249.8 MB stock. [Modern corpus](modern-corpus.json) · [Paired trials](modern-device.json)
+
+## Packaged T3
+
+On Linux, all 16 measured thread opens showed the intended transcript. Seven of eight candidate clicks overlapped a successful kernel call while the large Cargo worker ran. There were only two profiles, the test deliberately aligned calls to clicks, and host load fluctuated substantially. The results establish that T3 kept working during sharing. They do not establish faster or equivalent latency. [Timing, overlaps and write isolation](browser/README.md)
+
 ## Reproduce
 
 The measurements above used the [large-Cargo worker](https://github.com/MrFruitDude/anton-worktrees/tree/43cec5ecad9e812b1bef3e33f1fa980f7e661425) and, where applicable, the [4 MiB control](https://github.com/MrFruitDude/anton-worktrees/tree/0cf9d604ae6c8c76912ee19535a933694e8559e6). Build each with `cargo build --locked --release`. The raw runs name both executable hashes. The [experimental install guide](https://github.com/MrFruitDude/anton-worktrees/blob/experiment/btrfs-large-cargo-windows/docs/experimental-cargo.md) covers unattended operation.
@@ -42,6 +50,8 @@ python3 bench/cargo-outputs/large/device.py --bench bench --baseline stock --wor
   --inventory "$INVENTORY" --kernel "$KERNEL" --qemu "$QEMU" --bios-dir "$BIOS" \
   --scratch "$SCRATCH" --output "$RESULT"
 ```
+
+To build the four modern samples from source, use `python3 build_samples.py "$ANTON_SOURCE" "$SAMPLES" "$INVENTORY" --scratch "$SCRATCH"` from this directory with Cargo 1.100.1, a populated Cargo dependency cache and a new export directory. Supply those outputs to the same guest runner.
 
 Use `--cache warm` for maintenance immediately after writing. Use `--baseline control` for the older file-size cutoff.
 

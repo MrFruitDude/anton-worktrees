@@ -1,0 +1,1520 @@
+{
+  "state": "complete",
+  "filesystem": "btrfs",
+  "kernel": "7.2.15-1-omarchy",
+  "t3_version": "0.1.14-nightly.20261127.5345",
+  "t3_sha256": "c7af827718066e3ab1b3f060214b8983439dd6248bdb2357f074e665f79c1a07",
+  "workers_sha256": {
+    "control": "4d53802cf1962e1762a1c4659b0eb1827100dc935ec27d2b9fbfb8d8eacd22ea",
+    "candidate": "e576e524756cc6786bf6b5550f2b97c7349baca172dc42ebf8feca9653040f08"
+  },
+  "artifacts": {
+    "libzerocopy-b3fd1b6cf1382ff7.rlib": {
+      "size": 15778882,
+      "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3"
+    },
+    "libzerocopy-c62c4d5a692811d4.rlib": {
+      "size": 14908010,
+      "sha256": "bb7260921fa437ced90b8f5d27aa9b22e644746b7f1540ad0561a903cd4ec429"
+    }
+  },
+  "runner_sha256": "ee53840840232d2b4f3d39a3b5851a91a0db05fa95c57f89f25cc919674a526f",
+  "trace_source_sha256": "6225cb6c975fcf6d18c3aadfcf98b07f8babeb1b926cbc3d792b10c3e6a93b2f",
+  "trace_binary_sha256": "7604919587f5d4caf8c6d7555bb5097d4c9152f04b985044d3497c8572ec290b",
+  "clicks_per_arm": 4,
+  "messages_per_thread": 80,
+  "candidate_alignment": "first Cargo syscall gated until WebDriver click request",
+  "network": "private Linux network namespace with loopback only",
+  "chromium": "Chromium 158.0.8127.88 Omarchy",
+  "chromedriver": "ChromeDriver 158.0.8127.88",
+  "orders": [
+    [
+      "control",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "control"
+    ]
+  ],
+  "launch_delay_seconds": 0.006,
+  "worker_priority": "nice 15, best-effort I/O 7",
+  "blocks": [
+    {
+      "arm": "stock",
+      "profile_id": "browser-pair-_juebczz",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 1962.542159,
+          "start_ns": 174755362296931,
+          "end_ns": 174757324839090,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-7d6f46e7edbfa38f",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 2836.959156,
+          "start_ns": 174757334483596,
+          "end_ns": 174760171442752,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-582cf23cb83a09b0",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 4679.836665,
+          "start_ns": 174760171659068,
+          "end_ns": 174764851495733,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-e45f01a766c06fe8",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 1168.904253,
+          "start_ns": 174764851714198,
+          "end_ns": 174766020618451,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-93dcd965f19565c2",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/usr/bin/git",
+      "path": "/usr/bin:/bin",
+      "startup_ms": 5367.768772,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 18392.5,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 6150.5999999940395,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 13773.40000000596,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 786.2999999821186,
+          "href": "/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 731.8999999761581,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 669.3999999761581,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 602,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 475,
+          "href": "/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 127,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 242.80000001192093,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 217.69999998807907,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 200.69999998807907,
+          "href": "/fixture-3"
+        }
+      ],
+      "browser_started_ns": 174775520560237,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <trial>/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   31112939..  31112954:     16:             last,eof\n<trial>/fixture/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-0-7d6f46e7edbfa38f/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   29395605..  29395620:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-0-7d6f46e7edbfa38f/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-1-582cf23cb83a09b0/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   29383672..  29383687:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-1-582cf23cb83a09b0/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-2-e45f01a766c06fe8/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   30021913..  30021928:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-2-e45f01a766c06fe8/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-3-93dcd965f19565c2/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-3-93dcd965f19565c2/d0/f0: 1 extent found",
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "clicks": [
+        {
+          "arm": "control",
+          "ms": 731.8999999761581,
+          "click_window_ns": [
+            174845511671832,
+            174844804313301
+          ],
+          "intersecting_calls": 0,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "control",
+          "ms": 669.3999999761581,
+          "click_window_ns": [
+            174904806466525,
+            174904767973614
+          ],
+          "intersecting_calls": 0,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "control",
+          "ms": 602,
+          "click_window_ns": [
+            174905668373398,
+            174906076215638
+          ],
+          "intersecting_calls": 0,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "control",
+          "ms": 475,
+          "click_window_ns": [
+            174906452629083,
+            174906743622767
+          ],
+          "intersecting_calls": 0,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "candidate",
+          "ms": 127,
+          "click_window_ns": [
+            174923811657998,
+            174923795660657
+          ],
+          "intersecting_calls": 0,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "candidate",
+          "ms": 242.80000001192093,
+          "click_window_ns": [
+            174941026673827,
+            174941096033357
+          ],
+          "intersecting_calls": 1,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "candidate",
+          "ms": 217.69999998807907,
+          "click_window_ns": [
+            174952364326163,
+            174952530749676
+          ],
+          "intersecting_calls": 1,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "candidate",
+          "ms": 200.69999998807907,
+          "click_window_ns": [
+            174962430287711,
+            174962522390342
+          ],
+          "intersecting_calls": 1,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        }
+      ],
+      "workers": [
+        {
+          "arm": "control",
+          "calls": [],
+          "cargo_debug": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 0,
+            "directory_operations": 18,
+            "donor_checks": 0,
+            "files_checked": 0,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 0,
+            "limited": false
+          }
+        },
+        {
+          "arm": "control",
+          "calls": [],
+          "cargo_debug": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 0,
+            "directory_operations": 0,
+            "donor_checks": 0,
+            "files_checked": 0,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 0,
+            "limited": false
+          }
+        },
+        {
+          "arm": "control",
+          "calls": [],
+          "cargo_debug": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 0,
+            "directory_operations": 0,
+            "donor_checks": 0,
+            "files_checked": 0,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 0,
+            "limited": false
+          }
+        },
+        {
+          "arm": "control",
+          "calls": [],
+          "cargo_debug": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 0,
+            "directory_operations": 0,
+            "donor_checks": 0,
+            "files_checked": 0,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 0,
+            "limited": false
+          }
+        },
+        {
+          "arm": "candidate",
+          "calls": [
+            {
+              "start_ns": 174923767047903,
+              "end_ns": 174934534482975,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 0,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib"
+            },
+            {
+              "start_ns": 174934534578514,
+              "end_ns": 174936289562556,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 4194304,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib"
+            },
+            {
+              "start_ns": 174936289659397,
+              "end_ns": 174939633220913,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 8388608,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib"
+            },
+            {
+              "start_ns": 174939633322890,
+              "end_ns": 174940515490766,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 3195970,
+              "submitted_bytes": 3195970,
+              "offset": 12582912,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib"
+            },
+            {
+              "start_ns": 174940515656634,
+              "end_ns": 174940695366955,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 995328,
+              "submitted_bytes": 995328,
+              "offset": 0,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib"
+            }
+          ],
+          "cargo_debug": {
+            "bytes_accepted": 16774210,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16774210,
+            "directory_operations": 15,
+            "donor_checks": 2,
+            "files_checked": 6,
+            "hint_matches": 1,
+            "hints_added": 4,
+            "ioctl_calls": 5,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "arm": "candidate",
+          "calls": [
+            {
+              "start_ns": 174940880031053,
+              "end_ns": 174946379625087,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 995328,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib"
+            },
+            {
+              "start_ns": 174946379758671,
+              "end_ns": 174948595423883,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 5189632,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib"
+            },
+            {
+              "start_ns": 174948595518181,
+              "end_ns": 174949838443067,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 9383936,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib"
+            },
+            {
+              "start_ns": 174949838575439,
+              "end_ns": 174949918597393,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 1329770,
+              "submitted_bytes": 1329770,
+              "offset": 13578240,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib"
+            },
+            {
+              "start_ns": 174949918794673,
+              "end_ns": 174952094843110,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 2863104,
+              "submitted_bytes": 2863104,
+              "offset": 0,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib"
+            }
+          ],
+          "cargo_debug": {
+            "bytes_accepted": 16775786,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16775786,
+            "directory_operations": 5,
+            "donor_checks": 2,
+            "files_checked": 2,
+            "hint_matches": 1,
+            "hints_added": 0,
+            "ioctl_calls": 5,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "arm": "candidate",
+          "calls": [
+            {
+              "start_ns": 174952320743974,
+              "end_ns": 174957761867601,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 2863104,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib"
+            },
+            {
+              "start_ns": 174957768111944,
+              "end_ns": 174959886928243,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 7057408,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib"
+            },
+            {
+              "start_ns": 174959887054451,
+              "end_ns": 174961643910588,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 11251712,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib"
+            },
+            {
+              "start_ns": 174961644055000,
+              "end_ns": 174961695865787,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 332866,
+              "submitted_bytes": 332866,
+              "offset": 15446016,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib"
+            },
+            {
+              "start_ns": 174961696836515,
+              "end_ns": 174962180559763,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 3858432,
+              "submitted_bytes": 3858432,
+              "offset": 0,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib"
+            }
+          ],
+          "cargo_debug": {
+            "bytes_accepted": 16774210,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16774210,
+            "directory_operations": 5,
+            "donor_checks": 2,
+            "files_checked": 2,
+            "hint_matches": 1,
+            "hints_added": 0,
+            "ioctl_calls": 5,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "arm": "candidate",
+          "calls": [
+            {
+              "start_ns": 174962330199484,
+              "end_ns": 174962630112832,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 3858432,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib"
+            },
+            {
+              "start_ns": 174962630252707,
+              "end_ns": 174963010487407,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 8052736,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib"
+            },
+            {
+              "start_ns": 174963010583655,
+              "end_ns": 174963190197342,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 2660970,
+              "submitted_bytes": 2660970,
+              "offset": 12247040,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib"
+            }
+          ],
+          "cargo_debug": {
+            "bytes_accepted": 11049578,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 11049578,
+            "directory_operations": 5,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 1,
+            "hints_added": 0,
+            "ioctl_calls": 3,
+            "large_max_window_bytes": 4194304,
+            "limited": false
+          }
+        }
+      ],
+      "cargo_fixtures": {
+        "control": {
+          "content_checks": {
+            "files": [
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000000.rlib",
+                "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+                "size": 15778882,
+                "inodes": [
+                  126615022,
+                  126615031
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000001.rlib",
+                "sha256": "bb7260921fa437ced90b8f5d27aa9b22e644746b7f1540ad0561a903cd4ec429",
+                "size": 14908010,
+                "inodes": [
+                  126615050,
+                  126615057
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000002.rlib",
+                "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+                "size": 15778882,
+                "inodes": [
+                  126615067,
+                  126615077
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000003.rlib",
+                "sha256": "bb7260921fa437ced90b8f5d27aa9b22e644746b7f1540ad0561a903cd4ec429",
+                "size": 14908010,
+                "inodes": [
+                  126615102,
+                  126615110
+                ]
+              }
+            ],
+            "tracked": [
+              "fce4a9f0c0bf2a0ab6a89f57909726d332b84498c7d3a5d530d6c203d03a177a",
+              "fce4a9f0c0bf2a0ab6a89f57909726d332b84498c7d3a5d530d6c203d03a177a"
+            ],
+            "status": [
+              "",
+              ""
+            ]
+          },
+          "pre_fiemap": "Filesystem type is: 9123683e\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   72903007..  72906859:   3853:             last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   74754935..  74758787:   3853:             last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   73300125..  73303764:   3640:             last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   73455408..  73459047:   3640:             last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   74581124..  74584976:   3853:             last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    1535:   75289060..  75290595:   1536:            \n   1:     1536..    3852:   72351977..  72354293:   2317:   75290596: last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000002.rlib: 2 extents found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   74758788..  74762427:   3640:             last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   74615677..  74619316:   3640:             last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found",
+          "post_fiemap": "Filesystem type is: 9123683e\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   72903007..  72906859:   3853:             last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   74754935..  74758787:   3853:             last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   73300125..  73303764:   3640:             last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   73455408..  73459047:   3640:             last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   74581124..  74584976:   3853:             last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    1535:   75289060..  75290595:   1536:            \n   1:     1536..    3852:   72351977..  72354293:   2317:   75290596: last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000002.rlib: 2 extents found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   74758788..  74762427:   3640:             last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   74615677..  74619316:   3640:             last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found",
+          "bytes_accepted": 0,
+          "edit_checks": {
+            "path": "target/debug/deps/libzerocopy-0000000000000000.rlib",
+            "started_shared": false,
+            "both_write_directions": "passed"
+          }
+        },
+        "candidate": {
+          "content_checks": {
+            "files": [
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000000.rlib",
+                "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+                "size": 15778882,
+                "inodes": [
+                  126615259,
+                  126615264
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000001.rlib",
+                "sha256": "bb7260921fa437ced90b8f5d27aa9b22e644746b7f1540ad0561a903cd4ec429",
+                "size": 14908010,
+                "inodes": [
+                  126615270,
+                  126615272
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000002.rlib",
+                "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+                "size": 15778882,
+                "inodes": [
+                  126615278,
+                  126615281
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000003.rlib",
+                "sha256": "bb7260921fa437ced90b8f5d27aa9b22e644746b7f1540ad0561a903cd4ec429",
+                "size": 14908010,
+                "inodes": [
+                  126615288,
+                  126615297
+                ]
+              }
+            ],
+            "tracked": [
+              "fce4a9f0c0bf2a0ab6a89f57909726d332b84498c7d3a5d530d6c203d03a177a",
+              "fce4a9f0c0bf2a0ab6a89f57909726d332b84498c7d3a5d530d6c203d03a177a"
+            ],
+            "status": [
+              "",
+              ""
+            ]
+          },
+          "pre_fiemap": "Filesystem type is: 9123683e\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   72519745..  72523597:   3853:             last,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   72914518..  72918370:   3853:             last,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   72841384..  72845023:   3640:             last,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   72906860..  72910499:   3640:             last,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   73352858..  73356710:   3853:             last,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   73286107..  73289959:   3853:             last,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   72918371..  72922010:   3640:             last,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   73356711..  73360350:   3640:             last,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found",
+          "post_fiemap": "Filesystem type is: 9123683e\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   72519745..  72523597:   3853:             last,shared,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   72519745..  72523597:   3853:             last,shared,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   72841384..  72845023:   3640:             last,shared,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   72841384..  72845023:   3640:             last,shared,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   73352858..  73356710:   3853:             last,shared,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   73352858..  73356710:   3853:             last,shared,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   72918371..  72922010:   3640:             last,shared,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   72918371..  72922010:   3640:             last,shared,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found",
+          "bytes_accepted": 61373784,
+          "edit_checks": {
+            "path": "target/debug/deps/libzerocopy-0000000000000000.rlib",
+            "started_shared": true,
+            "both_write_directions": "passed"
+          }
+        }
+      },
+      "qualified_clicks": 3,
+      "whole_inside_4mib_calls": 0,
+      "apparent_scratch_bytes": 320711928,
+      "block": 1,
+      "order": [
+        "control",
+        "candidate"
+      ],
+      "load_before": [
+        27.46875,
+        31.97998046875,
+        27.9619140625
+      ],
+      "load_after": [
+        41.92724609375,
+        41.3212890625,
+        32.81640625
+      ]
+    },
+    {
+      "arm": "stock",
+      "profile_id": "browser-pair-0zgr1bru",
+      "version": "0.1.14-nightly.20261127.5345",
+      "creates": [
+        {
+          "ms": 539.419074,
+          "start_ns": 174976078668925,
+          "end_ns": 174976618087999,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-e7829051195e05e9",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 679.557406,
+          "start_ns": 174976748650716,
+          "end_ns": 174977428208122,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-b962ffc0385d3a9e",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 747.122187,
+          "start_ns": 174977428442245,
+          "end_ns": 174978175564432,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-2274ae147f3a1b7f",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 1045.16354,
+          "start_ns": 174978175781027,
+          "end_ns": 174979220944567,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-2a4a0301c08759fc",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/usr/bin/git",
+      "path": "/usr/bin:/bin",
+      "startup_ms": 3666.429609,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 1087.5,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 797.8999999761581,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 750.3000000119209,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 427.89999997615814,
+          "href": "/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 319.10000002384186,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 597,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 195.59999999403954,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 169.89999997615814,
+          "href": "/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 436.2000000178814,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 398.7999999821186,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 394.2000000178814,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 215.30000001192093,
+          "href": "/fixture-3"
+        }
+      ],
+      "browser_started_ns": 174986288130166,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <trial>/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   27426127..  27426142:     16:             last,eof\n<trial>/fixture/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-0-e7829051195e05e9/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   27655948..  27655963:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-0-e7829051195e05e9/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-1-b962ffc0385d3a9e/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   27893464..  27893479:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-1-b962ffc0385d3a9e/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-2-2274ae147f3a1b7f/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   27864933..  27864948:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-2-2274ae147f3a1b7f/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-3-2a4a0301c08759fc/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   28806601..  28806616:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-3-2a4a0301c08759fc/d0/f0: 1 extent found",
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "clicks": [
+        {
+          "arm": "candidate",
+          "ms": 319.10000002384186,
+          "click_window_ns": [
+            175047638338963,
+            175047875019695
+          ],
+          "intersecting_calls": 1,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "candidate",
+          "ms": 597,
+          "click_window_ns": [
+            175067814218361,
+            175068185724959
+          ],
+          "intersecting_calls": 1,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "candidate",
+          "ms": 195.59999999403954,
+          "click_window_ns": [
+            175091309437336,
+            175091473430241
+          ],
+          "intersecting_calls": 1,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "candidate",
+          "ms": 169.89999997615814,
+          "click_window_ns": [
+            175113876490007,
+            175113990027022
+          ],
+          "intersecting_calls": 1,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "control",
+          "ms": 436.2000000178814,
+          "click_window_ns": [
+            175143783377909,
+            175144127397675
+          ],
+          "intersecting_calls": 0,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "control",
+          "ms": 398.7999999821186,
+          "click_window_ns": [
+            175146057190444,
+            175146339224959
+          ],
+          "intersecting_calls": 0,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "control",
+          "ms": 394.2000000178814,
+          "click_window_ns": [
+            175146695765420,
+            175146848505480
+          ],
+          "intersecting_calls": 0,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        },
+        {
+          "arm": "control",
+          "ms": 215.30000001192093,
+          "click_window_ns": [
+            175147197445809,
+            175147303571708
+          ],
+          "intersecting_calls": 0,
+          "fully_inside_calls": 0,
+          "fully_inside_4mib_calls": 0
+        }
+      ],
+      "workers": [
+        {
+          "arm": "candidate",
+          "calls": [
+            {
+              "start_ns": 175047571018272,
+              "end_ns": 175057528438381,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 0,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib"
+            },
+            {
+              "start_ns": 175057528545201,
+              "end_ns": 175060458932249,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 4194304,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib"
+            },
+            {
+              "start_ns": 175060459041951,
+              "end_ns": 175064111373955,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 8388608,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib"
+            },
+            {
+              "start_ns": 175064111469199,
+              "end_ns": 175066715912568,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 3195970,
+              "submitted_bytes": 3195970,
+              "offset": 12582912,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib"
+            },
+            {
+              "start_ns": 175066716113221,
+              "end_ns": 175067220280307,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 995328,
+              "submitted_bytes": 995328,
+              "offset": 0,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib"
+            }
+          ],
+          "cargo_debug": {
+            "bytes_accepted": 16774210,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16774210,
+            "directory_operations": 15,
+            "donor_checks": 2,
+            "files_checked": 6,
+            "hint_matches": 1,
+            "hints_added": 4,
+            "ioctl_calls": 5,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "arm": "candidate",
+          "calls": [
+            {
+              "start_ns": 175067597252566,
+              "end_ns": 175071169688540,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 995328,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib"
+            },
+            {
+              "start_ns": 175071169822982,
+              "end_ns": 175072224887746,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 5189632,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib"
+            },
+            {
+              "start_ns": 175072225226267,
+              "end_ns": 175079532951835,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 9383936,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib"
+            },
+            {
+              "start_ns": 175079533063879,
+              "end_ns": 175081907766282,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 1329770,
+              "submitted_bytes": 1329770,
+              "offset": 13578240,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib"
+            },
+            {
+              "start_ns": 175081908109172,
+              "end_ns": 175090052148328,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 2863104,
+              "submitted_bytes": 2863104,
+              "offset": 0,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib"
+            }
+          ],
+          "cargo_debug": {
+            "bytes_accepted": 16775786,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16775786,
+            "directory_operations": 5,
+            "donor_checks": 2,
+            "files_checked": 2,
+            "hint_matches": 1,
+            "hints_added": 0,
+            "ioctl_calls": 5,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "arm": "candidate",
+          "calls": [
+            {
+              "start_ns": 175091286160175,
+              "end_ns": 175101675114951,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 2863104,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib"
+            },
+            {
+              "start_ns": 175101675246262,
+              "end_ns": 175106048592594,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 7057408,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib"
+            },
+            {
+              "start_ns": 175106056462606,
+              "end_ns": 175111710935579,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 11251712,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib"
+            },
+            {
+              "start_ns": 175111711037028,
+              "end_ns": 175111854418286,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 332866,
+              "submitted_bytes": 332866,
+              "offset": 15446016,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib"
+            },
+            {
+              "start_ns": 175111854613511,
+              "end_ns": 175113548256281,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 3858432,
+              "submitted_bytes": 3858432,
+              "offset": 0,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib"
+            }
+          ],
+          "cargo_debug": {
+            "bytes_accepted": 16774210,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16774210,
+            "directory_operations": 5,
+            "donor_checks": 2,
+            "files_checked": 2,
+            "hint_matches": 1,
+            "hints_added": 0,
+            "ioctl_calls": 5,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "arm": "candidate",
+          "calls": [
+            {
+              "start_ns": 175113828179214,
+              "end_ns": 175141673575134,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 3858432,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib"
+            },
+            {
+              "start_ns": 175141674353873,
+              "end_ns": 175142488647377,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 4194304,
+              "submitted_bytes": 4194304,
+              "offset": 8052736,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib"
+            },
+            {
+              "start_ns": 175142488750188,
+              "end_ns": 175143454476281,
+              "return": 0,
+              "status": 0,
+              "accepted_bytes": 2660970,
+              "submitted_bytes": 2660970,
+              "offset": 12247040,
+              "nice": 15,
+              "ioprio": 16391,
+              "source": "<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib",
+              "destination": "<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib"
+            }
+          ],
+          "cargo_debug": {
+            "bytes_accepted": 11049578,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 11049578,
+            "directory_operations": 5,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 1,
+            "hints_added": 0,
+            "ioctl_calls": 3,
+            "large_max_window_bytes": 4194304,
+            "limited": false
+          }
+        },
+        {
+          "arm": "control",
+          "calls": [],
+          "cargo_debug": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 0,
+            "directory_operations": 18,
+            "donor_checks": 0,
+            "files_checked": 0,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 0,
+            "limited": false
+          }
+        },
+        {
+          "arm": "control",
+          "calls": [],
+          "cargo_debug": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 0,
+            "directory_operations": 0,
+            "donor_checks": 0,
+            "files_checked": 0,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 0,
+            "limited": false
+          }
+        },
+        {
+          "arm": "control",
+          "calls": [],
+          "cargo_debug": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 0,
+            "directory_operations": 0,
+            "donor_checks": 0,
+            "files_checked": 0,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 0,
+            "limited": false
+          }
+        },
+        {
+          "arm": "control",
+          "calls": [],
+          "cargo_debug": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 0,
+            "directory_operations": 0,
+            "donor_checks": 0,
+            "files_checked": 0,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 0,
+            "limited": false
+          }
+        }
+      ],
+      "cargo_fixtures": {
+        "control": {
+          "content_checks": {
+            "files": [
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000000.rlib",
+                "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+                "size": 15778882,
+                "inodes": [
+                  126623006,
+                  126623007
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000001.rlib",
+                "sha256": "bb7260921fa437ced90b8f5d27aa9b22e644746b7f1540ad0561a903cd4ec429",
+                "size": 14908010,
+                "inodes": [
+                  126623016,
+                  126623017
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000002.rlib",
+                "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+                "size": 15778882,
+                "inodes": [
+                  126623066,
+                  126623079
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000003.rlib",
+                "sha256": "bb7260921fa437ced90b8f5d27aa9b22e644746b7f1540ad0561a903cd4ec429",
+                "size": 14908010,
+                "inodes": [
+                  126623087,
+                  126623162
+                ]
+              }
+            ],
+            "tracked": [
+              "fce4a9f0c0bf2a0ab6a89f57909726d332b84498c7d3a5d530d6c203d03a177a",
+              "fce4a9f0c0bf2a0ab6a89f57909726d332b84498c7d3a5d530d6c203d03a177a"
+            ],
+            "status": [
+              "",
+              ""
+            ]
+          },
+          "pre_fiemap": "Filesystem type is: 9123683e\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   72519745..  72523597:   3853:             last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    2623:   72351977..  72354600:   2624:            \n   1:     2624..    3852:   75123535..  75124763:   1229:   72354601: last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000000.rlib: 2 extents found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3455:   72903007..  72906462:   3456:            \n   1:     3456..    3639:   75099137..  75099320:    184:   72906463: last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000001.rlib: 2 extents found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   72914518..  72918157:   3640:             last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    2495:   72841384..  72843879:   2496:            \n   1:     2496..    3852:   75099321..  75100677:   1357:   72843880: last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000002.rlib: 2 extents found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   72906463..  72910315:   3853:             last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    2623:   72918158..  72920781:   2624:            \n   1:     2624..    3639:   75291545..  75292560:   1016:   72920782: last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000003.rlib: 2 extents found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    1791:   75247272..  75249063:   1792:            \n   1:     1792..    3583:   75252519..  75254310:   1792:   75249064:\n   2:     3584..    3639:   75239407..  75239462:     56:   75254311: last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000003.rlib: 3 extents found",
+          "post_fiemap": "Filesystem type is: 9123683e\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   72519745..  72523597:   3853:             last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    2623:   72351977..  72354600:   2624:            \n   1:     2624..    3852:   75123535..  75124763:   1229:   72354601: last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000000.rlib: 2 extents found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3455:   72903007..  72906462:   3456:            \n   1:     3456..    3639:   75099137..  75099320:    184:   72906463: last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000001.rlib: 2 extents found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   72914518..  72918157:   3640:             last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    2495:   72841384..  72843879:   2496:            \n   1:     2496..    3852:   75099321..  75100677:   1357:   72843880: last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000002.rlib: 2 extents found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   72906463..  72910315:   3853:             last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/control/main/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    2623:   72918158..  72920781:   2624:            \n   1:     2624..    3639:   75291545..  75292560:   1016:   72920782: last,eof\n<trial>/control/main/target/debug/deps/libzerocopy-0000000000000003.rlib: 2 extents found\nFile size of <trial>/control/linked/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    1791:   75247272..  75249063:   1792:            \n   1:     1792..    3583:   75252519..  75254310:   1792:   75249064:\n   2:     3584..    3639:   75239407..  75239462:     56:   75254311: last,eof\n<trial>/control/linked/target/debug/deps/libzerocopy-0000000000000003.rlib: 3 extents found",
+          "bytes_accepted": 0,
+          "edit_checks": {
+            "path": "target/debug/deps/libzerocopy-0000000000000000.rlib",
+            "started_shared": false,
+            "both_write_directions": "passed"
+          }
+        },
+        "candidate": {
+          "content_checks": {
+            "files": [
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000000.rlib",
+                "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+                "size": 15778882,
+                "inodes": [
+                  126623314,
+                  126623367
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000001.rlib",
+                "sha256": "bb7260921fa437ced90b8f5d27aa9b22e644746b7f1540ad0561a903cd4ec429",
+                "size": 14908010,
+                "inodes": [
+                  126623371,
+                  126623559
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000002.rlib",
+                "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+                "size": 15778882,
+                "inodes": [
+                  126623655,
+                  126623657
+                ]
+              },
+              {
+                "path": "target/debug/deps/libzerocopy-0000000000000003.rlib",
+                "sha256": "bb7260921fa437ced90b8f5d27aa9b22e644746b7f1540ad0561a903cd4ec429",
+                "size": 14908010,
+                "inodes": [
+                  126623658,
+                  126623659
+                ]
+              }
+            ],
+            "tracked": [
+              "fce4a9f0c0bf2a0ab6a89f57909726d332b84498c7d3a5d530d6c203d03a177a",
+              "fce4a9f0c0bf2a0ab6a89f57909726d332b84498c7d3a5d530d6c203d03a177a"
+            ],
+            "status": [
+              "",
+              ""
+            ]
+          },
+          "pre_fiemap": "Filesystem type is: 9123683e\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   73352858..  73356710:   3853:             last,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   73291228..  73295080:   3853:             last,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    1151:   75124764..  75125915:   1152:            \n   1:     1152..    1663:   75100678..  75101189:    512:   75125916:\n   2:     1664..    1919:   75072331..  75072586:    256:   75101190:\n   3:     1920..    2559:   75079112..  75079751:    640:   75072587:\n   4:     2560..    3135:   75096677..  75097252:    576:   75079752:\n   5:     3136..    3639:   75081536..  75082039:    504:   75097253: last,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib: 6 extents found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   73208960..  73212599:   3640:             last,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   74745580..  74749432:   3853:             last,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   74749433..  74753285:   3853:             last,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   74631045..  74634684:   3640:             last,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   74575998..  74579637:   3640:             last,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found",
+          "post_fiemap": "Filesystem type is: 9123683e\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   73352858..  73356710:   3853:             last,shared,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   73352858..  73356710:   3853:             last,shared,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000000.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    1151:   75124764..  75125915:   1152:             shared\n   1:     1152..    1663:   75100678..  75101189:    512:   75125916: shared\n   2:     1664..    1919:   75072331..  75072586:    256:   75101190: shared\n   3:     1920..    2559:   75079112..  75079751:    640:   75072587: shared\n   4:     2560..    3135:   75096677..  75097252:    576:   75079752: shared\n   5:     3136..    3639:   75081536..  75082039:    504:   75097253: last,shared,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000001.rlib: 6 extents found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    1151:   75124764..  75125915:   1152:             shared\n   1:     1152..    1663:   75100678..  75101189:    512:   75125916: shared\n   2:     1664..    1919:   75072331..  75072586:    256:   75101190: shared\n   3:     1920..    2559:   75079112..  75079751:    640:   75072587: shared\n   4:     2560..    3135:   75096677..  75097252:    576:   75079752: shared\n   5:     3136..    3639:   75081536..  75082039:    504:   75097253: last,shared,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000001.rlib: 6 extents found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   74745580..  74749432:   3853:             last,shared,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib is 15778882 (3853 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3852:   74745580..  74749432:   3853:             last,shared,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000002.rlib: 1 extent found\nFile size of <trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   74631045..  74634684:   3640:             last,shared,eof\n<trial>/candidate/main/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found\nFile size of <trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib is 14908010 (3640 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..    3639:   74631045..  74634684:   3640:             last,shared,eof\n<trial>/candidate/linked/target/debug/deps/libzerocopy-0000000000000003.rlib: 1 extent found",
+          "bytes_accepted": 61373784,
+          "edit_checks": {
+            "path": "target/debug/deps/libzerocopy-0000000000000000.rlib",
+            "started_shared": true,
+            "both_write_directions": "passed"
+          }
+        }
+      },
+      "qualified_clicks": 4,
+      "whole_inside_4mib_calls": 0,
+      "apparent_scratch_bytes": 320552192,
+      "block": 2,
+      "order": [
+        "candidate",
+        "control"
+      ],
+      "load_before": [
+        41.92724609375,
+        41.3212890625,
+        32.81640625
+      ],
+      "load_after": [
+        23.537109375,
+        32.8828125,
+        31.02587890625
+      ]
+    }
+  ]
+}

@@ -34,8 +34,11 @@ def main():
     ):
         p.add_argument("--" + name, type=lambda v: Path(v).resolve(), required=True)
     p.add_argument("--worktrees", type=int, choices=(4, 12), default=4)
-    p.add_argument("--baseline", choices=("stock", "control"), default="stock")
+    p.add_argument(
+        "--baseline", choices=("stock", "control", "eager", "resident"), default="stock"
+    )
     p.add_argument("--cache", choices=("warm", "cold"), default="warm")
+    p.add_argument("--candidate-policy", choices=("eager", "resident"), default="eager")
     a = p.parse_args()
     assert not a.output.exists()
     studies = a.bench / "queue-compression"
@@ -60,6 +63,7 @@ def main():
         "workers": {arm: sha(getattr(a, arm)) for arm in ("control", "candidate")},
         "stock_git": a.baseline == "stock",
         "cold_maintenance": a.cache == "cold",
+        "candidate_policy": a.candidate_policy,
         "runner_sha256": sha(Path(__file__)),
         "guest_sha256": sha(Path(__file__).with_name("device_guest.py")),
         "kernel_sha256": sha(a.kernel),
@@ -132,7 +136,7 @@ def main():
                     "-drive",
                     f"file={volume},format=raw,if=virtio,cache=none",
                     "-append",
-                    f"root=/dev/vda rw init=/init console=ttyS0 quiet panic=1 arm={arm} position={i} trees={a.worktrees} cache={a.cache}",
+                    f"root=/dev/vda rw init=/init console=ttyS0 quiet panic=1 arm={arm} position={i} trees={a.worktrees} cache={a.cache} policy={a.candidate_policy}",
                 ],
                 capture_output=True,
                 text=True,
