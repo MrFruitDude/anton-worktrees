@@ -1,0 +1,3265 @@
+{
+  "filesystem": "btrfs",
+  "kernel": "7.2.15-1-omarchy",
+  "started_at": "2026-11-29T22:57:29.354687+00:00",
+  "binary": {
+    "baseline": {
+      "sha256": "1c82759084067bbdb2bc1910e5d3d7e910a1b88674333a1886f50d78649699bc"
+    },
+    "candidate": {
+      "sha256": "74193e0d9d8259d9c21e778163b004153f0073afe2c190fa316233e4cc97cb9a"
+    }
+  },
+  "method": {
+    "pairs_per_scenario": 8,
+    "groups_per_root": 8,
+    "leaves_per_group": 16,
+    "timing": "Sum of maintain subprocess calls through cursor completion",
+    "cache_policy": "Shared fixture per scenario, fresh state per arm; no cache flush",
+    "positive_policy": "Real linked worktrees with common repository explicitly excluded"
+  },
+  "scenarios": {
+    "negative": {
+      "positive_leaves": 0,
+      "negative_leaves": 128,
+      "summary": {
+        "wall_ns": {
+          "baseline_median": 13932387.0,
+          "candidate_median": 10910200.0,
+          "paired_difference_median": 3314672.5
+        },
+        "child_cpu_seconds": {
+          "baseline_median": 0.008501500000000009,
+          "candidate_median": 0.005168499999999996,
+          "paired_difference_median": 0.0033495000000000053
+        },
+        "passes": {
+          "baseline_median": 3.0,
+          "candidate_median": 3.0,
+          "paired_difference_median": 0.0
+        }
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993079
+            },
+            "passes": 3,
+            "wall_ns": 14665947,
+            "child_cpu_seconds": 0.008812000000000004,
+            "pass_timings": [
+              {
+                "wall_ns": 5682234,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0032930000000000043
+              },
+              {
+                "wall_ns": 5134403,
+                "child_user_seconds": 0.0011300000000000025,
+                "child_system_seconds": 0.002241
+              },
+              {
+                "wall_ns": 3849310,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002147999999999997
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993079
+            },
+            "passes": 3,
+            "wall_ns": 10608901,
+            "child_cpu_seconds": 0.005446000000000003,
+            "pass_timings": [
+              {
+                "wall_ns": 3533105,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0018840000000000037
+              },
+              {
+                "wall_ns": 3604645,
+                "child_user_seconds": 0.0019080000000000034,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 3471151,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0016539999999999958
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993079
+            },
+            "passes": 3,
+            "wall_ns": 11702041,
+            "child_cpu_seconds": 0.005058,
+            "pass_timings": [
+              {
+                "wall_ns": 3443588,
+                "child_user_seconds": 0.001688000000000002,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 4162632,
+                "child_user_seconds": 0.0006099999999999994,
+                "child_system_seconds": 0.001230999999999996
+              },
+              {
+                "wall_ns": 4095821,
+                "child_user_seconds": 0.0007680000000000048,
+                "child_system_seconds": 0.0007609999999999978
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993079
+            },
+            "passes": 3,
+            "wall_ns": 13798789,
+            "child_cpu_seconds": 0.008620999999999997,
+            "pass_timings": [
+              {
+                "wall_ns": 4965432,
+                "child_user_seconds": 0.002144,
+                "child_system_seconds": 0.0010649999999999965
+              },
+              {
+                "wall_ns": 4943088,
+                "child_user_seconds": 0.0021930000000000005,
+                "child_system_seconds": 0.0010970000000000008
+              },
+              {
+                "wall_ns": 3890269,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002121999999999999
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 13265803,
+            "child_cpu_seconds": 0.008246000000000003,
+            "pass_timings": [
+              {
+                "wall_ns": 4781071,
+                "child_user_seconds": 0.001570999999999996,
+                "child_system_seconds": 0.001570000000000002
+              },
+              {
+                "wall_ns": 4819868,
+                "child_user_seconds": 0.0010760000000000006,
+                "child_system_seconds": 0.002132000000000009
+              },
+              {
+                "wall_ns": 3664864,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.001896999999999996
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 11241207,
+            "child_cpu_seconds": 0.004957000000000003,
+            "pass_timings": [
+              {
+                "wall_ns": 3465580,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0017009999999999942
+              },
+              {
+                "wall_ns": 3947052,
+                "child_user_seconds": 0.0008630000000000027,
+                "child_system_seconds": 0.0008589999999999987
+              },
+              {
+                "wall_ns": 3828575,
+                "child_user_seconds": 0.0007650000000000018,
+                "child_system_seconds": 0.0007690000000000058
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 10827058,
+            "child_cpu_seconds": 0.005363999999999994,
+            "pass_timings": [
+              {
+                "wall_ns": 3614347,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.001801999999999998
+              },
+              {
+                "wall_ns": 3700613,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0019419999999999993
+              },
+              {
+                "wall_ns": 3512098,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0016199999999999964
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 14118507,
+            "child_cpu_seconds": 0.00871899999999999,
+            "pass_timings": [
+              {
+                "wall_ns": 5164692,
+                "child_user_seconds": 0.0011160000000000059,
+                "child_system_seconds": 0.002243999999999996
+              },
+              {
+                "wall_ns": 4980016,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.003266000000000005
+              },
+              {
+                "wall_ns": 3973799,
+                "child_user_seconds": 0.0010369999999999963,
+                "child_system_seconds": 0.0010559999999999875
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 14065985,
+            "child_cpu_seconds": 0.008522000000000002,
+            "pass_timings": [
+              {
+                "wall_ns": 5332311,
+                "child_user_seconds": 0.003261,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 5037924,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.003272999999999998
+              },
+              {
+                "wall_ns": 3695750,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0019880000000000037
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 10545980,
+            "child_cpu_seconds": 0.005080999999999995,
+            "pass_timings": [
+              {
+                "wall_ns": 3655852,
+                "child_user_seconds": 0.0005989999999999954,
+                "child_system_seconds": 0.0011770000000000114
+              },
+              {
+                "wall_ns": 3549575,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0017699999999999938
+              },
+              {
+                "wall_ns": 3340553,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0015349999999999947
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 11762583,
+            "child_cpu_seconds": 0.005203999999999993,
+            "pass_timings": [
+              {
+                "wall_ns": 3632415,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.001787999999999998
+              },
+              {
+                "wall_ns": 3655156,
+                "child_user_seconds": 0.00046399999999999914,
+                "child_system_seconds": 0.0013810000000000072
+              },
+              {
+                "wall_ns": 4475012,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.001570999999999989
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 13642060,
+            "child_cpu_seconds": 0.008460999999999982,
+            "pass_timings": [
+              {
+                "wall_ns": 4706919,
+                "child_user_seconds": 0.0015410000000000007,
+                "child_system_seconds": 0.0015359999999999818
+              },
+              {
+                "wall_ns": 5093001,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.003253000000000006
+              },
+              {
+                "wall_ns": 3842140,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002130999999999994
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 7,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 16166849,
+            "child_cpu_seconds": 0.008481000000000016,
+            "pass_timings": [
+              {
+                "wall_ns": 5067577,
+                "child_user_seconds": 0.003166000000000002,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 6147970,
+                "child_user_seconds": 0.0021890000000000104,
+                "child_system_seconds": 0.0010860000000000036
+              },
+              {
+                "wall_ns": 4951302,
+                "child_user_seconds": 0.00204,
+                "child_system_seconds": 0.0
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 10993342,
+            "child_cpu_seconds": 0.00528300000000001,
+            "pass_timings": [
+              {
+                "wall_ns": 3524483,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0016710000000000058
+              },
+              {
+                "wall_ns": 3460442,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0017739999999999978
+              },
+              {
+                "wall_ns": 4008417,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0018380000000000063
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 8,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 10089643,
+            "child_cpu_seconds": 0.005132999999999999,
+            "pass_timings": [
+              {
+                "wall_ns": 3318057,
+                "child_user_seconds": 0.0017589999999999967,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 3655108,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0018519999999999925
+              },
+              {
+                "wall_ns": 3116478,
+                "child_user_seconds": 0.0015220000000000095,
+                "child_system_seconds": 0.0
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 3,
+            "wall_ns": 13427539,
+            "child_cpu_seconds": 0.008477000000000012,
+            "pass_timings": [
+              {
+                "wall_ns": 4791941,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.003155000000000019
+              },
+              {
+                "wall_ns": 4943515,
+                "child_user_seconds": 0.0022080000000000016,
+                "child_system_seconds": 0.0011029999999999929
+              },
+              {
+                "wall_ns": 3692083,
+                "child_user_seconds": 0.001006999999999994,
+                "child_system_seconds": 0.0010040000000000049
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [],
+              "trusted_roots": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "mixed": {
+      "positive_leaves": 32,
+      "negative_leaves": 96,
+      "summary": {
+        "wall_ns": {
+          "baseline_median": 25593759.5,
+          "candidate_median": 20363219.5,
+          "paired_difference_median": 2623695.0
+        },
+        "child_cpu_seconds": {
+          "baseline_median": 0.01218799999999999,
+          "candidate_median": 0.009515499999999996,
+          "paired_difference_median": 0.0027004999999999807
+        },
+        "passes": {
+          "baseline_median": 5.0,
+          "candidate_median": 5.0,
+          "paired_difference_median": 0.0
+        }
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 25746023,
+            "child_cpu_seconds": 0.012976000000000015,
+            "pass_timings": [
+              {
+                "wall_ns": 4862007,
+                "child_user_seconds": 0.0008729999999999849,
+                "child_system_seconds": 0.00173300000000004
+              },
+              {
+                "wall_ns": 6439151,
+                "child_user_seconds": 0.0010060000000000069,
+                "child_system_seconds": 0.001986999999999961
+              },
+              {
+                "wall_ns": 5462217,
+                "child_user_seconds": 0.0014039999999999886,
+                "child_system_seconds": 0.0014000000000000123
+              },
+              {
+                "wall_ns": 5398180,
+                "child_user_seconds": 0.0014340000000000186,
+                "child_system_seconds": 0.0014170000000000016
+              },
+              {
+                "wall_ns": 3584468,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0017220000000000013
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 22118587,
+            "child_cpu_seconds": 0.009541999999999967,
+            "pass_timings": [
+              {
+                "wall_ns": 3613967,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0020299999999999763
+              },
+              {
+                "wall_ns": 4054919,
+                "child_user_seconds": 0.0009839999999999849,
+                "child_system_seconds": 0.0009830000000000116
+              },
+              {
+                "wall_ns": 5262916,
+                "child_user_seconds": 0.0006899999999999962,
+                "child_system_seconds": 0.0013940000000000063
+              },
+              {
+                "wall_ns": 4744949,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0019040000000000168
+              },
+              {
+                "wall_ns": 4441836,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.001556999999999975
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 23308659,
+            "child_cpu_seconds": 0.010347000000000023,
+            "pass_timings": [
+              {
+                "wall_ns": 4174577,
+                "child_user_seconds": 0.0010290000000000021,
+                "child_system_seconds": 0.0010290000000000021
+              },
+              {
+                "wall_ns": 3740669,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0020809999999999995
+              },
+              {
+                "wall_ns": 6740508,
+                "child_user_seconds": 0.0012140000000000206,
+                "child_system_seconds": 0.0012139999999999929
+              },
+              {
+                "wall_ns": 4407677,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021540000000000448
+              },
+              {
+                "wall_ns": 4245228,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0016259999999999608
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 23113910,
+            "child_cpu_seconds": 0.011706999999999995,
+            "pass_timings": [
+              {
+                "wall_ns": 5143348,
+                "child_user_seconds": 0.0012510000000000021,
+                "child_system_seconds": 0.0012469999999999981
+              },
+              {
+                "wall_ns": 4865541,
+                "child_user_seconds": 0.0012520000000000031,
+                "child_system_seconds": 0.0012780000000000014
+              },
+              {
+                "wall_ns": 4264488,
+                "child_user_seconds": 0.0012959999999999916,
+                "child_system_seconds": 0.001328999999999969
+              },
+              {
+                "wall_ns": 4712722,
+                "child_user_seconds": 0.0013039999999999996,
+                "child_system_seconds": 0.0012900000000000134
+              },
+              {
+                "wall_ns": 4127811,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0014600000000000168
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 21651017,
+            "child_cpu_seconds": 0.012090000000000017,
+            "pass_timings": [
+              {
+                "wall_ns": 4807932,
+                "child_user_seconds": 0.0008660000000000057,
+                "child_system_seconds": 0.0017699999999999938
+              },
+              {
+                "wall_ns": 4533733,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0026309999999999945
+              },
+              {
+                "wall_ns": 4474621,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0026490000000000125
+              },
+              {
+                "wall_ns": 4546850,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0026680000000000037
+              },
+              {
+                "wall_ns": 3287881,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0015060000000000073
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 20031063,
+            "child_cpu_seconds": 0.009389000000000036,
+            "pass_timings": [
+              {
+                "wall_ns": 3591330,
+                "child_user_seconds": 0.0018710000000000115,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 4779896,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0020200000000000218
+              },
+              {
+                "wall_ns": 3927126,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002002999999999977
+              },
+              {
+                "wall_ns": 4067165,
+                "child_user_seconds": 0.0009709999999999996,
+                "child_system_seconds": 0.0009760000000000324
+              },
+              {
+                "wall_ns": 3665546,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0015479999999999938
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 18367434,
+            "child_cpu_seconds": 0.009386000000000033,
+            "pass_timings": [
+              {
+                "wall_ns": 3576031,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0019319999999999893
+              },
+              {
+                "wall_ns": 3693441,
+                "child_user_seconds": 0.0019740000000000035,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 3691442,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0020200000000000218
+              },
+              {
+                "wall_ns": 3997388,
+                "child_user_seconds": 0.0009909999999999919,
+                "child_system_seconds": 0.0010100000000000109
+              },
+              {
+                "wall_ns": 3409132,
+                "child_user_seconds": 0.0004820000000000102,
+                "child_system_seconds": 0.0009770000000000056
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 25441496,
+            "child_cpu_seconds": 0.012086000000000013,
+            "pass_timings": [
+              {
+                "wall_ns": 5545500,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0025149999999999895
+              },
+              {
+                "wall_ns": 5273900,
+                "child_user_seconds": 0.0013279999999999959,
+                "child_system_seconds": 0.0012900000000000134
+              },
+              {
+                "wall_ns": 6088429,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002624000000000015
+              },
+              {
+                "wall_ns": 4769270,
+                "child_user_seconds": 0.0014280000000000126,
+                "child_system_seconds": 0.001432999999999962
+              },
+              {
+                "wall_ns": 3764397,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0014680000000000248
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 25748265,
+            "child_cpu_seconds": 0.011828000000000005,
+            "pass_timings": [
+              {
+                "wall_ns": 5515893,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0025000000000000022
+              },
+              {
+                "wall_ns": 4978000,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002473000000000003
+              },
+              {
+                "wall_ns": 4316626,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024679999999999702
+              },
+              {
+                "wall_ns": 6575537,
+                "child_user_seconds": 0.0009029999999999871,
+                "child_system_seconds": 0.001833000000000029
+              },
+              {
+                "wall_ns": 4362209,
+                "child_user_seconds": 0.0016510000000000136,
+                "child_system_seconds": 0.0
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 24135874,
+            "child_cpu_seconds": 0.009377999999999997,
+            "pass_timings": [
+              {
+                "wall_ns": 4730043,
+                "child_user_seconds": 0.0009210000000000051,
+                "child_system_seconds": 0.0009259999999999824
+              },
+              {
+                "wall_ns": 5327082,
+                "child_user_seconds": 0.0019339999999999913,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 4685331,
+                "child_user_seconds": 0.0010030000000000039,
+                "child_system_seconds": 0.0009810000000000096
+              },
+              {
+                "wall_ns": 3941844,
+                "child_user_seconds": 0.0009280000000000121,
+                "child_system_seconds": 0.0009389999999999676
+              },
+              {
+                "wall_ns": 5451574,
+                "child_user_seconds": 0.0003509999999999902,
+                "child_system_seconds": 0.001395000000000035
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 19839848,
+            "child_cpu_seconds": 0.009489000000000025,
+            "pass_timings": [
+              {
+                "wall_ns": 4157569,
+                "child_user_seconds": 0.0009699999999999986,
+                "child_system_seconds": 0.0009900000000000464
+              },
+              {
+                "wall_ns": 4262421,
+                "child_user_seconds": 0.0019969999999999988,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 3901790,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.001978999999999953
+              },
+              {
+                "wall_ns": 3883695,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021140000000000048
+              },
+              {
+                "wall_ns": 3634373,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0014390000000000236
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 26503079,
+            "child_cpu_seconds": 0.01247599999999996,
+            "pass_timings": [
+              {
+                "wall_ns": 4607512,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002705000000000013
+              },
+              {
+                "wall_ns": 5703996,
+                "child_user_seconds": 0.0012959999999999916,
+                "child_system_seconds": 0.0012939999999999618
+              },
+              {
+                "wall_ns": 6220553,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002615000000000034
+              },
+              {
+                "wall_ns": 6160400,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.00276299999999996
+              },
+              {
+                "wall_ns": 3810618,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.001802999999999999
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 7,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 26646787,
+            "child_cpu_seconds": 0.01288499999999998,
+            "pass_timings": [
+              {
+                "wall_ns": 5617509,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0026299999999999657
+              },
+              {
+                "wall_ns": 5124979,
+                "child_user_seconds": 0.0014399999999999968,
+                "child_system_seconds": 0.0014089999999999936
+              },
+              {
+                "wall_ns": 5562183,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002968000000000026
+              },
+              {
+                "wall_ns": 5239806,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0026169999999999805
+              },
+              {
+                "wall_ns": 5102310,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.001821000000000017
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 20266519,
+            "child_cpu_seconds": 0.010151000000000021,
+            "pass_timings": [
+              {
+                "wall_ns": 3433969,
+                "child_user_seconds": 0.0018660000000000065,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 4916008,
+                "child_user_seconds": 0.0011499999999999844,
+                "child_system_seconds": 0.0011419999999999764
+              },
+              {
+                "wall_ns": 4358701,
+                "child_user_seconds": 0.0010070000000000079,
+                "child_system_seconds": 0.0010040000000000049
+              },
+              {
+                "wall_ns": 3974020,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022150000000000225
+              },
+              {
+                "wall_ns": 3583821,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0017670000000000186
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 8,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 20459920,
+            "child_cpu_seconds": 0.010264999999999996,
+            "pass_timings": [
+              {
+                "wall_ns": 3816633,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002041000000000015
+              },
+              {
+                "wall_ns": 3976352,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023179999999999867
+              },
+              {
+                "wall_ns": 4655891,
+                "child_user_seconds": 0.0007569999999999799,
+                "child_system_seconds": 0.0015040000000000053
+              },
+              {
+                "wall_ns": 4351072,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021059999999999968
+              },
+              {
+                "wall_ns": 3659972,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0015390000000000126
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993080
+            },
+            "passes": 5,
+            "wall_ns": 21447010,
+            "child_cpu_seconds": 0.012285999999999964,
+            "pass_timings": [
+              {
+                "wall_ns": 4421840,
+                "child_user_seconds": 0.0005560000000000009,
+                "child_system_seconds": 0.0022240000000000038
+              },
+              {
+                "wall_ns": 4577810,
+                "child_user_seconds": 0.0013979999999999826,
+                "child_system_seconds": 0.0014109999999999956
+              },
+              {
+                "wall_ns": 4542418,
+                "child_user_seconds": 0.0013170000000000126,
+                "child_system_seconds": 0.0012959999999999638
+              },
+              {
+                "wall_ns": 4358793,
+                "child_user_seconds": 0.002597999999999989,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 3546149,
+                "child_user_seconds": 0.001486000000000015,
+                "child_system_seconds": 0.0
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "mixed/.source/.git"
+              ],
+              "trusted_roots": [
+                "mixed"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "all-positive": {
+      "positive_leaves": 128,
+      "negative_leaves": 0,
+      "summary": {
+        "wall_ns": {
+          "baseline_median": 145374075.5,
+          "candidate_median": 140047714.5,
+          "paired_difference_median": -1435897.0
+        },
+        "child_cpu_seconds": {
+          "baseline_median": 0.04079949999999999,
+          "candidate_median": 0.03995499999999996,
+          "paired_difference_median": 0.001302999999999943
+        },
+        "passes": {
+          "baseline_median": 17.0,
+          "candidate_median": 17.0,
+          "paired_difference_median": 0.0
+        }
+      },
+      "pairs": [
+        {
+          "pair": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993083
+            },
+            "passes": 17,
+            "wall_ns": 146135074,
+            "child_cpu_seconds": 0.047023999999999955,
+            "pass_timings": [
+              {
+                "wall_ns": 11726314,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0032839999999998426
+              },
+              {
+                "wall_ns": 6750831,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024210000000000065
+              },
+              {
+                "wall_ns": 8699917,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0025129999999999875
+              },
+              {
+                "wall_ns": 9251629,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023980000000001223
+              },
+              {
+                "wall_ns": 6077850,
+                "child_user_seconds": 0.0012179999999999414,
+                "child_system_seconds": 0.0011769999999999836
+              },
+              {
+                "wall_ns": 6080189,
+                "child_user_seconds": 0.0007089999999999597,
+                "child_system_seconds": 0.001435000000000075
+              },
+              {
+                "wall_ns": 13657337,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002486999999999906
+              },
+              {
+                "wall_ns": 10225293,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022580000000000933
+              },
+              {
+                "wall_ns": 7720370,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002562999999999871
+              },
+              {
+                "wall_ns": 8681358,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024090000000001055
+              },
+              {
+                "wall_ns": 16362536,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.007932999999999968
+              },
+              {
+                "wall_ns": 8208620,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0030090000000000394
+              },
+              {
+                "wall_ns": 7837494,
+                "child_user_seconds": 0.001675000000000093,
+                "child_system_seconds": 0.0008420000000000094
+              },
+              {
+                "wall_ns": 5754208,
+                "child_user_seconds": 0.0022439999999999127,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 4576012,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022579999999998712
+              },
+              {
+                "wall_ns": 6253954,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022490000000001675
+              },
+              {
+                "wall_ns": 8271162,
+                "child_user_seconds": 0.0006540000000000434,
+                "child_system_seconds": 0.0012879999999999558
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993083
+            },
+            "passes": 17,
+            "wall_ns": 148482961,
+            "child_cpu_seconds": 0.042287000000000075,
+            "pass_timings": [
+              {
+                "wall_ns": 6138446,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022410000000001595
+              },
+              {
+                "wall_ns": 19868699,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002658999999999967
+              },
+              {
+                "wall_ns": 7531353,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023900000000001143
+              },
+              {
+                "wall_ns": 5607712,
+                "child_user_seconds": 0.0005710000000000992,
+                "child_system_seconds": 0.001690999999999887
+              },
+              {
+                "wall_ns": 8084956,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002331000000000083
+              },
+              {
+                "wall_ns": 9696581,
+                "child_user_seconds": 0.002274999999999916,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 8199707,
+                "child_user_seconds": 0.0008259999999999934,
+                "child_system_seconds": 0.0016199999999999548
+              },
+              {
+                "wall_ns": 8273118,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024009999999998755
+              },
+              {
+                "wall_ns": 8265016,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002423000000000064
+              },
+              {
+                "wall_ns": 8580240,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023930000000000895
+              },
+              {
+                "wall_ns": 7569459,
+                "child_user_seconds": 0.0009230000000000071,
+                "child_system_seconds": 0.0018219999999999903
+              },
+              {
+                "wall_ns": 11925241,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024489999999999235
+              },
+              {
+                "wall_ns": 8310480,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002447000000000088
+              },
+              {
+                "wall_ns": 7935384,
+                "child_user_seconds": 0.000496000000000052,
+                "child_system_seconds": 0.0019409999999999705
+              },
+              {
+                "wall_ns": 7559878,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0027010000000000645
+              },
+              {
+                "wall_ns": 10223182,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0038049999999998363
+              },
+              {
+                "wall_ns": 4713509,
+                "child_user_seconds": 0.0018819999999999393,
+                "child_system_seconds": 0.0
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993083
+            },
+            "passes": 17,
+            "wall_ns": 145136984,
+            "child_cpu_seconds": 0.04003499999999993,
+            "pass_timings": [
+              {
+                "wall_ns": 13188223,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0025479999999999947
+              },
+              {
+                "wall_ns": 5901321,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002298999999999829
+              },
+              {
+                "wall_ns": 6997910,
+                "child_user_seconds": 0.0008060000000000844,
+                "child_system_seconds": 0.0015330000000002286
+              },
+              {
+                "wall_ns": 11517070,
+                "child_user_seconds": 0.0010949999999999571,
+                "child_system_seconds": 0.0010919999999998709
+              },
+              {
+                "wall_ns": 4951362,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002307000000000059
+              },
+              {
+                "wall_ns": 7001862,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002283000000000035
+              },
+              {
+                "wall_ns": 11946016,
+                "child_user_seconds": 0.002387000000000028,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 7260457,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022719999999998297
+              },
+              {
+                "wall_ns": 8155689,
+                "child_user_seconds": 0.001182999999999934,
+                "child_system_seconds": 0.0011820000000000164
+              },
+              {
+                "wall_ns": 7037234,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024340000000000472
+              },
+              {
+                "wall_ns": 10652971,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0026090000000000835
+              },
+              {
+                "wall_ns": 9652409,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0025100000000000122
+              },
+              {
+                "wall_ns": 12775983,
+                "child_user_seconds": 0.0008540000000000214,
+                "child_system_seconds": 0.0016659999999999453
+              },
+              {
+                "wall_ns": 6829847,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023370000000000335
+              },
+              {
+                "wall_ns": 7623785,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024049999999999905
+              },
+              {
+                "wall_ns": 8004024,
+                "child_user_seconds": 0.0016249999999999876,
+                "child_system_seconds": 0.0008029999999998871
+              },
+              {
+                "wall_ns": 5640821,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0018050000000000566
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993083
+            },
+            "passes": 17,
+            "wall_ns": 144613077,
+            "child_cpu_seconds": 0.04056000000000004,
+            "pass_timings": [
+              {
+                "wall_ns": 8106271,
+                "child_user_seconds": 0.0022739999999999982,
+                "child_system_seconds": 0.0011330000000000506
+              },
+              {
+                "wall_ns": 7142301,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022780000000000022
+              },
+              {
+                "wall_ns": 7560461,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002325999999999828
+              },
+              {
+                "wall_ns": 8863906,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023280000000001078
+              },
+              {
+                "wall_ns": 10238197,
+                "child_user_seconds": 0.002431000000000072,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 7963902,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023839999999999417
+              },
+              {
+                "wall_ns": 7342077,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002323000000000075
+              },
+              {
+                "wall_ns": 8099545,
+                "child_user_seconds": 0.0007229999999999182,
+                "child_system_seconds": 0.0014220000000000343
+              },
+              {
+                "wall_ns": 9102097,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002275000000000027
+              },
+              {
+                "wall_ns": 8441916,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021639999999998327
+              },
+              {
+                "wall_ns": 6855147,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002202999999999955
+              },
+              {
+                "wall_ns": 10303733,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021880000000000788
+              },
+              {
+                "wall_ns": 13114990,
+                "child_user_seconds": 0.001567000000000096,
+                "child_system_seconds": 0.0015799999999999148
+              },
+              {
+                "wall_ns": 9266867,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022340000000000693
+              },
+              {
+                "wall_ns": 9068971,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022610000000000685
+              },
+              {
+                "wall_ns": 6407170,
+                "child_user_seconds": 0.0011729999999999796,
+                "child_system_seconds": 0.0011680000000000579
+              },
+              {
+                "wall_ns": 6735526,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021249999999999325
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993083
+            },
+            "passes": 17,
+            "wall_ns": 158835577,
+            "child_cpu_seconds": 0.05103500000000005,
+            "pass_timings": [
+              {
+                "wall_ns": 8822432,
+                "child_user_seconds": 0.0006429999999999492,
+                "child_system_seconds": 0.0018800000000001038
+              },
+              {
+                "wall_ns": 12920023,
+                "child_user_seconds": 0.0007960000000000189,
+                "child_system_seconds": 0.0023439999999999017
+              },
+              {
+                "wall_ns": 7732545,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0035400000000000986
+              },
+              {
+                "wall_ns": 9025996,
+                "child_user_seconds": 0.0008170000000000677,
+                "child_system_seconds": 0.0031289999999999374
+              },
+              {
+                "wall_ns": 11617178,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.003235000000000099
+              },
+              {
+                "wall_ns": 8701386,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002966999999999942
+              },
+              {
+                "wall_ns": 6885380,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0025040000000000617
+              },
+              {
+                "wall_ns": 7990935,
+                "child_user_seconds": 0.0009859999999999314,
+                "child_system_seconds": 0.0019359999999999378
+              },
+              {
+                "wall_ns": 8646566,
+                "child_user_seconds": 0.0018700000000000383,
+                "child_system_seconds": 0.0018569999999999975
+              },
+              {
+                "wall_ns": 9913115,
+                "child_user_seconds": 0.0014880000000000448,
+                "child_system_seconds": 0.0015000000000000568
+              },
+              {
+                "wall_ns": 8875777,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0025239999999999707
+              },
+              {
+                "wall_ns": 15258976,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0032449999999999424
+              },
+              {
+                "wall_ns": 7978077,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024420000000000552
+              },
+              {
+                "wall_ns": 8924466,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0029120000000000257
+              },
+              {
+                "wall_ns": 11156573,
+                "child_user_seconds": 0.0009959999999999969,
+                "child_system_seconds": 0.001954999999999929
+              },
+              {
+                "wall_ns": 8481038,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0038080000000000336
+              },
+              {
+                "wall_ns": 5905114,
+                "child_user_seconds": 0.0016609999999999125,
+                "child_system_seconds": 0.0
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993083
+            },
+            "passes": 17,
+            "wall_ns": 133305809,
+            "child_cpu_seconds": 0.03879300000000008,
+            "pass_timings": [
+              {
+                "wall_ns": 6792249,
+                "child_user_seconds": 0.0021819999999999062,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 8711593,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021459999999999813
+              },
+              {
+                "wall_ns": 8602324,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021739999999998982
+              },
+              {
+                "wall_ns": 9734731,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022400000000000198
+              },
+              {
+                "wall_ns": 9682139,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023040000000000838
+              },
+              {
+                "wall_ns": 7422897,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021780000000000133
+              },
+              {
+                "wall_ns": 8331566,
+                "child_user_seconds": 0.0008270000000000222,
+                "child_system_seconds": 0.0016179999999998973
+              },
+              {
+                "wall_ns": 12566128,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0026680000000001147
+              },
+              {
+                "wall_ns": 7757449,
+                "child_user_seconds": 0.0006140000000000034,
+                "child_system_seconds": 0.001802999999999999
+              },
+              {
+                "wall_ns": 7985867,
+                "child_user_seconds": 0.0022920000000000718,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 8784810,
+                "child_user_seconds": 0.001210999999999962,
+                "child_system_seconds": 0.0012090000000000156
+              },
+              {
+                "wall_ns": 6505859,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023519999999999097
+              },
+              {
+                "wall_ns": 6188819,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023690000000000655
+              },
+              {
+                "wall_ns": 6221532,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022100000000000453
+              },
+              {
+                "wall_ns": 6482296,
+                "child_user_seconds": 0.0005939999999999834,
+                "child_system_seconds": 0.0017529999999998935
+              },
+              {
+                "wall_ns": 6053163,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022690000000000765
+              },
+              {
+                "wall_ns": 5482387,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0017800000000001148
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993084
+            },
+            "passes": 17,
+            "wall_ns": 134958445,
+            "child_cpu_seconds": 0.03880900000000009,
+            "pass_timings": [
+              {
+                "wall_ns": 5652040,
+                "child_user_seconds": 0.0010850000000000026,
+                "child_system_seconds": 0.0011070000000001912
+              },
+              {
+                "wall_ns": 7340767,
+                "child_user_seconds": 0.0007679999999999909,
+                "child_system_seconds": 0.0014769999999999506
+              },
+              {
+                "wall_ns": 8501817,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022609999999998465
+              },
+              {
+                "wall_ns": 6193340,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021450000000000635
+              },
+              {
+                "wall_ns": 6948946,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022450000000000525
+              },
+              {
+                "wall_ns": 5326187,
+                "child_user_seconds": 0.0023239999999999927,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 5367828,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002271000000000134
+              },
+              {
+                "wall_ns": 5230743,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021739999999998982
+              },
+              {
+                "wall_ns": 7522208,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0025049999999999795
+              },
+              {
+                "wall_ns": 12379890,
+                "child_user_seconds": 0.0008090000000000597,
+                "child_system_seconds": 0.0016449999999998965
+              },
+              {
+                "wall_ns": 8798847,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024200000000000887
+              },
+              {
+                "wall_ns": 14983043,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002341999999999844
+              },
+              {
+                "wall_ns": 6551914,
+                "child_user_seconds": 0.0007439999999999669,
+                "child_system_seconds": 0.001475000000000115
+              },
+              {
+                "wall_ns": 9314198,
+                "child_user_seconds": 0.0011689999999999756,
+                "child_system_seconds": 0.0011209999999999276
+              },
+              {
+                "wall_ns": 7818476,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023900000000001143
+              },
+              {
+                "wall_ns": 9838652,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023459999999999592
+              },
+              {
+                "wall_ns": 7189549,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0019860000000000433
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993084
+            },
+            "passes": 17,
+            "wall_ns": 122034877,
+            "child_cpu_seconds": 0.04088999999999987,
+            "pass_timings": [
+              {
+                "wall_ns": 8330543,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023809999999999665
+              },
+              {
+                "wall_ns": 6570377,
+                "child_user_seconds": 0.0011849999999999916,
+                "child_system_seconds": 0.0011840000000000739
+              },
+              {
+                "wall_ns": 8551782,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002361999999999753
+              },
+              {
+                "wall_ns": 7157163,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023120000000000918
+              },
+              {
+                "wall_ns": 6618755,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002239000000000102
+              },
+              {
+                "wall_ns": 5949272,
+                "child_user_seconds": 0.0011200000000000099,
+                "child_system_seconds": 0.0011039999999999939
+              },
+              {
+                "wall_ns": 6025136,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022399999999997977
+              },
+              {
+                "wall_ns": 7018519,
+                "child_user_seconds": 0.00214700000000001,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 7021047,
+                "child_user_seconds": 0.0022059999999999302,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 6951753,
+                "child_user_seconds": 0.0014440000000000008,
+                "child_system_seconds": 0.0007370000000002097
+              },
+              {
+                "wall_ns": 6389709,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022499999999998632
+              },
+              {
+                "wall_ns": 4524408,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002139000000000113
+              },
+              {
+                "wall_ns": 5442617,
+                "child_user_seconds": 0.0005789999999999962,
+                "child_system_seconds": 0.001698999999999895
+              },
+              {
+                "wall_ns": 8969703,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021850000000001035
+              },
+              {
+                "wall_ns": 9717104,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002869999999999928
+              },
+              {
+                "wall_ns": 12213022,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.004570999999999881
+              },
+              {
+                "wall_ns": 4583967,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0019360000000001598
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993084
+            },
+            "passes": 17,
+            "wall_ns": 112360196,
+            "child_cpu_seconds": 0.03740499999999991,
+            "pass_timings": [
+              {
+                "wall_ns": 5042796,
+                "child_user_seconds": 0.0021539999999999893,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 4216988,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021019999999998262
+              },
+              {
+                "wall_ns": 4985296,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.00205500000000014
+              },
+              {
+                "wall_ns": 5042803,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0020519999999999428
+              },
+              {
+                "wall_ns": 6686177,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023160000000002068
+              },
+              {
+                "wall_ns": 4285355,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002074999999999827
+              },
+              {
+                "wall_ns": 5768207,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002199000000000062
+              },
+              {
+                "wall_ns": 3956487,
+                "child_user_seconds": 0.0011189999999999811,
+                "child_system_seconds": 0.0010989999999999611
+              },
+              {
+                "wall_ns": 8626877,
+                "child_user_seconds": 0.0011769999999999836,
+                "child_system_seconds": 0.0011710000000000331
+              },
+              {
+                "wall_ns": 7082508,
+                "child_user_seconds": 0.0011120000000000019,
+                "child_system_seconds": 0.0011200000000000099
+              },
+              {
+                "wall_ns": 7331213,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002306999999999837
+              },
+              {
+                "wall_ns": 10470006,
+                "child_user_seconds": 0.0022760000000000558,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 6594688,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024130000000002205
+              },
+              {
+                "wall_ns": 7645317,
+                "child_user_seconds": 0.0011400000000000299,
+                "child_system_seconds": 0.0011559999999999349
+              },
+              {
+                "wall_ns": 8335322,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023519999999999097
+              },
+              {
+                "wall_ns": 10182002,
+                "child_user_seconds": 0.0011199999999998989,
+                "child_system_seconds": 0.0011150000000001992
+              },
+              {
+                "wall_ns": 6108154,
+                "child_user_seconds": 0.0008850000000000247,
+                "child_system_seconds": 0.0008899999999998354
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993084
+            },
+            "passes": 17,
+            "wall_ns": 128864231,
+            "child_cpu_seconds": 0.0418879999999997,
+            "pass_timings": [
+              {
+                "wall_ns": 5706049,
+                "child_user_seconds": 0.0011120000000000019,
+                "child_system_seconds": 0.0010819999999998053
+              },
+              {
+                "wall_ns": 8065791,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022860000000000102
+              },
+              {
+                "wall_ns": 5345639,
+                "child_user_seconds": 0.0005550000000000832,
+                "child_system_seconds": 0.0017139999999999933
+              },
+              {
+                "wall_ns": 5108200,
+                "child_user_seconds": 0.0007570000000000077,
+                "child_system_seconds": 0.0014890000000000736
+              },
+              {
+                "wall_ns": 7427366,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023130000000000095
+              },
+              {
+                "wall_ns": 9261934,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002445999999999948
+              },
+              {
+                "wall_ns": 5450785,
+                "child_user_seconds": 0.0007840000000000069,
+                "child_system_seconds": 0.001554999999999973
+              },
+              {
+                "wall_ns": 9006067,
+                "child_user_seconds": 0.0008759999999999879,
+                "child_system_seconds": 0.0018410000000002036
+              },
+              {
+                "wall_ns": 11258499,
+                "child_user_seconds": 0.0009629999999999361,
+                "child_system_seconds": 0.002886999999999862
+              },
+              {
+                "wall_ns": 10579741,
+                "child_user_seconds": 0.0015410000000000146,
+                "child_system_seconds": 0.001898999999999873
+              },
+              {
+                "wall_ns": 6659914,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023690000000000655
+              },
+              {
+                "wall_ns": 11248267,
+                "child_user_seconds": 0.0006040000000000489,
+                "child_system_seconds": 0.0017769999999999175
+              },
+              {
+                "wall_ns": 6229982,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002387000000000139
+              },
+              {
+                "wall_ns": 7561396,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.00223899999999988
+              },
+              {
+                "wall_ns": 6248958,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002271000000000134
+              },
+              {
+                "wall_ns": 7171941,
+                "child_user_seconds": 0.0011099999999999444,
+                "child_system_seconds": 0.0010980000000000434
+              },
+              {
+                "wall_ns": 6533702,
+                "child_user_seconds": 0.0009719999999999729,
+                "child_system_seconds": 0.0009609999999997676
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993084
+            },
+            "passes": 17,
+            "wall_ns": 123254938,
+            "child_cpu_seconds": 0.039874999999999994,
+            "pass_timings": [
+              {
+                "wall_ns": 7182816,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023020000000000262
+              },
+              {
+                "wall_ns": 8901202,
+                "child_user_seconds": 0.0011570000000000746,
+                "child_system_seconds": 0.0011470000000000091
+              },
+              {
+                "wall_ns": 8002436,
+                "child_user_seconds": 0.0011779999999999013,
+                "child_system_seconds": 0.0011569999999998526
+              },
+              {
+                "wall_ns": 7608261,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023530000000002715
+              },
+              {
+                "wall_ns": 7606233,
+                "child_user_seconds": 0.0011670000000000291,
+                "child_system_seconds": 0.0011729999999998686
+              },
+              {
+                "wall_ns": 7175344,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023039999999998617
+              },
+              {
+                "wall_ns": 7680959,
+                "child_user_seconds": 0.0009339999999999904,
+                "child_system_seconds": 0.0014030000000002651
+              },
+              {
+                "wall_ns": 9045987,
+                "child_user_seconds": 0.0023340000000000583,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 7146959,
+                "child_user_seconds": 0.0011489999999999556,
+                "child_system_seconds": 0.001142999999999894
+              },
+              {
+                "wall_ns": 8333888,
+                "child_user_seconds": 0.0012280000000000069,
+                "child_system_seconds": 0.0011950000000000571
+              },
+              {
+                "wall_ns": 5545113,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023539999999999672
+              },
+              {
+                "wall_ns": 6383036,
+                "child_user_seconds": 0.0023680000000000367,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 7244909,
+                "child_user_seconds": 0.0011529999999999596,
+                "child_system_seconds": 0.001122999999999763
+              },
+              {
+                "wall_ns": 5897281,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024330000000001295
+              },
+              {
+                "wall_ns": 6805709,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0026850000000000485
+              },
+              {
+                "wall_ns": 6717428,
+                "child_user_seconds": 0.0012370000000000436,
+                "child_system_seconds": 0.0012339999999999574
+              },
+              {
+                "wall_ns": 5977377,
+                "child_user_seconds": 0.0019639999999999658,
+                "child_system_seconds": 0.0
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993084
+            },
+            "passes": 17,
+            "wall_ns": 187173019,
+            "child_cpu_seconds": 0.03941499999999998,
+            "pass_timings": [
+              {
+                "wall_ns": 12857821,
+                "child_user_seconds": 0.0011510000000000131,
+                "child_system_seconds": 0.001122999999999763
+              },
+              {
+                "wall_ns": 15725783,
+                "child_user_seconds": 0.0007369999999999877,
+                "child_system_seconds": 0.0014620000000000744
+              },
+              {
+                "wall_ns": 11001093,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002275000000000027
+              },
+              {
+                "wall_ns": 6453215,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002191000000000054
+              },
+              {
+                "wall_ns": 6970299,
+                "child_user_seconds": 0.0007350000000000412,
+                "child_system_seconds": 0.001467000000000107
+              },
+              {
+                "wall_ns": 9505766,
+                "child_user_seconds": 0.0021849999999999925,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 49691630,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002426999999999957
+              },
+              {
+                "wall_ns": 8854100,
+                "child_user_seconds": 0.0007979999999999654,
+                "child_system_seconds": 0.001554999999999973
+              },
+              {
+                "wall_ns": 6486149,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002389999999999892
+              },
+              {
+                "wall_ns": 7608701,
+                "child_user_seconds": 0.0006260000000000154,
+                "child_system_seconds": 0.001819000000000237
+              },
+              {
+                "wall_ns": 7516117,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024759999999997007
+              },
+              {
+                "wall_ns": 8379199,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024760000000001448
+              },
+              {
+                "wall_ns": 8838446,
+                "child_user_seconds": 0.0008129999999999526,
+                "child_system_seconds": 0.0016210000000000946
+              },
+              {
+                "wall_ns": 6305491,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002413999999999916
+              },
+              {
+                "wall_ns": 8451606,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002450999999999981
+              },
+              {
+                "wall_ns": 7650560,
+                "child_user_seconds": 0.0011889999999999956,
+                "child_system_seconds": 0.001166999999999918
+              },
+              {
+                "wall_ns": 4877043,
+                "child_user_seconds": 0.0009320000000000439,
+                "child_system_seconds": 0.0009350000000001302
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 7,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993084
+            },
+            "passes": 17,
+            "wall_ns": 110644867,
+            "child_cpu_seconds": 0.040709000000000106,
+            "pass_timings": [
+              {
+                "wall_ns": 8015930,
+                "child_user_seconds": 0.001579000000000108,
+                "child_system_seconds": 0.0007939999999999614
+              },
+              {
+                "wall_ns": 6063736,
+                "child_user_seconds": 0.0022979999999999112,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 5364847,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023610000000000575
+              },
+              {
+                "wall_ns": 5054768,
+                "child_user_seconds": 0.0004290000000000127,
+                "child_system_seconds": 0.0017289999999998695
+              },
+              {
+                "wall_ns": 7423244,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024290000000002365
+              },
+              {
+                "wall_ns": 8519273,
+                "child_user_seconds": 0.0007510000000000572,
+                "child_system_seconds": 0.0015289999999998916
+              },
+              {
+                "wall_ns": 8687778,
+                "child_user_seconds": 0.0011740000000000084,
+                "child_system_seconds": 0.0011780000000001234
+              },
+              {
+                "wall_ns": 7748492,
+                "child_user_seconds": 0.0023079999999999767,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 4119628,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022899999999999032
+              },
+              {
+                "wall_ns": 5937349,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0027559999999999807
+              },
+              {
+                "wall_ns": 5528243,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023809999999999665
+              },
+              {
+                "wall_ns": 6524061,
+                "child_user_seconds": 0.0012079999999999869,
+                "child_system_seconds": 0.0011870000000000491
+              },
+              {
+                "wall_ns": 6680987,
+                "child_user_seconds": 0.002441999999999944,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 6898995,
+                "child_user_seconds": 0.002829999999999999,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 6378986,
+                "child_user_seconds": 0.0005060000000000064,
+                "child_system_seconds": 0.0019839999999999858
+              },
+              {
+                "wall_ns": 5956688,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0025640000000000107
+              },
+              {
+                "wall_ns": 5741862,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0020020000000000593
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          },
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993085
+            },
+            "passes": 17,
+            "wall_ns": 225783921,
+            "child_cpu_seconds": 0.04313799999999979,
+            "pass_timings": [
+              {
+                "wall_ns": 8197616,
+                "child_user_seconds": 0.0012019999999999254,
+                "child_system_seconds": 0.0011889999999998846
+              },
+              {
+                "wall_ns": 9595255,
+                "child_user_seconds": 0.0006090000000000817,
+                "child_system_seconds": 0.001819000000000015
+              },
+              {
+                "wall_ns": 6794654,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023459999999999592
+              },
+              {
+                "wall_ns": 7046935,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002465999999999857
+              },
+              {
+                "wall_ns": 53391916,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0026890000000001635
+              },
+              {
+                "wall_ns": 42232511,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024290000000000145
+              },
+              {
+                "wall_ns": 21792096,
+                "child_user_seconds": 0.0024980000000000002,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 6696512,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021319999999998007
+              },
+              {
+                "wall_ns": 6572356,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023900000000001143
+              },
+              {
+                "wall_ns": 6249555,
+                "child_user_seconds": 0.0011660000000000004,
+                "child_system_seconds": 0.0011670000000001401
+              },
+              {
+                "wall_ns": 8080205,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002338999999999869
+              },
+              {
+                "wall_ns": 9251448,
+                "child_user_seconds": 0.0007979999999999654,
+                "child_system_seconds": 0.002299000000000051
+              },
+              {
+                "wall_ns": 9405859,
+                "child_user_seconds": 0.0007469999999999422,
+                "child_system_seconds": 0.003715000000000135
+              },
+              {
+                "wall_ns": 9637344,
+                "child_user_seconds": 0.000540000000000096,
+                "child_system_seconds": 0.0022199999999998887
+              },
+              {
+                "wall_ns": 5183095,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022370000000000445
+              },
+              {
+                "wall_ns": 9136995,
+                "child_user_seconds": 0.0011369999999999436,
+                "child_system_seconds": 0.0011329999999998286
+              },
+              {
+                "wall_ns": 6519569,
+                "child_user_seconds": 0.0009489999999999776,
+                "child_system_seconds": 0.0009220000000000894
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          }
+        },
+        {
+          "pair": 8,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993085
+            },
+            "passes": 17,
+            "wall_ns": 172347879,
+            "child_cpu_seconds": 0.039856000000000225,
+            "pass_timings": [
+              {
+                "wall_ns": 6184334,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024480000000002278
+              },
+              {
+                "wall_ns": 21524460,
+                "child_user_seconds": 0.0011649999999999716,
+                "child_system_seconds": 0.0011790000000000411
+              },
+              {
+                "wall_ns": 4604808,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002410999999999941
+              },
+              {
+                "wall_ns": 20640437,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0021879999999998567
+              },
+              {
+                "wall_ns": 5871818,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023180000000000422
+              },
+              {
+                "wall_ns": 8656739,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024729999999999475
+              },
+              {
+                "wall_ns": 8358744,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024239999999999817
+              },
+              {
+                "wall_ns": 5420405,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022890000000002075
+              },
+              {
+                "wall_ns": 10889634,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002453999999999734
+              },
+              {
+                "wall_ns": 6684527,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002355000000000107
+              },
+              {
+                "wall_ns": 10005951,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023159999999999847
+              },
+              {
+                "wall_ns": 26124661,
+                "child_user_seconds": 0.0011980000000000324,
+                "child_system_seconds": 0.0011790000000000411
+              },
+              {
+                "wall_ns": 7883042,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023889999999999745
+              },
+              {
+                "wall_ns": 7375732,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023849999999998595
+              },
+              {
+                "wall_ns": 10256738,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0024280000000000967
+              },
+              {
+                "wall_ns": 4915048,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023080000000001988
+              },
+              {
+                "wall_ns": 6950801,
+                "child_user_seconds": 0.0019489999999999785,
+                "child_system_seconds": 0.0
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          },
+          "baseline": {
+            "completed": true,
+            "completion_cursor": {
+              "rescan_at": 1795993085
+            },
+            "passes": 17,
+            "wall_ns": 207711123,
+            "child_cpu_seconds": 0.04277300000000017,
+            "pass_timings": [
+              {
+                "wall_ns": 6041926,
+                "child_user_seconds": 0.0010999999999999899,
+                "child_system_seconds": 0.0010740000000000194
+              },
+              {
+                "wall_ns": 8266030,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022180000000000533
+              },
+              {
+                "wall_ns": 17913217,
+                "child_user_seconds": 0.0022199999999999998,
+                "child_system_seconds": 0.0011060000000000514
+              },
+              {
+                "wall_ns": 25177274,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023859999999999992
+              },
+              {
+                "wall_ns": 4491058,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023359999999998937
+              },
+              {
+                "wall_ns": 5627051,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022249999999999215
+              },
+              {
+                "wall_ns": 6237578,
+                "child_user_seconds": 0.0011460000000000914,
+                "child_system_seconds": 0.0011380000000000834
+              },
+              {
+                "wall_ns": 5983821,
+                "child_user_seconds": 0.0026929999999999454,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 5953551,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0022739999999998872
+              },
+              {
+                "wall_ns": 6826375,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002431000000000072
+              },
+              {
+                "wall_ns": 21189490,
+                "child_user_seconds": 0.0012309999999999821,
+                "child_system_seconds": 0.001222999999999974
+              },
+              {
+                "wall_ns": 5986033,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0023800000000000487
+              },
+              {
+                "wall_ns": 11582122,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0025170000000001025
+              },
+              {
+                "wall_ns": 11300924,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.0035449999999999093
+              },
+              {
+                "wall_ns": 5905675,
+                "child_user_seconds": 0.0,
+                "child_system_seconds": 0.002342999999999984
+              },
+              {
+                "wall_ns": 4630473,
+                "child_user_seconds": 0.0023130000000000095,
+                "child_system_seconds": 0.0
+              },
+              {
+                "wall_ns": 54598525,
+                "child_user_seconds": 0.0011590000000000211,
+                "child_system_seconds": 0.001715000000000133
+              }
+            ],
+            "registry": {
+              "registered": {},
+              "excluded": [
+                "all-positive/.source/.git"
+              ],
+              "trusted_roots": [
+                "all-positive"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "enrollment_checks": {
+    "baseline": {
+      "before": {
+        "registered": {},
+        "excluded": [],
+        "trusted_roots": [
+          "enrollment"
+        ]
+      },
+      "automatic_enrollment": {
+        "registered": {
+          "enrollment/.source/.git": "enrollment/.source"
+        },
+        "excluded": [],
+        "trusted_roots": [
+          "enrollment"
+        ]
+      },
+      "explicit_unregister": {
+        "registered": {},
+        "excluded": [
+          "enrollment/.source/.git"
+        ],
+        "trusted_roots": [
+          "enrollment"
+        ]
+      },
+      "explicit_register": {
+        "registered": {
+          "enrollment/.source/.git": "enrollment/.source"
+        },
+        "excluded": [],
+        "trusted_roots": [
+          "enrollment"
+        ]
+      },
+      "completion_passes": 1
+    },
+    "candidate": {
+      "before": {
+        "registered": {},
+        "excluded": [],
+        "trusted_roots": [
+          "enrollment"
+        ]
+      },
+      "automatic_enrollment": {
+        "registered": {
+          "enrollment/.source/.git": "enrollment/.source"
+        },
+        "excluded": [],
+        "trusted_roots": [
+          "enrollment"
+        ]
+      },
+      "explicit_unregister": {
+        "registered": {},
+        "excluded": [
+          "enrollment/.source/.git"
+        ],
+        "trusted_roots": [
+          "enrollment"
+        ]
+      },
+      "explicit_register": {
+        "registered": {
+          "enrollment/.source/.git": "enrollment/.source"
+        },
+        "excluded": [],
+        "trusted_roots": [
+          "enrollment"
+        ]
+      },
+      "completion_passes": 1
+    }
+  },
+  "finished_at": "2026-11-29T22:57:35.887608+00:00"
+}

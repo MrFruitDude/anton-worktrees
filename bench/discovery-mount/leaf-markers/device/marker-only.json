@@ -1,0 +1,992 @@
+{
+  "scope": "Original baseline versus leaf-marker-only candidate with synced cursor. Four pairs per cache state, flush once after sweep.",
+  "binaries": {
+    "baseline": "1c82759084067bbdb2bc1910e5d3d7e910a1b88674333a1886f50d78649699bc",
+    "candidate": "74193e0d9d8259d9c21e778163b004153f0073afe2c190fa316233e4cc97cb9a"
+  },
+  "kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "input": {
+    "directories": 273,
+    "terminal_directories": 256,
+    "descendant_directory_stat_blocks_bytes": 0,
+    "names_sha256": "65ecc80412146aa903bbfbad8dbd10f4150cf677d1f28516b8a12e0ef1c97ee9"
+  },
+  "runs": [
+    {
+      "cache": "fresh",
+      "pair": 0,
+      "arm": "baseline",
+      "start": {
+        "raw": [
+          16,
+          0,
+          416,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          19,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 212992,
+        "read_ops": 16,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          23,
+          77,
+          0,
+          1824,
+          74,
+          0,
+          78,
+          146,
+          0,
+          0,
+          0,
+          0,
+          22,
+          48
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 81920,
+        "read_ops": 5,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "fresh",
+      "pair": 0,
+      "arm": "candidate",
+      "start": {
+        "raw": [
+          16,
+          0,
+          416,
+          23,
+          0,
+          0,
+          0,
+          0,
+          0,
+          25,
+          23,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 212992,
+        "read_ops": 16,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          26,
+          77,
+          0,
+          1824,
+          115,
+          0,
+          106,
+          192,
+          0,
+          0,
+          0,
+          0,
+          22,
+          50
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 81920,
+        "read_ops": 5,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "primed",
+      "pair": 0,
+      "arm": "baseline",
+      "start": {
+        "raw": [
+          21,
+          0,
+          576,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          5,
+          77,
+          0,
+          1824,
+          69,
+          0,
+          54,
+          118,
+          0,
+          0,
+          0,
+          0,
+          22,
+          43
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "primed",
+      "pair": 0,
+      "arm": "candidate",
+      "start": {
+        "raw": [
+          21,
+          0,
+          576,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          58,
+          60,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          60,
+          77,
+          0,
+          1824,
+          81,
+          0,
+          124,
+          198,
+          0,
+          0,
+          0,
+          0,
+          22,
+          56
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "primed",
+      "pair": 1,
+      "arm": "candidate",
+      "start": {
+        "raw": [
+          21,
+          0,
+          576,
+          71,
+          0,
+          0,
+          0,
+          0,
+          0,
+          73,
+          71,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          71,
+          77,
+          0,
+          1824,
+          73,
+          0,
+          124,
+          187,
+          0,
+          0,
+          0,
+          0,
+          22,
+          42
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "primed",
+      "pair": 1,
+      "arm": "baseline",
+      "start": {
+        "raw": [
+          21,
+          0,
+          576,
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          22,
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          19,
+          77,
+          0,
+          1824,
+          65,
+          0,
+          66,
+          119,
+          0,
+          0,
+          0,
+          0,
+          22,
+          34
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "fresh",
+      "pair": 1,
+      "arm": "candidate",
+      "start": {
+        "raw": [
+          16,
+          0,
+          416,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          36,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 212992,
+        "read_ops": 16,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          42,
+          77,
+          0,
+          1824,
+          73,
+          0,
+          99,
+          160,
+          0,
+          0,
+          0,
+          0,
+          22,
+          43
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 81920,
+        "read_ops": 5,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "fresh",
+      "pair": 1,
+      "arm": "baseline",
+      "start": {
+        "raw": [
+          16,
+          0,
+          416,
+          34,
+          0,
+          0,
+          0,
+          0,
+          0,
+          38,
+          34,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 212992,
+        "read_ops": 16,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          44,
+          77,
+          0,
+          1824,
+          74,
+          0,
+          103,
+          162,
+          0,
+          0,
+          0,
+          0,
+          22,
+          44
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 81920,
+        "read_ops": 5,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "fresh",
+      "pair": 2,
+      "arm": "baseline",
+      "start": {
+        "raw": [
+          16,
+          0,
+          416,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 212992,
+        "read_ops": 16,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          17,
+          77,
+          0,
+          1824,
+          75,
+          0,
+          73,
+          138,
+          0,
+          0,
+          0,
+          0,
+          22,
+          44
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 81920,
+        "read_ops": 5,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "fresh",
+      "pair": 2,
+      "arm": "candidate",
+      "start": {
+        "raw": [
+          16,
+          0,
+          416,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 212992,
+        "read_ops": 16,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          16,
+          77,
+          0,
+          1824,
+          73,
+          0,
+          70,
+          131,
+          0,
+          0,
+          0,
+          0,
+          22,
+          40
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 81920,
+        "read_ops": 5,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "primed",
+      "pair": 2,
+      "arm": "baseline",
+      "start": {
+        "raw": [
+          21,
+          0,
+          576,
+          29,
+          0,
+          0,
+          0,
+          0,
+          0,
+          30,
+          29,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          29,
+          77,
+          0,
+          1824,
+          78,
+          0,
+          87,
+          153,
+          0,
+          0,
+          0,
+          0,
+          22,
+          44
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "primed",
+      "pair": 2,
+      "arm": "candidate",
+      "start": {
+        "raw": [
+          21,
+          0,
+          576,
+          29,
+          0,
+          0,
+          0,
+          0,
+          0,
+          31,
+          29,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          29,
+          77,
+          0,
+          1824,
+          78,
+          0,
+          88,
+          152,
+          0,
+          0,
+          0,
+          0,
+          22,
+          44
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "primed",
+      "pair": 3,
+      "arm": "candidate",
+      "start": {
+        "raw": [
+          21,
+          0,
+          576,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          32,
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          33,
+          77,
+          0,
+          1824,
+          81,
+          0,
+          91,
+          167,
+          0,
+          0,
+          0,
+          0,
+          22,
+          52
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "primed",
+      "pair": 3,
+      "arm": "baseline",
+      "start": {
+        "raw": [
+          21,
+          0,
+          576,
+          56,
+          0,
+          0,
+          0,
+          0,
+          0,
+          53,
+          56,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          56,
+          77,
+          0,
+          1824,
+          88,
+          0,
+          120,
+          200,
+          0,
+          0,
+          0,
+          0,
+          22,
+          55
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "fresh",
+      "pair": 3,
+      "arm": "candidate",
+      "start": {
+        "raw": [
+          16,
+          0,
+          416,
+          23,
+          0,
+          0,
+          0,
+          0,
+          0,
+          24,
+          23,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 212992,
+        "read_ops": 16,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          28,
+          77,
+          0,
+          1824,
+          74,
+          0,
+          84,
+          148,
+          0,
+          0,
+          0,
+          0,
+          22,
+          45
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 81920,
+        "read_ops": 5,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    },
+    {
+      "cache": "fresh",
+      "pair": 3,
+      "arm": "baseline",
+      "start": {
+        "raw": [
+          16,
+          0,
+          416,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "read_bytes": 212992,
+        "read_ops": 16,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "end": {
+        "raw": [
+          21,
+          0,
+          576,
+          50,
+          77,
+          0,
+          1824,
+          120,
+          0,
+          132,
+          228,
+          0,
+          0,
+          0,
+          0,
+          22,
+          56
+        ],
+        "read_bytes": 294912,
+        "read_ops": 21,
+        "write_bytes": 933888,
+        "write_ops": 77
+      },
+      "total": {
+        "read_bytes": 81920,
+        "read_ops": 5,
+        "write_bytes": 933888,
+        "write_ops": 77
+      }
+    }
+  ]
+}

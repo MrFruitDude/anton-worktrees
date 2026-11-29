@@ -1,0 +1,351 @@
+{
+  "result": "PASS",
+  "filesystem": "btrfs",
+  "empty_leaves_per_root": 300,
+  "positive_probe_limit": 8,
+  "arms": {},
+  "recovery": {
+    "baseline": {
+      "missing": {
+        "binary_sha256": "94ebd0a1d540a3b0ef6440d54c5a88de588e323e6a3f5f83255433cb7ff6fb30",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 67.546,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "malformed": {
+        "binary_sha256": "94ebd0a1d540a3b0ef6440d54c5a88de588e323e6a3f5f83255433cb7ff6fb30",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 64.897,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "truncated": {
+        "binary_sha256": "94ebd0a1d540a3b0ef6440d54c5a88de588e323e6a3f5f83255433cb7ff6fb30",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 57.788,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "sigkill": {
+        "binary_sha256": "94ebd0a1d540a3b0ef6440d54c5a88de588e323e6a3f5f83255433cb7ff6fb30",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-b/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": "SIGKILL",
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-b/group/future"
+            ],
+            "elapsed_ms": 64.71,
+            "directory_stack_depths": {
+              "watch-a": 0,
+              "watch-b": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      }
+    },
+    "candidate": {
+      "missing": {
+        "binary_sha256": "67ada5c38b606ea05c1dfe49b2dd55269e92edf008afa4c849babff390d0721a",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 66.694,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "malformed": {
+        "binary_sha256": "67ada5c38b606ea05c1dfe49b2dd55269e92edf008afa4c849babff390d0721a",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 66.44,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "truncated": {
+        "binary_sha256": "67ada5c38b606ea05c1dfe49b2dd55269e92edf008afa4c849babff390d0721a",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 58.628,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "sigkill": {
+        "binary_sha256": "67ada5c38b606ea05c1dfe49b2dd55269e92edf008afa4c849babff390d0721a",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-b/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": "SIGKILL",
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-b/group/future"
+            ],
+            "elapsed_ms": 55.78,
+            "directory_stack_depths": {
+              "watch-a": 0,
+              "watch-b": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      }
+    }
+  }
+}

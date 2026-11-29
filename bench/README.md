@@ -2,6 +2,8 @@
 
 These tests use disposable repositories and real native filesystems. Decimal MB and GB refer to allocated disk space. MiB refers to binary payload sizes.
 
+For Anton RC5, compare automatic Linux discovery, device reads and writes, and checkout and thread-open times on packaged T3 nightly `.5452`. [Before and after measurements](discovery-mount/leaf-markers/README.md)
+
 | APFS fixture | Stock Git | Strata | Reduction |
 | --- | ---: | ---: | ---: |
 | Repo and 40 linked worktrees, including the private seed | 5,086,306,304 B | 376,463,360 B | 13.51× |

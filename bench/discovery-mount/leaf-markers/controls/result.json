@@ -1,0 +1,1256 @@
+{
+  "result": "PASS",
+  "filesystem": "btrfs",
+  "empty_leaves_per_root": 300,
+  "positive_probe_limit": 8,
+  "arms": {
+    "baseline": {
+      "initial": {
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-positive-00/.git",
+              "watch-a/source-positive-02/.git",
+              "watch-a/source-positive-04/.git",
+              "watch-a/source-positive-06/.git",
+              "watch-b/source-positive-01/.git",
+              "watch-b/source-positive-03/.git",
+              "watch-b/source-positive-05/.git",
+              "watch-b/source-positive-07/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/positive-00",
+              "watch-b/group/positive-01",
+              "watch-a/group/positive-02",
+              "watch-b/group/positive-03",
+              "watch-a/group/positive-04",
+              "watch-b/group/positive-05",
+              "watch-a/group/positive-06",
+              "watch-b/group/positive-07"
+            ],
+            "elapsed_ms": 517.375,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 2
+            },
+            "reports": 8,
+            "report_statuses": {
+              "complete": 8
+            },
+            "bytes_accepted": 524288
+          },
+          {
+            "enrolled": [
+              "watch-a/source-positive-08/.git",
+              "watch-a/source-positive-10/.git",
+              "watch-b/source-cross-root/.git",
+              "watch-b/source-positive-09/.git",
+              "watch-b/source-positive-11/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/positive-08",
+              "watch-b/group/positive-09",
+              "watch-a/group/positive-10",
+              "watch-b/group/positive-11",
+              "watch-a/group/cross-root"
+            ],
+            "elapsed_ms": 353.929,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 8,
+              "complete": 5
+            },
+            "bytes_accepted": 327680
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 64.964,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 62.352,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 62.247,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 60.824,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 61.484,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 60.846,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 60.624,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 61.155,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 59.981,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 0
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 60.091,
+            "directory_stack_depths": {
+              "watch-a": 0,
+              "watch-b": 0
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          }
+        ],
+        "summary": {
+          "passes": 12,
+          "enrolled": 13,
+          "bytes_accepted": 851968
+        }
+      },
+      "before_rescan": {
+        "enrolled": [],
+        "candidate_git_calls": [],
+        "elapsed_ms": 55.705,
+        "directory_stack_depths": {
+          "watch-a": 0,
+          "watch-b": 0
+        },
+        "reports": 13,
+        "report_statuses": {
+          "idle": 13
+        },
+        "bytes_accepted": 0
+      },
+      "rescan": {
+        "passes": [
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 75.235,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 79.554,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 76.93,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 83.926,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 81.395,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 88.425,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 95.3,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 84.184,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 99.502,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 77.841,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [
+              "watch-b/source-late/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-b/group/late"
+            ],
+            "elapsed_ms": 347.716,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 0
+            },
+            "reports": 14,
+            "report_statuses": {
+              "idle": 13,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 89.784,
+            "directory_stack_depths": {
+              "watch-a": 0,
+              "watch-b": 0
+            },
+            "reports": 14,
+            "report_statuses": {
+              "idle": 14
+            },
+            "bytes_accepted": 0
+          }
+        ],
+        "summary": {
+          "passes": 12,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "binary_sha256": "1c82759084067bbdb2bc1910e5d3d7e910a1b88674333a1886f50d78649699bc",
+      "cases": {
+        "positive-00": "watch-a/group/positive-00",
+        "positive-01": "watch-b/group/positive-01",
+        "positive-02": "watch-a/group/positive-02",
+        "positive-03": "watch-b/group/positive-03",
+        "positive-04": "watch-a/group/positive-04",
+        "positive-05": "watch-b/group/positive-05",
+        "positive-06": "watch-a/group/positive-06",
+        "positive-07": "watch-b/group/positive-07",
+        "positive-08": "watch-a/group/positive-08",
+        "positive-09": "watch-b/group/positive-09",
+        "positive-10": "watch-a/group/positive-10",
+        "positive-11": "watch-b/group/positive-11",
+        "cross-root": "watch-a/group/cross-root",
+        "outside-common": "watch-b/group/outside",
+        "hidden": "watch-a/group/.hidden",
+        "skipped": "watch-a/group/node_modules",
+        "opaque": "watch-a/group/opaque-\udcff",
+        "depth-three": "watch-a/group/third-level/child",
+        "group-writable": "watch-a/group/writable",
+        "search-denied": "watch-a/group/unsearchable",
+        "symlink-directory": "watch-a/group/.symlink-target",
+        "regular-marker": "watch-b/group/regular-marker",
+        "dangling-marker": "watch-b/group/dangling-marker",
+        "directory-marker": "watch-b/group/directory-marker",
+        "fifo-marker": "watch-b/group/fifo-marker",
+        "late": "watch-b/group/late"
+      },
+      "registered": {
+        "watch-a/source-positive-00/.git": "watch-a/source-positive-00",
+        "watch-a/source-positive-02/.git": "watch-a/source-positive-02",
+        "watch-a/source-positive-04/.git": "watch-a/source-positive-04",
+        "watch-a/source-positive-06/.git": "watch-a/source-positive-06",
+        "watch-a/source-positive-08/.git": "watch-a/source-positive-08",
+        "watch-a/source-positive-10/.git": "watch-a/source-positive-10",
+        "watch-b/source-cross-root/.git": "watch-b/source-cross-root",
+        "watch-b/source-late/.git": "watch-b/source-late",
+        "watch-b/source-positive-01/.git": "watch-b/source-positive-01",
+        "watch-b/source-positive-03/.git": "watch-b/source-positive-03",
+        "watch-b/source-positive-05/.git": "watch-b/source-positive-05",
+        "watch-b/source-positive-07/.git": "watch-b/source-positive-07",
+        "watch-b/source-positive-09/.git": "watch-b/source-positive-09",
+        "watch-b/source-positive-11/.git": "watch-b/source-positive-11"
+      },
+      "git_clean_count": 44
+    },
+    "candidate": {
+      "initial": {
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-positive-00/.git",
+              "watch-a/source-positive-02/.git",
+              "watch-a/source-positive-04/.git",
+              "watch-a/source-positive-06/.git",
+              "watch-b/source-positive-01/.git",
+              "watch-b/source-positive-03/.git",
+              "watch-b/source-positive-05/.git",
+              "watch-b/source-positive-07/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/positive-00",
+              "watch-b/group/positive-01",
+              "watch-a/group/positive-02",
+              "watch-b/group/positive-03",
+              "watch-a/group/positive-04",
+              "watch-b/group/positive-05",
+              "watch-a/group/positive-06",
+              "watch-b/group/positive-07"
+            ],
+            "elapsed_ms": 852.521,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 2
+            },
+            "reports": 8,
+            "report_statuses": {
+              "complete": 8
+            },
+            "bytes_accepted": 524288
+          },
+          {
+            "enrolled": [
+              "watch-a/source-positive-08/.git",
+              "watch-a/source-positive-10/.git",
+              "watch-b/source-cross-root/.git",
+              "watch-b/source-positive-09/.git",
+              "watch-b/source-positive-11/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/positive-08",
+              "watch-b/group/positive-09",
+              "watch-a/group/positive-10",
+              "watch-b/group/positive-11",
+              "watch-a/group/cross-root"
+            ],
+            "elapsed_ms": 298.091,
+            "directory_stack_depths": {
+              "watch-a": 3,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 8,
+              "complete": 5
+            },
+            "bytes_accepted": 327680
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 57.96,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 58.849,
+            "directory_stack_depths": {
+              "watch-a": 3,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 61.4,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 61.739,
+            "directory_stack_depths": {
+              "watch-a": 3,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 58.183,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 61.97,
+            "directory_stack_depths": {
+              "watch-a": 3,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 71.179,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 70.851,
+            "directory_stack_depths": {
+              "watch-a": 3,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 71.744,
+            "directory_stack_depths": {
+              "watch-a": 1,
+              "watch-b": 0
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 62.324,
+            "directory_stack_depths": {
+              "watch-a": 0,
+              "watch-b": 0
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          }
+        ],
+        "summary": {
+          "passes": 12,
+          "enrolled": 13,
+          "bytes_accepted": 851968
+        }
+      },
+      "before_rescan": {
+        "enrolled": [],
+        "candidate_git_calls": [],
+        "elapsed_ms": 69.105,
+        "directory_stack_depths": {
+          "watch-a": 0,
+          "watch-b": 0
+        },
+        "reports": 13,
+        "report_statuses": {
+          "idle": 13
+        },
+        "bytes_accepted": 0
+      },
+      "rescan": {
+        "passes": [
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 62.068,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 68.419,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 64.677,
+            "directory_stack_depths": {
+              "watch-a": 3,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 59.434,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 62.721,
+            "directory_stack_depths": {
+              "watch-a": 3,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 58.789,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 60.594,
+            "directory_stack_depths": {
+              "watch-a": 3,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 58.768,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 68.445,
+            "directory_stack_depths": {
+              "watch-a": 3,
+              "watch-b": 2
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 63.653,
+            "directory_stack_depths": {
+              "watch-a": 2,
+              "watch-b": 3
+            },
+            "reports": 13,
+            "report_statuses": {
+              "idle": 13
+            },
+            "bytes_accepted": 0
+          },
+          {
+            "enrolled": [
+              "watch-b/source-late/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-b/group/late"
+            ],
+            "elapsed_ms": 2237.38,
+            "directory_stack_depths": {
+              "watch-a": 1,
+              "watch-b": 0
+            },
+            "reports": 14,
+            "report_statuses": {
+              "idle": 13,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          },
+          {
+            "enrolled": [],
+            "candidate_git_calls": [],
+            "elapsed_ms": 115.361,
+            "directory_stack_depths": {
+              "watch-a": 0,
+              "watch-b": 0
+            },
+            "reports": 14,
+            "report_statuses": {
+              "idle": 14
+            },
+            "bytes_accepted": 0
+          }
+        ],
+        "summary": {
+          "passes": 12,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "binary_sha256": "104625b60bc905a270a11be64ef2d4fe6c013d1e3625100eef1956415334d490",
+      "cases": {
+        "positive-00": "watch-a/group/positive-00",
+        "positive-01": "watch-b/group/positive-01",
+        "positive-02": "watch-a/group/positive-02",
+        "positive-03": "watch-b/group/positive-03",
+        "positive-04": "watch-a/group/positive-04",
+        "positive-05": "watch-b/group/positive-05",
+        "positive-06": "watch-a/group/positive-06",
+        "positive-07": "watch-b/group/positive-07",
+        "positive-08": "watch-a/group/positive-08",
+        "positive-09": "watch-b/group/positive-09",
+        "positive-10": "watch-a/group/positive-10",
+        "positive-11": "watch-b/group/positive-11",
+        "cross-root": "watch-a/group/cross-root",
+        "outside-common": "watch-b/group/outside",
+        "hidden": "watch-a/group/.hidden",
+        "skipped": "watch-a/group/node_modules",
+        "opaque": "watch-a/group/opaque-\udcff",
+        "depth-three": "watch-a/group/third-level/child",
+        "group-writable": "watch-a/group/writable",
+        "search-denied": "watch-a/group/unsearchable",
+        "symlink-directory": "watch-a/group/.symlink-target",
+        "regular-marker": "watch-b/group/regular-marker",
+        "dangling-marker": "watch-b/group/dangling-marker",
+        "directory-marker": "watch-b/group/directory-marker",
+        "fifo-marker": "watch-b/group/fifo-marker",
+        "late": "watch-b/group/late"
+      },
+      "registered": {
+        "watch-a/source-positive-00/.git": "watch-a/source-positive-00",
+        "watch-a/source-positive-02/.git": "watch-a/source-positive-02",
+        "watch-a/source-positive-04/.git": "watch-a/source-positive-04",
+        "watch-a/source-positive-06/.git": "watch-a/source-positive-06",
+        "watch-a/source-positive-08/.git": "watch-a/source-positive-08",
+        "watch-a/source-positive-10/.git": "watch-a/source-positive-10",
+        "watch-b/source-cross-root/.git": "watch-b/source-cross-root",
+        "watch-b/source-late/.git": "watch-b/source-late",
+        "watch-b/source-positive-01/.git": "watch-b/source-positive-01",
+        "watch-b/source-positive-03/.git": "watch-b/source-positive-03",
+        "watch-b/source-positive-05/.git": "watch-b/source-positive-05",
+        "watch-b/source-positive-07/.git": "watch-b/source-positive-07",
+        "watch-b/source-positive-09/.git": "watch-b/source-positive-09",
+        "watch-b/source-positive-11/.git": "watch-b/source-positive-11"
+      },
+      "git_clean_count": 44
+    }
+  },
+  "recovery": {
+    "baseline": {
+      "missing": {
+        "binary_sha256": "1c82759084067bbdb2bc1910e5d3d7e910a1b88674333a1886f50d78649699bc",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 112.49,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "malformed": {
+        "binary_sha256": "1c82759084067bbdb2bc1910e5d3d7e910a1b88674333a1886f50d78649699bc",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 56.474,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "truncated": {
+        "binary_sha256": "1c82759084067bbdb2bc1910e5d3d7e910a1b88674333a1886f50d78649699bc",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 57.065,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "sigkill": {
+        "binary_sha256": "1c82759084067bbdb2bc1910e5d3d7e910a1b88674333a1886f50d78649699bc",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-b/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": "SIGKILL",
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-b/group/future"
+            ],
+            "elapsed_ms": 56.992,
+            "directory_stack_depths": {
+              "watch-a": 0,
+              "watch-b": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      }
+    },
+    "candidate": {
+      "missing": {
+        "binary_sha256": "104625b60bc905a270a11be64ef2d4fe6c013d1e3625100eef1956415334d490",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 56.993,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "malformed": {
+        "binary_sha256": "104625b60bc905a270a11be64ef2d4fe6c013d1e3625100eef1956415334d490",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 57.502,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "truncated": {
+        "binary_sha256": "104625b60bc905a270a11be64ef2d4fe6c013d1e3625100eef1956415334d490",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-a/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": null,
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-a/group/future"
+            ],
+            "elapsed_ms": 59.452,
+            "directory_stack_depths": {
+              "watch-a": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      },
+      "sigkill": {
+        "binary_sha256": "104625b60bc905a270a11be64ef2d4fe6c013d1e3625100eef1956415334d490",
+        "cases": {
+          "existing": "watch-a/group/existing",
+          "excluded": "watch-a/group/excluded",
+          "future": "watch-b/group/future"
+        },
+        "registered": {
+          "watch-a/source-existing/.git": "watch-a/source-existing",
+          "watch-a/source-future/.git": "watch-a/source-future"
+        },
+        "git_clean_count": 6,
+        "signal_at_git_probe": "SIGKILL",
+        "excluded": [
+          "watch-a/source-excluded/.git"
+        ],
+        "passes": [
+          {
+            "enrolled": [
+              "watch-a/source-future/.git"
+            ],
+            "candidate_git_calls": [
+              "watch-b/group/future"
+            ],
+            "elapsed_ms": 57.261,
+            "directory_stack_depths": {
+              "watch-a": 0,
+              "watch-b": 0
+            },
+            "reports": 2,
+            "report_statuses": {
+              "idle": 1,
+              "complete": 1
+            },
+            "bytes_accepted": 65536
+          }
+        ],
+        "summary": {
+          "passes": 1,
+          "enrolled": 1,
+          "bytes_accepted": 65536
+        }
+      }
+    }
+  }
+}
