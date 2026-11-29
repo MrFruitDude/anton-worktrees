@@ -1,0 +1,232 @@
+{
+  "source_commit": "0769849b0db079d90e1d5d069faa2310613e76fd",
+  "version": "strata-worktrees 0.3.0-alpha.2",
+  "systemd_parser_verified": true,
+  "scheduler": "real uniquely named transient systemd-user job",
+  "installer_manager": "fixture-only systemctl wrapper for fixed installer names",
+  "hardlink_skipped_and_unchanged": true,
+  "archive_sha256": "043d22808ddb9e1a7ea6c0cf9f77054d4cfeabd874f048f16ea652771e678ff4",
+  "installed_binary_sha256": "459798e29c7bdca88e952df7024fe3ac6276470b377305f836d1f4d785c72514",
+  "readelf_static": true,
+  "git": "/usr/bin/git",
+  "git_version": "git version 2.56.0",
+  "ordinary_git_edit_move_remove": true,
+  "distinct_and_identical_bytes_after_opt_in": true,
+  "post_share_edit_isolated": true,
+  "no_shell_shim_or_profile_changes": true,
+  "uninstalled_units_and_links": true,
+  "retained_state": true,
+  "systemctl_stub_calls": [
+    [
+      "--user",
+      "show",
+      "--all",
+      "-p",
+      "LoadState",
+      "-p",
+      "FragmentPath",
+      "strata-worktrees.service"
+    ],
+    [
+      "--user",
+      "show",
+      "--all",
+      "-p",
+      "LoadState",
+      "-p",
+      "FragmentPath",
+      "strata-worktrees.timer"
+    ],
+    [
+      "--user",
+      "daemon-reload"
+    ],
+    [
+      "--user",
+      "enable",
+      "--now",
+      "strata-worktrees.timer"
+    ],
+    [
+      "--user",
+      "start",
+      "strata-worktrees.service"
+    ],
+    [
+      "--user",
+      "start",
+      "strata-worktrees.service"
+    ],
+    [
+      "--user",
+      "daemon-reload"
+    ],
+    [
+      "--user",
+      "start",
+      "strata-worktrees.service"
+    ],
+    [
+      "--user",
+      "daemon-reload"
+    ],
+    [
+      "--user",
+      "start",
+      "strata-worktrees.service"
+    ],
+    [
+      "--user",
+      "show",
+      "--all",
+      "-p",
+      "LoadState",
+      "-p",
+      "FragmentPath",
+      "strata-worktrees.service"
+    ],
+    [
+      "--user",
+      "show",
+      "--all",
+      "-p",
+      "LoadState",
+      "-p",
+      "FragmentPath",
+      "strata-worktrees.timer"
+    ],
+    [
+      "--user",
+      "disable",
+      "--now",
+      "strata-worktrees.timer"
+    ],
+    [
+      "--user",
+      "stop",
+      "strata-worktrees.service"
+    ],
+    [
+      "--user",
+      "daemon-reload"
+    ]
+  ],
+  "maintain_before_opt_in": {
+    "bytes_accepted": 23,
+    "bytes_skipped_mapped_shared": 0,
+    "bytes_submitted": 23,
+    "files_checked": 2,
+    "limited": false,
+    "partial": {
+      "bailed_pairs": 0,
+      "bytes_accepted": 0,
+      "bytes_submitted": 0,
+      "cached_pairs": 0,
+      "comparison_read_bytes": 0,
+      "files_checked": 0,
+      "index_rows_examined": 4,
+      "ioctl_calls": 0,
+      "limited": false,
+      "short_files": 0,
+      "unavailable_pairs": 0
+    },
+    "reindexed_worktrees": 2,
+    "status": "complete",
+    "worktrees": 2
+  },
+  "maintain_opted_in": {
+    "bun_outputs": {
+      "bytes_accepted": 262144,
+      "bytes_skipped_mapped_shared": 0,
+      "bytes_skipped_verified_pair": 0,
+      "bytes_submitted": 262144,
+      "directory_operations": 50,
+      "donor_checks": 1,
+      "files_checked": 3,
+      "hint_matches": 1,
+      "hints_added": 2,
+      "ioctl_calls": 1,
+      "limited": false
+    },
+    "bytes_accepted": 0,
+    "bytes_skipped_mapped_shared": 0,
+    "bytes_submitted": 0,
+    "files_checked": 0,
+    "limited": false,
+    "partial": {
+      "bailed_pairs": 0,
+      "bytes_accepted": 0,
+      "bytes_submitted": 0,
+      "cached_pairs": 0,
+      "comparison_read_bytes": 0,
+      "files_checked": 0,
+      "index_rows_examined": 0,
+      "ioctl_calls": 0,
+      "limited": false,
+      "short_files": 0,
+      "unavailable_pairs": 0
+    },
+    "reindexed_worktrees": 0,
+    "status": "complete",
+    "worktrees": 2
+  },
+  "maintain_disabled": {
+    "bytes_accepted": 23,
+    "bytes_skipped_mapped_shared": 0,
+    "bytes_submitted": 23,
+    "files_checked": 2,
+    "limited": false,
+    "partial": {
+      "bailed_pairs": 0,
+      "bytes_accepted": 0,
+      "bytes_submitted": 0,
+      "cached_pairs": 0,
+      "comparison_read_bytes": 0,
+      "files_checked": 0,
+      "index_rows_examined": 2,
+      "ioctl_calls": 0,
+      "limited": false,
+      "short_files": 0,
+      "unavailable_pairs": 0
+    },
+    "reindexed_worktrees": 1,
+    "status": "complete",
+    "worktrees": 2
+  },
+  "direct_maintain_without_systemd": {
+    "bun_outputs": {
+      "bytes_accepted": 262144,
+      "bytes_skipped_mapped_shared": 0,
+      "bytes_skipped_verified_pair": 0,
+      "bytes_submitted": 262144,
+      "directory_operations": 50,
+      "donor_checks": 1,
+      "files_checked": 4,
+      "hint_matches": 1,
+      "hints_added": 3,
+      "ioctl_calls": 1,
+      "limited": false
+    },
+    "bytes_accepted": 23,
+    "bytes_skipped_mapped_shared": 0,
+    "bytes_submitted": 23,
+    "files_checked": 2,
+    "limited": false,
+    "partial": {
+      "bailed_pairs": 0,
+      "bytes_accepted": 0,
+      "bytes_submitted": 0,
+      "cached_pairs": 0,
+      "comparison_read_bytes": 0,
+      "files_checked": 0,
+      "index_rows_examined": 4,
+      "ioctl_calls": 0,
+      "limited": false,
+      "short_files": 0,
+      "unavailable_pairs": 0
+    },
+    "reindexed_worktrees": 2,
+    "status": "complete",
+    "worktrees": 2
+  }
+}

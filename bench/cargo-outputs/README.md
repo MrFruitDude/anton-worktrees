@@ -34,6 +34,8 @@ The adapter requires matching profile, relative path and size, single-link inode
 
 Normal `maintain` with `STRATA_CARGO_OUTPUTS=1` was tested on the experimental `v0.3.0-alpha.2` build. Separate native Cargo builds in registered source and linked Git worktrees emitted identical fixtures with remapped source paths. Both debug and release shared the transitive `.rlib` and `.rmeta` pairs, with 340,086 logical bytes accepted. In the primary-library control, both one-link `.rmeta` pairs were shared (166,866 logical bytes accepted), and both two-link `.rlib` pairs kept their independent maps and existing hardlink aliases. Default-off and all eight different-byte map checks passed. Native Cargo then tested and built the consuming executable in both profiles and worktrees for both controls, preserving the verified inodes and extent maps. [CLI observations and binary hash](cli.json)
 
+On four compressed Btrfs volumes containing a bounded sample of these real artifacts, the enabled worker saved 33.47 MB of retained space in both pairs. Writes and CPU increased during maintenance. [Physical capacity and device counters](device/README.md)
+
 ## Reproduce
 
 Use an idle worktree family on one Btrfs device and disposable output directories on Btrfs. The inventory reads the real outputs and writes a single selected pair into the supplied empty copy directory. The proof only performs deduplication in its own disposable directory.
