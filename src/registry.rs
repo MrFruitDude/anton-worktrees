@@ -247,38 +247,15 @@ fn atomic_json(state: &Path, path: &Path, value: &Value) -> Result<()> {
     std::fs::File::open(state)?.sync_all()?;
     Ok(())
 }
-struct Lock {
-    _file: _FileLock,
-}
-struct _FileLock(std::fs::File);
-impl Lock {
-    fn exclusive(state: &Path, name: &str, try_only: bool) -> Result<Option<Self>> {
-        let file = OpenOptions::new()
-            .create(true)
-            .truncate(false)
-            .read(true)
-            .write(true)
-            .mode(0o600)
-            .open(state.join(name))?;
-        let op = libc::LOCK_EX | if try_only { libc::LOCK_NB } else { 0 };
-        if unsafe { libc::flock(std::os::fd::AsRawFd::as_raw_fd(&file), op) } != 0 {
-            let e = std::io::Error::last_os_error();
-            if try_only && e.kind() == std::io::ErrorKind::WouldBlock {
-                return Ok(None);
-            }
-            return Err(e.into());
-        }
-        Ok(Some(Self {
-            _file: _FileLock(file),
-        }))
-    }
-}
-impl Drop for _FileLock {
-    fn drop(&mut self) {
-        unsafe {
-            libc::flock(std::os::fd::AsRawFd::as_raw_fd(&self.0), libc::LOCK_UN);
-        }
-    }
+fn lock(state: &Path, name: &str, try_only: bool) -> Result<Option<crate::file_lock::FileLock>> {
+    let file = OpenOptions::new()
+        .create(true)
+        .truncate(false)
+        .read(true)
+        .write(true)
+        .mode(0o600)
+        .open(state.join(name))?;
+    crate::file_lock::FileLock::acquire(file, try_only)
 }
 
 fn watched(state: &Path) -> Result<Vec<PathBuf>> {
@@ -333,8 +310,7 @@ pub fn register(
             }
         }
     }
-    let _lock =
-        Lock::exclusive(state, "registry.lock", false)?.context("registry lock unavailable")?;
+    let _lock = lock(state, "registry.lock", false)?.context("registry lock unavailable")?;
     let mut entries = read_registry(state)?;
     let key = common_path
         .to_str()
@@ -375,8 +351,8 @@ pub fn manage(command: &str, args: &[OsString], git: &Path, state: &Path) -> Res
                 meta.is_dir() && meta.uid() == unsafe { libc::getuid() },
                 "expected an owned directory"
             );
-            let _lock = Lock::exclusive(state, "registry.lock", false)?
-                .context("registry lock unavailable")?;
+            let _lock =
+                lock(state, "registry.lock", false)?.context("registry lock unavailable")?;
             let mut roots = watched(state)?;
             if command == "watch" {
                 if !roots.contains(&root) {
@@ -408,7 +384,7 @@ pub fn manage(command: &str, args: &[OsString], git: &Path, state: &Path) -> Res
         }
         "warm" | "maintain" => maintenance(command == "warm", git, state)?,
         "clear-seeds" => {
-            let _guard = Lock::exclusive(state, "maintenance.lock", false)?
+            let _guard = lock(state, "maintenance.lock", false)?
                 .context("maintenance is already running")?;
             println!("{{\"removed_bundles\":{}}}", crate::seed::clear(state)?);
         }
@@ -418,7 +394,7 @@ pub fn manage(command: &str, args: &[OsString], git: &Path, state: &Path) -> Res
 }
 
 fn maintenance(warm_only: bool, git: &Path, state: &Path) -> Result<()> {
-    let Some(_guard) = Lock::exclusive(state, "maintenance.lock", true)? else {
+    let Some(_guard) = lock(state, "maintenance.lock", true)? else {
         return Ok(());
     };
     let entries = read_registry(state)?;

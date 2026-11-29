@@ -407,7 +407,7 @@ fn cache_directory(cache: &Path, common: &Path, create: bool) -> Result<PathBuf>
     Ok(directory)
 }
 
-fn lock(directory: &Path) -> Result<File> {
+fn lock(directory: &Path) -> Result<crate::file_lock::FileLock> {
     let file = OpenOptions::new()
         .write(true)
         .create(true)
@@ -419,11 +419,7 @@ fn lock(directory: &Path) -> Result<File> {
         info.is_file() && info.uid() == unsafe { libc::getuid() } && info.mode() & 0o077 == 0,
         "unsafe cache lock"
     );
-    ensure!(
-        unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0,
-        "cache busy"
-    );
-    Ok(file)
+    crate::file_lock::FileLock::acquire(file, true)?.context("cache busy")
 }
 
 fn read_index(bundle: &Path) -> Result<(Vec<u8>, u32)> {

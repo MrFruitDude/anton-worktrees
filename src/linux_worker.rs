@@ -1113,13 +1113,9 @@ pub(crate) fn scan_with_location(
         .mode(0o600)
         .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
         .open(cache.join(format!("{key}.lock")))?;
-    if unsafe { libc::flock(lock.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
-        let error = io::Error::last_os_error();
-        if error.kind() == io::ErrorKind::WouldBlock {
-            return report.value("busy");
-        }
-        return Err(error.into());
-    }
+    let Some(_guard) = crate::file_lock::FileLock::acquire(lock, true)? else {
+        return report.value("busy");
+    };
     // A legacy worker expects absolute root paths in its SQLite file. Continue using
     // that file if present. A new enrollment can use Git's shorter admin-directory IDs.
     let legacy_db = cache.join(format!("{key}-v2.sqlite3"));
