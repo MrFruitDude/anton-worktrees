@@ -6,6 +6,51 @@ pub(super) const MAX_FILE: u64 = 256 << 20;
 const WINDOW: u64 = 4 << 20;
 const MAX_MISSES_WITHOUT_SHARING: u8 = 4;
 
+#[derive(Clone, Copy)]
+pub(super) enum Policy {
+    Eager,
+    Resident { page_size: Option<u64> },
+}
+
+impl Policy {
+    pub(super) fn resident() -> Self {
+        let page_size = unsafe { libc::sysconf(libc::_SC_PAGESIZE) };
+        Self::Resident {
+            page_size: u64::try_from(page_size).ok().filter(|&size| size != 0),
+        }
+    }
+}
+
+// libc does not expose this syscall number on all Linux targets. Use the
+// known native 64-bit ABIs and defer cache-dependent work elsewhere.
+#[cfg(all(
+    target_pointer_width = "64",
+    any(target_arch = "x86_64", target_arch = "aarch64")
+))]
+fn cached_pages(file: &File, offset: u64, length: u64) -> Option<u64> {
+    const SYS_CACHESTAT: libc::c_long = 451;
+    let range = [offset, length];
+    let mut stats = [0_u64; 5];
+    let result = unsafe {
+        libc::syscall(
+            SYS_CACHESTAT,
+            file.as_raw_fd(),
+            range.as_ptr(),
+            stats.as_mut_ptr(),
+            0_u32,
+        )
+    };
+    (result == 0).then_some(stats[0])
+}
+
+#[cfg(not(all(
+    target_pointer_width = "64",
+    any(target_arch = "x86_64", target_arch = "aarch64")
+)))]
+fn cached_pages(_file: &File, _offset: u64, _length: u64) -> Option<u64> {
+    None
+}
+
 #[derive(Deserialize, Serialize)]
 pub(super) struct Progress {
     pub(super) path_hash: [u8; 32],
@@ -44,6 +89,13 @@ struct Window {
 }
 
 impl Window {
+    fn both_resident(&self, source: &File, destination: &File, page_size: u64) -> Option<bool> {
+        let pages = (self.offset % page_size + self.length).div_ceil(page_size);
+        let source = cached_pages(source, self.offset, self.length)?;
+        let destination = cached_pages(destination, self.offset, self.length)?;
+        Some(source == pages && destination == pages)
+    }
+
     fn mappings(&self, file: &File) -> Option<Vec<Mapping>> {
         mapped_range(file, self.size, self.offset, self.length, true)
     }
@@ -204,6 +256,23 @@ impl Pair<'_> {
                         memo.remember(&slot, &pair)?;
                         report.bytes_skipped_verified_pair += length;
                         progress.matched = true;
+                        progress.offset += length;
+                        continue;
+                    }
+                }
+            }
+            if let Policy::Resident { page_size } = budget.large_policy {
+                // Query last so the residency snapshot is as close as possible
+                // to the kernel comparison. It does not pin the pages.
+                match page_size.and_then(|size| window.both_resident(&src, &dst, size)) {
+                    Some(true) => {}
+                    Some(false) => {
+                        report.large_bytes_skipped_cold += length;
+                        progress.offset += length;
+                        continue;
+                    }
+                    None => {
+                        report.large_bytes_deferred_cache_probe += length;
                         progress.offset += length;
                         continue;
                     }

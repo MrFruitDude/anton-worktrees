@@ -159,6 +159,10 @@ pub(super) struct Report {
     large_invalidated_pairs: u64,
     #[serde(skip_serializing_if = "is_zero")]
     large_unavailable_ranges: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    large_bytes_skipped_cold: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    large_bytes_deferred_cache_probe: u64,
 }
 
 fn is_zero(value: &u64) -> bool {
@@ -169,11 +173,16 @@ fn is_zero(value: &u64) -> bool {
 struct Budget {
     bytes: u64,
     block: u64,
+    large_policy: large::Policy,
 }
 
 impl Report {
     pub(super) fn bytes_used(&self) -> u64 {
-        self.bytes_submitted + self.bytes_skipped_mapped_shared + self.bytes_skipped_verified_pair
+        self.bytes_submitted
+            + self.bytes_skipped_mapped_shared
+            + self.bytes_skipped_verified_pair
+            + self.large_bytes_skipped_cold
+            + self.large_bytes_deferred_cache_probe
     }
 
     pub(super) fn merge(&mut self, other: Self) {
@@ -194,6 +203,8 @@ impl Report {
             .max(other.large_max_window_bytes);
         self.large_invalidated_pairs += other.large_invalidated_pairs;
         self.large_unavailable_ranges += other.large_unavailable_ranges;
+        self.large_bytes_skipped_cold += other.large_bytes_skipped_cold;
+        self.large_bytes_deferred_cache_probe += other.large_bytes_deferred_cache_probe;
     }
 }
 
@@ -744,7 +755,13 @@ pub(super) fn scan(
         )",
         )?;
     }
-    let (table, cursor_id) = layout.cursor();
+    let resident_only = !matches!(layout, Layout::Bun)
+        && std::env::var_os("STRATA_CARGO_LARGE_RESIDENT_ONLY").as_deref() == Some(OsStr::new("1"));
+    let (table, mut cursor_id) = layout.cursor();
+    if resident_only {
+        // Keep the eager cursor and rescan interval intact across policy changes.
+        cursor_id += 4;
+    }
     let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
     let (saved, next_scan): (Option<Vec<u8>>, u64) = db
         .query_row(
@@ -770,6 +787,11 @@ pub(super) fn scan(
     let budget = Budget {
         bytes: bytes.min(MAX_BYTES),
         block,
+        large_policy: if resident_only {
+            large::Policy::resident()
+        } else {
+            large::Policy::Eager
+        },
     };
     while let Some(current) = &mut cursor {
         if report.directory_operations >= directory_budget

@@ -8,6 +8,7 @@ on:
       - 'tests/*.rs'
       - 'tests/cargo_maintain.py'
       - 'tests/cargo_large_maintain.py'
+      - 'tests/cargo_resident_maintain.py'
       - 'tests/bun_large_rescan.py'
       - 'tests/warm_restart.py'
       - '.github/workflows/native-package.yml'
@@ -81,6 +82,11 @@ jobs:
         run: |
           python3 tests/cargo_large_maintain.py --binary "target/$TARGET/release/strata-worktrees" \
             --scratch "$READY_TEST_TMP" --output "$RUNNER_TEMP/cargo-large.json"
+      - name: Check cache-resident Cargo windows on Btrfs
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: |
+          python3 tests/cargo_resident_maintain.py --binary "target/$TARGET/release/strata-worktrees" \
+            --scratch "$READY_TEST_TMP" --output "$RUNNER_TEMP/cargo-resident.json"
       - name: Resume an interrupted native cache warm
         run: |
           filesystem=apfs
