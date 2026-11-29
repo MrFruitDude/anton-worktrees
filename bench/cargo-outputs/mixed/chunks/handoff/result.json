@@ -1,0 +1,20 @@
+{
+  "kernel": "7.2.15-1-omarchy",
+  "artifact": "tree-00/target/debug/deps/libahash-60ff71ace6959815.rmeta",
+  "artifact_bytes": 396834,
+  "read_fd": "EBUSY",
+  "write_fd": "EBUSY for readonly and unmount",
+  "readonly_mmap_closed_file": "EBUSY",
+  "writable_shared_mmap_closed_file": "EBUSY for readonly and unmount",
+  "cwd_only": "EBUSY",
+  "bad_checkpoint": "current mount resumed read/write; no sidecar published",
+  "staged_with_pinned_reader": "EBUSY; new path opens still use old generation",
+  "racing_openers": {
+    "old": 31,
+    "new": 4
+  },
+  "final_busy_retries": 3,
+  "write_after_cutover": "fresh upper; old upper and both lowers unchanged",
+  "lazy_unmount": "old writable descriptor and new raw opens diverged",
+  "private_namespace_clone": "parent unmounted normally while child retained old cwd and data"
+}

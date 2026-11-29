@@ -1,15 +1,13 @@
-use crate::source;
 use anyhow::{ensure, Context, Result};
 use serde::{Deserialize, Serialize};
 use std::{
     fs::File,
     io::{BufReader, Read, Seek, SeekFrom},
     os::unix::fs::FileExt,
-    path::Path,
 };
 const MAGIC: &[u8; 8] = b"ANTLAB05";
 const LEGACY: &[u8; 8] = b"ANTLAB03";
-const MAX_FILE: usize = 256 << 20;
+pub const MAX_FILE: usize = 256 << 20;
 const MAX_TWO_HOP_BLOCK: usize = 1 << 20;
 const MAX_INDEX: u64 = 32 << 20;
 const MAX_FILES: usize = 4096;
@@ -46,8 +44,7 @@ pub struct Archive {
 }
 
 impl Archive {
-    pub fn open(path: &Path) -> Result<Self> {
-        let mut file = source(path)?;
+    pub fn open(mut file: File) -> Result<Self> {
         let trailer = file.seek(SeekFrom::End(-24))?;
         let mut tail = [0; 24];
         file.read_exact(&mut tail)?;

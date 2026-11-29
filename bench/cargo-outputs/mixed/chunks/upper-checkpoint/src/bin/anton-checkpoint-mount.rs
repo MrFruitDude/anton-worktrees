@@ -20,7 +20,7 @@ use std::{
 #[allow(dead_code)]
 #[path = "../main.rs"]
 mod checkpoint;
-use checkpoint::{source, ReadView};
+use checkpoint::ReadView;
 
 const TTL: Duration = Duration::from_secs(300);
 

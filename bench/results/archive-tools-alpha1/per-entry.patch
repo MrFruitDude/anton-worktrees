@@ -1,0 +1,50 @@
+--- a/crates/anton-archive/Cargo.toml
++++ b/crates/anton-archive/Cargo.toml
+@@ -1,5 +1,5 @@
+ [package]
+-name = "anton-archive"
++name = "anton-archive-control"
+ version = "0.1.0-alpha.1"
+ edition = "2021"
+ license = "MIT"
+--- a/crates/anton-archive/Cargo.lock
++++ b/crates/anton-archive/Cargo.lock
+@@ -3,7 +3,7 @@
+ version = 4
+
+ [[package]]
+-name = "anton-archive"
++name = "anton-archive-control"
+ version = "0.1.0-alpha.1"
+ dependencies = [
+  "anyhow",
+--- a/crates/anton-archive/src/commands.rs
++++ b/crates/anton-archive/src/commands.rs
+@@ -186,15 +186,11 @@
+     let mut checked = BTreeMap::new();
+     for idx in 0..archive.index.items.len() {
+         let recipe = archive.index.items[idx].recipe;
+-        let result = match checked.entry(recipe) {
+-            std::collections::btree_map::Entry::Occupied(entry) => entry.into_mut(),
+-            std::collections::btree_map::Entry::Vacant(entry) => {
+-                entry.insert(decode(&mut archive, recipe as usize, io::sink())?)
+-            }
+-        };
++        let result = decode(&mut archive, recipe as usize, io::sink())?;
++        checked.insert(recipe, ());
+         let item = &archive.index.items[idx];
+         ensure!(
+-            *result == item.sha256,
++            result == item.sha256,
+             "checksum mismatch for {}",
+             item.path
+         );
+@@ -202,7 +198,7 @@
+     writeln!(
+         io::stdout().lock(),
+         "{}",
+-        json!({"files_verified":archive.index.items.len(),"recipes_verified":checked.len()})
++        json!({"files_verified":archive.index.items.len(),"recipes_verified":checked.len(),"recipes_decoded":archive.index.items.len()})
+     )?;
+     Ok(())
+ }

@@ -5,14 +5,23 @@ use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Cursor, Read, Write};
-use std::os::unix::fs::{FileExt, OpenOptionsExt};
+use std::os::fd::AsRawFd;
+use std::os::unix::fs::{FileExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Component, Path, PathBuf};
 use std::time::Instant;
 
 mod archive;
+mod recipe;
+#[cfg(test)]
+mod tests;
 use archive::Archive;
 const MAGIC: &[u8; 8] = b"ANTUPP01";
+const RECIPE_MAGIC: &[u8; 8] = b"ANTUPP02";
+const PEER_MAGIC: &[u8; 8] = b"ANTUPP03";
+const PEER_BIT: usize = 1 << 31;
 const SIDE_MAX: usize = 32 << 20;
+const RECIPE_SIDE_MAX: usize = 128 << 20;
+const MAX_RECIPE_PIECES: usize = 1 << 20;
 
 #[derive(Deserialize)]
 struct Expected {
@@ -20,6 +29,12 @@ struct Expected {
     before: String,
     after: String,
     bytes: usize,
+    after_bytes: Option<usize>,
+}
+impl Expected {
+    fn final_size(&self) -> usize {
+        self.after_bytes.unwrap_or(self.bytes)
+    }
 }
 struct Span {
     offset: usize,
@@ -28,7 +43,23 @@ struct Span {
 struct Entry {
     item: usize,
     after: [u8; 32],
-    spans: Vec<Span>,
+    bytes: usize,
+    patch: Patch,
+}
+
+enum Patch {
+    Fixed(Vec<Span>),
+    Recipe(Vec<recipe::Piece>),
+    Peer(usize),
+}
+impl Entry {
+    fn boundaries(&self) -> Box<dyn Iterator<Item = usize> + '_> {
+        match &self.patch {
+            Patch::Fixed(spans) => Box::new(spans.iter().map(|span| span.offset)),
+            Patch::Recipe(pieces) => Box::new(pieces.iter().map(|piece| piece.start)),
+            Patch::Peer(_) => Box::new(std::iter::once(0)),
+        }
+    }
 }
 
 fn hash(data: &[u8]) -> [u8; 32] {
@@ -39,9 +70,33 @@ fn hex(digest: [u8; 32]) -> String {
 }
 fn digest_file(path: &Path) -> Result<[u8; 32]> {
     let mut file = source(path)?;
+    digest_reader(&mut file)
+}
+fn digest_reader(file: &mut File) -> Result<[u8; 32]> {
     let mut hasher = Sha256::new();
-    io::copy(&mut file, &mut hasher)?;
+    io::copy(file, &mut hasher)?;
     Ok(hasher.finalize().into())
+}
+fn bound_archive(path: &Path) -> Result<([u8; 32], Archive)> {
+    let mut file = source(path)?;
+    let meta = file.metadata()?;
+    ensure!(meta.is_file(), "base must be a regular file");
+    let identity = |m: fs::Metadata| {
+        (
+            m.len(),
+            m.mtime(),
+            m.mtime_nsec(),
+            m.ctime(),
+            m.ctime_nsec(),
+        )
+    };
+    let original = identity(meta);
+    let digest = digest_reader(&mut file)?;
+    ensure!(
+        identity(file.metadata()?) == original,
+        "base changed while hashing"
+    );
+    Ok((digest, Archive::open(file)?))
 }
 pub fn source(path: &Path) -> Result<File> {
     Ok(OpenOptions::new()
@@ -63,6 +118,7 @@ fn upper_path(root: &Path, path: &str) -> Result<PathBuf> {
         .strip_prefix("tree-")
         .context("expected worktree ordinal")?;
     ensure!(ordinal.len() == 2 && ordinal.bytes().all(|b| b.is_ascii_digit()));
+    ensure!(!tail.is_empty(), "empty artifact path");
     let relative = Path::new(tail);
     ensure!(relative
         .components()
@@ -81,10 +137,25 @@ fn exact_upper_paths(root: &Path, expected: &[Expected]) -> Result<()> {
             pending.push(entry.path());
         }
     }
+    let mut expected_names = expected
+        .iter()
+        .map(|r| upper_path(root, &r.path))
+        .collect::<Result<Vec<_>>>()?;
+    expected_names.sort();
     let mut names = Vec::new();
     while let Some(path) = pending.pop() {
         let meta = path.symlink_metadata()?;
         if meta.is_dir() {
+            let upper_root = path.parent() == Some(root);
+            check_xattrs(&source(&path)?, true, upper_root)
+                .with_context(|| format!("checking upper directory {}", path.display()))?;
+            ensure!(
+                upper_root
+                    || expected_names
+                        .iter()
+                        .any(|expected| expected.starts_with(&path)),
+                "unexpected upper directory"
+            );
             for item in fs::read_dir(path)? {
                 pending.push(item?.path());
             }
@@ -94,48 +165,97 @@ fn exact_upper_paths(root: &Path, expected: &[Expected]) -> Result<()> {
         }
     }
     names.sort();
-    let mut expected_names = expected
-        .iter()
-        .map(|r| upper_path(root, &r.path))
-        .collect::<Result<Vec<_>>>()?;
-    expected_names.sort();
     ensure!(
         names == expected_names,
         "unexpected upper files or missing changes"
     );
     Ok(())
 }
-fn spans(before: &[u8], after: &[u8]) -> Vec<Span> {
-    let mut runs = Vec::new();
-    let mut i = 0;
-    while i < before.len() {
-        if before[i] == after[i] {
-            i += 1;
-            continue;
-        }
-        let start = i;
-        i += 1;
-        while i < before.len() && before[i] != after[i] {
-            i += 1;
-        }
-        runs.push(Span {
-            offset: start,
-            bytes: after[start..i].to_vec(),
-        });
+fn check_upper_file(file: &File, metadata: &fs::Metadata) -> Result<()> {
+    ensure!(
+        metadata.mode() & 0o7777 == 0o644
+            && metadata.nlink() == 1
+            && metadata.uid() == unsafe { libc::geteuid() }
+            && metadata.gid() == unsafe { libc::getegid() },
+        "unsupported upper file mode, link count, or ownership"
+    );
+    check_xattrs(file, false, false)
+}
+
+fn check_xattrs(file: &File, directory: bool, upper_root: bool) -> Result<()> {
+    let fd = file.as_raw_fd();
+    let size = unsafe { libc::flistxattr(fd, std::ptr::null_mut(), 0) };
+    if size < 0 {
+        return Err(io::Error::last_os_error()).context("listing upper extended attributes");
     }
-    runs
+    if size == 0 {
+        return Ok(());
+    }
+    ensure!(
+        size <= 64 << 10,
+        "upper extended attribute list exceeds size cap"
+    );
+    let mut names = vec![0_u8; size as usize];
+    let read = unsafe { libc::flistxattr(fd, names.as_mut_ptr().cast(), names.len()) };
+    ensure!(read == size, "upper extended attribute list changed");
+
+    // The userxattr OverlayFS copy-up bookkeeping here describes inode identity.
+    // File content is authenticated against the archive and manifest separately.
+    for name in names.split_inclusive(|&byte| byte == 0) {
+        let label = std::ffi::CStr::from_bytes_with_nul(name)?;
+        let mut value = [0_u8; 16];
+        let len =
+            unsafe { libc::fgetxattr(fd, label.as_ptr(), value.as_mut_ptr().cast(), value.len()) };
+        let supported = match label.to_bytes() {
+            b"user.overlay.origin" => len == 0,
+            b"user.overlay.impure" => directory && len == 1 && value[0] == b'y',
+            b"user.overlay.uuid" => upper_root && len == 16,
+            _ => false,
+        };
+        ensure!(
+            supported,
+            "unsupported upper extended attributes: {label:?}"
+        );
+    }
+    Ok(())
+}
+
+fn spans<'a>(before: &'a [u8], after: &'a [u8]) -> impl Iterator<Item = (usize, &'a [u8])> {
+    let mut offset = 0;
+    std::iter::from_fn(move || {
+        let start = offset
+            + before[offset..]
+                .iter()
+                .zip(&after[offset..])
+                .position(|(a, b)| a != b)?;
+        let len = before[start..]
+            .iter()
+            .zip(&after[start..])
+            .position(|(a, b)| a == b)
+            .unwrap_or(after.len() - start);
+        offset = start + len;
+        Some((start, &after[start..offset]))
+    })
 }
 fn number32(out: &mut Vec<u8>, value: usize) -> Result<()> {
     out.extend_from_slice(&u32::try_from(value)?.to_le_bytes());
     Ok(())
 }
 fn put(out: &Path, bytes: &[u8]) -> Result<()> {
+    put_with_mode(out, bytes, 0o600)
+}
+fn put_artifact(out: &Path, bytes: &[u8]) -> Result<()> {
+    put_with_mode(out, bytes, 0o644)
+}
+fn put_with_mode(out: &Path, bytes: &[u8], mode: u32) -> Result<()> {
     let folder = out
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
         .unwrap_or(Path::new("."));
     let mut temp = tempfile::NamedTempFile::new_in(folder)?;
     temp.write_all(bytes)?;
+    temp.as_file()
+        .set_permissions(fs::Permissions::from_mode(mode))?;
     temp.as_file().sync_all()?;
     temp.persist_noclobber(out)?;
     File::open(folder)?.sync_all()?;
@@ -158,10 +278,9 @@ fn get64(cursor: &mut Cursor<&[u8]>) -> Result<usize> {
 fn input(expected: &Path) -> Result<Vec<Expected>> {
     Ok(serde_json::from_reader(source(expected)?)?)
 }
-fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path) -> Result<()> {
+fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, force_v2: bool) -> Result<()> {
     let start = Instant::now();
-    let archive_digest = digest_file(base)?;
-    let mut archive = Archive::open(base)?;
+    let (archive_digest, mut archive) = bound_archive(base)?;
     let expected = input(expected)?;
     exact_upper_paths(upper, &expected)?;
     let names: BTreeMap<_, _> = archive
@@ -181,7 +300,26 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path) -> Result<()>
             "duplicate requested artifact"
         );
     }
-    let mut out = MAGIC.to_vec();
+    let mut donors = BTreeMap::new();
+    if !force_v2 {
+        for (id, item) in archive.index.items.iter().enumerate() {
+            donors
+                .entry((item.bytes, item.sha256.clone()))
+                .or_insert(id);
+        }
+    }
+    let recipe_format = force_v2
+        || items.iter().any(|(&id, change)| {
+            change.final_size() != change.bytes || donor_for(&donors, id, change).is_some()
+        });
+    let mut out = if recipe_format {
+        RECIPE_MAGIC.to_vec()
+    } else {
+        MAGIC.to_vec()
+    };
+    let mut recipe_pieces = 0;
+    let mut peer_files = 0;
+    let mut peer_bytes = 0;
     out.extend_from_slice(&archive_digest);
     number32(&mut out, items.len())?;
     let mut changed_bytes = 0;
@@ -197,90 +335,199 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path) -> Result<()>
         ensure!(hex(hash(&orig)) == change.before, "base checksum failure");
         let file = source(&upper_path(upper, &change.path)?)?;
         let meta = file.metadata()?;
+        let final_size = change.final_size();
         ensure!(
-            meta.is_file() && meta.len() == change.bytes as u64,
-            "only equal-size file edits supported"
+            meta.is_file() && final_size <= archive::MAX_FILE && meta.len() == final_size as u64,
+            "unexpected edited file size"
         );
-        let mut mutated = Vec::with_capacity(change.bytes);
-        file.take(change.bytes as u64 + 1)
-            .read_to_end(&mut mutated)?;
+        check_upper_file(&file, &meta)
+            .with_context(|| format!("checking upper file {}", change.path))?;
+        let mut mutated = Vec::with_capacity(final_size);
+        file.take(final_size as u64 + 1).read_to_end(&mut mutated)?;
         let after = hash(&mutated);
         ensure!(
-            mutated.len() == change.bytes && hex(after) == change.after,
+            mutated.len() == final_size && hex(after) == change.after,
             "unexpected edited content"
         );
-        let changes = spans(&orig, &mutated);
-        ensure!(!changes.is_empty(), "expected actual mutation");
-        number32(&mut out, id)?;
+        ensure!(orig != mutated, "expected actual mutation");
+        let mut peer = None;
+        if let Some(donor) = donor_for(&donors, id, change) {
+            if matches_peer(&mut archive, donor, &mutated)? {
+                peer = Some(donor);
+            }
+        }
+        number32(&mut out, if peer.is_some() { id | PEER_BIT } else { id })?;
         number64(&mut out, change.bytes);
+        if recipe_format {
+            number64(&mut out, final_size);
+        }
         out.extend_from_slice(&after);
-        number32(&mut out, changes.len())?;
-        for change in changes {
-            number64(&mut out, change.offset);
-            number32(&mut out, change.bytes.len())?;
-            out.extend_from_slice(&change.bytes);
-            changed_bytes += change.bytes.len();
-            span_count += 1;
-            ensure!(out.len() < SIDE_MAX - 32, "checkpoint exceeds size cap");
+        if let Some(donor) = peer {
+            number32(&mut out, donor)?;
+            ensure!(
+                out.len() <= RECIPE_SIDE_MAX - 32,
+                "checkpoint exceeds size cap"
+            );
+            peer_files += 1;
+            peer_bytes += final_size;
+        } else if recipe_format {
+            let (pieces, literals) = recipe::write(
+                &mut out,
+                &orig,
+                &mutated,
+                RECIPE_SIDE_MAX - 32,
+                MAX_RECIPE_PIECES - recipe_pieces,
+            )?;
+            recipe_pieces += pieces;
+            changed_bytes += literals;
+        } else {
+            let count_offset = out.len();
+            number32(&mut out, 0)?;
+            let mut count = 0;
+            for (offset, bytes) in spans(&orig, &mutated) {
+                number64(&mut out, offset);
+                number32(&mut out, bytes.len())?;
+                ensure!(
+                    bytes.len() <= (SIDE_MAX - 32).saturating_sub(out.len()),
+                    "checkpoint exceeds size cap"
+                );
+                out.extend_from_slice(bytes);
+                changed_bytes += bytes.len();
+                count += 1;
+            }
+            out[count_offset..count_offset + 4]
+                .copy_from_slice(&u32::try_from(count)?.to_le_bytes());
+            span_count += count;
         }
         compared += mutated.len();
+    }
+    if peer_files > 0 {
+        out[..PEER_MAGIC.len()].copy_from_slice(PEER_MAGIC);
     }
     out.extend_from_slice(&hash(&out));
     put(output, &out)?;
     println!(
         "{}",
         json!({"files":expected.len(),"compared_logical_bytes":compared,"stored_changed_bytes":changed_bytes,
-         "spans":span_count,"sidecar_logical_bytes":out.len(),"base_sha256":hex(archive_digest),"pack_s":start.elapsed().as_secs_f64()})
+         "spans":span_count,"recipe_pieces":recipe_pieces,"peer_files":peer_files,"peer_logical_bytes":peer_bytes,
+         "sidecar_version":if peer_files > 0 { 3 } else if recipe_format { 2 } else { 1 },"metadata":"content-only","sidecar_logical_bytes":out.len(),"base_sha256":hex(archive_digest),"pack_s":start.elapsed().as_secs_f64()})
     );
     Ok(())
 }
+fn donor_for(
+    donors: &BTreeMap<(usize, String), usize>,
+    id: usize,
+    change: &Expected,
+) -> Option<usize> {
+    donors
+        .get(&(change.final_size(), change.after.clone()))
+        .copied()
+        .filter(|&donor| donor != id)
+}
+
+fn matches_peer(archive: &mut Archive, donor: usize, expected: &[u8]) -> Result<bool> {
+    const CHECK_BLOCK: usize = 1 << 20;
+    for (index, bytes) in expected.chunks(CHECK_BLOCK).enumerate() {
+        if archive.read_at(donor, index * CHECK_BLOCK, bytes.len())? != bytes {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
 fn load(sidecar: &Path, expected_base: [u8; 32], archive: &Archive) -> Result<Vec<Entry>> {
-    let mut bytes = Vec::new();
-    source(sidecar)?
-        .take(SIDE_MAX as u64 + 1)
+    let mut file = source(sidecar)?;
+    let mut version = [0; 8];
+    file.read_exact(&mut version)?;
+    let (recipe_format, size_limit) = match &version {
+        MAGIC => (false, SIDE_MAX),
+        RECIPE_MAGIC | PEER_MAGIC => (true, RECIPE_SIDE_MAX),
+        _ => bail!("sidecar version"),
+    };
+    let mut bytes = version.to_vec();
+    file.take((size_limit - version.len()) as u64 + 1)
         .read_to_end(&mut bytes)?;
-    ensure!((76..=SIDE_MAX).contains(&bytes.len()), "sidecar size");
+    ensure!((76..=size_limit).contains(&bytes.len()), "sidecar size");
     let (data, checksum) = bytes.split_at(bytes.len() - 32);
     ensure!(hash(data) == checksum, "sidecar checksum");
     let mut c = Cursor::new(data);
-    ensure!(&fixed::<8>(&mut c)? == MAGIC, "sidecar version");
+    c.set_position(8);
     ensure!(fixed::<32>(&mut c)? == expected_base, "wrong base digest");
     let count = get32(&mut c)?;
     ensure!(count <= archive.index.items.len(), "invalid entry count");
     let mut entries: Vec<Entry> = Vec::new();
+    let mut references = MAX_RECIPE_PIECES;
     for _ in 0..count {
-        let item = get32(&mut c)?;
+        let tagged_item = get32(&mut c)?;
+        let peer = &version == PEER_MAGIC && tagged_item & PEER_BIT != 0;
+        let item = if peer {
+            tagged_item & !PEER_BIT
+        } else {
+            tagged_item
+        };
         ensure!(
             entries.last().is_none_or(|old| old.item < item),
             "entries not distinct and sorted"
         );
         let info = archive.index.items.get(item).context("unknown item id")?;
         ensure!(get64(&mut c)? == info.bytes, "wrong item size");
+        let bytes = if recipe_format {
+            get64(&mut c)?
+        } else {
+            info.bytes
+        };
+        ensure!(bytes <= archive::MAX_FILE, "output exceeds file size limit");
         let after = fixed(&mut c)?;
-        let num = get32(&mut c)?;
-        ensure!(
-            num > 0 && num <= (data.len() - c.position() as usize) / 13,
-            "invalid span count"
-        );
-        let mut spans = Vec::new();
-        let mut end = 0;
-        for _ in 0..num {
-            let offset = get64(&mut c)?;
-            let len = get32(&mut c)?;
+        let patch = if peer {
+            let donor = get32(&mut c)?;
+            let donor_info = archive
+                .index
+                .items
+                .get(donor)
+                .context("unknown peer item id")?;
             ensure!(
-                offset >= end && offset <= info.bytes && len > 0 && len <= info.bytes - offset,
-                "invalid span bounds"
+                donor != item && donor_info.bytes == bytes && donor_info.sha256 == hex(after),
+                "peer metadata mismatch"
             );
-            ensure!(len <= data.len() - c.position() as usize, "truncated span");
-            let mut bytes = vec![0; len];
-            c.read_exact(&mut bytes)?;
-            spans.push(Span { offset, bytes });
-            end = offset + len;
-        }
-        entries.push(Entry { item, after, spans });
+            Patch::Peer(donor)
+        } else if recipe_format {
+            Patch::Recipe(recipe::read(&mut c, info.bytes, bytes, &mut references)?)
+        } else {
+            Patch::Fixed(load_spans(&mut c, info.bytes)?)
+        };
+        entries.push(Entry {
+            item,
+            after,
+            bytes,
+            patch,
+        });
     }
     ensure!(c.position() as usize == data.len(), "trailing sidecar data");
     Ok(entries)
+}
+fn load_spans(c: &mut Cursor<&[u8]>, bytes: usize) -> Result<Vec<Span>> {
+    let num = get32(c)?;
+    let size = c.get_ref().len();
+    ensure!(
+        num > 0 && num <= (size - c.position() as usize) / 13,
+        "invalid span count"
+    );
+    let mut spans = Vec::new();
+    let mut end = 0;
+    for _ in 0..num {
+        let offset = get64(c)?;
+        let len = get32(c)?;
+        ensure!(
+            offset >= end && offset <= bytes && len > 0 && len <= bytes - offset,
+            "invalid span bounds"
+        );
+        ensure!(len <= size - c.position() as usize, "truncated span");
+        let mut bytes = vec![0; len];
+        c.read_exact(&mut bytes)?;
+        spans.push(Span { offset, bytes });
+        end = offset + len;
+    }
+    Ok(spans)
 }
 fn projected(
     archive: &mut Archive,
@@ -289,18 +536,36 @@ fn projected(
     len: usize,
     entry: Option<&Entry>,
 ) -> Result<Vec<u8>> {
-    let mut bytes = archive.read_at(id, offset, len)?;
-    if let Some(change) = entry {
-        for run in &change.spans {
-            let start = run.offset.max(offset);
-            let end = (run.offset + run.bytes.len()).min(offset + len);
-            if start < end {
+    let Some(change) = entry else {
+        return archive.read_at(id, offset, len);
+    };
+    ensure!(
+        offset <= change.bytes && len <= change.bytes - offset,
+        "invalid read range"
+    );
+    if len == 0 {
+        return Ok(Vec::new());
+    }
+    match &change.patch {
+        Patch::Peer(donor) => archive.read_at(*donor, offset, len),
+        Patch::Recipe(pieces) => recipe::read_range(pieces, offset, len, |from, count| {
+            archive.read_at(id, from, count)
+        }),
+        Patch::Fixed(spans) => {
+            let mut bytes = archive.read_at(id, offset, len)?;
+            let first = spans.partition_point(|span| span.offset + span.bytes.len() <= offset);
+            for run in &spans[first..] {
+                if run.offset >= offset + len {
+                    break;
+                }
+                let start = run.offset.max(offset);
+                let end = (run.offset + run.bytes.len()).min(offset + len);
                 bytes[start - offset..end - offset]
                     .copy_from_slice(&run.bytes[start - run.offset..end - run.offset]);
             }
+            Ok(bytes)
         }
     }
-    Ok(bytes)
 }
 pub struct ReadView {
     archive: Archive,
@@ -309,8 +574,7 @@ pub struct ReadView {
 
 impl ReadView {
     pub fn open(base: &Path, sidecar: &Path) -> Result<Self> {
-        let digest = digest_file(base)?;
-        let archive = Archive::open(base)?;
+        let (digest, archive) = bound_archive(base)?;
         let entries = load(sidecar, digest, &archive)?;
         Ok(Self { archive, entries })
     }
@@ -320,17 +584,34 @@ impl ReadView {
             .index
             .items
             .iter()
-            .map(|item| (item.path.as_str(), item.bytes))
+            .enumerate()
+            .map(|(id, item)| {
+                (
+                    item.path.as_str(),
+                    self.entry(id).map_or(item.bytes, |entry| entry.bytes),
+                )
+            })
     }
 
-    pub fn read(&mut self, id: usize, offset: usize, len: usize) -> Result<Vec<u8>> {
-        let entry = self
-            .entries
-            .binary_search_by_key(&id, |item| item.item)
-            .ok()
-            .map(|index| &self.entries[index]);
-        projected(&mut self.archive, id, offset, len, entry)
+    fn entry(&self, id: usize) -> Option<&Entry> {
+        find_entry(&self.entries, id)
     }
+    pub fn read(&mut self, id: usize, offset: usize, len: usize) -> Result<Vec<u8>> {
+        projected(
+            &mut self.archive,
+            id,
+            offset,
+            len,
+            find_entry(&self.entries, id),
+        )
+    }
+}
+
+fn find_entry(entries: &[Entry], id: usize) -> Option<&Entry> {
+    entries
+        .binary_search_by_key(&id, |entry| entry.item)
+        .ok()
+        .map(|index| &entries[index])
 }
 
 fn verified(
@@ -341,8 +622,7 @@ fn verified(
     restored: &Path,
 ) -> Result<()> {
     let start = Instant::now();
-    let sha = digest_file(base)?;
-    let mut archive = Archive::open(base)?;
+    let (sha, mut archive) = bound_archive(base)?;
     let changes = load(side, sha, &archive)?;
     let expected = input(expected)?;
     exact_upper_paths(upper, &expected)?;
@@ -357,14 +637,17 @@ fn verified(
         let item = &archive.index.items[id];
         let changed = map.get(&id).copied();
         let path = item.path.clone();
-        let bytes = item.bytes;
+        let base_size = item.bytes;
+        let bytes = changed.map_or(base_size, |entry| entry.bytes);
         let expected_unchanged = item.sha256.clone();
         let output = projected(&mut archive, id, 0, bytes, changed)?;
         if let Some(change) = changed {
             let e = by_path
                 .get(path.as_str())
                 .context("unexpected changed item")?;
-            ensure!(e.before == expected_unchanged && e.bytes == bytes);
+            ensure!(
+                e.before == expected_unchanged && e.bytes == base_size && e.final_size() == bytes
+            );
             let f = source(&upper_path(upper, &path)?)?;
             ensure!(
                 hash(&output) == change.after && hex(change.after) == e.after,
@@ -377,10 +660,10 @@ fn verified(
             );
             let target = restored.join(&path);
             fs::create_dir_all(target.parent().unwrap())?;
-            put(&target, &output)?;
+            put_artifact(&target, &output)?;
             restored_bytes += bytes;
-            for run in &change.spans {
-                let offset = run.offset.saturating_sub(17);
+            for boundary in change.boundaries().chain(std::iter::once(bytes)) {
+                let offset = boundary.saturating_sub(17);
                 let len = (bytes - offset).min(4096);
                 let actual = projected(&mut archive, id, offset, len, changed)?;
                 let mut ordinary = vec![0; len];
@@ -403,10 +686,11 @@ fn verified(
             .wrapping_add(1442695040888963407);
         state as usize
     };
-    for _ in 0..1024 {
+    let random_reads = if changes.is_empty() { 0 } else { 1024 };
+    for _ in 0..random_reads {
         let entry = &changes[random() % changes.len()];
         let item = &archive.index.items[entry.item];
-        let bytes = item.bytes;
+        let bytes = entry.bytes;
         let path = item.path.clone();
         let len = bytes.min(4096);
         let offset = random() % (bytes - len + 1);
@@ -425,45 +709,46 @@ fn verified(
         "{}",
         json!({"files_verified":all_files,"edited_files_restored":expected.len(),
         "restored_logical_bytes":restored_bytes,"changed_boundary_reads":boundary_reads,
-        "random_range_reads":1024,"verify_restore_s":start.elapsed().as_secs_f64()})
+        "random_range_reads":random_reads,"verify_restore_s":start.elapsed().as_secs_f64()})
     );
     Ok(())
 }
-fn restore(base: &Path, sidecar: &Path, destination: &Path) -> Result<()> {
+fn restore(base: &Path, sidecar: &Path, destination: &Path, all: bool) -> Result<()> {
     let start = Instant::now();
-    let sha = digest_file(base)?;
-    let mut archive = Archive::open(base)?;
+    let (sha, mut archive) = bound_archive(base)?;
     let entries = load(sidecar, sha, &archive)?;
     fs::create_dir(destination)?;
     let mut logical = 0;
-    for change in &entries {
-        let item = &archive.index.items[change.item];
-        let path = PathBuf::from(&item.path);
+    let mut files = 0;
+    for id in 0..archive.index.items.len() {
+        let change = find_entry(&entries, id);
+        if !all && change.is_none() {
+            continue;
+        }
+        let item = &archive.index.items[id];
+        upper_path(Path::new("."), &item.path)?;
+        let target = destination.join(&item.path);
+        let len = change.map_or(item.bytes, |entry| entry.bytes);
+        let expected = change.map_or_else(|| item.sha256.clone(), |entry| hex(entry.after));
+        let data = projected(&mut archive, id, 0, len, change)?;
         ensure!(
-            path.components().all(|c| matches!(c, Component::Normal(_))),
-            "unsafe archive path"
-        );
-        let len = item.bytes;
-        let data = projected(&mut archive, change.item, 0, len, Some(change))?;
-        ensure!(
-            hash(&data) == change.after,
+            hex(hash(&data)) == expected,
             "reconstructed artifact checksum"
         );
-        let target = destination.join(path);
         fs::create_dir_all(target.parent().unwrap())?;
-        put(&target, &data)?;
+        put_artifact(&target, &data)?;
         logical += len;
+        files += 1;
     }
     println!(
         "{}",
-        json!({"files":entries.len(),"logical":logical,"restore_s":start.elapsed().as_secs_f64()})
+        json!({"files":files,"logical":logical,"restore_s":start.elapsed().as_secs_f64()})
     );
     Ok(())
 }
 fn verify_base(base: &Path) -> Result<()> {
     let start = Instant::now();
-    let digest = digest_file(base)?;
-    let mut archive = Archive::open(base)?;
+    let (digest, mut archive) = bound_archive(base)?;
     let mut logical = 0;
     for id in 0..archive.index.items.len() {
         let item = &archive.index.items[id];
@@ -486,10 +771,11 @@ fn verify_base(base: &Path) -> Result<()> {
 fn main() -> Result<()> {
     let a: Vec<_> = std::env::args().collect();
     match a.get(1).map(String::as_str) {
-        Some("pack") if a.len()==6 => pack(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(),a[5].as_ref()),
+        Some("pack" | "pack-v2") if a.len()==6 => pack(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(),a[5].as_ref(),a[1] == "pack-v2"),
         Some("verify-restore") if a.len()==7 => verified(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(),a[5].as_ref(),a[6].as_ref()),
-        Some("restore") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref()),
+        Some("restore") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(), false),
+        Some("restore-all") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(), true),
         Some("verify-base") if a.len()==3 => verify_base(a[2].as_ref()),
-        _ => bail!("pack BASE LAYERS EXPECTED NEW_SIDECAR or verify-restore BASE SIDECAR LAYERS EXPECTED NEW_STAGING"),
+        _ => bail!("expected pack[-v2] BASE LAYERS EXPECTED NEW_SIDECAR, verify-restore BASE SIDECAR LAYERS EXPECTED NEW_STAGING, restore[-all] BASE SIDECAR NEW_STAGING, or verify-base BASE"),
     }
 }

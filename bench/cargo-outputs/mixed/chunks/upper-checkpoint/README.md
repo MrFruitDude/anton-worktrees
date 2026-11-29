@@ -6,7 +6,7 @@ The Rust CLI keeps coalesced byte spans in a sidecar keyed by archive index. Its
 
 The offline reader verifies all 1,480 complete file hashes and validates both the changed boundary and 1,024 random 4 KiB ranges against native uppers. All changed files are reconstructed. A second run removes the original native uppers from the disposable fixture and rematerializes the edited files from the base interleaved with the sidecar, without the FUSE daemon. Reconstructed native files are hashed again against the edited fixture's expected hashes.
 
-This is a same-size regular-file content checkpoint. Additions, length changes, deletions or OverlayFS whiteouts, mode and xattr changes, open writers, and crash-atomic replacement of a mounted overlay are outside its scope. Live writes require native staging and retain copy-up costs. An exited daemon did not prevent offline recovery from the archive and sidecar. The study does not restore service for existing open kernel handles or keep a live mount usable through daemon failure.
+These measurements use the original same-size regular-file checkpoint. The current reader and writer also support resized content. Additions, deletions, OverlayFS whiteouts, user metadata changes, open writers, and crash-atomic replacement of a mounted overlay are outside scope. Live writes require native staging and retain copy-up costs. An exited daemon did not prevent offline recovery from the archive and sidecar. The study does not restore service for existing open kernel handles or keep a live mount usable through daemon failure.
 
 ## Measurements
 
@@ -67,9 +67,12 @@ TMPDIR="$scratch/tmp" CARGO_TARGET_DIR="$scratch/target" ZSTD_SYS_USE_PKG_CONFIG
 anton-chunk-study pack BASE_ARCHIVE LAYERS EXPECTED NEW_SIDECAR
 anton-chunk-study verify-restore BASE_ARCHIVE SIDECAR LAYERS EXPECTED NEW_STAGING
 anton-chunk-study restore BASE_ARCHIVE SIDECAR NEW_STAGING
+anton-chunk-study restore-all BASE_ARCHIVE SIDECAR NEW_STAGING
 anton-checkpoint-mount BASE_ARCHIVE SIDECAR EMPTY_MOUNT TELEMETRY_SOCKET --no-open
 ```
 
-The expected file is a JSON array of objects with `path` (archive-relative numbered worktree plus target path), `before` and `after` SHA-256, and `bytes`. The native layers use `upper-NN/` roots that correspond to `tree-NN/target/` in the archive. The fixture uses fresh destination directories. Individual native files are published atomically, and a failed multi-file restore can leave a partial private destination.
+The expected file is a JSON array with `path`, `before` and `after` SHA-256, and `bytes` for the original length. Include `after_bytes` when the final length differs. `restore` writes edited files and `restore-all` writes every artifact. The native layers use `upper-NN/` roots that correspond to `tree-NN/target/` in the archive. The fixture uses fresh destination directories. Individual native files are published atomically, and a failed multi-file restore can leave a partial private destination.
+
+`pack` uses a whole archived file when its bytes equal the updated file. Otherwise resized files use base ranges and literals. To reproduce the earlier range-and-literal benchmark, run `anton-chunk-study pack-v2 BASE_ARCHIVE LAYERS EXPECTED NEW_SIDECAR`. The same reader accepts all three sidecar versions. [Recorded resize measurements](../recorded-resizes/README.md)
 
 [V3 raw observations](v3-result.json) · [V5 raw observations](v5-result.json) · [V3 base recheck using the final reader](v3-base-recheck.json)
