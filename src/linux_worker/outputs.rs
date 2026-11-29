@@ -1,6 +1,8 @@
 //! Bounded scans of opt-in generated files in registered Git worktrees.
 
 use super::*;
+#[path = "large.rs"]
+mod large;
 use serde::Deserialize;
 use std::{ffi::CStr, os::fd::IntoRawFd, ptr::NonNull};
 
@@ -46,6 +48,7 @@ const MAX_HINTS: i64 = 8192;
 const MAX_VERIFIED_PAIRS: i64 = 8192;
 const VERIFIED_PAIR_SECONDS: u64 = 2 * RESCAN_SECONDS;
 const MAX_DONOR_KEY_BYTES: usize = 512;
+const MAX_RESUMED_NAMES: usize = 4;
 
 fn boot_id(value: &str) -> Option<&str> {
     let id = value.strip_suffix('\n')?;
@@ -95,6 +98,24 @@ pub(super) struct Report {
     bytes_skipped_mapped_shared: u64,
     bytes_skipped_verified_pair: u64,
     ioctl_calls: usize,
+    #[serde(skip_serializing_if = "is_zero")]
+    large_different_ranges: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    large_max_window_bytes: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    large_invalidated_pairs: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    large_unavailable_ranges: u64,
+}
+
+fn is_zero(value: &u64) -> bool {
+    *value == 0
+}
+
+#[derive(Clone, Copy)]
+struct Budget {
+    bytes: u64,
+    block: u64,
 }
 
 impl Report {
@@ -108,6 +129,8 @@ struct Frame {
     name: Vec<u8>,
     identity: String,
     cookie: libc::c_long,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    resumed: Vec<Vec<u8>>,
 }
 
 impl Frame {
@@ -116,6 +139,7 @@ impl Frame {
             name,
             identity: String::new(),
             cookie: 0,
+            resumed: Vec::new(),
         }
     }
 }
@@ -124,6 +148,8 @@ impl Frame {
 struct Cursor {
     destination: Vec<u8>,
     frames: Vec<Frame>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pending: Option<large::Progress>,
 }
 
 fn valid_name(name: &[u8]) -> bool {
@@ -140,6 +166,14 @@ impl Cursor {
         self.frames.first().is_some_and(|base| base.name.is_empty())
             && self.frames.len() <= MAX_DEPTH
             && self.frames.iter().skip(1).all(|f| valid_name(&f.name))
+            && self.frames.iter().all(|f| {
+                f.resumed.len() <= MAX_RESUMED_NAMES
+                    && f.resumed.iter().all(|name| valid_name(name))
+            })
+            && self
+                .pending
+                .as_ref()
+                .is_none_or(|p| valid_name(&p.name) && p.donor.len() <= MAX_DONOR_KEY_BYTES)
     }
 
     fn relative(&self, layout: Layout) -> PathBuf {
@@ -162,6 +196,7 @@ fn next_root(roots: &Roots, previous: Option<&Cursor>) -> Option<Cursor> {
     Some(Cursor {
         destination: destination.0.clone(),
         frames: vec![Frame::new(Vec::new())],
+        pending: None,
     })
 }
 
@@ -463,22 +498,39 @@ fn check_file(
     lookup: &DonorLookup<'_>,
     relative: &Path,
     report: &mut Report,
-    budget: u64,
-    block: u64,
+    budget: Budget,
+    large_progress: Option<&mut Option<large::Progress>>,
 ) -> Result<bool> {
     let (destination, pinned) = destination;
     let Some(dst) = pinned.open_file(relative)? else {
         return Ok(true);
     };
-    let size = dst.metadata()?.size();
-    if !(MIN_FILE..=MAX_FILE.min(budget)).contains(&size) {
+    let dst_metadata = dst.metadata()?;
+    let size = dst_metadata.size();
+    if size > MAX_FILE {
+        if let Some(pending) = large_progress {
+            if size <= large::MAX_FILE {
+                return check_large(
+                    destination,
+                    lookup,
+                    relative,
+                    &dst_metadata,
+                    report,
+                    budget,
+                    pending,
+                );
+            }
+        }
+        return Ok(true);
+    }
+    if !(MIN_FILE..=budget.bytes).contains(&size) {
         return Ok(true);
     }
     let hash = Sha256::digest(relative.as_os_str().as_bytes());
-    let max = MAX_DONORS.min((budget / size) as usize);
+    let max = MAX_DONORS.min((budget.bytes / size) as usize);
     let candidates = lookup.candidates(&hash, size, max)?;
     // Reserve worst-case work so a paused entry can make progress in one pass.
-    if size * candidates.len() as u64 > budget - report.bytes_used() {
+    if size * candidates.len() as u64 > budget.bytes - report.bytes_used() {
         return Ok(false);
     }
     report.files_checked += 1;
@@ -500,7 +552,7 @@ fn check_file(
             relative,
             size,
             report,
-            block,
+            budget.block,
             &memo,
         )? {
             report.hint_matches += usize::from(is_hint);
@@ -508,6 +560,69 @@ fn check_file(
         }
     }
     lookup.remember(&hash, size, report)?;
+    Ok(true)
+}
+
+fn check_large(
+    destination: &Root,
+    lookup: &DonorLookup<'_>,
+    relative: &Path,
+    observed_destination: &Metadata,
+    report: &mut Report,
+    budget: Budget,
+    pending: &mut Option<large::Progress>,
+) -> Result<bool> {
+    let mut prior = pending.take();
+    let Some(boot_id) = lookup.boot_id else {
+        return Ok(true);
+    };
+    // Preserve progress for later entries if the allowance is smaller than a block.
+    if budget.bytes < budget.block {
+        return Ok(true);
+    }
+    let path_hash: [u8; 32] = Sha256::digest(relative.as_os_str().as_bytes()).into();
+    let size = observed_destination.size();
+    let candidates = lookup.candidates(&path_hash, size, MAX_DONORS)?;
+    let start = prior
+        .as_ref()
+        .filter(|saved| saved.path_hash == path_hash)
+        .and_then(|saved| {
+            candidates
+                .iter()
+                .position(|(root, _)| root.admin_key == saved.donor)
+        });
+    if start.is_none() && prior.is_some() {
+        report.large_invalidated_pairs += 1;
+        return Ok(true);
+    }
+    report.files_checked += 1;
+    for (source, is_hint) in candidates.into_iter().skip(start.unwrap_or(0)) {
+        if source.admin_key.len() > MAX_DONOR_KEY_BYTES {
+            continue;
+        }
+        report.donor_checks += 1;
+        match (large::Pair {
+            source,
+            destination,
+            path: relative,
+            path_hash,
+            boot_id,
+            observed_destination,
+        })
+        .process(budget, prior.take(), report)?
+        {
+            large::Outcome::Pending(progress) => {
+                *pending = Some(progress);
+                return Ok(false);
+            }
+            large::Outcome::Complete { matched: true } => {
+                report.hint_matches += usize::from(is_hint);
+                return Ok(true);
+            }
+            large::Outcome::Complete { matched: false } => {}
+        }
+    }
+    lookup.remember(&path_hash, size, report)?;
     Ok(true)
 }
 
@@ -552,12 +667,17 @@ pub(super) fn scan(
     let saved: Option<Cursor> = saved.and_then(|data| serde_json::from_slice(&data).ok());
     let mut cursor = saved
         .filter(|cursor| {
-            cursor.valid() && (matches!(layout, Layout::Bun) || cursor.frames.len() == 1)
+            cursor.valid()
+                && (matches!(layout, Layout::Bun)
+                    || (cursor.frames.len() == 1 && cursor.pending.is_none()))
         })
         .or_else(|| next_root(roots, None));
     let mut stream = None;
     let mut pinned_destination = None;
-    let budget = bytes.min(MAX_BYTES);
+    let budget = Budget {
+        bytes: bytes.min(MAX_BYTES),
+        block,
+    };
     while let Some(current) = &mut cursor {
         if report.directory_operations >= directory_budget
             || report.files_checked >= files.min(MAX_FILES)
@@ -582,12 +702,49 @@ pub(super) fn scan(
         let relative = current.relative(layout);
         let frame = current.frames.last_mut().expect("active frame");
         report.directory_operations += 1;
+        let lookup = DonorLookup {
+            db,
+            roots,
+            destination_key: &current.destination,
+            now,
+            boot_id,
+        };
+        let pinned = pinned_destination.as_ref().expect("pinned destination");
+        if let Some(pending) = current.pending.as_ref() {
+            let name = pending.name.clone();
+            // Resume the exact path before readdir. A replacement can reset a
+            // directory cookie or move the name behind other new candidates.
+            let relative_file = relative.join(path(&name));
+            let observed = pinned
+                .open_file(&relative_file)?
+                .map(|file| file.metadata())
+                .transpose()?;
+            if let Some(observed) =
+                observed.filter(|info| (MAX_FILE + 1..=large::MAX_FILE).contains(&info.size()))
+            {
+                if !check_large(
+                    destination,
+                    &lookup,
+                    &relative_file,
+                    &observed,
+                    &mut report,
+                    budget,
+                    &mut current.pending,
+                )? {
+                    break;
+                }
+            } else {
+                current.pending = None;
+                report.large_invalidated_pairs += 1;
+            }
+            if frame.resumed.len() == MAX_RESUMED_NAMES {
+                frame.resumed.remove(0);
+            }
+            frame.resumed.push(name);
+            continue;
+        }
         let Some(directory) = stream.as_mut() else {
-            stream = Directory::open(
-                pinned_destination.as_ref().expect("pinned destination"),
-                &relative,
-                frame,
-            )?;
+            stream = Directory::open(pinned, &relative, frame)?;
             if stream.is_none() {
                 current.frames.pop();
             }
@@ -602,24 +759,20 @@ pub(super) fn scan(
             frame.cookie = cookie;
             continue;
         }
-        if matches!(kind, libc::DT_REG | libc::DT_UNKNOWN)
+        let resumed = frame.resumed.iter().position(|prior| prior == &name);
+        if let Some(index) = resumed {
+            frame.resumed.swap_remove(index);
+        }
+        if resumed.is_none()
+            && matches!(kind, libc::DT_REG | libc::DT_UNKNOWN)
             && layout.accepts(&name)
             && !check_file(
-                (
-                    destination,
-                    pinned_destination.as_ref().expect("pinned destination"),
-                ),
-                &DonorLookup {
-                    db,
-                    roots,
-                    destination_key: &current.destination,
-                    now,
-                    boot_id,
-                },
+                (destination, pinned),
+                &lookup,
                 &relative.join(path(&name)),
                 &mut report,
                 budget,
-                block,
+                matches!(layout, Layout::Bun).then_some(&mut current.pending),
             )?
         {
             break;
