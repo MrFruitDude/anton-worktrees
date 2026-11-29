@@ -138,6 +138,31 @@ pub fn supported_environment() -> bool {
     })
 }
 
+fn has_packed_replacement(common: &Path) -> io::Result<bool> {
+    const PATTERN: &[u8] = b" refs/replace/";
+    let path = common.join("packed-refs");
+    if absent(&path) {
+        return Ok(false);
+    }
+    let mut file = File::open(path)?;
+    let finder = memchr::memmem::Finder::new(PATTERN);
+    let mut buffer = [0u8; 64 * 1024];
+    let mut retained = 0;
+    loop {
+        let count = file.read(&mut buffer[retained..])?;
+        if count == 0 {
+            return Ok(false);
+        }
+        let end = retained + count;
+        if finder.find(&buffer[..end]).is_some() {
+            return Ok(true);
+        }
+        // A replacement ref name may cross the boundary of two reads.
+        retained = (PATTERN.len() - 1).min(end);
+        buffer.copy_within(end - retained..end, 0);
+    }
+}
+
 fn attribute_paths(git: &Path, repo: &Path) -> Result<[PathBuf; 2]> {
     ensure!(supported_environment(), "unsupported Git environment");
     let vars = checked(git_command(git, repo).args(["var", "-l"]))?;
@@ -244,15 +269,7 @@ fn inspect(
     for relative in ["refs/replace", "info/grafts", "config.worktree", "shallow"] {
         ensure!(absent(&common.join(relative)), "unsupported Git metadata");
     }
-    let packed = common.join("packed-refs");
-    if !absent(&packed) {
-        ensure!(
-            !fs::read(packed)?
-                .windows(b" refs/replace/".len())
-                .any(|row| row == b" refs/replace/"),
-            "packed replacements"
-        );
-    }
+    ensure!(!has_packed_replacement(&common)?, "packed replacements");
     ensure!(absent(&absolute(rows[2])?), "local attributes");
     // core.attributesFile overrides are rejected below. With the same Git
     // executable and process environment, the default paths stay the same.
@@ -1106,6 +1123,34 @@ fn add_registered(
 #[cfg(test)]
 mod publication_tests {
     use super::*;
+
+    #[test]
+    fn packed_replacements_match_across_read_boundaries() {
+        let common = tempfile::tempdir().unwrap();
+        let packed = common.path().join("packed-refs");
+        let pattern = b" refs/replace/";
+        let boundary = 64 * 1024;
+        assert!(!has_packed_replacement(common.path()).unwrap());
+        for offset in boundary - pattern.len()..=boundary + 1 {
+            let mut contents = vec![b'x'; offset];
+            contents.extend_from_slice(pattern);
+            fs::write(&packed, contents).unwrap();
+            assert!(
+                has_packed_replacement(common.path()).unwrap(),
+                "offset {offset}"
+            );
+        }
+        let mut contents = vec![b'x'; 2 * boundary];
+        contents.extend_from_slice(b" refs/replace");
+        fs::write(&packed, contents).unwrap();
+        assert!(!has_packed_replacement(common.path()).unwrap());
+        fs::remove_file(&packed).unwrap();
+        std::os::unix::fs::symlink("missing", &packed).unwrap();
+        assert!(has_packed_replacement(common.path()).is_err());
+        fs::remove_file(&packed).unwrap();
+        fs::create_dir(&packed).unwrap();
+        assert!(has_packed_replacement(common.path()).is_err());
+    }
 
     #[test]
     fn a_concurrently_created_parent_keeps_its_contents() {
