@@ -1,0 +1,30 @@
+{
+  "status": "PRIMARY_COMPLETE",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "tool_sha256": "0f720755a4290789eb3d257e26a2329e940c09d3cdd22d10f88ae8b66aed1196",
+  "tool_version": "mkfs.erofs (erofs-utils) 1.9.4\navailable compressors: lz4, lz4hc, lzma, deflate, libdeflate, zstd",
+  "runs": [
+    {
+      "label": "zstd3-64k",
+      "flags": [
+        "-T0",
+        "--all-root",
+        "--workers=1",
+        "-zzstd,level=3",
+        "-C65536",
+        "-Ededupe,fragments"
+      ],
+      "bytes": 143929344,
+      "allocated_bytes": 143933440,
+      "prepare_s": 51.405504967988236,
+      "cpu_s": 33.773638,
+      "image_sha256": "69f5b8c9875914784a97d1c053a91ea2403676d351b08e50ac1d87b3f507c046",
+      "mkfs_reported_deduplicated_source_bytes": 712411803
+    }
+  ],
+  "stage_seconds": 52.97753849302535,
+  "files": 1480,
+  "unique_files": 415,
+  "logical_bytes": 2661710220,
+  "optional_higher_level_cases": "Stopped level-12 packing before completion to prioritize the native VM comparison."
+}

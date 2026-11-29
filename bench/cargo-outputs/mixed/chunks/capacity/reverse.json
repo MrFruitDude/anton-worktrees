@@ -1,0 +1,129 @@
+{
+  "state": "COMPLETE",
+  "first": "mount",
+  "inputs": 1480,
+  "groups": 12,
+  "logical_bytes": 2661710220,
+  "duplicate_groups": 154,
+  "archive_bytes": 88266513,
+  "archive_sha256": "419168624b10e02220c74ae2b9e3a16ccd1b0590c1e04c6162aba5bab427e7f8",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "kernel": "7.2.15-1-omarchy",
+  "overlay_options": [
+    "userxattr",
+    "index=off"
+  ],
+  "git": "git version 2.56.0",
+  "mount_sha256": "7e88eb8e24e2f2b68225e5bee4710fcf3039dd342a7dca789ca61b23bd502d12",
+  "mkfs": "mkfs.btrfs, part of btrfs-progs v7.1\n-EXPERIMENTAL -INJECT -STATIC +LZO +ZSTD +UDEV +FSVERITY +ZONED CRYPTO=libgcrypt",
+  "source_sha256": "98e00dca463c1ab5a82179364e66e14db15ddf288660e6bf25190a1b00c89be7",
+  "runs": {
+    "mount": {
+      "phases": [
+        {
+          "phase": "pristine",
+          "edited_files": 0,
+          "upper_logical_bytes": 0,
+          "edit_and_digest_s": 1.2379896361380816e-06,
+          "verify_s": 19.700869675987633,
+          "capacity": {
+            "physical_used_bytes": 86638592,
+            "DATA": 85753856,
+            "SYSTEM": 32768,
+            "METADATA": 851968
+          }
+        },
+        {
+          "phase": "one_edit_per_worktree",
+          "edited_files": 12,
+          "upper_logical_bytes": 4822454,
+          "edit_and_digest_s": 0.2603971430216916,
+          "verify_s": 14.287039165006718,
+          "capacity": {
+            "physical_used_bytes": 88236032,
+            "DATA": 87252992,
+            "SYSTEM": 32768,
+            "METADATA": 950272
+          }
+        },
+        {
+          "phase": "cumulative_one_per_tree_plus_duplicate_groups",
+          "edited_files": 165,
+          "upper_logical_bytes": 235129884,
+          "edit_and_digest_s": 12.476898116001394,
+          "verify_s": 17.807364089007024,
+          "capacity": {
+            "physical_used_bytes": 165523456,
+            "DATA": 163459072,
+            "SYSTEM": 32768,
+            "METADATA": 2031616
+          }
+        }
+      ],
+      "checksum_verifications": {
+        "pristine": 1480,
+        "one_edit_per_worktree": 1480,
+        "cumulative_one_per_tree_plus_duplicate_groups": 1480,
+        "reattach": 1480
+      },
+      "verified_registered_worktrees": 12,
+      "edited_path_manifest_sha256": "ce856fe7d9e133ddfd8e27c3a95412465b93e1e8587fe12e139e6a7c48e53757"
+    },
+    "stock": {
+      "phases": [
+        {
+          "phase": "pristine",
+          "edited_files": 0,
+          "upper_logical_bytes": null,
+          "edit_and_digest_s": 1.034000888466835e-06,
+          "verify_s": 17.050274676003028,
+          "capacity": {
+            "physical_used_bytes": 850739200,
+            "DATA": 838582272,
+            "SYSTEM": 32768,
+            "METADATA": 12124160
+          }
+        },
+        {
+          "phase": "one_edit_per_worktree",
+          "edited_files": 12,
+          "upper_logical_bytes": null,
+          "edit_and_digest_s": 0.012477633979870006,
+          "verify_s": 6.139310380996903,
+          "capacity": {
+            "physical_used_bytes": 850739200,
+            "DATA": 838582272,
+            "SYSTEM": 32768,
+            "METADATA": 12124160
+          }
+        },
+        {
+          "phase": "cumulative_one_per_tree_plus_duplicate_groups",
+          "edited_files": 165,
+          "upper_logical_bytes": null,
+          "edit_and_digest_s": 0.49525869701756164,
+          "verify_s": 5.827186193986563,
+          "capacity": {
+            "physical_used_bytes": 850739200,
+            "DATA": 838582272,
+            "SYSTEM": 32768,
+            "METADATA": 12124160
+          }
+        }
+      ],
+      "checksum_verifications": {
+        "pristine": 1480,
+        "one_edit_per_worktree": 1480,
+        "cumulative_one_per_tree_plus_duplicate_groups": 1480
+      },
+      "verified_registered_worktrees": 12,
+      "edited_path_manifest_sha256": "ce856fe7d9e133ddfd8e27c3a95412465b93e1e8587fe12e139e6a7c48e53757"
+    }
+  },
+  "empty": {
+    "physical_used_bytes": 327680,
+    "DATA": 0,
+    "SYSTEM": 32768,
+    "METADATA": 294912
+  }
+}

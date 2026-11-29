@@ -1,0 +1,24 @@
+{
+  "state": "complete",
+  "conversion": {
+    "archive_bytes": 99394,
+    "elapsed_s": 1.309206541,
+    "payload_bytes": 98803,
+    "v3_index_bytes": 2466,
+    "v4_index_bytes": 559
+  },
+  "failed_as_expected": {
+    "prior_output": "Error: destination exists",
+    "truncated_trailer": "Error: invalid trailer",
+    "truncated_frame": "Error: invalid compressed index frame",
+    "declared_oversize": "Error: invalid decoded index length",
+    "overexpansion": "Error: compressed index size declaration mismatch",
+    "trailing_compressed_bytes": "Error: trailing compressed index bytes",
+    "invalid_index_checksum": "Error: compressed index decode failed\n\nCaused by:\n    Restored data doesn't match checksum",
+    "compressed_oversize": "Error: invalid encoded index length",
+    "malformed_source": "Error: invalid encoded index length"
+  },
+  "race_single_publish": true,
+  "v3_unchanged": true,
+  "source_unchanged": true
+}

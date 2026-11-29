@@ -36,6 +36,10 @@ On Linux a [read-only FUSE mount](mount/README.md) served Rust libraries by thei
 
 On macOS a [separate native disk-image test](../../build-once/mac/shadows/README.md) gave two Cargo worktrees independent writable shadows. Mount setup and space after first use both favored ordinary APFS clones on this fixture.
 
+With all twelve Git worktrees, the archive and writable Linux layers occupied 86.57 to 86.64 MB in matched Btrfs images, versus 850.74 MB native. After 165 one-byte edits the layers held private copies of 235.13 MB of files and total storage grew to 165.52 MB. A metadata sidecar for the real files and projected directories would add 15,448 bytes to record their modes and modification times. [Whole-worktree chart and controls](capacity/README.md) · [Metadata parity](metadata/README.md)
+
+The kernel-native EROFS control occupied 143.93 MB for the complete read-only image. In the guest, read p95 was 58 µs warm and 11.54 ms cold, compared with 61 µs and 7.08 ms on native Btrfs. Compressing just the Rust archive's index reduced the archive file to 85.38 MB and increased median warm index opening from 12.1 to 15.0 ms. [Native EROFS comparison](erofs/README.md) · [Compact index experiment](compact-index/README.md)
+
 ## Reproduction
 
 Generate a local manifest with the [Cargo artifact inventory](../inventory.py). It contains file paths and expected content hashes. On a Unix-like host with Rust, run

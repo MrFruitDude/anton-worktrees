@@ -1,0 +1,121 @@
+{
+  "state": "COMPLETE",
+  "inputs": 1480,
+  "groups": 12,
+  "logical_bytes": 2661710220,
+  "duplicate_groups": 154,
+  "archive_bytes": 88266513,
+  "archive_sha256": "419168624b10e02220c74ae2b9e3a16ccd1b0590c1e04c6162aba5bab427e7f8",
+  "mount_sha256": "7e88eb8e24e2f2b68225e5bee4710fcf3039dd342a7dca789ca61b23bd502d12",
+  "mkfs": "mkfs.btrfs, part of btrfs-progs v7.1\n-EXPERIMENTAL -INJECT -STATIC +LZO +ZSTD +UDEV +FSVERITY +ZONED CRYPTO=libgcrypt",
+  "source_sha256": "9b8f7d1c6cac17e7e4ae314c6f0d4276797df6263a2f6d710481e68fc9a63411",
+  "runs": {
+    "stock": {
+      "phases": [
+        {
+          "phase": "pristine",
+          "edited_files": 0,
+          "upper_logical_bytes": null,
+          "edit_and_digest_s": 1.5980040188878775e-06,
+          "verify_s": 14.96741889999248,
+          "capacity": {
+            "physical_used_bytes": 850739200,
+            "DATA": 838582272,
+            "SYSTEM": 32768,
+            "METADATA": 12124160
+          }
+        },
+        {
+          "phase": "one_edit_per_worktree",
+          "edited_files": 12,
+          "upper_logical_bytes": null,
+          "edit_and_digest_s": 0.011665961006656289,
+          "verify_s": 6.001680914021563,
+          "capacity": {
+            "physical_used_bytes": 850739200,
+            "DATA": 838582272,
+            "SYSTEM": 32768,
+            "METADATA": 12124160
+          }
+        },
+        {
+          "phase": "one_per_duplicate_group",
+          "edited_files": 165,
+          "upper_logical_bytes": null,
+          "edit_and_digest_s": 0.5994553669879679,
+          "verify_s": 7.386988392972853,
+          "capacity": {
+            "physical_used_bytes": 850739200,
+            "DATA": 838582272,
+            "SYSTEM": 32768,
+            "METADATA": 12124160
+          }
+        }
+      ],
+      "checksum_verifications": {
+        "pristine": 1480,
+        "one_edit_per_worktree": 1480,
+        "one_per_duplicate_group": 1480
+      },
+      "verified_registered_worktrees": 12,
+      "edited_file_hashes": "6ea0fab74774611a7bacd344fa00bffb09dcb8ad2c356501bed5730ec5d3ff95"
+    },
+    "mount": {
+      "phases": [
+        {
+          "phase": "pristine",
+          "edited_files": 0,
+          "upper_logical_bytes": 0,
+          "edit_and_digest_s": 6.849877536296844e-07,
+          "verify_s": 27.480553375004092,
+          "capacity": {
+            "physical_used_bytes": 86573056,
+            "DATA": 85753856,
+            "SYSTEM": 32768,
+            "METADATA": 786432
+          }
+        },
+        {
+          "phase": "one_edit_per_worktree",
+          "edited_files": 12,
+          "upper_logical_bytes": 4822454,
+          "edit_and_digest_s": 0.3530343929887749,
+          "verify_s": 13.52202335500624,
+          "capacity": {
+            "physical_used_bytes": 88203264,
+            "DATA": 87252992,
+            "SYSTEM": 32768,
+            "METADATA": 917504
+          }
+        },
+        {
+          "phase": "one_per_duplicate_group",
+          "edited_files": 165,
+          "upper_logical_bytes": 235129884,
+          "edit_and_digest_s": 10.531107247981708,
+          "verify_s": 10.049518037994858,
+          "capacity": {
+            "physical_used_bytes": 165523456,
+            "DATA": 163459072,
+            "SYSTEM": 32768,
+            "METADATA": 2031616
+          }
+        }
+      ],
+      "checksum_verifications": {
+        "pristine": 1480,
+        "one_edit_per_worktree": 1480,
+        "one_per_duplicate_group": 1480,
+        "reattach": 1480
+      },
+      "verified_registered_worktrees": 12,
+      "edited_file_hashes": "6ea0fab74774611a7bacd344fa00bffb09dcb8ad2c356501bed5730ec5d3ff95"
+    }
+  },
+  "empty": {
+    "physical_used_bytes": 327680,
+    "DATA": 0,
+    "SYSTEM": 32768,
+    "METADATA": 294912
+  }
+}

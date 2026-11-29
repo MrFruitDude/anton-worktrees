@@ -1,0 +1,268 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -13,6 +13,7 @@
+ use std::time::Instant;
+ 
+ const MAGIC: &[u8; 8] = b"ANTLAB03";
++const COMPACT_MAGIC: &[u8; 8] = b"ANTLAB04";
+ const MAX_FILE: usize = 256 << 20;
+ const MAX_UNIQUE_BYTES: usize = 512 << 20;
+ const MAX_INVENTORY: u64 = 16 << 20;
+@@ -467,8 +468,146 @@
+     Ok(())
+ }
+ 
++#[derive(Clone, Copy)]
++struct Layout {
++    payload_end: u64,
++    dictionary_bytes: u64,
++    encoded_bytes: u64,
++    decoded_bytes: u64,
++    compact: bool,
++}
++
++impl Layout {
++    fn read(file: &mut File) -> Result<Self> {
++        let end = file.seek(SeekFrom::End(0))?;
++        ensure!(end >= 24, "archive trailer truncated");
++        let mut magic = [0; 8];
++        file.seek(SeekFrom::End(-8))?;
++        file.read_exact(&mut magic)?;
++        let compact = &magic == COMPACT_MAGIC;
++        ensure!(compact || &magic == MAGIC, "invalid trailer");
++        let footer_bytes = if compact { 32 } else { 24 };
++        let trailer = end
++            .checked_sub(footer_bytes)
++            .context("archive trailer truncated")?;
++        file.seek(SeekFrom::Start(trailer))?;
++        let mut fields = [0u8; 24];
++        file.read_exact(&mut fields[..(footer_bytes as usize - 8)])?;
++        let payload_end = u64::from_le_bytes(fields[..8].try_into()?);
++        let dictionary_bytes = u64::from_le_bytes(fields[8..16].try_into()?);
++        let encoded_bytes = trailer
++            .checked_sub(payload_end)
++            .context("invalid index offset")?;
++        let decoded_bytes = if compact {
++            u64::from_le_bytes(fields[16..24].try_into()?)
++        } else {
++            encoded_bytes
++        };
++        ensure!(
++            (1..=MAX_INDEX).contains(&encoded_bytes),
++            "invalid encoded index length"
++        );
++        ensure!(
++            (1..=MAX_INDEX).contains(&decoded_bytes),
++            "invalid decoded index length"
++        );
++        ensure!(
++            dictionary_bytes <= payload_end && dictionary_bytes <= 128 << 10,
++            "invalid dictionary length"
++        );
++        Ok(Self {
++            payload_end,
++            dictionary_bytes,
++            encoded_bytes,
++            decoded_bytes,
++            compact,
++        })
++    }
++
++    fn index_bytes(&self, file: &mut File) -> Result<Vec<u8>> {
++        file.seek(SeekFrom::Start(self.payload_end))?;
++        let mut encoded = vec![0; self.encoded_bytes as usize];
++        file.read_exact(&mut encoded)?;
++        if !self.compact {
++            return Ok(encoded);
++        }
++        let frame_bytes = zstd::zstd_safe::find_frame_compressed_size(&encoded)
++            .map_err(|_| anyhow::anyhow!("invalid compressed index frame"))?;
++        ensure!(
++            frame_bytes == encoded.len(),
++            "trailing compressed index bytes"
++        );
++        let declared = zstd::zstd_safe::get_frame_content_size(&encoded)
++            .map_err(|_| anyhow::anyhow!("invalid compressed index header"))?;
++        ensure!(
++            declared == Some(self.decoded_bytes),
++            "compressed index size declaration mismatch"
++        );
++        let mut decoder = zstd::bulk::Decompressor::new()?;
++        decoder.set_parameter(zstd::zstd_safe::DParameter::WindowLogMax(25))?;
++        let decoded = decoder
++            .decompress(&encoded, self.decoded_bytes as usize)
++            .context("compressed index decode failed")?;
++        ensure!(
++            decoded.len() as u64 == self.decoded_bytes,
++            "decoded index length mismatch"
++        );
++        Ok(decoded)
++    }
++}
++
++fn compact_index(source: &Path, dest: &Path) -> Result<()> {
++    ensure!(!dest.try_exists()?, "destination exists");
++    let start = Instant::now();
++    let mut archive = Archive::open(source)?;
++    let layout = archive.layout;
++    ensure!(!layout.compact, "expected a V3 archive");
++    let decoded_index = layout.index_bytes(&mut archive.file)?;
++    let mut encoder = zstd::bulk::Compressor::new(12)?;
++    encoder.set_parameter(zstd::zstd_safe::CParameter::ChecksumFlag(true))?;
++    let compressed = encoder.compress(&decoded_index)?;
++    ensure!(
++        (1..=MAX_INDEX).contains(&(compressed.len() as u64)),
++        "encoded index exceeds limit"
++    );
++    let footer_len = 32;
++    ensure!(
++        compressed.len() + footer_len < decoded_index.len() + 24,
++        "compact index does not shrink archive"
++    );
++    let parent = dest
++        .parent()
++        .filter(|p| !p.as_os_str().is_empty())
++        .unwrap_or(Path::new("."));
++    let mut temporary = tempfile::NamedTempFile::new_in(parent)?;
++    archive.file.seek(SeekFrom::Start(0))?;
++    ensure!(
++        std::io::copy(
++            &mut (&mut archive.file).take(layout.payload_end),
++            temporary.as_file_mut()
++        )? == layout.payload_end,
++        "archive payload truncated"
++    );
++    temporary.write_all(&compressed)?;
++    temporary.write_all(&layout.payload_end.to_le_bytes())?;
++    temporary.write_all(&layout.dictionary_bytes.to_le_bytes())?;
++    temporary.write_all(&layout.decoded_bytes.to_le_bytes())?;
++    temporary.write_all(COMPACT_MAGIC)?;
++    temporary.as_file().sync_all()?;
++    temporary.persist_noclobber(dest)?;
++    File::open(parent)?.sync_all()?;
++    println!(
++        "{}",
++        json!({"payload_bytes":layout.payload_end,"v3_index_bytes":decoded_index.len(),
++        "v4_index_bytes":compressed.len(),"archive_bytes":layout.payload_end+compressed.len() as u64+footer_len as u64,
++        "elapsed_s":start.elapsed().as_secs_f64()})
++    );
++    Ok(())
++}
++
+ struct Archive {
+     file: File,
++    layout: Layout,
+     index: Index,
+     starts: Vec<Vec<usize>>,
+     codec: zstd::bulk::Decompressor<'static>,
+@@ -478,23 +617,13 @@
+ impl Archive {
+     fn open(path: &Path) -> Result<Self> {
+         let mut file = source(path)?;
+-        let trailer = file.seek(SeekFrom::End(-24))?;
+-        let mut tail = [0; 24];
+-        file.read_exact(&mut tail)?;
+-        ensure!(&tail[16..] == MAGIC, "invalid trailer");
+-        let offset = u64::from_le_bytes(tail[..8].try_into()?);
+-        ensure!(
+-            offset <= trailer && trailer - offset <= MAX_INDEX,
+-            "invalid index length"
+-        );
+-        let dictionary_bytes = u64::from_le_bytes(tail[8..16].try_into()?);
+-        ensure!(dictionary_bytes <= offset && dictionary_bytes <= 128 << 10);
++        let layout = Layout::read(&mut file)?;
++        let offset = layout.payload_end;
++        let dictionary_bytes = layout.dictionary_bytes;
+         file.seek(SeekFrom::Start(0))?;
+         let mut dictionary = vec![0; dictionary_bytes as usize];
+         file.read_exact(&mut dictionary)?;
+-        file.seek(SeekFrom::Start(offset))?;
+-        let index: Index =
+-            serde_json::from_reader(BufReader::new((&mut file).take(trailer - offset)))?;
++        let index: Index = serde_json::from_slice(&layout.index_bytes(&mut file)?)?;
+         ensure!(
+             index.chunks.len() <= MAX_CHUNKS
+                 && index.items.len() <= MAX_FILES
+@@ -548,6 +677,7 @@
+         }
+         Ok(Self {
+             file,
++            layout,
+             index,
+             starts,
+             codec: zstd::bulk::Decompressor::with_dictionary(&dictionary)?,
+@@ -752,6 +882,62 @@
+     Ok(())
+ }
+ 
++fn compare_indexes(v3: &Path, v4: &Path, count: usize) -> Result<()> {
++    ensure!(
++        (2..=256).contains(&count),
++        "invalid startup repetition count"
++    );
++    let mut archives = [Archive::open(v3)?, Archive::open(v4)?];
++    ensure!(
++        !archives[0].layout.compact && archives[1].layout.compact,
++        "expected V3 then V4"
++    );
++    ensure!(archives[0].index.items.len() == archives[1].index.items.len());
++    let paths = [v3, v4];
++    let mut opening = [Vec::new(), Vec::new()];
++    for turn in 0..count {
++        for which in [turn % 2, (turn + 1) % 2] {
++            let now = Instant::now();
++            let opened = Archive::open(paths[which])?;
++            opening[which].push(now.elapsed().as_nanos());
++            std::hint::black_box(&opened);
++        }
++    }
++    let mut random_reads = [Vec::new(), Vec::new()];
++    let mut state = 0x2219u64;
++    let mut next = || {
++        state = state
++            .wrapping_mul(6364136223846793005)
++            .wrapping_add(1442695040888963407);
++        state
++    };
++    for turn in 0..1024 {
++        let i = ((next() >> 32) as usize) % archives[0].index.items.len();
++        let item = &archives[0].index.items[i];
++        let other = &archives[1].index.items[i];
++        ensure!(
++            (item.bytes, &item.path, &item.sha256) == (other.bytes, &other.path, &other.sha256)
++        );
++        let length = item.bytes.min(4096);
++        let offset = ((next() >> 32) as usize) % (item.bytes - length + 1);
++        let first = archives[0].read_at(i, offset, length)?;
++        let second = archives[1].read_at(i, offset, length)?;
++        ensure!(first == second, "warm sample mismatch");
++        for which in [turn % 2, (turn + 1) % 2] {
++            let now = Instant::now();
++            let bytes = archives[which].read_at(i, offset, length)?;
++            random_reads[which].push(now.elapsed().as_nanos());
++            ensure!(bytes == first, "warm sample mismatch");
++        }
++    }
++    println!(
++        "{}",
++        json!({"startup_ns":opening,"warm_read_ns":random_reads,
++                          "startup_runs_per_format":count,"reads_per_format":1024})
++    );
++    Ok(())
++}
++
+ fn main() -> Result<()> {
+     let a: Vec<_> = std::env::args().collect();
+     match a.get(1).map(String::as_str) {
+@@ -764,8 +950,10 @@
+             a[7].parse()?,
+             a[8].parse()?,
+         ),
++        Some("compact-index") if a.len() == 4 => compact_index(a[2].as_ref(), a[3].as_ref()),
++        Some("compare-indexes") if a.len()==5 => compare_indexes(a[2].as_ref(),a[3].as_ref(),a[4].parse()?),
+         Some("verify") if a.len() == 4 => verify(a[2].as_ref(), a[3].as_ref()),
+         Some("read") if a.len() == 6 => read_range(a[2].as_ref(), &a[3], a[4].parse()?, a[5].parse()?),
+-        _ => bail!("pack INVENTORY NEW_FILE whole|fixed|gear TARGET ZSTD_LEVEL DICTIONARY_BYTES DELTA_BOOL or verify ARCHIVE INVENTORY or read ARCHIVE NAME OFFSET LENGTH"),
++        _ => bail!("pack INVENTORY NEW_FILE whole|fixed|gear TARGET ZSTD_LEVEL DICTIONARY_BYTES DELTA_BOOL or verify ARCHIVE INVENTORY or read ARCHIVE NAME OFFSET LENGTH or compact-index V3_ARCHIVE NEW_V4_ARCHIVE or compare-indexes V3_ARCHIVE V4_ARCHIVE COUNT"),
+     }
+ }

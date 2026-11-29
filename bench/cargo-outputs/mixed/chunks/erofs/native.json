@@ -1,0 +1,96 @@
+{
+  "kernel": "7.2.15-4-omarchy",
+  "verified": 1480,
+  "logical_bytes": 2661710220,
+  "native_erofs_verify_s": 26.559569856,
+  "stock": {
+    "allocation_growth": {
+      "data": 879009792,
+      "metadata": 10715136,
+      "system": 0
+    },
+    "setup_and_verify_s": 134.604655844,
+    "verify_s": 85.86358499100001
+  },
+  "reads": {
+    "warm": {
+      "erofs": {
+        "p50_us": 14.111,
+        "p95_us": 57.744,
+        "p99_us": 118.572
+      },
+      "stock": {
+        "p50_us": 12.935,
+        "p95_us": 60.593,
+        "p99_us": 149.669
+      }
+    },
+    "cold_guest_cache_dropped": {
+      "erofs": {
+        "p50_us": 1653.196,
+        "p95_us": 11542.186,
+        "p99_us": 19430.262,
+        "io": {
+          "read_ops": 1109,
+          "read_bytes": 43130880,
+          "write_ops": 0,
+          "write_bytes": 0
+        }
+      },
+      "stock": {
+        "p50_us": 1560.338,
+        "p95_us": 7077.185,
+        "p99_us": 12055.196,
+        "io": {
+          "read_ops": 1189,
+          "read_bytes": 46723072,
+          "write_ops": 0,
+          "write_bytes": 0
+        }
+      }
+    },
+    "warm_verified": 1024,
+    "cold_verified": 1024
+  },
+  "overlay": {
+    "representative_path": "target/debug/deps/libmemchr-2974315c36bbf455.rlib",
+    "expected_bytes": 2543352,
+    "original_sha256": "4e671bbcec33d90cb41f67c08b0fc0cb486a8288b06899afc8f35259d2ad59d6",
+    "warm_mmap": true,
+    "private_writes_and_modes": true,
+    "overlays": [
+      {
+        "mount_ms": 0.449604000010595,
+        "copy_up_write_ms": 149.64989599999967,
+        "file_bytes": 2543352,
+        "file_st_blocks_bytes": 2543616,
+        "allocation_growth": {
+          "data": 2977792,
+          "metadata": 65536,
+          "system": 0
+        }
+      },
+      {
+        "mount_ms": 0.24140600001487655,
+        "copy_up_write_ms": 71.60889899998324,
+        "file_bytes": 2543352,
+        "file_st_blocks_bytes": 2543616,
+        "allocation_growth": {
+          "data": 757760,
+          "metadata": 32768,
+          "system": 0
+        }
+      }
+    ],
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "normal_extern_link": {
+      "exit_code": 1,
+      "failure": "E0514 (compiler metadata version mismatch)"
+    },
+    "include_bytes_compile_and_run": "2543352 33"
+  },
+  "mounts": [
+    "29 25 254:16 / /sealed ro,noatime - erofs /dev/vdb ro,user_xattr,acl,cache_strategy=readaround",
+    "31 25 0:25 / /fixture rw,noatime - btrfs /dev/vdc rw,compress=zstd:3,discard=async,space_cache=v2,subvolid=5,subvol=/"
+  ]
+}
