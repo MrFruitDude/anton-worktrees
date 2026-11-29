@@ -1,4 +1,5 @@
 //! Lossless archives for repeated build artifacts.
+mod check_cache;
 mod commands;
 mod publish;
 use anyhow::{ensure, Context, Result};
@@ -601,14 +602,22 @@ impl Archive {
     }
 
     fn plain(&mut self, id: u32) -> Result<Vec<u8>> {
+        self.decode_block(id, Self::plain)
+    }
+
+    fn decode_block<B: AsRef<[u8]>>(
+        &mut self,
+        id: u32,
+        read_donor: impl FnOnce(&mut Self, u32) -> Result<B>,
+    ) -> Result<Vec<u8>> {
         let c = &self.index.chunks[id as usize];
         let (raw, stored_len, base) = (c.raw as usize, c.stored as usize, c.base);
         let stored = self.stored_bytes(id)?;
         let plain = if stored_len == raw {
             stored
         } else if let Some(base) = base {
-            let dictionary = self.plain(base)?;
-            self.delta_codec.set_dictionary(&dictionary)?;
+            let dictionary = read_donor(self, base)?;
+            self.delta_codec.set_dictionary(dictionary.as_ref())?;
             self.delta_codec.decompress(&stored, raw)?
         } else {
             self.codec.decompress(&stored, raw)?

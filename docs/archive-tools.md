@@ -4,7 +4,7 @@ This Rust command collects the contents of regular files from several directorie
 
 ## Install
 
-Download the archive for your machine and its adjacent SHA-256 file from the [archive tools preview](https://github.com/MrFruitDude/anton-worktrees/releases/tag/archive-v0.1.0-alpha.1). From the download directory, substitute the name of your archive below.
+Download the archive for your machine and its adjacent SHA-256 file from the [archive tools preview](https://github.com/MrFruitDude/anton-worktrees/releases/tag/archive-v0.1.0-alpha.2). From the download directory, substitute the name of your archive below.
 
 ```sh
 file=anton-archive-aarch64-apple-darwin.tar.gz
@@ -18,6 +18,8 @@ Release CI builds on Ubuntu 22.04 for x86-64, Ubuntu 24.04 for ARM64, and macOS 
 To build from a source checkout, run `cargo install --locked --path crates/anton-archive`.
 
 ## Capture and recover file contents
+
+For a faster full check of archives with repeated blocks, run `anton-archive check builds.anton --cache`. It can retain up to 24 MiB for decoded blocks and their lookup table. In four Linux pairs, median checking time fell from 7.90 to 6.13 seconds. Peak process memory rose from about 5.6 to 29.8 MiB. Plain `check` uses the low-memory path. [Measurements](../bench/cargo-outputs/mixed/chunks/check-cache/README.md)
 
 Select idle build-output directories you control. Both input directories below must contain only directories and regular files.
 

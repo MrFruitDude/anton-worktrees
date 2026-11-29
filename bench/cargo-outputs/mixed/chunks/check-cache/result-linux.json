@@ -1,0 +1,764 @@
+{
+  "kernel": "7.2.15-1-omarchy",
+  "pinned_cpu": 3,
+  "archives": {
+    "primary_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+    "holdout_sha256": "038b8ad4c8f21359ef74e33b6ecb6693368f5b5b08de44134637fd8e00b17ef4"
+  },
+  "binary_sha256": {
+    "released": "c4bfd454ba4dad956badf8a859c8a690ee23ef173c4a4cdb094b2c2b8f2d0343",
+    "same-toolchain": "91aefc7836ec6e979d2897a3dd4441d13a30a2db55d64a912e03b17afc0b9f4f",
+    "cache8": "08f9f3d0bbc6127396870b979c2e9c1a3add199283182e0615f546a9a334516f",
+    "cache24": "24874e59ff860c326f6f1a69c1523c4611cc407e55fe047b9df788fbc7f8f940"
+  },
+  "primary_expected": {
+    "files_verified": 1480,
+    "recipes_verified": 415
+  },
+  "static_decode_profile": {
+    "check": {
+      "distinct_blocks": 50617,
+      "requests": 254458,
+      "repeats": 203841,
+      "compressed_payload_bytes": 520580880,
+      "zstd_calls": 250356
+    },
+    "largest_entry_extract": {
+      "distinct_blocks": 4121,
+      "requests": 5666,
+      "repeats": 1545,
+      "compressed_payload_bytes": 8540451,
+      "zstd_calls": 5662
+    }
+  },
+  "cap_screening": [
+    {
+      "order": [
+        "cache8",
+        "cache24"
+      ],
+      "metrics": {
+        "cache8": {
+          "wall_s": 7.4674316870223265,
+          "cpu_s": 6.933451,
+          "user_s": 6.747701,
+          "system_s": 0.18575,
+          "io": {
+            "rchar": 316907717,
+            "wchar": 47,
+            "syscr": 170433,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "cache24": {
+          "wall_s": 6.139720784995006,
+          "cpu_s": 6.086555,
+          "user_s": 5.988497,
+          "system_s": 0.09805799999999999,
+          "io": {
+            "rchar": 219399954,
+            "wchar": 47,
+            "syscr": 125839,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "cache24",
+        "cache8"
+      ],
+      "metrics": {
+        "cache24": {
+          "wall_s": 6.273493139015045,
+          "cpu_s": 6.0815909999999995,
+          "user_s": 5.954717,
+          "system_s": 0.126874,
+          "io": {
+            "rchar": 219399954,
+            "wchar": 47,
+            "syscr": 125839,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "cache8": {
+          "wall_s": 6.666879138007062,
+          "cpu_s": 6.614749,
+          "user_s": 6.4801,
+          "system_s": 0.134649,
+          "io": {
+            "rchar": 316907717,
+            "wchar": 47,
+            "syscr": 170433,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    }
+  ],
+  "primary": [
+    {
+      "order": [
+        "released",
+        "cache24"
+      ],
+      "metrics": {
+        "released": {
+          "wall_s": 7.920028697990347,
+          "cpu_s": 7.834263999999999,
+          "user_s": 7.579978,
+          "system_s": 0.254286,
+          "io": {
+            "rchar": 524268748,
+            "wchar": 47,
+            "syscr": 254906,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "cache24": {
+          "wall_s": 6.13334829400992,
+          "cpu_s": 6.066292,
+          "user_s": 5.898239,
+          "system_s": 0.16805299999999998,
+          "io": {
+            "rchar": 219399954,
+            "wchar": 47,
+            "syscr": 125839,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "cache24",
+        "released"
+      ],
+      "metrics": {
+        "cache24": {
+          "wall_s": 6.1216517760185525,
+          "cpu_s": 6.0748240000000004,
+          "user_s": 5.94969,
+          "system_s": 0.125134,
+          "io": {
+            "rchar": 219399954,
+            "wchar": 47,
+            "syscr": 125839,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "released": {
+          "wall_s": 7.884939562994987,
+          "cpu_s": 7.807076,
+          "user_s": 7.599432,
+          "system_s": 0.207644,
+          "io": {
+            "rchar": 524268748,
+            "wchar": 47,
+            "syscr": 254906,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "released",
+        "cache24"
+      ],
+      "metrics": {
+        "released": {
+          "wall_s": 7.8871411090076435,
+          "cpu_s": 7.79477,
+          "user_s": 7.54727,
+          "system_s": 0.2475,
+          "io": {
+            "rchar": 524268748,
+            "wchar": 47,
+            "syscr": 254906,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "cache24": {
+          "wall_s": 6.150350092008011,
+          "cpu_s": 6.086097,
+          "user_s": 5.935287,
+          "system_s": 0.15081,
+          "io": {
+            "rchar": 219399954,
+            "wchar": 47,
+            "syscr": 125839,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "cache24",
+        "released"
+      ],
+      "metrics": {
+        "cache24": {
+          "wall_s": 6.056260028999532,
+          "cpu_s": 6.014766,
+          "user_s": 5.907277,
+          "system_s": 0.107489,
+          "io": {
+            "rchar": 219399954,
+            "wchar": 47,
+            "syscr": 125839,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "released": {
+          "wall_s": 7.934069159004139,
+          "cpu_s": 7.863117,
+          "user_s": 7.648328,
+          "system_s": 0.21478899999999998,
+          "io": {
+            "rchar": 524268748,
+            "wchar": 47,
+            "syscr": 254906,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    }
+  ],
+  "same_toolchain_control": [
+    {
+      "order": [
+        "same-toolchain",
+        "cache24"
+      ],
+      "metrics": {
+        "same-toolchain": {
+          "wall_s": 7.979228696000064,
+          "cpu_s": 7.897914,
+          "user_s": 7.706497,
+          "system_s": 0.191417,
+          "io": {
+            "rchar": 524268752,
+            "wchar": 47,
+            "syscr": 254906,
+            "syscw": 1,
+            "read_bytes": 1142784,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "cache24": {
+          "wall_s": 6.326839818997541,
+          "cpu_s": 6.097606,
+          "user_s": 5.968512,
+          "system_s": 0.129094,
+          "io": {
+            "rchar": 219399954,
+            "wchar": 47,
+            "syscr": 125839,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "cache24",
+        "same-toolchain"
+      ],
+      "metrics": {
+        "cache24": {
+          "wall_s": 6.0946214299765415,
+          "cpu_s": 6.06039,
+          "user_s": 5.950462,
+          "system_s": 0.109928,
+          "io": {
+            "rchar": 219399954,
+            "wchar": 47,
+            "syscr": 125839,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "same-toolchain": {
+          "wall_s": 7.966608182003256,
+          "cpu_s": 7.913600000000001,
+          "user_s": 7.721586,
+          "system_s": 0.192014,
+          "io": {
+            "rchar": 524268752,
+            "wchar": 47,
+            "syscr": 254906,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    }
+  ],
+  "holdout_expected": {
+    "files_verified": 27,
+    "recipes_verified": 27
+  },
+  "holdout": [
+    {
+      "order": [
+        "released",
+        "cache24"
+      ],
+      "metrics": {
+        "released": {
+          "wall_s": 0.4233461200201418,
+          "cpu_s": 0.419807,
+          "user_s": 0.41189,
+          "system_s": 0.007917,
+          "io": {
+            "rchar": 29500003,
+            "wchar": 44,
+            "syscr": 13405,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "cache24": {
+          "wall_s": 0.34510333501384594,
+          "cpu_s": 0.341225,
+          "user_s": 0.329382,
+          "system_s": 0.011843,
+          "io": {
+            "rchar": 15456038,
+            "wchar": 44,
+            "syscr": 6948,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "cache24",
+        "released"
+      ],
+      "metrics": {
+        "cache24": {
+          "wall_s": 0.3564905569946859,
+          "cpu_s": 0.345101,
+          "user_s": 0.331575,
+          "system_s": 0.013526,
+          "io": {
+            "rchar": 15456038,
+            "wchar": 44,
+            "syscr": 6948,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "released": {
+          "wall_s": 0.4235776679997798,
+          "cpu_s": 0.41661899999999996,
+          "user_s": 0.40582799999999997,
+          "system_s": 0.010791,
+          "io": {
+            "rchar": 29500003,
+            "wchar": 44,
+            "syscr": 13405,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "released",
+        "cache24"
+      ],
+      "metrics": {
+        "released": {
+          "wall_s": 0.4152297569962684,
+          "cpu_s": 0.413476,
+          "user_s": 0.406497,
+          "system_s": 0.006979,
+          "io": {
+            "rchar": 29500003,
+            "wchar": 44,
+            "syscr": 13405,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "cache24": {
+          "wall_s": 0.34350788698066026,
+          "cpu_s": 0.341055,
+          "user_s": 0.33513,
+          "system_s": 0.005925,
+          "io": {
+            "rchar": 15456038,
+            "wchar": 44,
+            "syscr": 6948,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "cache24",
+        "released"
+      ],
+      "metrics": {
+        "cache24": {
+          "wall_s": 0.3394624519860372,
+          "cpu_s": 0.33733599999999997,
+          "user_s": 0.325542,
+          "system_s": 0.011793999999999999,
+          "io": {
+            "rchar": 15456038,
+            "wchar": 44,
+            "syscr": 6948,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "released": {
+          "wall_s": 0.4224715399905108,
+          "cpu_s": 0.418032,
+          "user_s": 0.407142,
+          "system_s": 0.01089,
+          "io": {
+            "rchar": 29500003,
+            "wchar": 44,
+            "syscr": 13405,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    }
+  ],
+  "disjoint_expected": {
+    "files_verified": 32,
+    "recipes_verified": 32
+  },
+  "disjoint_archive_sha256": "d154df28d06bf81b8fec66ecd66e0bf8067d6833323173326944c1f58e79e819",
+  "disjoint": [
+    {
+      "order": [
+        "same-toolchain",
+        "cache24"
+      ],
+      "metrics": {
+        "same-toolchain": {
+          "wall_s": 0.5929179220111109,
+          "cpu_s": 0.590031,
+          "user_s": 0.5741339999999999,
+          "system_s": 0.015896999999999998,
+          "io": {
+            "rchar": 135170763,
+            "wchar": 44,
+            "syscr": 16511,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "cache24": {
+          "wall_s": 0.5831600620003883,
+          "cpu_s": 0.580495,
+          "user_s": 0.559584,
+          "system_s": 0.020911,
+          "io": {
+            "rchar": 135170735,
+            "wchar": 44,
+            "syscr": 16511,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "cache24",
+        "same-toolchain"
+      ],
+      "metrics": {
+        "cache24": {
+          "wall_s": 0.5823867309954949,
+          "cpu_s": 0.580359,
+          "user_s": 0.5673889999999999,
+          "system_s": 0.012969999999999999,
+          "io": {
+            "rchar": 135170735,
+            "wchar": 44,
+            "syscr": 16511,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "same-toolchain": {
+          "wall_s": 0.586153167008888,
+          "cpu_s": 0.5840770000000001,
+          "user_s": 0.569134,
+          "system_s": 0.014943,
+          "io": {
+            "rchar": 135170763,
+            "wchar": 44,
+            "syscr": 16511,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "same-toolchain",
+        "cache24"
+      ],
+      "metrics": {
+        "same-toolchain": {
+          "wall_s": 0.5888242539949715,
+          "cpu_s": 0.586424,
+          "user_s": 0.576441,
+          "system_s": 0.009982999999999999,
+          "io": {
+            "rchar": 135170763,
+            "wchar": 44,
+            "syscr": 16511,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "cache24": {
+          "wall_s": 0.5884333990106825,
+          "cpu_s": 0.586174,
+          "user_s": 0.566252,
+          "system_s": 0.019922,
+          "io": {
+            "rchar": 135170735,
+            "wchar": 44,
+            "syscr": 16511,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    },
+    {
+      "order": [
+        "cache24",
+        "same-toolchain"
+      ],
+      "metrics": {
+        "cache24": {
+          "wall_s": 0.6016957359970547,
+          "cpu_s": 0.5926939999999999,
+          "user_s": 0.569317,
+          "system_s": 0.023377,
+          "io": {
+            "rchar": 135170735,
+            "wchar": 44,
+            "syscr": 16511,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        },
+        "same-toolchain": {
+          "wall_s": 0.5912880930118263,
+          "cpu_s": 0.5844339999999999,
+          "user_s": 0.5735779999999999,
+          "system_s": 0.010856,
+          "io": {
+            "rchar": 135170763,
+            "wchar": 44,
+            "syscr": 16511,
+            "syscw": 1,
+            "read_bytes": 0,
+            "write_bytes": 0,
+            "cancelled_write_bytes": 0
+          },
+          "status": 0
+        }
+      }
+    }
+  ],
+  "corruption": {
+    "shared_donor": {
+      "chunk": 5213,
+      "stored": 5926,
+      "raw": 5926,
+      "outcomes": {
+        "released": {
+          "exit": 1,
+          "success_output": false,
+          "checksum_error": true
+        },
+        "cache24": {
+          "exit": 1,
+          "success_output": false,
+          "checksum_error": true
+        }
+      }
+    },
+    "one_recipe": {
+      "chunk": 1188,
+      "stored": 5800,
+      "raw": 5800,
+      "outcomes": {
+        "released": {
+          "exit": 1,
+          "success_output": false,
+          "checksum_error": true
+        },
+        "cache24": {
+          "exit": 1,
+          "success_output": false,
+          "checksum_error": true
+        }
+      }
+    }
+  },
+  "extract_unchanged": {
+    "released": {
+      "wall_s": 0.2921545240096748,
+      "cpu_s": 0.215296,
+      "user_s": 0.19850199999999998,
+      "system_s": 0.016794,
+      "io": {
+        "rchar": 12228335,
+        "wchar": 26502690,
+        "syscr": 6115,
+        "syscw": 2820,
+        "read_bytes": 4096,
+        "write_bytes": 26505216,
+        "cancelled_write_bytes": 0
+      },
+      "status": 0
+    },
+    "cache24": {
+      "wall_s": 0.2980594599794131,
+      "cpu_s": 0.222568,
+      "user_s": 0.19397199999999998,
+      "system_s": 0.028596,
+      "io": {
+        "rchar": 12228311,
+        "wchar": 26502690,
+        "syscr": 6115,
+        "syscw": 2820,
+        "read_bytes": 0,
+        "write_bytes": 26505216,
+        "cancelled_write_bytes": 0
+      },
+      "status": 0
+    }
+  },
+  "extract_verified_bytes": 26502690
+}

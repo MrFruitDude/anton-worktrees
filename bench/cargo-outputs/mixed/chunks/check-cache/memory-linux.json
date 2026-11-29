@@ -1,0 +1,84 @@
+{
+  "units": "KiB",
+  "note": "Linux wait4 ru_maxrss from native child",
+  "cases": {
+    "primary": [
+      {
+        "order": [
+          "released",
+          "cache8",
+          "cache24"
+        ],
+        "rss": {
+          "released": 5688,
+          "cache8": 13744,
+          "cache24": 30532
+        }
+      },
+      {
+        "order": [
+          "cache24",
+          "cache8",
+          "released"
+        ],
+        "rss": {
+          "cache24": 30480,
+          "cache8": 13808,
+          "released": 5736
+        }
+      }
+    ],
+    "holdout": [
+      {
+        "order": [
+          "released",
+          "cache8",
+          "cache24"
+        ],
+        "rss": {
+          "released": 3436,
+          "cache8": 11716,
+          "cache24": 14888
+        }
+      },
+      {
+        "order": [
+          "cache24",
+          "cache8",
+          "released"
+        ],
+        "rss": {
+          "cache24": 14892,
+          "cache8": 11756,
+          "released": 3468
+        }
+      }
+    ],
+    "disjoint": [
+      {
+        "order": [
+          "released",
+          "cache8",
+          "cache24"
+        ],
+        "rss": {
+          "released": 3308,
+          "cache8": 3484,
+          "cache24": 3556
+        }
+      },
+      {
+        "order": [
+          "cache24",
+          "cache8",
+          "released"
+        ],
+        "rss": {
+          "cache24": 3500,
+          "cache8": 3436,
+          "released": 3388
+        }
+      }
+    ]
+  }
+}

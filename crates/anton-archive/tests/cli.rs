@@ -35,6 +35,7 @@ fn directory_capture_and_verified_private_extraction() {
     }
     ok(cli(home, ["create", "saved", "first", "second"]));
     let check = ok(cli(home, ["check", "saved"]));
+    assert_eq!(ok(cli(home, ["check", "saved", "--cache"])), check);
     let check: serde_json::Value = serde_json::from_slice(&check).unwrap();
     assert_eq!(check["files_verified"], 4);
     assert_eq!(check["recipes_verified"], 2);
@@ -72,7 +73,10 @@ fn directory_capture_and_verified_private_extraction() {
     let mut saved = fs::read(home.join("saved")).unwrap();
     saved[0] ^= 1;
     fs::write(home.join("corrupt"), saved).unwrap();
-    assert!(!cli(home, ["check", "corrupt"]).status.success());
+    let plain_error = cli(home, ["check", "corrupt"]);
+    let cached_error = cli(home, ["check", "corrupt", "--cache"]);
+    assert!(!plain_error.status.success() && !cached_error.status.success());
+    assert_eq!(plain_error.stderr, cached_error.stderr);
     assert!(!cli(
         home,
         [
@@ -115,7 +119,10 @@ fn extracts_frozen_depth_two_archive() {
     let home = dir.path();
     // Produced by the earlier fixed-chunk V5 encoder, independently of this CLI.
     fs::write(home.join("v5"), include_bytes!("data/depth-two.anton")).unwrap();
-    ok(cli(home, ["check", "v5"]));
+    assert_eq!(
+        ok(cli(home, ["check", "v5", "--cache"])),
+        ok(cli(home, ["check", "v5"]))
+    );
     ok(cli(home, ["extract", "v5", "tree-00/sample", "sample"]));
     let payload = fs::read(home.join("sample")).unwrap();
     assert_eq!(payload.len(), 12288);
@@ -123,6 +130,13 @@ fn extracts_frozen_depth_two_archive() {
         format!("{:x}", Sha256::digest(payload)),
         "3ac7360e24402e5e21bc4c6c94d9bf5b468e340561deaf96088b584f80628f0b"
     );
+    let mut corrupted = fs::read(home.join("v5")).unwrap();
+    corrupted[0] ^= 1;
+    fs::write(home.join("damaged-v5"), corrupted).unwrap();
+    let plain_error = cli(home, ["check", "damaged-v5"]);
+    let cached_error = cli(home, ["check", "damaged-v5", "--cache"]);
+    assert!(!plain_error.status.success() && !cached_error.status.success());
+    assert_eq!(plain_error.stderr, cached_error.stderr);
 }
 
 #[test]
@@ -141,6 +155,42 @@ fn rejects_ambiguous_archive_paths() {
         .unwrap();
     data[pos..pos + 13].copy_from_slice(b"tree-00/first");
     fs::write(home.join("ambiguous"), data).unwrap();
-    assert!(!cli(home, ["check", "ambiguous"]).status.success());
+    let plain_error = cli(home, ["check", "ambiguous"]);
+    let cached_error = cli(home, ["check", "ambiguous", "--cache"]);
+    assert!(!plain_error.status.success() && !cached_error.status.success());
+    assert_eq!(plain_error.stderr, cached_error.stderr);
     assert!(!cli(home, ["list", "ambiguous"]).status.success());
+}
+
+#[test]
+fn cache_is_only_a_trailing_check_option() {
+    let dir = tempfile::tempdir().unwrap();
+    let home = dir.path();
+    fs::create_dir(home.join("input")).unwrap();
+    fs::write(home.join("input/repeated"), vec![b'a'; 64 << 10]).unwrap();
+    ok(cli(home, ["create", "--cache", "input"]));
+    assert!(fs::read(home.join("--cache"))
+        .unwrap()
+        .ends_with(b"ANTLAB03"));
+    assert_eq!(
+        ok(cli(home, ["check", "./--cache", "--cache"])),
+        ok(cli(home, ["check", "./--cache"]))
+    );
+    for args in [
+        &["check", "--cache"][..],
+        &["check", "--cache", "./--cache"],
+        &["check", "./--cache", "--bogus"],
+        &["check", "./--cache", "--cache", "--cache"],
+        &[
+            "extract",
+            "./--cache",
+            "tree-00/repeated",
+            "output",
+            "--cache",
+        ],
+    ] {
+        let result = cli(home, args);
+        assert!(!result.status.success());
+        assert!(String::from_utf8_lossy(&result.stderr).contains("incorrect arguments"));
+    }
 }

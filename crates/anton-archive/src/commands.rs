@@ -1,3 +1,4 @@
+use super::check_cache::CheckCache;
 use super::{pack_files, Archive, InputFile, Inventory, Tree, MAX_FILE, MAX_FILES};
 use anyhow::{bail, ensure, Context, Result};
 use serde_json::json;
@@ -11,11 +12,12 @@ use std::path::Path;
 const HELP: &str = "anton-archive create NEW_ARCHIVE DIR [DIR ...]
 anton-archive create-indexed INVENTORY NEW_ARCHIVE
 anton-archive list ARCHIVE
-anton-archive check ARCHIVE
+anton-archive check ARCHIVE [--cache]
 anton-archive extract ARCHIVE ENTRY NEW_FILE
 
 Create captures regular-file contents from idle directories in argument order.
 Entries start at tree-00/, tree-01/, etc. List prints their names, sizes and SHA-256.
+Check --cache can reuse decoded blocks within a 24 MiB cache budget.
 Extract verifies the contents before creating a private file at the chosen path.
 Use a filesystem backup to preserve permissions, links and other metadata.";
 
@@ -38,7 +40,10 @@ pub(super) fn run(args: &[OsString]) -> Result<()> {
             114688,
         ),
         (Some("list"), 2) => list(Path::new(&args[1])),
-        (Some("check"), 2) => check(Path::new(&args[1])),
+        (Some("check"), 2) if args[1] != "--cache" => check(Path::new(&args[1]), false),
+        (Some("check"), 3) if args[1] != "--cache" && args[2] == "--cache" => {
+            check(Path::new(&args[1]), true)
+        }
         (Some("extract"), 4) => extract(Path::new(&args[1]), &args[2], Path::new(&args[3])),
         _ => bail!("unknown command or incorrect arguments. Run anton-archive --help"),
     }
@@ -170,28 +175,52 @@ fn list(path: &Path) -> Result<()> {
     Ok(())
 }
 
-fn decode(archive: &mut Archive, recipe: usize, mut out: impl Write) -> Result<String> {
+fn decode<B: AsRef<[u8]>>(
+    archive: &mut Archive,
+    recipe: usize,
+    mut out: impl Write,
+    mut read_block: impl FnMut(&mut Archive, u32) -> Result<B>,
+) -> Result<String> {
     let mut hash = Sha256::new();
     for pos in 0..archive.index.recipes[recipe].len() {
         let block = archive.index.recipes[recipe][pos];
-        let bytes = archive.plain(block)?;
-        hash.update(&bytes);
-        out.write_all(&bytes)?;
+        let bytes = read_block(archive, block)?;
+        hash.update(bytes.as_ref());
+        out.write_all(bytes.as_ref())?;
     }
     Ok(format!("{:x}", hash.finalize()))
 }
 
-fn check(path: &Path) -> Result<()> {
+fn decode_for_check(
+    archive: &mut Archive,
+    cache: Option<&mut CheckCache>,
+    recipe: usize,
+) -> Result<String> {
+    let Some(cache) = cache else {
+        return decode(archive, recipe, io::sink(), Archive::plain);
+    };
+    decode(archive, recipe, io::sink(), |archive, block| {
+        cache.decode(archive, block)
+    })
+}
+
+fn check(path: &Path, use_cache: bool) -> Result<()> {
     let mut archive = Archive::open(path)?;
+    let mut cache = if use_cache {
+        CheckCache::plan(&archive.index)
+    } else {
+        None
+    };
     let mut checked = BTreeMap::new();
     for idx in 0..archive.index.items.len() {
         let recipe = archive.index.items[idx].recipe;
-        let result = match checked.entry(recipe) {
-            std::collections::btree_map::Entry::Occupied(entry) => entry.into_mut(),
-            std::collections::btree_map::Entry::Vacant(entry) => {
-                entry.insert(decode(&mut archive, recipe as usize, io::sink())?)
-            }
-        };
+        let result =
+            match checked.entry(recipe) {
+                std::collections::btree_map::Entry::Occupied(entry) => entry.into_mut(),
+                std::collections::btree_map::Entry::Vacant(entry) => entry.insert(
+                    decode_for_check(&mut archive, cache.as_mut(), recipe as usize)?,
+                ),
+            };
         let item = &archive.index.items[idx];
         ensure!(
             *result == item.sha256,
@@ -217,7 +246,12 @@ fn extract(path: &Path, name: &std::ffi::OsStr, dest: &Path) -> Result<()> {
     let expected = item.sha256.clone();
     let staging = super::publish::PendingFile::new(dest)?;
     ensure!(
-        decode(&mut archive, recipe as usize, staging.file())? == expected,
+        decode(
+            &mut archive,
+            recipe as usize,
+            staging.file(),
+            Archive::plain
+        )? == expected,
         "checksum mismatch for {name}"
     );
     staging.publish()

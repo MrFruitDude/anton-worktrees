@@ -1,0 +1,169 @@
+diff --git a/crates/anton-archive/src/check_cache.rs b/crates/anton-archive/src/check_cache.rs
+new file mode 100644
+--- /dev/null
++++ b/crates/anton-archive/src/check_cache.rs
+@@ -0,0 +1,105 @@
++use super::{Archive, Index};
++use anyhow::{ensure, Result};
++use std::{ops::Deref, rc::Rc};
++
++const CACHE_BUDGET: usize = 24 << 20;
++const ENTRY_CHARGE: usize = 64;
++
++enum Slot {
++    Uncached,
++    Pending,
++    Ready(Rc<Vec<u8>>),
++}
++
++pub(super) struct CheckCache {
++    slots: Vec<Slot>,
++}
++
++pub(super) enum Block {
++    Owned(Vec<u8>),
++    Cached(Rc<Vec<u8>>),
++}
++
++impl Deref for Block {
++    type Target = [u8];
++
++    fn deref(&self) -> &Self::Target {
++        match self {
++            Self::Owned(bytes) => bytes,
++            Self::Cached(bytes) => bytes,
++        }
++    }
++}
++
++impl CheckCache {
++    pub(super) fn plan(index: &Index) -> Option<Self> {
++        // Each distinct referenced recipe is verified exactly once.
++        let mut recipes = vec![false; index.recipes.len()];
++        let mut uses = vec![0_u64; index.chunks.len()];
++        for item in &index.items {
++            let recipe = item.recipe as usize;
++            if !std::mem::replace(&mut recipes[recipe], true) {
++                for &block in &index.recipes[recipe] {
++                    uses[block as usize] += 1;
++                }
++            }
++        }
++        // Donors always have smaller IDs. Count transitive demand in a single pass.
++        for (id, chunk) in index.chunks.iter().enumerate().rev() {
++            if let Some(base) = chunk.base {
++                uses[base as usize] += uses[id];
++            }
++        }
++        let mut candidates: Vec<_> = (0..uses.len()).filter(|&id| uses[id] > 1).collect();
++        if candidates.is_empty() {
++            return None;
++        }
++        candidates.sort_unstable_by_key(|&id| {
++            let chunk = &index.chunks[id];
++            (std::cmp::Reverse((uses[id], chunk.stored, chunk.raw)), id)
++        });
++
++        let metadata = index.chunks.len() * size_of::<Slot>();
++        let mut remaining = CACHE_BUDGET.checked_sub(metadata)?;
++        let mut slots = Vec::with_capacity(index.chunks.len());
++        slots.resize_with(index.chunks.len(), || Slot::Uncached);
++        let mut selected = false;
++        for id in candidates {
++            // Vec capacity is bounded by the declared raw length. Charge its
++            // retained bytes and the shared allocation's overhead.
++            let charge = index.chunks[id].raw as usize + ENTRY_CHARGE;
++            if charge <= remaining {
++                remaining -= charge;
++                slots[id] = Slot::Pending;
++                selected = true;
++            }
++        }
++        selected.then_some(Self { slots })
++    }
++
++    pub(super) fn decode(&mut self, archive: &mut Archive, id: u32) -> Result<Block> {
++        if let Slot::Ready(bytes) = &self.slots[id as usize] {
++            return Ok(Block::Cached(Rc::clone(bytes)));
++        }
++        let c = &archive.index.chunks[id as usize];
++        let (raw, stored_len, base) = (c.raw as usize, c.stored as usize, c.base);
++        let stored = archive.stored_bytes(id)?;
++        let plain = if stored_len == raw {
++            stored
++        } else if let Some(base) = base {
++            let dictionary = self.decode(archive, base)?;
++            archive.delta_codec.set_dictionary(&dictionary)?;
++            archive.delta_codec.decompress(&stored, raw)?
++        } else {
++            archive.codec.decompress(&stored, raw)?
++        };
++        ensure!(plain.len() == raw);
++        if matches!(self.slots[id as usize], Slot::Pending) && plain.capacity() <= raw {
++            let bytes = Rc::new(plain);
++            self.slots[id as usize] = Slot::Ready(Rc::clone(&bytes));
++            Ok(Block::Cached(bytes))
++        } else {
++            Ok(Block::Owned(plain))
++        }
++    }
++}
+diff --git a/crates/anton-archive/src/commands.rs b/crates/anton-archive/src/commands.rs
+--- a/crates/anton-archive/src/commands.rs
++++ b/crates/anton-archive/src/commands.rs
+@@ -1,3 +1,4 @@
++use super::check_cache::CheckCache;
+ use super::{pack_files, Archive, InputFile, Inventory, Tree, MAX_FILE, MAX_FILES};
+ use anyhow::{bail, ensure, Context, Result};
+ use serde_json::json;
+@@ -181,17 +182,35 @@
+     Ok(format!("{:x}", hash.finalize()))
+ }
+
++fn decode_for_check(
++    archive: &mut Archive,
++    cache: Option<&mut CheckCache>,
++    recipe: usize,
++) -> Result<String> {
++    let Some(cache) = cache else {
++        return decode(archive, recipe, io::sink());
++    };
++    let mut hash = Sha256::new();
++    for pos in 0..archive.index.recipes[recipe].len() {
++        let block = archive.index.recipes[recipe][pos];
++        hash.update(&*cache.decode(archive, block)?);
++    }
++    Ok(format!("{:x}", hash.finalize()))
++}
++
+ fn check(path: &Path) -> Result<()> {
+     let mut archive = Archive::open(path)?;
++    let mut cache = CheckCache::plan(&archive.index);
+     let mut checked = BTreeMap::new();
+     for idx in 0..archive.index.items.len() {
+         let recipe = archive.index.items[idx].recipe;
+-        let result = match checked.entry(recipe) {
+-            std::collections::btree_map::Entry::Occupied(entry) => entry.into_mut(),
+-            std::collections::btree_map::Entry::Vacant(entry) => {
+-                entry.insert(decode(&mut archive, recipe as usize, io::sink())?)
+-            }
+-        };
++        let result =
++            match checked.entry(recipe) {
++                std::collections::btree_map::Entry::Occupied(entry) => entry.into_mut(),
++                std::collections::btree_map::Entry::Vacant(entry) => entry.insert(
++                    decode_for_check(&mut archive, cache.as_mut(), recipe as usize)?,
++                ),
++            };
+         let item = &archive.index.items[idx];
+         ensure!(
+             *result == item.sha256,
+diff --git a/crates/anton-archive/src/main.rs b/crates/anton-archive/src/main.rs
+--- a/crates/anton-archive/src/main.rs
++++ b/crates/anton-archive/src/main.rs
+@@ -1,4 +1,5 @@
+ //! Lossless archives for repeated build artifacts.
++mod check_cache;
+ mod commands;
+ mod publish;
+ use anyhow::{ensure, Context, Result};
