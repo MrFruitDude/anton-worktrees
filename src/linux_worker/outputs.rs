@@ -162,6 +162,10 @@ pub(super) struct Report {
     #[serde(skip_serializing_if = "is_zero")]
     large_bytes_skipped_cold: u64,
     #[serde(skip_serializing_if = "is_zero")]
+    large_files_deferred_cold: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    large_file_bytes_deferred_cold: u64,
+    #[serde(skip_serializing_if = "is_zero")]
     large_bytes_deferred_cache_probe: u64,
 }
 
@@ -204,6 +208,8 @@ impl Report {
         self.large_invalidated_pairs += other.large_invalidated_pairs;
         self.large_unavailable_ranges += other.large_unavailable_ranges;
         self.large_bytes_skipped_cold += other.large_bytes_skipped_cold;
+        self.large_files_deferred_cold += other.large_files_deferred_cold;
+        self.large_file_bytes_deferred_cold += other.large_file_bytes_deferred_cold;
         self.large_bytes_deferred_cache_probe += other.large_bytes_deferred_cache_probe;
     }
 }
@@ -719,6 +725,7 @@ fn check_large(
         })
         .process(budget, prior.take(), report, &memo)?
         {
+            large::Outcome::DestinationCold => return Ok(true),
             large::Outcome::Pending(progress) => {
                 *pending = Some(progress);
                 return Ok(false);

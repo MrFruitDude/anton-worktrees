@@ -88,12 +88,23 @@ struct Window {
     block: u64,
 }
 
+enum CacheState {
+    Resident,
+    Cold { destination_empty: bool },
+}
+
 impl Window {
-    fn both_resident(&self, source: &File, destination: &File, page_size: u64) -> Option<bool> {
+    fn cache_state(&self, source: &File, destination: &File, page_size: u64) -> Option<CacheState> {
         let pages = (self.offset % page_size + self.length).div_ceil(page_size);
         let source = cached_pages(source, self.offset, self.length)?;
         let destination = cached_pages(destination, self.offset, self.length)?;
-        Some(source == pages && destination == pages)
+        Some(if source == pages && destination == pages {
+            CacheState::Resident
+        } else {
+            CacheState::Cold {
+                destination_empty: destination == 0,
+            }
+        })
     }
 
     fn mappings(&self, file: &File) -> Option<Vec<Mapping>> {
@@ -141,6 +152,7 @@ impl Window {
 pub(super) enum Outcome {
     Complete { matched: bool },
     Pending(Progress),
+    DestinationCold,
 }
 
 pub(super) struct Pair<'a> {
@@ -225,6 +237,9 @@ impl Pair<'_> {
             }
         };
 
+        // A partially warm destination can have many empty windows. Limit
+        // whole-file probes to one per donor attempt in this pass.
+        let mut probed_destination = false;
         while progress.offset < size {
             if !still_eligible()? {
                 report.large_invalidated_pairs += 1;
@@ -264,9 +279,17 @@ impl Pair<'_> {
             if let Policy::Resident { page_size } = budget.large_policy {
                 // Query last so the residency snapshot is as close as possible
                 // to the kernel comparison. It does not pin the pages.
-                match page_size.and_then(|size| window.both_resident(&src, &dst, size)) {
-                    Some(true) => {}
-                    Some(false) => {
+                match page_size.and_then(|size| window.cache_state(&src, &dst, size)) {
+                    Some(CacheState::Resident) => {}
+                    Some(CacheState::Cold { destination_empty }) => {
+                        if destination_empty && !probed_destination {
+                            probed_destination = true;
+                            if cached_pages(&dst, 0, size) == Some(0) {
+                                report.large_files_deferred_cold += 1;
+                                report.large_file_bytes_deferred_cold += size;
+                                return Ok(Outcome::DestinationCold);
+                            }
+                        }
                         report.large_bytes_skipped_cold += length;
                         progress.offset += length;
                         continue;
