@@ -407,7 +407,7 @@ fn cache_directory(cache: &Path, common: &Path, create: bool) -> Result<PathBuf>
     Ok(directory)
 }
 
-fn lock(directory: &Path) -> Result<File> {
+fn lock(directory: &Path, operation: libc::c_int) -> Result<File> {
     let file = OpenOptions::new()
         .write(true)
         .create(true)
@@ -420,7 +420,7 @@ fn lock(directory: &Path) -> Result<File> {
         "unsafe cache lock"
     );
     ensure!(
-        unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0,
+        unsafe { libc::flock(file.as_raw_fd(), operation | libc::LOCK_NB) } == 0,
         "cache busy"
     );
     Ok(file)
@@ -564,7 +564,7 @@ fn create_seed(git: &Path, repo: &Path, cache: &Path, reference: &str) -> Result
     let mut attributes = None;
     let checkout = inspect(git, repo, reference, mode, &mut attributes, None)?;
     let directory = cache_directory(cache, &checkout.common, true)?;
-    let _lock = lock(&directory)?;
+    let _lock = lock(&directory, libc::LOCK_EX)?;
     for entry in fs::read_dir(&directory)? {
         reclaim_warm_stage(&entry?)?;
     }
@@ -689,7 +689,7 @@ pub fn clear(state: &Path) -> Result<usize> {
                 continue;
             }
             private(&directory)?;
-            let _guard = lock(&directory)?;
+            let _guard = lock(&directory, libc::LOCK_EX)?;
             let rust_cache = directory.starts_with(&rust);
             for item in fs::read_dir(&directory)? {
                 let item = item?;
@@ -882,7 +882,8 @@ impl Prepared {
         );
         let cache = cache_directory(cache, &checkout.common, false)?;
         let bundle = cache.join(&checkout.key);
-        let _lock = lock(&cache)?;
+        // Concurrent readers clone the sealed bundle into separate private directories.
+        let _lock = lock(&cache, libc::LOCK_SH)?;
         let (index, entries) = read_index(&bundle)?;
         let tree = bundle.join("tree");
         ensure!(
@@ -1165,6 +1166,21 @@ fn add_registered(
 #[cfg(test)]
 mod publication_tests {
     use super::*;
+
+    #[test]
+    fn prepared_readers_share_the_seed_and_exclude_writers() {
+        let root = tempfile::tempdir().unwrap();
+        let first = lock(root.path(), libc::LOCK_SH).unwrap();
+        let second = lock(root.path(), libc::LOCK_SH).unwrap();
+        assert!(lock(root.path(), libc::LOCK_EX).is_err());
+        drop(first);
+        assert!(lock(root.path(), libc::LOCK_EX).is_err());
+        drop(second);
+        let writer = lock(root.path(), libc::LOCK_EX).unwrap();
+        assert!(lock(root.path(), libc::LOCK_SH).is_err());
+        drop(writer);
+        assert!(lock(root.path(), libc::LOCK_EX).is_ok());
+    }
 
     #[test]
     fn packed_replacements_match_across_read_boundaries() {
