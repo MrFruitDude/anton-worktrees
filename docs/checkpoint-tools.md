@@ -2,6 +2,8 @@
 
 This research kit lets a Linux application reopen selected Cargo build artifacts through a read-only archive and private writable OverlayFS layers. Ordinary Git continues to own the worktree. Switching an existing layer requires a maintenance window with closed files. The installed Anton Worktrees service has its own release and runs independently.
 
+The mounted checkpoint is suitable for build outputs whose readers close before another process rewrites them. On Linux OverlayFS, a read-only shared memory mapping opened before a file is copied into its writable layer can keep showing the old bytes. Keep files requiring live mapping updates on the native filesystem. [Linux OverlayFS behavior](https://docs.kernel.org/filesystems/overlayfs.html#non-standard-behavior)
+
 ## Install
 
 Download the bundle and its adjacent SHA-256 file from the release, or use the GitHub CLI below in an empty directory. Linux x86-64 and ARM64 packages include all six executables. [Download the Linux bundle](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.4)

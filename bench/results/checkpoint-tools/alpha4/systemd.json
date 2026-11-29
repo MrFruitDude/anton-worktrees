@@ -1,0 +1,93 @@
+{
+  "state": "complete",
+  "systemd": "systemd 262 (262.1-1-arch)",
+  "kernel": "7.2.15-1-omarchy",
+  "scratch_removed": true,
+  "results": {
+    "supported": {
+      "saved_outcome": "checkpointed",
+      "current_advanced": true,
+      "post_stop": {
+        "service_result": "success",
+        "exit_code": "exited",
+        "exit_status": "0",
+        "orderly_marker_present": true,
+        "post_start_ns": 191913581373984,
+        "quiesced_ns": 191913507715920,
+        "advance_exit_code": 0,
+        "advance_outcome": "checkpointed"
+      },
+      "restart": {
+        "first_sha256": "ee77240b538de7215874a4593a9f523d5911e9a5e5af5cbac6834a12ec5d1fb4",
+        "sibling_sha256": "85598b15e33214ff1f38fb68d48b2c3ec35d9a9bf01315008748a43618e7cbf8",
+        "predecessor_sha256": "8193f537886b5fe79bb9dbc318fd5d9c434a0ca2b689742a4bf46f44fb62c4f7",
+        "generation_outcome": "checkpointed",
+        "native_payload": null
+      },
+      "payload_verified": true,
+      "transient_units_collected": true,
+      "active_mount_excluded_second_layer_lock": null,
+      "external_layer_lock_acquired_after_detach": null,
+      "old_archive_and_receipt_unchanged": true
+    },
+    "unsupported": {
+      "saved_outcome": "unchanged",
+      "current_advanced": false,
+      "post_stop": {
+        "service_result": "success",
+        "exit_code": "exited",
+        "exit_status": "0",
+        "orderly_marker_present": true,
+        "post_start_ns": 191914211585755,
+        "quiesced_ns": 191914140772698,
+        "advance_exit_code": 0,
+        "advance_outcome": "retained"
+      },
+      "restart": {
+        "first_sha256": "46477dcd553d60daa247415d63236a6282fc976c93f50116a955a7f51d320392",
+        "sibling_sha256": "85598b15e33214ff1f38fb68d48b2c3ec35d9a9bf01315008748a43618e7cbf8",
+        "predecessor_sha256": "8193f537886b5fe79bb9dbc318fd5d9c434a0ca2b689742a4bf46f44fb62c4f7",
+        "generation_outcome": "unchanged",
+        "native_payload": "native upper payload"
+      },
+      "payload_verified": true,
+      "transient_units_collected": true,
+      "active_mount_excluded_second_layer_lock": null,
+      "external_layer_lock_acquired_after_detach": null,
+      "old_archive_and_receipt_unchanged": true
+    },
+    "held-lease": {
+      "saved_outcome": "unchanged",
+      "current_advanced": false,
+      "post_stop": {
+        "service_result": "success",
+        "exit_code": "exited",
+        "exit_status": "0",
+        "orderly_marker_present": true,
+        "post_start_ns": 191914804917949,
+        "quiesced_ns": 191914730151139,
+        "advance_exit_code": 1,
+        "advance_outcome": "deferred",
+        "advance_diagnostic": "Error: another session holds the layers directory lock\n\nCaused by:\n    Resource temporarily unavailable (os error 11)"
+      },
+      "restart": {
+        "first_sha256": "ee77240b538de7215874a4593a9f523d5911e9a5e5af5cbac6834a12ec5d1fb4",
+        "sibling_sha256": "85598b15e33214ff1f38fb68d48b2c3ec35d9a9bf01315008748a43618e7cbf8",
+        "predecessor_sha256": "8193f537886b5fe79bb9dbc318fd5d9c434a0ca2b689742a4bf46f44fb62c4f7",
+        "generation_outcome": "unchanged",
+        "native_payload": null
+      },
+      "payload_verified": true,
+      "transient_units_collected": true,
+      "active_mount_excluded_second_layer_lock": true,
+      "external_layer_lock_acquired_after_detach": true,
+      "old_archive_and_receipt_unchanged": true
+    }
+  },
+  "runner_sha256": "0fd5d7b6401295c8c60d6155401eba982db88c84e65370367802d7515856a675",
+  "binary_sha256": {
+    "anton-archive": "be19e2cd401e63cf2eca9bfebc1755bff099b0fc5c3a67c8207f68ad389d8963",
+    "anton-checkpoint": "41f2e4a324a1f4ec68317c6ef73db4e233e06498d68b1ec6ab41b3572d45796d",
+    "anton-checkpoint-mount": "67dc3b6ed679bafa820673dd452ba91e49cb74bb6f8c5ef6d113d6c8a3126ca4"
+  }
+}
