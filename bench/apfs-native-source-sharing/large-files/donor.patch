@@ -1,0 +1,40 @@
+--- a/src/seed/apfs_donor.rs
++++ b/src/seed/apfs_donor.rs
+@@ -513,15 +513,35 @@
+     }
+     let until = Instant::now() + TIME;
+     let mut remaining = MAX_BYTES;
+-    for path in rows
++    for (row, path) in rows
+         .split(|b| *b == 0)
+         .take(MAX_ROWS)
+-        .filter_map(names)
++        .filter_map(|row| names(row).map(|path| (row, path)))
+         .take(MAX_FILES)
+     {
+         if Instant::now() >= until || remaining < MIN_FILE {
+             break;
+         }
++        // Only a size hint from Git's private staging tree. All normal donor and
++        // destination checks run again before any file can be shared.
++        let Some(tab) = row.iter().position(|byte| *byte == b'\t') else {
++            continue;
++        };
++        let Ok(relative) = CString::new(&row[tab + 1..]) else {
++            continue;
++        };
++        let mut hint = mem::MaybeUninit::uninit();
++        let rc = unsafe {
++            libc::fstatat(
++                tree.as_raw_fd(),
++                relative.as_ptr(),
++                hint.as_mut_ptr(),
++                libc::AT_SYMLINK_NOFOLLOW,
++            )
++        };
++        if rc != 0 || unsafe { hint.assume_init() }.st_size < 64 * 1024 {
++            continue;
++        }
+         if let Ok(staged) = prepare(
+             &source,
+             &tree,

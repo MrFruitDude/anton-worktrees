@@ -293,10 +293,13 @@ def trial(a, arm, row, base, image, root, store):
 
 
 def run(a):
-    assert sha(a.t3) == T3_SHA and sha(a.archive) == T3_ARCHIVE_SHA and sha(a.bundle) == BUNDLE_SHA
+    assert sha(a.t3) == T3_SHA and sha(a.archive) == T3_ARCHIVE_SHA
+    bundle_sha = sha(a.bundle) if a.bundle else None
+    if a.bundle:
+        assert bundle_sha == BUNDLE_SHA
     result = dict(status="RUNNING", macos=output("/usr/bin/sw_vers", "-productVersion"),
                   t3_version=output(a.t3, "--version"), git=output(a.git, "--version"),
-                  t3_sha256=T3_SHA, t3_archive_sha256=T3_ARCHIVE_SHA, fixture_bundle_sha256=BUNDLE_SHA,
+                  t3_sha256=T3_SHA, t3_archive_sha256=T3_ARCHIVE_SHA, fixture_bundle_sha256=bundle_sha,
                   git_shim_sha256=sha(a.shim), compiled_donor_commit=a.donor_commit,
                   launcher_python=sys.executable, arms=[])
     assert result["t3_version"] == "t3 v0.1.14-nightly.20261128.5413"
@@ -334,8 +337,9 @@ def run(a):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ("t3", "archive", "bundle", "fixture", "shim", "scratch", "output", "node"):
+    for arg in ("t3", "archive", "fixture", "shim", "scratch", "output", "node"):
         parser.add_argument("--" + arg, type=Path, required=True)
+    parser.add_argument("--bundle", type=Path, help="also verify the original fixture bundle")
     parser.add_argument("--git", choices=("/usr/bin/git", "/opt/homebrew/bin/git"), required=True)
     parser.add_argument("--donor-commit", required=True)
     parser.add_argument("--reverse", action="store_true", help="run candidate before control")

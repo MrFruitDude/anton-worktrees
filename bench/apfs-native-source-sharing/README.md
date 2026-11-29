@@ -26,13 +26,15 @@ The candidate saved 116–117 MB of volume growth and added about 3.1 s before c
 
 This qualifies the staging seam for the measured fixture and launch chain. The prototype depends on an internal T3 command and path layout.
 
+A follow-up limited sharing to the 230 files of at least 64 KiB. It saved about 61 MB in each trial order and lowered staging CPU. A same-size edit with its timestamp restored went undetected once. [Matched T3 trials, CPU and virtual-device I/O](large-files/README.md)
+
 ## Apple Git preflight
 
 The Apple launcher used Apple Git 2.54.0. Path-level inspection found no xattrs on all 3,343 size-eligible source files and `com.apple.provenance` on all 3,343 corresponding cache files. Source/cache clone IDs matched for zero files in both arms. Warm worktrees still matched the cache for all 6,001 files. The Apple and Homebrew launch chains produced different source metadata on this host. [Apple launcher preflight](apple-launcher-preflight.json)
 
 ## Reproduce
 
-Run on Apple Silicon with Homebrew Git, Python and Node. The runner verifies the packaged T3 binary, T3 archive, bundle and pinned Git tree. Supply a fixture clone of the bundle and empty disposable build and scratch directories.
+Run on Apple Silicon with Homebrew Git, Python and Node. The runner verifies the packaged T3 binary, T3 archive, pinned Git tree, file bytes and modes. Supply empty disposable build and scratch directories. Use the public fixture builder to produce the Git directory named `source.bundle`, then pass that directory as `--fixture`. If you have the original bundle file as well, `--bundle` checks its SHA-256. [Fixture builder](../results/checkout-macos-rc2/harness/build_t3_fixture.py)
 
 ```sh
 cp bench/apfs-native-source-sharing/Cargo.{toml,lock} "$probe_build/"
@@ -42,7 +44,7 @@ git -C "$anton" show 849fa7a:src/seed/apfs_donor.rs > "$probe_build/src/apfs_don
 cargo build --locked --release --manifest-path "$probe_build/Cargo.toml"
 
 PYTHONPATH=bench /opt/homebrew/bin/python3 -B bench/apfs-native-source-sharing/run.py \
-  --t3 "$t3_binary" --archive "$t3_archive" --bundle "$fixture_bundle" \
+  --t3 "$t3_binary" --archive "$t3_archive" \
   --fixture "$fixture_clone" --shim "$probe_build/target/release/t3-native-source-sharing-probe" \
   --scratch "$scratch" --output "$results" --git /opt/homebrew/bin/git \
   --node /opt/homebrew/bin/node --donor-commit 849fa7afe031ddba6e95058d78f63ffec2a63784

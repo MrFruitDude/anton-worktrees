@@ -20,6 +20,8 @@ The candidate saved 115,642,368 B (21.02%) against Anton exact and 115,720,192 B
 | Anton exact | 2,352 ms | 2,216 / 961 ms |
 | Anton strict provenance | 10,195 ms | 10,014 / 4,544 ms |
 
+The initialized source and profile already occupied 164.61 MB above the empty volume in the candidate trial. A tenfold reduction from the built-in cache’s 550.15 MB would allow only 55.02 MB in total. With that source and profile held fixed, even zero additional allocation for all 40 worktrees would cap the improvement over T3 at 3.34×. The measured 12.50× comparison uses ordinary Git as its baseline. [Baseline and final counters](candidate.json)
+
 ## Test coverage
 
 All 160 worktrees passed HEAD, branch, registration, index entry, byte and permission checks. Every arm detected and restored an in-place edit with native Git. A separate two-writer test edited the same clone-backed file simultaneously in the source and repeat checkout. Git detected both edits, the seed and first checkout kept their original bytes, and both edited trees restored clean. [Concurrent-edit evidence](concurrent-edits.json)

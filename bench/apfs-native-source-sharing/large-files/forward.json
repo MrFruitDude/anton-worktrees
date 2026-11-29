@@ -1,0 +1,206 @@
+{
+  "status": "COMPLETE",
+  "macos": "27.2.1",
+  "t3_version": "t3 v0.1.14-nightly.20261128.5413",
+  "git": "git version 2.55.0",
+  "t3_sha256": "d87544dd9f34ec6337c74e01a684a2dd97de10f75b37e9d8f8d4d7aca5c2a1fe",
+  "t3_archive_sha256": "7de6e07724b864e2f0f25df27adb819c54f371041e04ad4fa3672e0fb4969331",
+  "fixture_bundle_sha256": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+  "git_shim_sha256": "3b872e39b4c3b09773dbcd3ed9ca03dd27c609d07e2e83f1b55002d096d1f018",
+  "compiled_donor_commit": "d911fcf plus 64 KiB private-oracle prefilter",
+  "launcher_python": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "arms": [
+    {
+      "arm": "control",
+      "status": "COMPLETE",
+      "requests": [
+        {
+          "branch": "probe-0",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "cache_matches": 0,
+          "source_matches": 0,
+          "payload_private_bytes": 127668224,
+          "create_ms": 1717.3383749322966,
+          "first_status_ms": 33.02604192867875
+        },
+        {
+          "branch": "probe-1",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "cache_matches": 6001,
+          "source_matches": 0,
+          "payload_private_bytes": 0,
+          "create_ms": 636.5952499909326,
+          "first_status_ms": 25.96891694702208
+        },
+        {
+          "branch": "probe-2",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "cache_matches": 6001,
+          "source_matches": 0,
+          "payload_private_bytes": 0,
+          "create_ms": 865.2763330610469,
+          "first_status_ms": 26.206000009551644
+        },
+        {
+          "branch": "probe-3",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "cache_matches": 6001,
+          "source_matches": 0,
+          "payload_private_bytes": 0,
+          "create_ms": 924.9541669851169,
+          "first_status_ms": 24.977334076538682
+        }
+      ],
+      "empty": 8454144,
+      "source_xattrs": {
+        "size_eligible": 3343,
+        "no_xattrs": 0,
+        "with_provenance": 3343
+      },
+      "baseline": 173125632,
+      "ready_after_cold_rpc_ms": 1192.7982500055805,
+      "oracle": [
+        {
+          "candidate": false,
+          "git_oracle_ms": 1442.87525,
+          "post_git_ms": 7.204791999999999
+        }
+      ],
+      "cache_xattrs": {
+        "size_eligible": 3343,
+        "no_xattrs": 0,
+        "with_provenance": 3343
+      },
+      "cache_source_clone_matches": 0,
+      "cache_allocated_payload_bytes": 127668224,
+      "cache_private_payload_bytes": 127668224,
+      "cache_index_allocated_bytes": 733184,
+      "final": 446140416,
+      "total_above_empty": 437686272,
+      "growth_over_baseline": 273014784,
+      "edit": {
+        "path": ".gitattributes",
+        "was_source_shared": false,
+        "git_detected": true,
+        "source_cache_peer_unchanged": true,
+        "restored_clean": true
+      },
+      "warm_same_size_mtime": {
+        "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "exact_mtime_ns_restored": true,
+        "same_size": true,
+        "changed_ctime": true,
+        "git_detected": true,
+        "peers_unchanged": true,
+        "restored_clean": true,
+        "cache_hit_probed_path": true
+      },
+      "ordinary_git_same_size_mtime": {
+        "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "exact_mtime_ns_restored": true,
+        "same_size": true,
+        "changed_ctime": true,
+        "git_detected": true,
+        "peers_unchanged": true,
+        "restored_clean": true
+      },
+      "scratch_cleaned": true
+    },
+    {
+      "arm": "candidate",
+      "status": "COMPLETE",
+      "requests": [
+        {
+          "branch": "probe-0",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "cache_matches": 0,
+          "source_matches": 0,
+          "payload_private_bytes": 127668224,
+          "create_ms": 1643.5347909573466,
+          "first_status_ms": 27.777374954894185
+        },
+        {
+          "branch": "probe-1",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "cache_matches": 6001,
+          "source_matches": 230,
+          "payload_private_bytes": 0,
+          "create_ms": 672.3701660521328,
+          "first_status_ms": 25.449582957662642
+        },
+        {
+          "branch": "probe-2",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "cache_matches": 6001,
+          "source_matches": 230,
+          "payload_private_bytes": 0,
+          "create_ms": 774.73458298482,
+          "first_status_ms": 25.868457974866033
+        },
+        {
+          "branch": "probe-3",
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "cache_matches": 6001,
+          "source_matches": 230,
+          "payload_private_bytes": 0,
+          "create_ms": 812.3932500602677,
+          "first_status_ms": 25.02612501848489
+        }
+      ],
+      "empty": 8454144,
+      "source_xattrs": {
+        "size_eligible": 3343,
+        "no_xattrs": 0,
+        "with_provenance": 3343
+      },
+      "baseline": 173117440,
+      "ready_after_cold_rpc_ms": 967.9960421053693,
+      "oracle": [
+        {
+          "candidate": true,
+          "git_oracle_ms": 862.6490409999999,
+          "post_git_ms": 577.748375
+        }
+      ],
+      "cache_xattrs": {
+        "size_eligible": 3343,
+        "no_xattrs": 0,
+        "with_provenance": 3343
+      },
+      "cache_source_clone_matches": 230,
+      "cache_allocated_payload_bytes": 127668224,
+      "cache_private_payload_bytes": 65966080,
+      "cache_index_allocated_bytes": 733184,
+      "final": 384790528,
+      "total_above_empty": 376336384,
+      "growth_over_baseline": 211673088,
+      "edit": {
+        "path": "apps/desktop/src/preview/DesktopBrowserHost.test.ts",
+        "was_source_shared": true,
+        "git_detected": true,
+        "source_cache_peer_unchanged": true,
+        "restored_clean": true
+      },
+      "warm_same_size_mtime": {
+        "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "exact_mtime_ns_restored": true,
+        "same_size": true,
+        "changed_ctime": true,
+        "git_detected": false,
+        "peers_unchanged": true,
+        "restored_clean": true,
+        "cache_hit_probed_path": true
+      },
+      "ordinary_git_same_size_mtime": {
+        "path": "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "exact_mtime_ns_restored": true,
+        "same_size": true,
+        "changed_ctime": true,
+        "git_detected": true,
+        "peers_unchanged": true,
+        "restored_clean": true
+      },
+      "scratch_cleaned": true
+    }
+  ]
+}

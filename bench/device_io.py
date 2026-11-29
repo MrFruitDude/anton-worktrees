@@ -77,12 +77,13 @@ def flush(root, linux):
 
 
 @contextmanager
-def apfs(base):
+def apfs(base, *, owners=False):
     mount = base / "apfs"
     mount.mkdir()
     image = base / "private.sparseimage"
     run("hdiutil", "create", "-quiet", "-size", "2g", "-fs", "APFS", "-type", "SPARSE", image)
-    attached = plistlib.loads(run("hdiutil", "attach", "-plist", "-nobrowse",
+    ownership = ["-owners", "on"] if owners else []
+    attached = plistlib.loads(run("hdiutil", "attach", "-plist", "-nobrowse", *ownership,
                                   "-mountpoint", mount, image))
     try:
         devices = attached["system-entities"]

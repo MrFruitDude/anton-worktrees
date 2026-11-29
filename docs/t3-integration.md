@@ -21,6 +21,8 @@ The holdout used disposable profiles, four real Git worktrees per profile and sy
 
 ## Upstream decision
 
+A separate trial limited extra source sharing to files of at least 64 KiB. Both orders cut APFS growth by around 22.5% across four worktrees. Median repeat checkout and cache readiness varied with order. One prototype checkout also missed a same-size edit with its original mtime restored, while ordinary Git detected it. Bytes remained intact and the affected file was below the threshold. [Packaged T3 results and edit controls](../bench/apfs-native-source-sharing/large-files/README.md)
+
 T3 already has an optional checkout cache that clones a private checkout on APFS. Its worktree driver selects that path only when fast checkout is enabled and the checkout is eligible. An upstream proposal needs to demonstrate an advantage over that path as well as stock Git. [T3 checkout cache](https://github.com/pingdotgg/t3code/blob/c48413adf9ccba9aace252012155bdc8e99b9e5a/apps/server/src/vcs/worktreeCheckoutCache.ts#L96) · [T3 worktree driver](https://github.com/pingdotgg/t3code/blob/c48413adf9ccba9aace252012155bdc8e99b9e5a/apps/server/src/vcs/GitVcsDriverCore.ts#L6698)
 
 On T3's own server source, median warm creation took 413 ms with stock Git, 481 ms with T3's native cache, and 979 ms with Anton RC1. After eight worktrees across three commits, the source, worktrees and checkout caches held 380, 127 and 297 MiB of distinct regular-file data respectively. All nine Mac blocks across both corpora favored T3's cache over Anton RC1 for creation. Warm thread opens were within about 1 ms across the three arms. [Native cache comparison, chart and raw trials](../bench/results/t3-builtin-cache.md)
