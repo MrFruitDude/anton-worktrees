@@ -28,6 +28,8 @@ A second encoder tries compressing each new block against at most two similar bl
 
 For context, encrypted restic repositories for the identical inputs occupied **205.78 MB with auto compression and 197.17 MB with max** on ext4. Each included a snapshot, index, config and keys and passed an authenticated pack check and complete independent restore. Restic max took 28 seconds to back up this corpus. The Rust experiment stores content and paths and offers direct range reads. [Restic comparison](restic/README.md)
 
+Allowing a second reference cut the file to **77.83 MB**. In both trial orders, the complete 12-worktree fixture occupied 76.28 MB in compressed Btrfs images, versus 850.74 MB for the native files. It retained a 10.93× reduction after one edit per worktree and 5.49× after editing 165 artifacts. The two-hop encoder used more CPU and direct warm range reads took longer. [Writable comparison and Linux/macOS verification](two-hop/README.md)
+
 ## Using the archive from an application
 
 The [portable Rust packer and reader](portable/README.md) build on Linux and macOS. They reproduced the 88,266,513-byte reference on Linux and emitted identical small archives on both systems. A full verification reads every file and checks it against the input manifest.
@@ -39,6 +41,8 @@ On macOS a [separate native disk-image test](../../build-once/mac/shadows/README
 With all twelve Git worktrees, the archive and writable Linux layers occupied 86.57 to 86.64 MB in matched Btrfs images, versus 850.74 MB native. After 165 one-byte edits the layers held private copies of 235.13 MB of files and total storage grew to 165.52 MB. A metadata sidecar for the real files and projected directories would add 15,448 bytes to record their modes and modification times. [Whole-worktree chart and controls](capacity/README.md) · [Metadata parity](metadata/README.md)
 
 The kernel-native EROFS control occupied 143.93 MB for the complete read-only image. In the guest, read p95 was 58 µs warm and 11.54 ms cold, compared with 61 µs and 7.08 ms on native Btrfs. Compressing just the Rust archive's index reduced the archive file to 85.38 MB and increased median warm index opening from 12.1 to 15.0 ms. [Native EROFS comparison](erofs/README.md) · [Compact index experiment](compact-index/README.md)
+
+Across eleven different worktree paths with overlapping Rust library contents, keeping decoded chunks in a 16 MiB cache cut measured direct-I/O reads from 282–294 to 60–73 ms. The native-file control took 30–36 ms. With disjoint blocks the cache had no hits and cost time. Rereading the same mounted path normally was already served by the kernel page cache. [Measured read paths, memory and CPU](decoder-cache/README.md)
 
 ## Reproduction
 
