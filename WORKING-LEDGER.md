@@ -2,6 +2,12 @@
 
 The target is at least 10× less physical storage on representative repeated Git worktrees, with independent writes and normal reads. A file’s byte length is part of its contents as seen by an application. Shared disk blocks reduce allocation while preserving that length. Extent sharing alone saves at most N× on N identical copies before metadata and the object store. Unique bytes and physical metadata set the floor for each workload.
 
+## November 29, 2026
+
+On APFS, handing the first worktree Git’s freshly prepared files reduced the first 32 MiB read from 28.3 to 2.7 ms. Including seed preparation, the first checkout, read and status took 492 ms versus 551 ms with plain Anton. Virtual-device reads fell from 128 to 96 MiB. A remount erased the benefit. In packaged T3, the first repeat took 890 ms with the handoff, 1,545 ms with plain Anton, 885 ms with stock Git and 197 ms with T3’s cache. The upstream speed target remains open. [Chart, raw trials and Rust patches](bench/first-reads/README.md)
+
+Bounded read-ahead accelerated reads on both Btrfs and APFS, while spending 128 MiB of device reads across four worktrees before anyone opened a file. The experiment remains outside the default package. [Before first use, CPU and I/O](bench/first-reads/README.md#asking-the-kernel-to-read-ahead)
+
 ## November 28, 2026
 
 On 40 worktrees of the same public T3 source revision, stock Git used 5,429.86 MB on APFS, T3’s cache used 550.15 MB, Anton’s exact-only cache used 550.07 MB and source sharing used **434.43 MB**. That is **12.50× less space than stock** and **21.0% less than T3’s cache**. All 160 checkouts passed. Median repeat creation took 3.00 s with stock, 1.81 s with T3’s cache and 2.68 s with source sharing. Each route ran once with 39 repeat requests. [Four-arm comparison](bench/results/apfs-source-rc4/strict-provenance/README.md) · [Chart](bench/figures/alpha3-apfs.png)

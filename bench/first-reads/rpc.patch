@@ -1,0 +1,65 @@
+--- a/bench/t3_builtin_cache.py
++++ b/bench/t3_builtin_cache.py
+@@ -186,6 +186,8 @@
+             )
+         }
+     )
++    if a.variant == "writer":
++        env.update(ANTON_BENCH_RETAIN_WRITER="1", ANTON_BENCH_STANDBY="1")
+     git = shutil.which("git", path=a.path)
+     if a.fixture_repo:
+         output(git, "clone", "--no-local", "--quiet", a.fixture_repo, repo, env=env)
+@@ -277,16 +279,16 @@
+     def cli(*params):
+         return output(a.t3, "auth", *params, "--base-dir", profile, env=env)
+
++    # The same authenticated socket serves all four requests in each private profile.
++    from t3_large_linux import PersistentRpc, NODE_RPC
++    rpc_script = root / "connection.mjs"
++    rpc_script.write_text(NODE_RPC)
++    client = None
+     def rpc(tag, payload):
+-        req = {"port": server_port, "token": token, "tag": tag, "payload": payload}
+-        response = json.loads(
+-            output(a.node, BENCH / "rpc.mjs", input=json.dumps(req), env=env)
+-        )
+-        if response["_tag"] != "Success":
+-            raise RuntimeError(
+-                f"{tag} returned {response['_tag']}: {str(response.get('cause', ''))[:280]}"
+-            )
+-        return response["value"]
++        nonlocal client
++        if client is None:
++            client = PersistentRpc(a.node, server_port, token, env, rpc_script)
++        return client.request(tag, payload)[0]
+
+     cache = (
+         state / "seeds" if arm == "anton" else profile / "caches" / "worktree-checkouts"
+@@ -349,6 +351,11 @@
+             present = set(parent.iterdir()) if parent.exists() else set()
+             before = published()
+             hit0 = hits()
++            writer_inode = None
++            if a.variant == "writer" and before:
++                ready_file = before[0].with_name("benchmark-slot") / "tree" / paths[0]
++                if ready_file.exists():
++                    writer_inode = ready_file.stat().st_ino
+             start = time.monotonic_ns()
+             response = rpc(
+                 "vcs.createWorktree",
+@@ -424,6 +431,7 @@
+                     "cache_wait_after_status_ms": warm_ms,
+                     "ms": (finish - start) / 1e6,
+                     "seed_hits": hits() - hit0,
++                    "writer_claim": writer_inode is not None and (path / paths[0]).stat().st_ino == writer_inode,
+                     "cache_published_before": bool(before),
+                     "cache_published_after": bool(after),
+                     "storage": snap,
+@@ -432,6 +440,7 @@
+                     "checksum": variants[ref]["checksum"],
+                 }
+             )
++        client.close()
+         db = profile / "userdata" / "statev2.sqlite"
+         assert db.is_file()
+     final_volume = capacity() if capacity else None

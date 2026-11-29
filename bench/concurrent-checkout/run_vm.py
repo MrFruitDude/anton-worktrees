@@ -21,6 +21,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     for k in ("git", "old", "new", "qemu", "bios", "kernel", "scratch", "out"):
         p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--advice", action="store_true")
     a = p.parse_args()
     here = Path(__file__).resolve().parent
     bench = Path(io.__file__).resolve().parent
@@ -48,14 +49,20 @@ if __name__ == "__main__":
             ("shared", a.new),
         ):
             io.stage_binary(root, source, "/usr/bin/" + filename)
-        for script in ("reader_trials.py", "device_trials.py"):
+        scripts = ["reader_trials.py", "device_trials.py"]
+        if a.advice:
+            scripts.append("advice_trials.py")
+        for script in scripts:
             shutil.copy2(here / script, root / "bench")
         (root / "init").write_text(
             "#!/bin/sh\nexport PATH=/usr/bin:/bin\nexec /usr/bin/python3 -B /bench/device_trials.py --guest\n"
         )
         boot = folder / "root.ext4"
         io.create_disk(boot, 1 << 30, "mkfs.ext4", "-q", "-F", "-d", root)
-        for block, arms in enumerate(ORDER, 1):
+        schedule = ORDER
+        if a.advice:
+            from advice_trials import ORDER as schedule
+        for block, arms in enumerate(schedule, 1):
             for arm in arms:
                 disk = folder / "data.btrfs"
                 io.create_disk(

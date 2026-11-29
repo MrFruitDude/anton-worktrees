@@ -1,0 +1,48 @@
+--- a/src/seed/native.rs
++++ b/src/seed/native.rs
+@@ -184,6 +184,10 @@
+     // A native worktree is an ordinary directory. A writable subvolume here
+     // would turn otherwise valid hard links and renames into EXDEV failures.
+     pub(super) fn clone_files(source: &Path, target: &Path) -> Result<()> {
++        copy_entry(source, target, &mut (32 * 1024 * 1024))
++    }
++
++    fn copy_entry(source: &Path, target: &Path, remaining_advice: &mut u64) -> Result<()> {
+         use std::os::unix::fs::{symlink, DirBuilderExt};
+         let metadata = fs::symlink_metadata(source)?;
+         let kind = metadata.file_type();
+@@ -193,7 +197,11 @@
+                 .create(target)?;
+             for entry in fs::read_dir(source)? {
+                 let entry = entry?;
+-                clone_files(&entry.path(), &target.join(entry.file_name()))?;
++                copy_entry(
++                    &entry.path(),
++                    &target.join(entry.file_name()),
++                    remaining_advice,
++                )?;
+             }
+         } else if kind.is_file() {
+             let from = fs::OpenOptions::new()
+@@ -210,6 +218,21 @@
+                 check(unsafe {
+                     libc::ioctl(to.as_raw_fd(), 0x40049409u64 as _, from.as_raw_fd())
+                 })?;
++                // Ask Linux to start reading the newly cloned extents while
++                // the caller performs its read-only Git verification.
++                let bytes = metadata.len().min(8 * 1024 * 1024).min(*remaining_advice);
++                if bytes >= 64 * 1024
++                    && unsafe {
++                        libc::posix_fadvise(
++                            to.as_raw_fd(),
++                            0,
++                            bytes as libc::off_t,
++                            libc::POSIX_FADV_WILLNEED,
++                        )
++                    } == 0
++                {
++                    *remaining_advice -= bytes;
++                }
+             }
+         } else if kind.is_symlink() {
+             symlink(fs::read_link(source)?, target)?;

@@ -1,0 +1,49 @@
+--- a/src/seed/native_mac.rs
++++ b/src/seed/native_mac.rs
+@@ -37,6 +37,7 @@
+         tv_nsec: 0,
+     };
+     check(unsafe { libc::clock_gettime(libc::CLOCK_REALTIME, &mut now) })?;
++    let mut remaining_advice = 32 * 1024 * 1024u64;
+     let mut pending = vec![(PathBuf::from(root), root_flags)];
+     let mut buf = vec![0u8; 32 * 1024];
+     let mut list = libc::attrlist {
+@@ -101,7 +102,37 @@
+                         // VDIR
+                         pending.push((path, flags));
+                     }
+-                    1 | 5 => unseal_and_stamp(&path, flags, now)?, // VREG, VLNK
++                    1 | 5 => {
++                        unseal_and_stamp(&path, flags, now)?;
++                        if remaining_advice > 0 && word(record, 32)? == 1 {
++                            if let Ok(file) = OpenOptions::new()
++                                .read(true)
++                                .custom_flags(libc::O_NOFOLLOW)
++                                .open(&path)
++                            {
++                                if let Ok(metadata) = file.metadata() {
++                                    let bytes = metadata.len().min(8 << 20).min(remaining_advice);
++                                    if bytes >= 64 * 1024 {
++                                        #[repr(C)]
++                                        struct ReadAdvice {
++                                            offset: libc::off_t,
++                                            count: libc::c_int,
++                                        }
++                                        let advice = ReadAdvice {
++                                            offset: 0,
++                                            count: bytes as libc::c_int,
++                                        };
++                                        if unsafe {
++                                            libc::fcntl(file.as_raw_fd(), libc::F_RDADVISE, &advice)
++                                        } == 0
++                                        {
++                                            remaining_advice -= bytes;
++                                        }
++                                    }
++                                }
++                            }
++                        }
++                    }
+                     _ => anyhow::bail!("unexpected APFS seed entry"),
+                 }
+                 remaining = &remaining[length..];

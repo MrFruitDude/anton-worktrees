@@ -28,6 +28,9 @@ ORDER = (
 
 
 def observe(a, root, mount_volume, arm):
+    advice_arm = arm in ("native", "plain", "advice")
+    label = arm
+    arm = {"native": "stock", "plain": "exclusive", "advice": "shared"}.get(arm, arm)
     linux = sys.platform.startswith("linux")
     with mount_volume() as sample:
         home = root / "home"
@@ -106,6 +109,12 @@ def observe(a, root, mount_volume, arm):
         assert all(x.returncode == 0 for x in created), [x.stderr for x in created]
         flush(root, linux)
         middle = sample()
+        read_probe = None
+        before_status = middle
+        if advice_arm:
+            from advice_trials import probe
+            read_probe = probe(paths, digests, sample)
+            before_status = sample()
         selected = a.git
         if is_proof:
             audits = Path(a.scratch) / ("audit-" + root.parent.name)
@@ -177,13 +186,16 @@ def observe(a, root, mount_volume, arm):
                 assert len(c.read()) == 1048576
         positive = delta(start, sample())
         assert positive["read_bytes"] >= 1048576
+        if advice_arm:
+            assert h == (0 if arm == "stock" else 4), (label, h)
         if arm != "stock":
             cmd([binary, "clear-seeds"], env)
         return dict(
-            arm=arm,
+            arm=label,
+            **({"read_probe": read_probe} if advice_arm else {}),
             prep=prep,
             create=delta(before, middle),
-            first_status=delta(middle, end),
+            first_status=delta(before_status, end),
             hits=h,
             proof_hits=proof_hits,
             user_reads=user_reads,
@@ -265,6 +277,7 @@ if __name__ == "__main__":
         for k in ("git", "old", "new", "scratch", "out"):
             p.add_argument("--" + k, type=Path, required=True)
         p.add_argument("--combined", action="store_true")
+        p.add_argument("--advice", action="store_true")
         p.add_argument("--probe-git", type=Path)
         p.add_argument("--library", type=Path)
         a = p.parse_args()
@@ -290,6 +303,9 @@ if __name__ == "__main__":
             )
         else:
             schedule = ORDER
+            if a.advice:
+                from advice_trials import ORDER as advice_schedule
+                schedule = advice_schedule
         for block, arms in enumerate(schedule, 1):
             for arm in arms:
                 tmp = Path(tempfile.mkdtemp(dir=a.scratch)).resolve()

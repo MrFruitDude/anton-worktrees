@@ -1,0 +1,30 @@
+--- a/src/seed/native.rs
++++ b/src/seed/native.rs
+@@ -278,6 +278,27 @@
+     {
+         use std::os::macos::fs::MetadataExt as MacMetadataExt;
+         ensure!(metadata.st_flags() & 2 != 0, "unsealed seed");
++        // Research only: the harness provisions a private slot inside the exact bundle.
++        // The exclusive directory rename transfers ownership to a single caller.
++        if std::env::var_os("ANTON_BENCH_STANDBY").is_some() {
++            let slot = source.with_file_name("benchmark-slot");
++            let claimed = target.with_file_name("claimed-slot");
++            match rename(&slot, &claimed) {
++                Ok(()) => {
++                    let tree = claimed.join("tree");
++                    let result = native_mac::prepare(&tree).and_then(|()| rename(&tree, target));
++                    if result.is_err() {
++                        discard(&tree)?;
++                    }
++                    fs::remove_dir(&claimed)?;
++                    return result;
++                }
++                Err(error) if error.downcast_ref::<io::Error>().is_some_and(
++                    |io| io.kind() == io::ErrorKind::NotFound
++                ) => (),
++                Err(error) => return Err(error),
++            }
++        }
+         check(unsafe { libc::clonefile(c(source)?.as_ptr(), c(target)?.as_ptr(), 3) })?;
+         native_mac::prepare(target)
+     }
