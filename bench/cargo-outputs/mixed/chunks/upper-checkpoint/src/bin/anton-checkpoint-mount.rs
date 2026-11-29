@@ -22,6 +22,10 @@ use std::{
 mod checkpoint;
 use checkpoint::ReadView;
 
+#[allow(dead_code)]
+#[path = "../../../metadata/src/metadata.rs"]
+mod metadata;
+
 const TTL: Duration = Duration::from_secs(300);
 
 #[derive(Default)]
@@ -54,6 +58,7 @@ struct Node {
     bytes: u64,
     parent: u64,
     children: BTreeMap<OsString, u64>,
+    metadata: Option<metadata::Metadata>,
 }
 
 struct Mount {
@@ -66,16 +71,28 @@ struct Mount {
 }
 
 impl Mount {
-    fn new(archive: ReadView, counters: Arc<Counters>, no_open: bool) -> Result<Self> {
+    fn new(
+        archive: ReadView,
+        counters: Arc<Counters>,
+        no_open: bool,
+        base_metadata: Option<metadata::Sidecar>,
+    ) -> Result<Self> {
+        if let Some(sidecar) = &base_metadata {
+            sidecar.verify_digest(&archive.base_digest)?;
+            archive.require_edit_metadata()?;
+        }
+        let mut sorted_paths = base_metadata.as_ref().map(|_| BTreeMap::new());
         let mut nodes = vec![Node {
             file: None,
             bytes: 0,
             parent: 1,
             children: BTreeMap::new(),
+            metadata: None,
         }];
         for (item, (path, size)) in archive.entries().enumerate() {
             let mut parent: u64 = 1;
             let mut parts = path.split('/').peekable();
+            let mut prefix_end = 0;
             while let Some(name) = parts.next() {
                 ensure!(
                     !name.is_empty()
@@ -86,6 +103,7 @@ impl Mount {
                     "unsafe archive path"
                 );
                 let final_entry = parts.peek().is_none();
+                prefix_end += name.len() + 1;
                 let current = &nodes[(parent - 1) as usize];
                 ensure!(
                     current.file.is_none(),
@@ -97,6 +115,9 @@ impl Mount {
                     continue;
                 }
                 let child = nodes.len() as u64 + 1;
+                if let Some(paths) = &mut sorted_paths {
+                    paths.insert(&path[..prefix_end - 1], nodes.len());
+                }
                 nodes[(parent - 1) as usize]
                     .children
                     .insert(name.into(), child);
@@ -105,16 +126,43 @@ impl Mount {
                     bytes: if final_entry { size as u64 } else { 0 },
                     parent,
                     children: BTreeMap::new(),
+                    metadata: if final_entry {
+                        archive.metadata(item).map(|edit| metadata::Metadata {
+                            mode: edit.mode,
+                            mtime: edit.mtime(),
+                        })
+                    } else {
+                        None
+                    },
                 });
                 parent = child;
             }
+        }
+        if let (Some(paths), Some(sidecar)) = (sorted_paths, base_metadata) {
+            let mut directories = sidecar.directories.into_iter();
+            let mut files = sidecar.files.into_iter();
+            for index in paths.into_values() {
+                let node = &mut nodes[index];
+                let base = if node.file.is_some() {
+                    files.next()
+                } else {
+                    directories.next()
+                }
+                .context("base metadata has too few entries")?;
+                // Consume every base row in full path order. Edited attributes take priority.
+                node.metadata.get_or_insert(base);
+            }
+            ensure!(
+                files.next().is_none() && directories.next().is_none(),
+                "base metadata has extra entries"
+            );
         }
         Ok(Self {
             archive,
             nodes,
             counters,
-            uid: unsafe { libc::getuid() },
-            gid: unsafe { libc::getgid() },
+            uid: unsafe { libc::geteuid() },
+            gid: unsafe { libc::getegid() },
             no_open,
         })
     }
@@ -130,13 +178,13 @@ impl Mount {
         } else {
             FileType::Directory
         };
-        let metadata = node.file.and_then(|id| self.archive.metadata(id));
+        let metadata = node.metadata;
         Some(FileAttr {
             ino,
             size: node.bytes,
             blocks: node.bytes.div_ceil(512),
             atime: SystemTime::UNIX_EPOCH,
-            mtime: metadata.map_or(SystemTime::UNIX_EPOCH, |value| value.mtime()),
+            mtime: metadata.map_or(SystemTime::UNIX_EPOCH, |value| value.mtime),
             ctime: SystemTime::UNIX_EPOCH,
             crtime: SystemTime::UNIX_EPOCH,
             kind,
@@ -144,8 +192,8 @@ impl Mount {
                 value.mode
             }),
             nlink: if node.file.is_some() { 1 } else { 2 },
-            uid: metadata.map_or(self.uid, |value| value.uid),
-            gid: metadata.map_or(self.gid, |value| value.gid),
+            uid: self.uid,
+            gid: self.gid,
             rdev: 0,
             blksize: 4096,
             flags: 0,
@@ -186,7 +234,7 @@ impl Filesystem for Mount {
     fn listxattr(&mut self, _req: &Request<'_>, ino: u64, size: u32, reply: ReplyXattr) {
         match self.node(ino) {
             None => reply.error(libc::ENOENT),
-            Some(node) if node.file.and_then(|id| self.archive.metadata(id)).is_some() => {
+            Some(node) if node.metadata.is_some() => {
                 if size == 0 {
                     reply.size(0);
                 } else {
@@ -207,7 +255,7 @@ impl Filesystem for Mount {
     ) {
         match self.node(ino) {
             None => reply.error(libc::ENOENT),
-            Some(node) if node.file.and_then(|id| self.archive.metadata(id)).is_some() => {
+            Some(node) if node.metadata.is_some() => {
                 reply.error(libc::ENODATA);
             }
             Some(_) => reply.error(libc::EOPNOTSUPP),
@@ -308,11 +356,20 @@ impl Filesystem for Mount {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().collect();
-    let no_open = args.get(5).is_some_and(|arg| arg == "--no-open");
-    ensure!(
-        args.len() == 5 || (args.len() == 6 && no_open),
-        "usage: anton-checkpoint-mount ARCHIVE SIDECAR EMPTY_MOUNT TELEMETRY_SOCKET [--no-open]"
-    );
+    ensure!(args.len() >= 5, "usage: anton-checkpoint-mount ARCHIVE CHECKPOINT EMPTY_MOUNT SOCKET [--no-open] [--base-metadata FILE]");
+    let mut no_open = false;
+    let mut base_metadata = None;
+    let mut flags = args[5..].iter();
+    while let Some(flag) = flags.next() {
+        if flag == "--no-open" && !no_open {
+            no_open = true;
+        } else if flag == "--base-metadata" && base_metadata.is_none() {
+            let path = flags.next().context("--base-metadata requires a file")?;
+            base_metadata = Some(metadata::Sidecar::open(Path::new(path))?);
+        } else {
+            anyhow::bail!("unknown or repeated option: {}", flag.to_string_lossy());
+        }
+    }
     let archive = ReadView::open(Path::new(&args[1]), Path::new(&args[2]))?;
     let mount = Path::new(&args[3]);
     ensure!(
@@ -320,7 +377,7 @@ fn main() -> Result<()> {
         "mountpoint must be empty"
     );
     let counters = Arc::new(Counters::default());
-    let filesystem = Mount::new(archive, counters.clone(), no_open)?;
+    let filesystem = Mount::new(archive, counters.clone(), no_open, base_metadata)?;
     telemetry(Path::new(&args[4]), counters)?;
     fuser::mount2(
         filesystem,

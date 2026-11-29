@@ -1,6 +1,6 @@
 # Metadata for compacted checkpoint files
 
-The research checkpoint CLI on main includes `pack-metadata`. Use it to retain supported metadata when an edited file reuses another archived artifact. The [two-worktree demo](../../demo/README.md) runs without a private corpus. The historical patches below reproduce the staged comparison from its pinned source. Files that changed only in metadata remain in the native upper.
+The research checkpoint CLI on main includes `pack-metadata`. Use it to retain supported metadata when an edited file reuses another archived artifact. It also captures [metadata-only copy-ups](../../base-edit-metadata/touch/README.md). The [two-worktree demo](../../demo/README.md) runs without a private corpus. The historical patches below reproduce the original comparisons at their pinned revisions.
 
 
 The opt-in V4 prototype restored **mode `0640`, owner and group, exact nanosecond mtime, and an empty xattr list** on the compacted file through ordinary OverlayFS paths. The strict two-worktree view matched all 19 expected paths on initial mount and reattach. Native entries retained their verified bytes and metadata, including three one-sided Cargo changes. The old generation reopened unchanged. See [raw result](result.json) and the [original namespace experiment](../README.md).

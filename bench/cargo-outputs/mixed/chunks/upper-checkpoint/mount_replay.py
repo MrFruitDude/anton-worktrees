@@ -11,9 +11,9 @@ import time
 
 
 @contextmanager
-def mount_lower(compare,binary,archive,sidecar,path,sock):
+def mount_lower(compare,binary,archive,sidecar,path,sock,extra_args=()):
     start=time.monotonic()
-    child=subprocess.Popen([binary,archive,sidecar,path,sock,"--no-open"],stdout=subprocess.DEVNULL)
+    child=subprocess.Popen([binary,archive,sidecar,path,sock,"--no-open",*extra_args],stdout=subprocess.DEVNULL)
     try:
         deadline=time.monotonic()+15
         while not os.path.ismount(path):

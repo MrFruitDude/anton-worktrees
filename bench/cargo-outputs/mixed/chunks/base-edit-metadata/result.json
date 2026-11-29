@@ -1,0 +1,378 @@
+{
+  "kernel": "7.2.15-1-omarchy",
+  "runner_sha256": "e19d3ae450a8d67e54ace72f7731a7f3371185f558543472265ab054dfe4d134",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "binary_sha256": "1536f3016124fc46a7ce4d3a09f078be09519f2836190ecf00a84c92d7c4457f",
+  "tool_sha256": "23f7a6d370c3cc84abf0b60c5e5def6a2129a21b03b5a4dd22a7a79f9bc68150",
+  "packer_sha256": "b97921b9782bf87db1f11ed38700256135d7c4d9da968c67fa41a4ea479e4d42",
+  "base_capture_sha256": "a70954a21399c73f6be6349f7f2502a7105764ba9c06ad1d119cd30869627e79",
+  "lab_runs": {
+    "small": {
+      "modern_pack": {
+        "base_sha256": "423ee2c9b7841f18d40b5d9f26489c26cb79452401c8a0c95ce5f52b9fc88b71",
+        "compared_logical_bytes": 138042,
+        "files": 1,
+        "metadata": "mode-uid-gid-mtime-empty-xattrs",
+        "pack_s": 0.011781773,
+        "peer_files": 0,
+        "peer_logical_bytes": 0,
+        "recipe_pieces": 2,
+        "sidecar_logical_bytes": 190,
+        "sidecar_version": 4,
+        "spans": 0,
+        "stored_changed_bytes": 26,
+        "logical_bytes": 190,
+        "allocated_bytes": 4096,
+        "sha256": "32f3e2b6d3bdfae09559d9cacb541df584691c05036b5691b79ac2bee7f2d08f"
+      },
+      "legacy_pack": {
+        "base_sha256": "423ee2c9b7841f18d40b5d9f26489c26cb79452401c8a0c95ce5f52b9fc88b71",
+        "compared_logical_bytes": 138042,
+        "files": 1,
+        "metadata": "content-only",
+        "pack_s": 0.011659644,
+        "peer_files": 0,
+        "peer_logical_bytes": 0,
+        "recipe_pieces": 2,
+        "sidecar_logical_bytes": 172,
+        "sidecar_version": 2,
+        "spans": 0,
+        "stored_changed_bytes": 26,
+        "logical_bytes": 172,
+        "allocated_bytes": 4096,
+        "sha256": "c8f2a0629e5f5bd73f68f0792b12b1ddfb7d4b25dd84a6a94204a4f1784bd83b"
+      },
+      "mounts": {
+        "fresh": {
+          "fuse_ready_ms": 5.45946997590363,
+          "direct_verify_s": 0.00805945397587493,
+          "overlay_verify_s": 0.0057361419894732535,
+          "overlay_trees": 2,
+          "content_hashes_verified": 4,
+          "direct_base_files_verified": 3,
+          "direct_base_dirs_verified": 8,
+          "overlay_files_and_hashes_verified": 4,
+          "overlay_nested_dirs_verified": 4,
+          "edit_rows_verified": 1,
+          "edited_mode_and_mtime_overrode_base": true,
+          "empty_uppers": true,
+          "direct_mount_flags": [
+            "noatime",
+            "nodev",
+            "noexec",
+            "nosuid",
+            "ro"
+          ],
+          "clean_unmount": true,
+          "telemetry": {
+            "bytes": 553807,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 4
+          }
+        },
+        "reopened": {
+          "fuse_ready_ms": 5.484473018441349,
+          "direct_verify_s": 0.006685503991320729,
+          "overlay_verify_s": 0.0053000510088168085,
+          "overlay_trees": 2,
+          "content_hashes_verified": 4,
+          "direct_base_files_verified": 3,
+          "direct_base_dirs_verified": 8,
+          "overlay_files_and_hashes_verified": 4,
+          "overlay_nested_dirs_verified": 4,
+          "edit_rows_verified": 1,
+          "edited_mode_and_mtime_overrode_base": true,
+          "empty_uppers": true,
+          "direct_mount_flags": [
+            "noatime",
+            "nodev",
+            "noexec",
+            "nosuid",
+            "ro"
+          ],
+          "clean_unmount": true,
+          "telemetry": {
+            "bytes": 553807,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 4
+          }
+        },
+        "legacy_without_base_metadata": {
+          "fuse_ready_ms": 5.449835007311776,
+          "direct_verify_s": 0.006777500995667651,
+          "overlay_verify_s": 0.005832341994391754,
+          "overlay_trees": 2,
+          "content_hashes_verified": 4,
+          "direct_base_files_verified": 0,
+          "direct_base_dirs_verified": 0,
+          "overlay_files_and_hashes_verified": 4,
+          "overlay_nested_dirs_verified": 4,
+          "edit_rows_verified": 1,
+          "edited_mode_and_mtime_overrode_base": false,
+          "empty_uppers": true,
+          "direct_mount_flags": [
+            "noatime",
+            "nodev",
+            "noexec",
+            "nosuid",
+            "ro"
+          ],
+          "clean_unmount": true,
+          "telemetry": {
+            "bytes": 553807,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 4
+          }
+        }
+      },
+      "invalid_base_inputs": {
+        "base_checksum": {
+          "exit_code": 1,
+          "diagnostic": "Error: sidecar checksum mismatch"
+        },
+        "base_archive_digest": {
+          "exit_code": 1,
+          "diagnostic": "Error: archive hash mismatch"
+        },
+        "base_owner": {
+          "exit_code": 1,
+          "diagnostic": "Error: unsupported captured owner or group"
+        },
+        "base_directory_count": {
+          "exit_code": 1,
+          "diagnostic": "Error: invalid sidecar counts"
+        },
+        "base_file_count": {
+          "exit_code": 1,
+          "diagnostic": "Error: invalid sidecar counts"
+        },
+        "base_mode_bits": {
+          "exit_code": 1,
+          "diagnostic": "Error: invalid metadata row"
+        },
+        "base_wrong_directory_file_partition": {
+          "exit_code": 1,
+          "diagnostic": "Error: base metadata has too few entries"
+        },
+        "legacy_checkpoint_with_base_metadata": {
+          "exit_code": 1,
+          "diagnostic": "Error: base metadata requires captured metadata for every checkpoint edit"
+        }
+      },
+      "capacity": null,
+      "base_capture": {
+        "wanted_files": 4,
+        "captured_files": 4,
+        "wanted_directories": 8,
+        "captured_directories": 8,
+        "rejected_file_paths": {},
+        "elapsed_s": 0.0027406130102463067,
+        "archive_format": "ANTLAB05",
+        "logical_bytes": 208,
+        "allocated_bytes": 4096
+      },
+      "archive_sha256": "423ee2c9b7841f18d40b5d9f26489c26cb79452401c8a0c95ce5f52b9fc88b71",
+      "archive_unchanged": true,
+      "base_sidecar_sha256": "c7d83df67f419ac0aa6d4ebb52c9a323511d7e019eb915dc8795a7bba0591681",
+      "base_sidecar_unchanged": true,
+      "scratch_removed": true
+    },
+    "full": {
+      "modern_pack": {
+        "base_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+        "compared_logical_bytes": 487083985,
+        "files": 155,
+        "metadata": "mode-uid-gid-mtime-empty-xattrs",
+        "pack_s": 7.921067151,
+        "peer_files": 155,
+        "peer_logical_bytes": 487083985,
+        "recipe_pieces": 0,
+        "sidecar_logical_bytes": 11546,
+        "sidecar_version": 5,
+        "spans": 0,
+        "stored_changed_bytes": 0,
+        "logical_bytes": 11546,
+        "allocated_bytes": 12288,
+        "sha256": "662031be3cfec3bbd0e0218942e55d14c12e1359ccbbbbd66adbcb36a7a0c355"
+      },
+      "legacy_pack": {
+        "base_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+        "compared_logical_bytes": 487083985,
+        "files": 155,
+        "metadata": "content-only",
+        "pack_s": 7.874115613,
+        "peer_files": 155,
+        "peer_logical_bytes": 487083985,
+        "recipe_pieces": 0,
+        "sidecar_logical_bytes": 8756,
+        "sidecar_version": 3,
+        "spans": 0,
+        "stored_changed_bytes": 0,
+        "logical_bytes": 8756,
+        "allocated_bytes": 12288,
+        "sha256": "0b0f2bd2e03c2a8128b144fcffab20b8ff0e7ed1833dea357012aee8c11c4739"
+      },
+      "mounts": {
+        "fresh": {
+          "fuse_ready_ms": 362.4715979967732,
+          "direct_verify_s": 10.909958314005053,
+          "overlay_verify_s": 5.909846965019824,
+          "overlay_trees": 12,
+          "content_hashes_verified": 1480,
+          "direct_base_files_verified": 1325,
+          "direct_base_dirs_verified": 56,
+          "overlay_files_and_hashes_verified": 1480,
+          "overlay_nested_dirs_verified": 32,
+          "edit_rows_verified": 155,
+          "edited_mode_and_mtime_overrode_base": true,
+          "empty_uppers": true,
+          "direct_mount_flags": [
+            "noatime",
+            "nodev",
+            "noexec",
+            "nosuid",
+            "ro"
+          ],
+          "clean_unmount": true,
+          "telemetry": {
+            "bytes": 2652937241,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10815
+          }
+        },
+        "reopened": {
+          "fuse_ready_ms": 362.50583099899814,
+          "direct_verify_s": 10.879375316988444,
+          "overlay_verify_s": 5.840512091002893,
+          "overlay_trees": 12,
+          "content_hashes_verified": 1480,
+          "direct_base_files_verified": 1325,
+          "direct_base_dirs_verified": 56,
+          "overlay_files_and_hashes_verified": 1480,
+          "overlay_nested_dirs_verified": 32,
+          "edit_rows_verified": 155,
+          "edited_mode_and_mtime_overrode_base": true,
+          "empty_uppers": true,
+          "direct_mount_flags": [
+            "noatime",
+            "nodev",
+            "noexec",
+            "nosuid",
+            "ro"
+          ],
+          "clean_unmount": true,
+          "telemetry": {
+            "bytes": 2652937241,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10815
+          }
+        },
+        "legacy_without_base_metadata": {
+          "fuse_ready_ms": 367.5125550071243,
+          "direct_verify_s": 10.729937876982149,
+          "overlay_verify_s": 25.798127201007446,
+          "overlay_trees": 12,
+          "content_hashes_verified": 1480,
+          "direct_base_files_verified": 0,
+          "direct_base_dirs_verified": 0,
+          "overlay_files_and_hashes_verified": 1480,
+          "overlay_nested_dirs_verified": 32,
+          "edit_rows_verified": 155,
+          "edited_mode_and_mtime_overrode_base": false,
+          "empty_uppers": true,
+          "direct_mount_flags": [
+            "noatime",
+            "nodev",
+            "noexec",
+            "nosuid",
+            "ro"
+          ],
+          "clean_unmount": true,
+          "telemetry": {
+            "bytes": 5110237423,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 25396
+          }
+        }
+      },
+      "invalid_base_inputs": {
+        "base_checksum": {
+          "exit_code": 1,
+          "diagnostic": "Error: sidecar checksum mismatch"
+        },
+        "base_archive_digest": {
+          "exit_code": 1,
+          "diagnostic": "Error: archive hash mismatch"
+        },
+        "base_owner": {
+          "exit_code": 1,
+          "diagnostic": "Error: unsupported captured owner or group"
+        },
+        "base_directory_count": {
+          "exit_code": 1,
+          "diagnostic": "Error: invalid sidecar counts"
+        },
+        "base_file_count": {
+          "exit_code": 1,
+          "diagnostic": "Error: invalid sidecar counts"
+        },
+        "base_mode_bits": {
+          "exit_code": 1,
+          "diagnostic": "Error: invalid metadata row"
+        },
+        "base_wrong_directory_file_partition": {
+          "exit_code": 1,
+          "diagnostic": "Error: base metadata has too few entries"
+        },
+        "legacy_checkpoint_with_base_metadata": {
+          "exit_code": 1,
+          "diagnostic": "Error: base metadata requires captured metadata for every checkpoint edit"
+        }
+      },
+      "capacity": {
+        "without_base_metadata": {
+          "physical_used_bytes": 75907072,
+          "DATA": 75350016,
+          "SYSTEM": 32768,
+          "METADATA": 524288
+        },
+        "with_base_metadata": {
+          "physical_used_bytes": 75915264,
+          "DATA": 75358208,
+          "SYSTEM": 32768,
+          "METADATA": 524288
+        },
+        "delta": {
+          "physical_used_bytes": 8192,
+          "DATA": 8192,
+          "SYSTEM": 0,
+          "METADATA": 0
+        },
+        "method": "matched mkfs.btrfs rootdir images, zstd:3, DATA single, METADATA and SYSTEM DUP"
+      },
+      "base_capture": {
+        "wanted_files": 1480,
+        "captured_files": 1480,
+        "wanted_directories": 56,
+        "captured_directories": 56,
+        "rejected_file_paths": {},
+        "elapsed_s": 6.538434932997916,
+        "archive_format": "ANTLAB05",
+        "logical_bytes": 15448,
+        "allocated_bytes": 16384
+      },
+      "archive_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+      "archive_unchanged": true,
+      "base_sidecar_sha256": "b3b27daf772ef7bed46e09cd84f37e6d12ac50aecae64552f47ff84aff29f3e5",
+      "base_sidecar_unchanged": true,
+      "scratch_removed": true
+    }
+  },
+  "scratch_filesystem": "ext4"
+}

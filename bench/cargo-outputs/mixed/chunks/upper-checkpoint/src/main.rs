@@ -424,6 +424,7 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMod
     let mut recipe_pieces = 0;
     let mut peer_files = 0;
     let mut peer_bytes = 0;
+    let mut metadata_only_files = 0;
     out.extend_from_slice(&archive_digest);
     number32(&mut out, items.len())?;
     let mut changed_bytes = 0;
@@ -470,9 +471,15 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMod
             mutated.len() == final_size && hex(after) == change.after,
             "unexpected edited content"
         );
-        ensure!(orig != mutated, "expected actual mutation");
+        let same_content = orig == mutated;
+        ensure!(
+            !same_content || capture_metadata,
+            "expected actual mutation"
+        );
         let mut peer = None;
-        if let Some(donor) = donor_for(&donors, id, change) {
+        if same_content {
+            metadata_only_files += 1;
+        } else if let Some(donor) = donor_for(&donors, id, change) {
             if matches_peer(&mut archive, donor, &mutated)? {
                 peer = Some(donor);
             }
@@ -494,6 +501,13 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMod
             );
             peer_files += 1;
             peer_bytes += final_size;
+        } else if same_content {
+            recipe_pieces += recipe::write_identity(
+                &mut out,
+                final_size,
+                RECIPE_SIDE_MAX - 32,
+                MAX_RECIPE_PIECES - recipe_pieces,
+            )?;
         } else if recipe_format {
             let (pieces, literals) = recipe::write(
                 &mut out,
@@ -544,6 +558,7 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMod
         "{}",
         json!({"files":expected.len(),"compared_logical_bytes":compared,"stored_changed_bytes":changed_bytes,
          "spans":span_count,"recipe_pieces":recipe_pieces,"peer_files":peer_files,"peer_logical_bytes":peer_bytes,
+         "metadata_only_files":metadata_only_files,
          "sidecar_version":sidecar_version,"metadata":if capture_metadata { "mode-uid-gid-mtime-empty-xattrs" } else { "content-only" },"sidecar_logical_bytes":out.len(),"base_sha256":hex(archive_digest),"pack_s":start.elapsed().as_secs_f64()})
     );
     Ok(())
@@ -717,13 +732,26 @@ fn projected(
 pub struct ReadView {
     archive: Archive,
     entries: Vec<Entry>,
+    pub base_digest: [u8; 32],
 }
 
 impl ReadView {
     pub fn open(base: &Path, sidecar: &Path) -> Result<Self> {
         let (digest, archive) = bound_archive(base)?;
         let entries = load(sidecar, digest, &archive)?;
-        Ok(Self { archive, entries })
+        Ok(Self {
+            archive,
+            entries,
+            base_digest: digest,
+        })
+    }
+
+    pub fn require_edit_metadata(&self) -> Result<()> {
+        ensure!(
+            self.entries.iter().all(|entry| entry.metadata.is_some()),
+            "base metadata requires captured metadata for every checkpoint edit"
+        );
+        Ok(())
     }
 
     pub fn entries(&self) -> impl Iterator<Item = (&str, usize)> {

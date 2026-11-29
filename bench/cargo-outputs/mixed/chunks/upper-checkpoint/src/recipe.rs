@@ -32,6 +32,28 @@ fn key(bytes: &[u8]) -> u64 {
     u64::from_le_bytes(bytes[..8].try_into().unwrap())
 }
 
+// The packer already compared every byte of this copy-up to the immutable base.
+pub(super) fn write_identity(
+    out: &mut Vec<u8>,
+    bytes: usize,
+    output_limit: usize,
+    piece_limit: usize,
+) -> Result<usize> {
+    let count = usize::from(bytes != 0);
+    ensure!(
+        count <= piece_limit,
+        "checkpoint exceeds recipe reference limit"
+    );
+    number32(out, count)?;
+    if bytes != 0 {
+        out.push(COPY);
+        number32(out, bytes)?;
+        number32(out, 0)?;
+    }
+    ensure!(out.len() <= output_limit, "checkpoint exceeds size cap");
+    Ok(count)
+}
+
 pub(super) fn write(
     out: &mut Vec<u8>,
     before: &[u8],
@@ -219,6 +241,25 @@ pub(super) fn read_range(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn identical_contents_reference_only_the_original_file() {
+        for size in [0, 1, 256 << 20] {
+            let mut bytes = Vec::new();
+            let count = write_identity(&mut bytes, size, 13, 1).unwrap();
+            assert_eq!(count, usize::from(size > 0));
+            let mut budget = 1;
+            let pieces = read(&mut Cursor::new(&bytes[..]), size, size, &mut budget).unwrap();
+            assert_eq!(pieces.len(), count);
+            if size > 0 {
+                assert!(matches!(pieces[0].data, Data::Copy(0)));
+                assert_eq!(pieces[0].len, size);
+                assert_eq!(budget, 0);
+            }
+        }
+        assert!(write_identity(&mut vec![], 1, 12, 1).is_err());
+        assert!(write_identity(&mut vec![], 1, 13, 0).is_err());
+    }
 
     #[test]
     fn empty_output_still_counts_against_the_sidecar_limit() {

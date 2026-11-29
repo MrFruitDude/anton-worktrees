@@ -119,7 +119,7 @@ def bind_archive(archive, inventory):
         stream.seek(-24, os.SEEK_END)
         pos, _dict, magic = struct.unpack("<QQ8s", stream.read(24))
         index_size = stream.tell() - 24 - pos
-        if magic != b"ANTLAB03" or not 0 < index_size < 256 << 20:
+        if magic not in (b"ANTLAB03", b"ANTLAB05") or not 0 < index_size < 256 << 20:
             raise Unsupported("invalid_archive_index")
         stream.seek(pos)
         items = json.loads(stream.read(index_size))["items"]

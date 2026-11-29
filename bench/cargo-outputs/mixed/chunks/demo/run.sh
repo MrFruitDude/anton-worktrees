@@ -21,11 +21,10 @@ export CARGO_TARGET_DIR="$scratch/target" TMPDIR="$scratch/tmp"
 sh "$chunks/two-hop/prepare.sh" "$scratch/two-hop"
 cargo build --release --locked --manifest-path "$scratch/two-hop/Cargo.toml"
 cp "$CARGO_TARGET_DIR/release/anton-chunk-study" "$scratch/bin/pack-base"
-cargo build --release --locked --manifest-path "$scratch/two-hop/mount/Cargo.toml"
-cp "$CARGO_TARGET_DIR/release/anton-chunk-mount" "$scratch/bin/mount-base"
 cargo build --release --locked --manifest-path "$chunks/upper-checkpoint/Cargo.toml"
 cp "$CARGO_TARGET_DIR/release/anton-chunk-study" "$scratch/bin/checkpoint"
 cp "$CARGO_TARGET_DIR/release/anton-checkpoint-mount" "$scratch/bin/mount-checkpoint"
 
 origin_ns=$(readlink /proc/self/ns/mnt)
+python3 -B "$demo/demo.py" --prepare "$scratch/runtime" "$scratch/bin"
 unshare -Urnm -- python3 -B "$demo/demo.py" "$scratch/runtime" "$scratch/bin" "$origin_ns"

@@ -98,10 +98,11 @@ impl Sidecar {
         fd.seek(SeekFrom::Start(0))?;
         let mut hash = Sha256::new();
         std::io::copy(&mut fd, &mut hash)?;
-        ensure!(
-            hash.finalize().as_slice() == self.archive_hash,
-            "archive hash mismatch"
-        );
+        self.verify_digest(&hash.finalize().into())
+    }
+
+    pub fn verify_digest(&self, digest: &[u8; 32]) -> Result<()> {
+        ensure!(digest == &self.archive_hash, "archive hash mismatch");
         Ok(())
     }
 }
