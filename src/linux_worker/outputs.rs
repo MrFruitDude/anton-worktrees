@@ -276,6 +276,15 @@ impl PairMemo<'_> {
         hash.finalize().into()
     }
 
+    fn window_slot(&self, offset: u64, length: u64) -> [u8; 32] {
+        let mut hash = Sha256::new();
+        hash.update(b"large-bun-window-v1");
+        hash.update(self.slot());
+        hash.update(offset.to_le_bytes());
+        hash.update(length.to_le_bytes());
+        hash.finalize().into()
+    }
+
     fn contains(&self, slot: &[u8], pair: &[u8]) -> Result<bool> {
         Ok(self
             .db
@@ -581,6 +590,13 @@ fn check_large(
         return Ok(true);
     }
     let path_hash: [u8; 32] = Sha256::digest(relative.as_os_str().as_bytes()).into();
+    let memo = PairMemo {
+        db: lookup.db,
+        path_hash: &path_hash,
+        destination_key: lookup.destination_key,
+        now: lookup.now,
+        boot_id: lookup.boot_id,
+    };
     let size = observed_destination.size();
     let candidates = lookup.candidates(&path_hash, size, MAX_DONORS)?;
     let start = prior
@@ -609,7 +625,7 @@ fn check_large(
             boot_id,
             observed_destination,
         })
-        .process(budget, prior.take(), report)?
+        .process(budget, prior.take(), report, &memo)?
         {
             large::Outcome::Pending(progress) => {
                 *pending = Some(progress);

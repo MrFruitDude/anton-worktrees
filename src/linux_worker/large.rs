@@ -34,6 +34,58 @@ fn span(offset: u64, size: u64, limit: u64, block: u64) -> u64 {
     }
 }
 
+// A bounded FIEMAP request may contain the ends of extents outside this
+// window. Only complete dense coverage can skip any submitted bytes.
+struct Window {
+    offset: u64,
+    length: u64,
+    size: u64,
+    block: u64,
+}
+
+impl Window {
+    fn mappings(&self, file: &File) -> Option<Vec<Mapping>> {
+        mapped_range(file, self.size, self.offset, self.length, true)
+    }
+
+    fn ordinary_shared(&self, source: &[Mapping], dest: &[Mapping]) -> bool {
+        !source.iter().chain(dest).any(|mapping| mapping.encoded())
+            && linear_shared_ranges(source, dest, self.size, self.block)
+                .into_iter()
+                .any(|(offset, length)| {
+                    offset <= self.offset && offset + length >= self.offset + self.length
+                })
+    }
+
+    fn encoded_stamp(
+        &self,
+        pair: &[u8; 32],
+        source: &[Mapping],
+        dest: &[Mapping],
+    ) -> Option<[u8; 32]> {
+        // Encoded physical addresses alone do not identify a decoded slice.
+        // This snapshot is usable only after this window's kernel equality
+        // check, with the same boot, files, offsets and post-check mappings.
+        if source != dest
+            || !source.iter().any(|map| map.encoded())
+            || !source.iter().all(|map| map.shared())
+        {
+            return None;
+        }
+        let mut hash = Sha256::new();
+        hash.update(pair);
+        hash.update(self.offset.to_le_bytes());
+        hash.update(self.length.to_le_bytes());
+        for map in source {
+            hash.update(map.logical.to_le_bytes());
+            hash.update(map.physical.to_le_bytes());
+            hash.update(map.raw_length.to_le_bytes());
+            hash.update(map.flags.to_le_bytes());
+        }
+        Some(hash.finalize().into())
+    }
+}
+
 pub(super) enum Outcome {
     Complete { matched: bool },
     Pending(Progress),
@@ -54,6 +106,7 @@ impl Pair<'_> {
         budget: Budget,
         prior: Option<Progress>,
         report: &mut Report,
+        memo: &PairMemo<'_>,
     ) -> Result<Outcome> {
         let declined = Outcome::Complete { matched: false };
         let Some(src) = open_workfile(&self.source.directory, &self.source.stamp, self.path)?
@@ -130,6 +183,32 @@ impl Pair<'_> {
             if length == 0 {
                 return Ok(Outcome::Pending(progress));
             }
+            let window = Window {
+                offset: progress.offset,
+                length,
+                size,
+                block,
+            };
+            let source_map = window.mappings(&src);
+            let dest_map = window.mappings(&dst);
+            let slot = memo.window_slot(progress.offset, length);
+            if let (Some(a), Some(b)) = (&source_map, &dest_map) {
+                if window.ordinary_shared(a, b) && still_eligible()? {
+                    report.bytes_skipped_mapped_shared += length;
+                    progress.matched = true;
+                    progress.offset += length;
+                    continue;
+                }
+                if let Some(pair) = window.encoded_stamp(&stamp, a, b) {
+                    if memo.contains(&slot, &pair)? && still_eligible()? {
+                        memo.remember(&slot, &pair)?;
+                        report.bytes_skipped_verified_pair += length;
+                        progress.matched = true;
+                        progress.offset += length;
+                        continue;
+                    }
+                }
+            }
             report.ioctl_calls += 1;
             report.large_max_window_bytes = report.large_max_window_bytes.max(length);
             report.bytes_submitted += length;
@@ -141,6 +220,18 @@ impl Pair<'_> {
                     if accepted != length {
                         report.large_unavailable_ranges += 1;
                         return Ok(declined);
+                    }
+                    if source_map
+                        .as_ref()
+                        .is_none_or(|maps| maps.iter().any(|map| map.encoded()))
+                    {
+                        if let (Some(a), Some(b)) = (window.mappings(&src), window.mappings(&dst)) {
+                            if let Some(pair) = window.encoded_stamp(&stamp, &a, &b) {
+                                if still_eligible()? {
+                                    memo.remember(&slot, &pair)?;
+                                }
+                            }
+                        }
                     }
                 }
                 DedupeOutcome::Differs => {

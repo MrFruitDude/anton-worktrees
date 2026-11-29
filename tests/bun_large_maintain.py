@@ -21,6 +21,7 @@ SIZE = 66_123_120
 WINDOW = 4 << 20
 BUDGET = 16 << 20
 FOLLOWER = 8 << 20
+SKIP_COUNTERS = ("bytes_skipped_mapped_shared", "bytes_skipped_verified_pair")
 
 
 def extents(path):
@@ -167,7 +168,10 @@ def case(root, binary, kind, content, random_content, candidate):
             timing = {"wall_ms": (time.perf_counter_ns() - wall) / 1e6,
                       "worker_cpu_ms": 1000 * (cpu() - children)}
             report = result["bun_outputs"]
-            assert report["bytes_submitted"] + report["bytes_skipped_mapped_shared"] <= BUDGET
+            submitted = report["bytes_submitted"]
+            accepted = report["bytes_accepted"]
+            assert 0 <= accepted <= submitted
+            assert submitted + sum(report[key] for key in SKIP_COUNTERS) <= BUDGET
             assert report.get("large_max_window_bytes", 0) <= WINDOW
             assert report["directory_operations"] <= 512 and report["files_checked"] <= 64
             cursor = saved()
@@ -195,13 +199,17 @@ def case(root, binary, kind, content, random_content, candidate):
                 assert saved() == cursor, "uncommitted progress survived SIGKILL"
                 interrupted_bytes = sharing(left, right) - BUDGET
                 assert interrupted_bytes == WINDOW
+            if i == 1 and candidate and kind == "interrupted":
+                assert report["bytes_skipped_mapped_shared"] == WINDOW
+                assert report["bytes_skipped_verified_pair"] == 0
+                assert accepted == submitted == BUDGET - WINDOW
             if not report["limited"]:
                 return passes
         raise AssertionError("Bun scan failed to drain in 12 passes")
 
     rows = sweep(edit=candidate and follower)
     summed = {key: sum(row.get(key, 0) for row in rows) for key in (
-        "bytes_submitted", "bytes_accepted", "ioctl_calls", "worker_cpu_ms",
+        "bytes_submitted", "bytes_accepted", *SKIP_COUNTERS, "ioctl_calls", "worker_cpu_ms",
         "wall_ms", "large_different_ranges", "large_invalidated_pairs", "large_unavailable_ranges",
     )}
     shared = sharing(left, right)
@@ -209,9 +217,16 @@ def case(root, binary, kind, content, random_content, candidate):
 
     if not candidate:
         assert not shared and not shared_follow and summed["bytes_submitted"] == 0
-    elif kind in ("equal", "interrupted"):
+        assert all(summed[key] == 0 for key in SKIP_COUNTERS)
+    elif kind == "equal":
         assert shared == SIZE and summed["bytes_accepted"] == SIZE
         assert len(rows) >= 4 and summed["bytes_submitted"] == SIZE
+    elif kind == "interrupted":
+        assert shared == SIZE and interrupted_bytes == WINDOW
+        assert summed["bytes_accepted"] == summed["bytes_submitted"] == SIZE - WINDOW
+        assert summed["bytes_skipped_mapped_shared"] == WINDOW
+        assert summed["bytes_skipped_verified_pair"] == 0
+        assert len(rows) >= 4 and summed["ioctl_calls"] == (SIZE + WINDOW - 1) // WINDOW - 1
     elif kind == "near-eof":
         assert shared == SIZE // WINDOW * WINDOW
         assert summed["bytes_submitted"] == SIZE and summed["large_different_ranges"] == 1

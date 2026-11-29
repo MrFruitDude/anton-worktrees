@@ -22,7 +22,9 @@ The next timer invocation picks up the change. Removing that environment line di
 
 Each pass visits up to 512 directory entries and considers up to 64 files, within a 16 MiB submission budget. The existing whole-file scan covers 64 KiB through 4 MiB. At most four donors are tried per file. An 8,192-entry database remembers possible matching worktrees for a relative path and file size. The worker reopens both files, checks their identities and asks Btrfs to compare their bytes before sharing. Symlink paths and multiply linked files are excluded. Other package layouts and differently named copies fall outside this scan.
 
-Larger Bun files through 256 MiB use independently checked windows of up to 4 MiB. The worker persists its offset between passes and revalidates the boot, both worktree roots, and both file identities before resuming. A changed pair yields its turn in the current sweep. Four leading windows that differ end the attempt for that donor. A window that differs stays private, while equal windows may share. The limit counts bytes submitted to the filesystem. Wall time and actual device I/O depend on the filesystem and cache state. These large scans can repeat the range comparisons on a later sweep.
+Larger Bun files through 256 MiB use independently checked windows of up to 4 MiB. The worker saves its offset between passes and revalidates the boot, both worktree roots and both file identities before resuming. A changed pair yields its turn. Four leading windows that differ end the attempt for that donor. Equal windows may share even if later bytes differ. Both skipped and submitted bytes count toward the 16 MiB pass limit.
+
+On later sweeps, the worker checks whether ordinary ranges already share physical blocks. For compressed ranges, it also requires a recent kernel comparison of the same window on the same files and boot, with matching shared extent layouts. Changed or ambiguous ranges go back to Btrfs for byte comparison. Skips appear separately from accepted bytes. Files remain independently writable throughout.
 
 For up to two hours, the worker can skip repeating a full comparison of a compressed pair already verified this boot. Both reopened identities and complete shared extent layouts must match. These skips appear in `bytes_skipped_verified_pair` and contribute zero accepted bytes. The worker keeps at most 8,192 verified pairs.
 
@@ -33,4 +35,5 @@ python3 tests/bun_maintain.py --binary target/release/strata-worktrees
 python3 tests/bun_hint_maintain.py --binary target/release/strata-worktrees
 python3 tests/bun_verified_maintain.py --binary target/release/strata-worktrees --defrag
 python3 tests/bun_large_maintain.py "$BTRFS_SCRATCH" "$ALPHA4_BINARY" target/release/strata-worktrees
+python3 tests/bun_large_rescan.py "$BTRFS_SCRATCH" "$RANGE_WORKER_43C076F" target/release/strata-worktrees results.json
 ```

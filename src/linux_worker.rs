@@ -697,8 +697,24 @@ fn mappings(file: &File, size: u64, allow_encoded: bool) -> Option<Vec<Mapping>>
     if size == 0 {
         return Some(Vec::new());
     }
+    mapped_range(file, size, 0, u64::MAX, allow_encoded)
+}
+
+fn mapped_range(
+    file: &File,
+    size: u64,
+    start: u64,
+    length: u64,
+    allow_encoded: bool,
+) -> Option<Vec<Mapping>> {
+    let end = start.checked_add(length)?.min(size);
+    if start >= end {
+        return None;
+    }
+    let require_eof = length == u64::MAX;
     let mut request: FiemapBuffer = unsafe { std::mem::zeroed() };
-    request.length = u64::MAX;
+    request.start = start;
+    request.length = length;
     request.extent_count = FIEMAP_MAX_EXTENTS as u32;
     if unsafe { libc::ioctl(file.as_raw_fd(), FIEMAP_IOCTL as _, &mut request) } < 0 {
         return None;
@@ -708,7 +724,7 @@ fn mappings(file: &File, size: u64, allow_encoded: bool) -> Option<Vec<Mapping>>
         return None;
     }
     let mut result = Vec::with_capacity(count);
-    let mut cursor = 0_u64;
+    let mut cursor = start;
     let safe_flags = FIEMAP_SAFE_FLAGS
         | if allow_encoded {
             FIEMAP_EXTENT_ENCODED
@@ -716,15 +732,19 @@ fn mappings(file: &File, size: u64, allow_encoded: bool) -> Option<Vec<Mapping>>
             0
         };
     for (index, extent) in request.extents[..count].iter().enumerate() {
-        let end = extent.logical.checked_add(extent.length)?;
+        let extent_end = extent.logical.checked_add(extent.length)?;
         let is_last = extent.flags & FIEMAP_EXTENT_LAST != 0;
+        let map_end = index + 1 == count;
         if extent.length == 0
             || extent.physical == 0
-            || extent.logical != cursor
-            || extent.logical >= size
-            || (end > size && !is_last)
+            || extent.logical > cursor
+            || (index != 0 && extent.logical != cursor)
+            || extent_end <= cursor
+            || extent.logical >= end
+            || (extent_end > size && !is_last)
             || extent.flags & !safe_flags != 0
-            || is_last != (index + 1 == count)
+            || (is_last && !map_end)
+            || (require_eof && map_end && !is_last)
         {
             return None;
         }
@@ -734,15 +754,15 @@ fn mappings(file: &File, size: u64, allow_encoded: bool) -> Option<Vec<Mapping>>
         result.push(Mapping {
             logical: extent.logical,
             physical: extent.physical,
-            // FIEMAP describes allocated blocks. A final block may extend
-            // beyond EOF even when the entire file has a simple dense map.
-            length: end.min(size) - extent.logical,
+            // The extent can cover more than the requested range. Preserve
+            // that geometry so encoded comparisons cannot confuse slices.
+            length: extent_end.min(size) - extent.logical,
             raw_length: extent.length,
             flags: extent.flags,
         });
-        cursor = end.min(size);
+        cursor = extent_end.min(size);
     }
-    (cursor == size).then_some(result)
+    (cursor >= end).then_some(result)
 }
 
 /// Find bytes that both files report as the same SHARED physical mapping at
