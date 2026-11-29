@@ -1,0 +1,900 @@
+{
+  "t3_sha256": "d87544dd9f34ec6337c74e01a684a2dd97de10f75b37e9d8f8d4d7aca5c2a1fe",
+  "anton_sha256": "9df7c7412c5bd1b185e5dccf791e13247bc976107e2fd3fbbf603a1d2c05cb31",
+  "status": "COMPLETE",
+  "client_monitor": true,
+  "profiles": [
+    {
+      "block": 0,
+      "arm": "parallel",
+      "requests": [
+        {
+          "index": 0,
+          "rpc_ms": 1576.651875,
+          "status_ms": 22.598166,
+          "verified_hit": false,
+          "refresh": [
+            {
+              "ms": 443.975,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "4353",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "rpc_ms": 590.566833,
+          "status_ms": 30.971125,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 14.065,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rpc_ms": 577.246583,
+          "status_ms": 29.723208,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 4.269,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rpc_ms": 1231.925958,
+          "status_ms": 33.499791,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 14.102,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "readiness_ms": 7141.528041,
+      "handoffs": [
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 30.263,
+            "reasons": []
+          },
+          "daemon_ms": 13.166458,
+          "token_ms": 10.564041999999999,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 13.166458,
+            "token_ms": 10.564041999999999,
+            "source": "socket",
+            "elapsed_ms": 23.732333
+          },
+          "helper_body_ms": 68.526875
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 29.147,
+            "reasons": []
+          },
+          "daemon_ms": 11.916792,
+          "token_ms": 10.570291,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 11.916792,
+            "token_ms": 10.570291,
+            "source": "socket",
+            "elapsed_ms": 22.488167
+          },
+          "helper_body_ms": 62.424667
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 31.194,
+            "reasons": []
+          },
+          "daemon_ms": 12.30525,
+          "token_ms": 10.293208000000002,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 12.30525,
+            "token_ms": 10.293208000000002,
+            "source": "socket",
+            "elapsed_ms": 22.599417
+          },
+          "helper_body_ms": 65.66125
+        }
+      ],
+      "monitor_epochs": [
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        }
+      ],
+      "warm_receipts": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "restored_mtime_detected": {
+        "monitor": true,
+        "default": true
+      },
+      "final_file_allocation": {
+        "cache_regular_files": 6005,
+        "cache_allocated_bytes": 128409600,
+        "cache_private_file_bytes": 741376,
+        "cache_payload_shared_by_checkout": [
+          0,
+          6001,
+          6001,
+          6001
+        ],
+        "cache_payload_shared_with_source": 3343,
+        "unique_file_data_bytes": 266964992,
+        "tracked_regular_files": 6001
+      },
+      "full_fixture_verified": true,
+      "independent_edit_verified": true,
+      "device": {
+        "empty_bytes": 12210176,
+        "final_bytes": 333111296,
+        "growth_bytes": 320901120,
+        "device_io": {
+          "read_bytes": 616951808,
+          "read_ops": 27039,
+          "write_bytes": 501477376,
+          "write_ops": 22916
+        },
+        "waited_cpu_s": 21.829732,
+        "trace_bytes": 827417
+      }
+    },
+    {
+      "block": 0,
+      "arm": "rebuilt",
+      "requests": [
+        {
+          "index": 0,
+          "rpc_ms": 1800.4475,
+          "status_ms": 34.64225,
+          "verified_hit": false,
+          "refresh": [
+            {
+              "ms": 75.281,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "449",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "rpc_ms": 620.612625,
+          "status_ms": 34.139875,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 4.309,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rpc_ms": 706.044708,
+          "status_ms": 30.943042,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 13.248,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rpc_ms": 662.516875,
+          "status_ms": 29.405583,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 13.219,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "readiness_ms": 6508.4625,
+      "handoffs": [
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 31.978,
+            "reasons": []
+          },
+          "daemon_ms": 12.911875,
+          "token_ms": 10.264290999999998,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 12.911875,
+            "token_ms": 10.264290999999998,
+            "source": "socket",
+            "elapsed_ms": 23.178041
+          },
+          "helper_body_ms": 75.417583
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 30.325,
+            "reasons": []
+          },
+          "daemon_ms": 12.7665,
+          "token_ms": 5.761458000000001,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 12.7665,
+            "token_ms": 5.761458000000001,
+            "source": "socket",
+            "elapsed_ms": 18.529167
+          },
+          "helper_body_ms": 60.478583
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 34.993,
+            "reasons": []
+          },
+          "daemon_ms": 13.690292,
+          "token_ms": 10.642208,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 13.690292,
+            "token_ms": 10.642208,
+            "source": "socket",
+            "elapsed_ms": 24.333417
+          },
+          "helper_body_ms": 72.248125
+        }
+      ],
+      "monitor_epochs": [
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        }
+      ],
+      "warm_receipts": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "restored_mtime_detected": {
+        "monitor": true,
+        "default": true
+      },
+      "final_file_allocation": {
+        "cache_regular_files": 6005,
+        "cache_allocated_bytes": 128409600,
+        "cache_private_file_bytes": 741376,
+        "cache_payload_shared_by_checkout": [
+          0,
+          6001,
+          6001,
+          6001
+        ],
+        "cache_payload_shared_with_source": 3343,
+        "unique_file_data_bytes": 266964992,
+        "tracked_regular_files": 6001
+      },
+      "full_fixture_verified": true,
+      "independent_edit_verified": true,
+      "device": {
+        "empty_bytes": 12210176,
+        "final_bytes": 332976128,
+        "growth_bytes": 320765952,
+        "device_io": {
+          "read_bytes": 616841216,
+          "read_ops": 27036,
+          "write_bytes": 504471552,
+          "write_ops": 22980
+        },
+        "waited_cpu_s": 22.205637999999993,
+        "trace_bytes": 848742
+      }
+    },
+    {
+      "block": 1,
+      "arm": "rebuilt",
+      "requests": [
+        {
+          "index": 0,
+          "rpc_ms": 2769.874792,
+          "status_ms": 37.916459,
+          "verified_hit": false,
+          "refresh": [
+            {
+              "ms": 111.481,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "729",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "rpc_ms": 1540.530791,
+          "status_ms": 32.100792,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 36.675,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rpc_ms": 996.708417,
+          "status_ms": 31.085917,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 3.866,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rpc_ms": 1238.957334,
+          "status_ms": 22.523,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 5.184,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "readiness_ms": 6405.40575,
+      "handoffs": [
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 31.125,
+            "reasons": []
+          },
+          "daemon_ms": 21.69125,
+          "token_ms": 11.134041,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 21.69125,
+            "token_ms": 11.134041,
+            "source": "socket",
+            "elapsed_ms": 32.827291
+          },
+          "helper_body_ms": 96.920667
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 30.638,
+            "reasons": []
+          },
+          "daemon_ms": 11.01075,
+          "token_ms": 10.121125000000001,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 11.01075,
+            "token_ms": 10.121125000000001,
+            "source": "socket",
+            "elapsed_ms": 21.132792
+          },
+          "helper_body_ms": 62.560542
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 70.718,
+            "reasons": []
+          },
+          "daemon_ms": 12.987,
+          "token_ms": 326.538375,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 12.987,
+            "token_ms": 326.538375,
+            "source": "socket",
+            "elapsed_ms": 339.526584
+          },
+          "helper_body_ms": 428.43575
+        }
+      ],
+      "monitor_epochs": [
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        }
+      ],
+      "warm_receipts": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "restored_mtime_detected": {
+        "monitor": true,
+        "default": true
+      },
+      "final_file_allocation": {
+        "cache_regular_files": 6005,
+        "cache_allocated_bytes": 128409600,
+        "cache_private_file_bytes": 741376,
+        "cache_payload_shared_by_checkout": [
+          0,
+          6001,
+          6001,
+          6001
+        ],
+        "cache_payload_shared_with_source": 3343,
+        "unique_file_data_bytes": 266964992,
+        "tracked_regular_files": 6001
+      },
+      "full_fixture_verified": true,
+      "independent_edit_verified": true,
+      "device": {
+        "empty_bytes": 12210176,
+        "final_bytes": 332890112,
+        "growth_bytes": 320679936,
+        "device_io": {
+          "read_bytes": 616767488,
+          "read_ops": 27040,
+          "write_bytes": 504668160,
+          "write_ops": 23010
+        },
+        "waited_cpu_s": 22.558333999999995,
+        "trace_bytes": 848742
+      }
+    },
+    {
+      "block": 1,
+      "arm": "parallel",
+      "requests": [
+        {
+          "index": 0,
+          "rpc_ms": 1520.840708,
+          "status_ms": 32.449791,
+          "verified_hit": false,
+          "refresh": [
+            {
+              "ms": 435.752,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "4550",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "rpc_ms": 555.264125,
+          "status_ms": 33.979875,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 5.601,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rpc_ms": 950.045167,
+          "status_ms": 30.305917,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 3.77,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rpc_ms": 606.823042,
+          "status_ms": 23.953875,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 14.382,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "readiness_ms": 6128.512583,
+      "handoffs": [
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 28.251,
+            "reasons": []
+          },
+          "daemon_ms": 11.049917,
+          "token_ms": 10.505541000000001,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 11.049917,
+            "token_ms": 10.505541000000001,
+            "source": "socket",
+            "elapsed_ms": 21.557042
+          },
+          "helper_body_ms": 61.468708
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 30.68,
+            "reasons": []
+          },
+          "daemon_ms": 12.335083,
+          "token_ms": 10.693584,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 12.335083,
+            "token_ms": 10.693584,
+            "source": "socket",
+            "elapsed_ms": 23.029583
+          },
+          "helper_body_ms": 64.53675
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 31.647,
+            "reasons": []
+          },
+          "daemon_ms": 12.244375,
+          "token_ms": 10.232334,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 12.244375,
+            "token_ms": 10.232334,
+            "source": "socket",
+            "elapsed_ms": 22.477417
+          },
+          "helper_body_ms": 65.339333
+        }
+      ],
+      "monitor_epochs": [
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        }
+      ],
+      "warm_receipts": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "restored_mtime_detected": {
+        "monitor": true,
+        "default": true
+      },
+      "final_file_allocation": {
+        "cache_regular_files": 6005,
+        "cache_allocated_bytes": 128409600,
+        "cache_private_file_bytes": 741376,
+        "cache_payload_shared_by_checkout": [
+          0,
+          6001,
+          6001,
+          6001
+        ],
+        "cache_payload_shared_with_source": 3343,
+        "unique_file_data_bytes": 266964992,
+        "tracked_regular_files": 6001
+      },
+      "full_fixture_verified": true,
+      "independent_edit_verified": true,
+      "device": {
+        "empty_bytes": 12210176,
+        "final_bytes": 333074432,
+        "growth_bytes": 320864256,
+        "device_io": {
+          "read_bytes": 616861696,
+          "read_ops": 27038,
+          "write_bytes": 501919744,
+          "write_ops": 22943
+        },
+        "waited_cpu_s": 23.878293,
+        "trace_bytes": 833815
+      }
+    }
+  ],
+  "candidate_sha256": {
+    "rebuilt": "1d50625d0726ed54c6769157227a7779169bcc1c6e61992014943442073d7dcd",
+    "parallel": "546888a17b06fe1bdc697dac779bc78af194b69b8cdbe9451370b14d3deeae0d"
+  }
+}

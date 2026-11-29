@@ -14,6 +14,8 @@ The remote call creates a real linked worktree. The status measurement starts a 
 
 Git's foreground refresh now took a median 15 ms on the mini and 5 ms on the MacBook. After subtracting both the verifier body and the foreground refresh from each warmed request, 536 and 479 ms remained. Those residuals include Anton materialization and T3 orchestration. Even eliminating the entire verifier would leave a substantial checkout gap. [Mini phase samples](mini-inline.json) · [MacBook phase samples](macbook-inline.json)
 
+Native timers on the same source tree subsequently identified the largest measured cost. Applying fresh checkout metadata took 219 ms on the mini and 199 ms on the MacBook. Starting and dispatching the Rust executable added about 2 ms. [Materializer phases and matched controls](phases.md)
+
 ## What changed
 
 The first experiment replaced a temporary Git index and two Git commands with a Rust client that asks the worktree's existing Git daemon for a cursor. The cursor records where Git should start looking for subsequent changes. Median token acquisition after daemon startup fell from 33 to 12 ms on the mini and from 29 to 11 ms on the MacBook. The lower token cost alone gave mixed whole-checkout results. The first invocation of the new executable took over 90 ms on both hosts. The measured checkout includes it. [Mini token comparison](mini-rpc.json) · [MacBook token comparison](macbook-rpc.json)
@@ -34,6 +36,8 @@ Each arm below used two fresh dedicated APFS images. The figures are means for a
 | MacBook, persistent verifier | 305.9 | 588.2 | 480.1 | 27.0 |
 
 Anton retained about 27% less space than native T3 on these four-worktree images. The two Anton adapters occupied similar space. Each wrote fewer bytes than native T3 and read about 221 to 223 MiB more. Raw data also records read and write operations. The combined I/O and CPU results keep this experiment outside the default package and upstream T3. [Mini device trials](mini-device.json) · [MacBook device trials](macbook-device.json)
+
+![Retained space, device reads and device writes for four worktrees on both Macs](disk.png)
 
 A second device series included stock Git and inspected the final APFS clone IDs. Anton's cache shared 3,343 of the 6,001 source paths directly with the source on both hosts. Native T3 shared zero with the source. Both cache routes shared all 6,001 files with each of the three repeat worktrees. With four worktrees, the whole-volume saving against stock Git was **2.17× on the mini and 2.15× on the MacBook**. This workload falls short of 10×. [Mini replication](mini-allocation.json) · [MacBook replication](macbook-allocation.json)
 

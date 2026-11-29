@@ -1,0 +1,247 @@
+{
+  "t3_sha256": "d87544dd9f34ec6337c74e01a684a2dd97de10f75b37e9d8f8d4d7aca5c2a1fe",
+  "anton_sha256": "9df7c7412c5bd1b185e5dccf791e13247bc976107e2fd3fbbf603a1d2c05cb31",
+  "status": "COMPLETE",
+  "client_monitor": true,
+  "profiles": [
+    {
+      "block": 0,
+      "arm": "parallel",
+      "requests": [
+        {
+          "index": 0,
+          "rpc_ms": 1713.094041,
+          "status_ms": 1144.896,
+          "verified_hit": false,
+          "refresh": [
+            {
+              "ms": 1040.852,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "6001",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "rpc_ms": 526.579333,
+          "status_ms": 29.475,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 5.378,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rpc_ms": 533.206458,
+          "status_ms": 44.139833,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 16.577,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rpc_ms": 524.044959,
+          "status_ms": 46.015792,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 15.935,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "readiness_ms": 2737.2645,
+      "handoffs": [
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 41.727,
+            "reasons": []
+          },
+          "daemon_ms": 15.358958,
+          "token_ms": 11.159042000000001,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 15.358958,
+            "token_ms": 11.159042000000001,
+            "source": "socket",
+            "elapsed_ms": 26.519875
+          },
+          "helper_body_ms": 83.939333
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 37.852,
+            "reasons": []
+          },
+          "daemon_ms": 13.181834,
+          "token_ms": 8.795208,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 13.181834,
+            "token_ms": 8.795208,
+            "source": "socket",
+            "elapsed_ms": 21.977667
+          },
+          "helper_body_ms": 72.670375
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 37.399,
+            "reasons": []
+          },
+          "daemon_ms": 12.986291,
+          "token_ms": 11.546083999999999,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 12.986291,
+            "token_ms": 11.546083999999999,
+            "source": "socket",
+            "elapsed_ms": 24.532916
+          },
+          "helper_body_ms": 74.842708
+        }
+      ],
+      "monitor_epochs": [
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        }
+      ],
+      "warm_receipts": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "restored_mtime_detected": {
+        "monitor": true,
+        "default": true
+      },
+      "final_file_allocation": {
+        "cache_regular_files": 6005,
+        "cache_allocated_bytes": 128409600,
+        "cache_private_file_bytes": 749568,
+        "cache_payload_shared_by_checkout": [
+          0,
+          6000,
+          6000,
+          6000
+        ],
+        "cache_payload_shared_with_source": 0,
+        "unique_file_data_bytes": 383770624,
+        "tracked_regular_files": 6001
+      },
+      "full_fixture_verified": true,
+      "independent_edit_verified": true,
+      "immediate_edits": [
+        {
+          "config": [],
+          "detected": true,
+          "oracle_detected": true,
+          "shared_before_edit": true,
+          "shared_after_restore": false
+        },
+        {
+          "config": [
+            "-c",
+            "core.trustctime=false"
+          ],
+          "detected": true,
+          "oracle_detected": true,
+          "shared_before_edit": true,
+          "shared_after_restore": false
+        },
+        {
+          "config": [
+            "-c",
+            "core.checkStat=minimal"
+          ],
+          "detected": true,
+          "oracle_detected": true,
+          "shared_before_edit": true,
+          "shared_after_restore": false
+        }
+      ]
+    }
+  ],
+  "candidate_sha256": {
+    "rebuilt": "6631163d66c501035f3913fe6fd9b5dbc7e5c877ab41aa93dba0cbe038042ac6",
+    "parallel": "409fc9a928d880dc0b5d57625f2683519d29963b20961514dacb6b6b6ae20036"
+  }
+}

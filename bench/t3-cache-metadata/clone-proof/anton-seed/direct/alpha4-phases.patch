@@ -1,0 +1,46 @@
+--- a/src/seed.rs
++++ b/src/seed.rs
+@@ -836,4 +836,5 @@
+         enrolled: Option<&Path>,
+     ) -> Result<Self> {
++        let phase = std::time::Instant::now();
+         let terminal = target
+             .as_os_str()
+@@ -891,6 +892,8 @@
+         );
+         let cloned = stage.path().join("prepared");
++        eprintln!("ANTON_PHASE pre_clone {}", phase.elapsed().as_nanos());
+         let ready = (|| -> Result<()> {
+             native::clone(&tree, &cloned, entries)?;
++            let phase = std::time::Instant::now();
+             // Both queries start after cloning. All checks finish before registration.
+             std::thread::scope(|scope| -> Result<()> {
+@@ -914,4 +917,5 @@
+                 Ok(())
+             })?;
++            eprintln!("ANTON_PHASE recheck {}", phase.elapsed().as_nanos());
+             Ok(())
+         })();
+@@ -1030,5 +1034,7 @@
+     // Retain the stage on any uncertain registration or post-publication failure.
+     let stage_path = prepared.stage.path().to_owned();
++    let phase = std::time::Instant::now();
+     let result = add_registered(git, &repo, &prepared, reference, &options);
++    eprintln!("ANTON_PHASE register_publish {}", phase.elapsed().as_nanos());
+     if result.is_err() {
+         let _ = prepared.stage.keep();
+--- a/src/seed/native.rs
++++ b/src/seed/native.rs
+@@ -279,6 +279,11 @@
+         use std::os::macos::fs::MetadataExt as MacMetadataExt;
+         ensure!(metadata.st_flags() & 2 != 0, "unsealed seed");
++        let phase = std::time::Instant::now();
+         check(unsafe { libc::clonefile(c(source)?.as_ptr(), c(target)?.as_ptr(), 3) })?;
+-        native_mac::prepare(target)
++        eprintln!("ANTON_PHASE clonefile {}", phase.elapsed().as_nanos());
++        let phase = std::time::Instant::now();
++        let result = native_mac::prepare(target);
++        eprintln!("ANTON_PHASE metadata {}", phase.elapsed().as_nanos());
++        result
+     }
+ }

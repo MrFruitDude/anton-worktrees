@@ -93,6 +93,8 @@ def main():
     p = argparse.ArgumentParser()
     for name in ("t3", "rust", "fixture-repo", "proof", "output", "scratch"):
         p.add_argument("--" + name, type=lambda x: Path(x).resolve(), required=True)
+    p.add_argument("--rebuilt-anton", type=lambda x: Path(x).resolve())
+    p.add_argument("--parallel-anton", type=lambda x: Path(x).resolve())
     p.add_argument("--direct-token", type=lambda x: Path(x).resolve())
     p.add_argument("--notify", type=lambda x: Path(x).resolve())
     p.add_argument("--watcher", type=lambda x: Path(x).resolve())
@@ -145,11 +147,19 @@ def main():
         raise ValueError(
             "the released adapter declines a monitor-enabled repo; compare service and builtin"
         )
+    release = a.rust
+    candidates = {"rebuilt": a.rebuilt_anton, "parallel": a.parallel_anton}
+    result["candidate_sha256"] = {
+        route: measured.sha(path) for route, path in candidates.items() if path
+    }
     for block, order in enumerate(a.orders.split(";")):
         for route in order.split(","):
-            a.use_direct = route in ("direct", "inline")
+            if route in candidates and candidates[route] is None:
+                p.error(f"{route} requires --{route}-anton")
+            a.rust = candidates.get(route, release)
+            a.use_direct = route in ("direct", "inline", "rebuilt", "parallel")
             a.variant = "service" if a.use_direct else route
-            a.inline = route == "inline"
+            a.inline = route in ("inline", "rebuilt", "parallel")
             if a.inline and (a.notify is None or not a.notify.is_file()):
                 raise ValueError("inline route requires a compiled --notify client")
             if a.use_direct and (
