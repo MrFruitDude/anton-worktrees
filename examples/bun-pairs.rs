@@ -1,6 +1,10 @@
 // Standalone native qualification probe. Uses the same pinned-file resolver and
 // kernel comparison as the Linux background worker.
 #[cfg(target_os = "linux")]
+#[path = "../src/file_lock.rs"]
+mod file_lock;
+
+#[cfg(target_os = "linux")]
 #[allow(dead_code)]
 #[path = "../src/linux_worker.rs"]
 mod linux_worker;

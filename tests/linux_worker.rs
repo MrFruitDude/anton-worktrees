@@ -388,7 +388,7 @@ fn sparse_worker_indexes_present_entries_and_skips_skip_worktree_paths() {
     fs::write(&target, &changed).unwrap();
 
     let result = run_worker();
-    assert_eq!(result["reindexed_worktrees"], 1);
+    assert_eq!(result["reindexed_worktrees"], 1, "{result}");
     assert_eq!(result["files_checked"], 1);
     assert_eq!(result["bytes_accepted"], 0);
     assert_eq!(indexed(), [included.as_bytes()]);
