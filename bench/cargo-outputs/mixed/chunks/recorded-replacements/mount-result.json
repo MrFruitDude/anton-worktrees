@@ -1,0 +1,67 @@
+{
+  "state": "complete",
+  "inputs": 1480,
+  "trees": 12,
+  "tree_pairs": 66,
+  "counts": {
+    "unchanged": 5112,
+    "changed_length": 594,
+    "present_in_one_tree": 4126,
+    "changed_equal_length": 371
+  },
+  "replaced_paths": 101,
+  "replacement_logical_bytes": 270195217,
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "archive_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+  "tool_sha256": "30d0c794ddd35094cb321b481de05b9d75099ff12a3676b4c56929d3524a9d3b",
+  "mount_sha256": "f52415225f0d563eb671addb66fda8b4360068f5f68764426966bd376c2e8da7",
+  "capacity_harness_sha256": "98e00dca463c1ab5a82179364e66e14db15ddf288660e6bf25190a1b00c89be7",
+  "runner_sha256": "e5ce822b90f6f4cd75fb8817ee84cb9679f21d95b1c597afac3ece09a00c48cb",
+  "kernel": "7.2.15-1-omarchy",
+  "mkfs": "mkfs.btrfs, part of btrfs-progs v7.1\n-EXPERIMENTAL -INJECT -STATIC +LZO +ZSTD +UDEV +FSVERITY +ZONED CRYPTO=libgcrypt",
+  "arms": {
+    "stock": {
+      "capacity": {
+        "physical_used_bytes": 850739200,
+        "DATA": 838582272,
+        "SYSTEM": 32768,
+        "METADATA": 12124160
+      },
+      "verified": 1480,
+      "git_status_clean": 12
+    },
+    "checkpoint": {
+      "capacity": {
+        "physical_used_bytes": 76292096,
+        "DATA": 75407360,
+        "SYSTEM": 32768,
+        "METADATA": 851968
+      },
+      "verified": 1480,
+      "git_status_clean": 12,
+      "fuse": {
+        "bytes": 2661710220,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 10961
+      },
+      "upper_regular_files": 0,
+      "upper_logical_file_bytes": 0,
+      "upper_dirs": 12,
+      "work_dirs": 12,
+      "archive_bytes": 77833562,
+      "sidecar_bytes": 123120
+    }
+  },
+  "sidecar_pack": {
+    "base_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+    "compared_logical_bytes": 270195217,
+    "files": 101,
+    "pack_s": 3.803809882,
+    "sidecar_logical_bytes": 123120,
+    "spans": 4651,
+    "stored_changed_bytes": 62384
+  },
+  "sidecar_sha256": "fd05e265411b5e6bc8bb4c4238aa024fbee06d94a707861ec436c2bb46a6d0fb",
+  "source_archive_unchanged": true
+}

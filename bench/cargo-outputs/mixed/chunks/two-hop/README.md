@@ -18,6 +18,8 @@ Once every client closed the original mounts, a Rust checkpoint recorded the 165
 
 ![The edited Cargo outputs occupied 155.1 MB before checkpointing and 76.3 MB when reopened](checkpoint.png)
 
+The 165 edits above were deliberate one-byte changes. A separate replay selected **101 actual library and metadata replacements** observed at the same path and size across the 12 worktrees. Their full files held 270.20 MB. A 123,120-byte sidecar stored the differences. The native worktrees with those replacements occupied 850.74 MB in the matched Btrfs capacity test. The mounted checkpoint and its empty writable layers occupied 76.29 MB. Both arms passed all 1,480 content hashes and 12 Git status checks. The replay covers equal-size replacements. Across 66 pairs of worktree snapshots, 594 same-path differences changed length and 4,126 paths appeared on only one side. [Actual replacement selection, costs and checks](../recorded-replacements/README.md)
+
 ## How it works
 
 The writer considers up to two directly decodable donors and two single-reference donors. A two-reference candidate must beat a directly decodable or single-reference choice by at least 49 bytes after accounting for its index entry. A read can decode at most three blocks along a chain. Of 50,617 distinct blocks in this corpus, 20,312 used a two-reference chain. The decoder checks that references go backwards, limits their depth and rejects a three-block chain if any block is larger than 1 MiB. It continues to read version 3. If a new archive needs no second reference, the writer emits version 3 and the old reader can still open it.
