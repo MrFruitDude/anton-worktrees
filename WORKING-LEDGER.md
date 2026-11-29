@@ -20,6 +20,8 @@ On eight Linux worktrees, a Rust experiment grouped eight Btrfs destinations per
 
 On 6,001 public T3 source files, a Rust APFS verifier in an experimental Git build reduced median checkout plus first status from 942 ms with stock Git and 1,367 ms with alpha.4 to 499 ms. In packaged T3 the verifier took 719 ms per repeat versus 1,044 ms stock and 261 ms with T3's cache. Warm thread opens took about 30 to 31 ms. The first full 16 MiB read took 32 ms versus 3 ms after alpha.4 had already read the checkout during status. A two-volume control caught a false clean in the first prototype. The revised proof rejected the unrelated volume and passed the edit controls. [Chart, device counters, browser trials and corrected proof](bench/apfs-generation-refresh/README.md)
 
+With four agents creating worktrees together, sharing the read lock on a sealed seed raised the hit count from 27/96 to 96/96 across the two hosts and file layouts. For four 32 MiB trees on native Btrfs, checkout plus first status took 472 ms versus 768 ms stock. The remounted Btrfs VM reversed that ranking. On a MacBook the shared lock plus the experimental verifier took 133 ms versus 289 ms stock, while a later full read took 24.1 versus 2.4 ms. In packaged Linux T3, preparing its private project directory within the first requests raised seed hits from 2/8 to 8/8 with mixed latency. The Rust change is on an experimental branch. [Before/after chart, packaged T3, CPU and disk counters](bench/concurrent-checkout/README.md)
+
 ## Requirements
 
 | Requirement | Evidence or remaining work |

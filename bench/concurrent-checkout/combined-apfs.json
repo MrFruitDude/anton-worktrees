@@ -1,0 +1,976 @@
+{
+  "status": "COMPLETE",
+  "binaries": {
+    "git": "5f0351f649aa1321345229d5256fc8043517778b134a3b4571ecdc3818f124b2",
+    "old": "8a26edf9fe4968b2751034f4749a7767c2d960fe6bf08c9f334d4aab331f454d",
+    "new": "246f3f6aedaf7b508b96b6c7f59a25eacf27b742cbca66790757c56145a19311",
+    "probe_git": "b02e7393d0ab3da652351b176d440ad422f7b57113644998347e92e05deea0ca",
+    "library": "602e3dd39d1aa19bffd7ddd8932e771dae0c7a10fccb36300bc9fbe37e35ec95"
+  },
+  "runs": [
+    {
+      "block": 1,
+      "arm": "stock",
+      "prep": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "create": {
+        "read_bytes": 33755136,
+        "read_ops": 358,
+        "write_bytes": 134512640,
+        "write_ops": 175
+      },
+      "first_status": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 122880,
+        "write_ops": 14
+      },
+      "hits": 0,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.135834,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.383458,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 229.26975,
+        "child_cpu_ms": 202.79000000000002
+      },
+      "status_process": {
+        "wall_ms": 60.570084,
+        "child_cpu_ms": 223.33199999999985
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 1,
+      "arm": "exclusive",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33816576,
+        "write_ops": 61
+      },
+      "create": {
+        "read_bytes": 33792000,
+        "read_ops": 323,
+        "write_bytes": 101519360,
+        "write_ops": 201
+      },
+      "first_status": {
+        "read_bytes": 33554432,
+        "read_ops": 224,
+        "write_bytes": 114688,
+        "write_ops": 13
+      },
+      "hits": 1,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.170042,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.271916,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 230.227542,
+        "child_cpu_ms": 183.65399999999977
+      },
+      "status_process": {
+        "wall_ms": 101.438791,
+        "child_cpu_ms": 223.91300000000004
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 1,
+      "arm": "shared",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33816576,
+        "write_ops": 61
+      },
+      "create": {
+        "read_bytes": 69632,
+        "read_ops": 17,
+        "write_bytes": 352256,
+        "write_ops": 57
+      },
+      "first_status": {
+        "read_bytes": 134221824,
+        "read_ops": 897,
+        "write_bytes": 114688,
+        "write_ops": 14
+      },
+      "hits": 4,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.185125,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.491084,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 45.83125,
+        "child_cpu_ms": 229.46699999999964
+      },
+      "status_process": {
+        "wall_ms": 119.783708,
+        "child_cpu_ms": 236.12199999999996
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 1,
+      "arm": "shared-proof",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33820672,
+        "write_ops": 62
+      },
+      "create": {
+        "read_bytes": 81920,
+        "read_ops": 20,
+        "write_bytes": 364544,
+        "write_ops": 59
+      },
+      "first_status": {
+        "read_bytes": 8192,
+        "read_ops": 2,
+        "write_bytes": 122880,
+        "write_ops": 14
+      },
+      "hits": 4,
+      "proof_hits": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "user_reads": [
+        {
+          "ms": 1.618833,
+          "device": {
+            "read_bytes": 1048576,
+            "read_ops": 2,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 23.861833,
+          "device": {
+            "read_bytes": 33554432,
+            "read_ops": 64,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 45.635708,
+        "child_cpu_ms": 225.11399999999958
+      },
+      "status_process": {
+        "wall_ms": 98.905584,
+        "child_cpu_ms": 49.895000000000245
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 2,
+      "arm": "exclusive",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33816576,
+        "write_ops": 61
+      },
+      "create": {
+        "read_bytes": 33787904,
+        "read_ops": 377,
+        "write_bytes": 101511168,
+        "write_ops": 201
+      },
+      "first_status": {
+        "read_bytes": 33554432,
+        "read_ops": 224,
+        "write_bytes": 131072,
+        "write_ops": 14
+      },
+      "hits": 1,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.163875,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.461375,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 245.2655,
+        "child_cpu_ms": 207.53799999999956
+      },
+      "status_process": {
+        "wall_ms": 107.9895,
+        "child_cpu_ms": 231.70599999999908
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 2,
+      "arm": "shared-proof",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33820672,
+        "write_ops": 62
+      },
+      "create": {
+        "read_bytes": 81920,
+        "read_ops": 20,
+        "write_bytes": 368640,
+        "write_ops": 59
+      },
+      "first_status": {
+        "read_bytes": 8192,
+        "read_ops": 2,
+        "write_bytes": 118784,
+        "write_ops": 13
+      },
+      "hits": 4,
+      "proof_hits": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "user_reads": [
+        {
+          "ms": 1.089334,
+          "device": {
+            "read_bytes": 1048576,
+            "read_ops": 2,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 24.840458,
+          "device": {
+            "read_bytes": 33554432,
+            "read_ops": 64,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 57.864083,
+        "child_cpu_ms": 258.1530000000001
+      },
+      "status_process": {
+        "wall_ms": 74.195,
+        "child_cpu_ms": 43.77799999999965
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 2,
+      "arm": "stock",
+      "prep": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "create": {
+        "read_bytes": 33755136,
+        "read_ops": 375,
+        "write_bytes": 134512640,
+        "write_ops": 175
+      },
+      "first_status": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 122880,
+        "write_ops": 14
+      },
+      "hits": 0,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.149125,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.340625,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 228.659459,
+        "child_cpu_ms": 208.73100000000022
+      },
+      "status_process": {
+        "wall_ms": 60.338083,
+        "child_cpu_ms": 222.08299999999957
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 2,
+      "arm": "shared",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33816576,
+        "write_ops": 61
+      },
+      "create": {
+        "read_bytes": 86016,
+        "read_ops": 21,
+        "write_bytes": 348160,
+        "write_ops": 57
+      },
+      "first_status": {
+        "read_bytes": 134221824,
+        "read_ops": 897,
+        "write_bytes": 110592,
+        "write_ops": 13
+      },
+      "hits": 4,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.227167,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.310417,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 47.236167,
+        "child_cpu_ms": 226.43799999999814
+      },
+      "status_process": {
+        "wall_ms": 123.421708,
+        "child_cpu_ms": 241.71799999999877
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 3,
+      "arm": "shared-proof",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33820672,
+        "write_ops": 62
+      },
+      "create": {
+        "read_bytes": 81920,
+        "read_ops": 20,
+        "write_bytes": 368640,
+        "write_ops": 60
+      },
+      "first_status": {
+        "read_bytes": 8192,
+        "read_ops": 2,
+        "write_bytes": 118784,
+        "write_ops": 14
+      },
+      "hits": 4,
+      "proof_hits": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "user_reads": [
+        {
+          "ms": 1.284958,
+          "device": {
+            "read_bytes": 1048576,
+            "read_ops": 2,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 23.744208,
+          "device": {
+            "read_bytes": 33554432,
+            "read_ops": 64,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 46.844375,
+        "child_cpu_ms": 225.36500000000004
+      },
+      "status_process": {
+        "wall_ms": 76.838125,
+        "child_cpu_ms": 40.364999999997764
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 3,
+      "arm": "shared",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33816576,
+        "write_ops": 61
+      },
+      "create": {
+        "read_bytes": 81920,
+        "read_ops": 20,
+        "write_bytes": 360448,
+        "write_ops": 59
+      },
+      "first_status": {
+        "read_bytes": 134221824,
+        "read_ops": 897,
+        "write_bytes": 110592,
+        "write_ops": 13
+      },
+      "hits": 4,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.16525,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.359916,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 46.735792,
+        "child_cpu_ms": 223.09099999999836
+      },
+      "status_process": {
+        "wall_ms": 120.990333,
+        "child_cpu_ms": 240.2840000000026
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 3,
+      "arm": "exclusive",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33816576,
+        "write_ops": 61
+      },
+      "create": {
+        "read_bytes": 33792000,
+        "read_ops": 418,
+        "write_bytes": 101523456,
+        "write_ops": 201
+      },
+      "first_status": {
+        "read_bytes": 33554432,
+        "read_ops": 375,
+        "write_bytes": 131072,
+        "write_ops": 14
+      },
+      "hits": 1,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.1575,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.438708,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 254.681167,
+        "child_cpu_ms": 196.9659999999962
+      },
+      "status_process": {
+        "wall_ms": 134.143458,
+        "child_cpu_ms": 233.7789999999984
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 3,
+      "arm": "stock",
+      "prep": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "create": {
+        "read_bytes": 33759232,
+        "read_ops": 391,
+        "write_bytes": 134512640,
+        "write_ops": 175
+      },
+      "first_status": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 126976,
+        "write_ops": 14
+      },
+      "hits": 0,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.164958,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.286166,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 250.616333,
+        "child_cpu_ms": 204.77799999999746
+      },
+      "status_process": {
+        "wall_ms": 36.364292,
+        "child_cpu_ms": 122.9939999999985
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 4,
+      "arm": "shared",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33816576,
+        "write_ops": 61
+      },
+      "create": {
+        "read_bytes": 81920,
+        "read_ops": 20,
+        "write_bytes": 352256,
+        "write_ops": 57
+      },
+      "first_status": {
+        "read_bytes": 134221824,
+        "read_ops": 1066,
+        "write_bytes": 114688,
+        "write_ops": 14
+      },
+      "hits": 4,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.178125,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.522458,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 48.595458,
+        "child_cpu_ms": 235.03900000000044
+      },
+      "status_process": {
+        "wall_ms": 130.516,
+        "child_cpu_ms": 242.1369999999996
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 4,
+      "arm": "stock",
+      "prep": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "create": {
+        "read_bytes": 33755136,
+        "read_ops": 379,
+        "write_bytes": 134508544,
+        "write_ops": 175
+      },
+      "first_status": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 122880,
+        "write_ops": 14
+      },
+      "hits": 0,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.154,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.41425,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 242.251,
+        "child_cpu_ms": 201.89399999999935
+      },
+      "status_process": {
+        "wall_ms": 62.379209,
+        "child_cpu_ms": 223.20599999999757
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 4,
+      "arm": "shared-proof",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33824768,
+        "write_ops": 62
+      },
+      "create": {
+        "read_bytes": 81920,
+        "read_ops": 20,
+        "write_bytes": 364544,
+        "write_ops": 60
+      },
+      "first_status": {
+        "read_bytes": 8192,
+        "read_ops": 2,
+        "write_bytes": 114688,
+        "write_ops": 13
+      },
+      "hits": 4,
+      "proof_hits": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "user_reads": [
+        {
+          "ms": 1.807666,
+          "device": {
+            "read_bytes": 1048576,
+            "read_ops": 2,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 24.303208,
+          "device": {
+            "read_bytes": 33554432,
+            "read_ops": 64,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 47.538125,
+        "child_cpu_ms": 227.19000000000023
+      },
+      "status_process": {
+        "wall_ms": 85.97,
+        "child_cpu_ms": 51.06800000000078
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    },
+    {
+      "block": 4,
+      "arm": "exclusive",
+      "prep": {
+        "read_bytes": 67108864,
+        "read_ops": 448,
+        "write_bytes": 33816576,
+        "write_ops": 61
+      },
+      "create": {
+        "read_bytes": 33792000,
+        "read_ops": 335,
+        "write_bytes": 101507072,
+        "write_ops": 201
+      },
+      "first_status": {
+        "read_bytes": 33554432,
+        "read_ops": 224,
+        "write_bytes": 126976,
+        "write_ops": 15
+      },
+      "hits": 1,
+      "proof_hits": [],
+      "user_reads": [
+        {
+          "ms": 0.146791,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        {
+          "ms": 2.226375,
+          "device": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "create_process": {
+        "wall_ms": 242.573667,
+        "child_cpu_ms": 188.06000000000367
+      },
+      "status_process": {
+        "wall_ms": 100.546083,
+        "child_cpu_ms": 168.55600000000237
+      },
+      "positive_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "verified": 4
+    }
+  ]
+}
