@@ -10,6 +10,8 @@ from pathlib import Path
 import platform
 import plistlib
 import re
+import subprocess
+import time
 import tempfile
 
 from bench import execute, fixture
@@ -33,20 +35,54 @@ def remount(image, mount):
             image,
         )
     )
-    try:
-        name = next(
+    name = next(
+        (
             Path(e["dev-entry"]).name
             for e in attached["system-entities"]
             if re.fullmatch(r"/dev/disk[0-9]+", e["dev-entry"])
-        )
+        ),
+        None,
+    )
+    if name is None:
+        detach(mount)
+        raise RuntimeError("hdiutil did not report the backing device")
+    try:
 
         def sample():
-            raw = run("ioreg", "-l", "-r", "-c", "IOBlockStorageDriver", "-a")
-            return mac_stats(plistlib.loads(raw), name)
+            for attempt in range(3):
+                try:
+                    raw = run("ioreg", "-l", "-r", "-c", "IOBlockStorageDriver", "-a")
+                    return mac_stats(plistlib.loads(raw), name)
+                except subprocess.CalledProcessError:
+                    if attempt == 2:
+                        raise
+                    time.sleep(0.1)
 
         yield sample
     finally:
-        detach(mount)
+        # An image may unmount successfully while its backing disk is still busy.
+        # Retry the backing device only while hdiutil attributes it to this image.
+        for attempt in range(6):
+            images = plistlib.loads(run("hdiutil", "info", "-plist"))["images"]
+            ours = [
+                item
+                for item in images
+                if Path(item["image-path"]).resolve() == image.resolve()
+            ]
+            if not ours:
+                break
+            if len(ours) != 1 or not any(
+                entity.get("dev-entry") == f"/dev/{name}"
+                for entity in ours[0]["system-entities"]
+            ):
+                raise RuntimeError("APFS image attachment changed during the trial")
+            try:
+                run("hdiutil", "detach", "-quiet", f"/dev/{name}")
+                break
+            except subprocess.CalledProcessError:
+                if attempt == 5:
+                    raise
+                time.sleep(0.25 * (attempt + 1))
 
 
 def trial(base, binary):

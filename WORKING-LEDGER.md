@@ -18,6 +18,8 @@ Two-worker APFS metadata preparation reduced standalone checkout of 6,001 public
 
 On eight Linux worktrees, a Rust experiment grouped eight Btrfs destinations per kernel call. Calls fell from 256 to 32 and median CPU fell 15.6%. Median elapsed time rose from 15.71 to 17.58 ms. All widths reached the same 4.125 MiB of distinct file data from 36 MiB and preserved the local edit. Production queue behavior remains unmeasured. [Btrfs grouping experiment](bench/btrfs-ranges/multiple-destinations/README.md)
 
+On 6,001 public T3 source files, a Rust APFS verifier in an experimental Git build reduced median checkout plus first status from 942 ms with stock Git and 1,367 ms with alpha.4 to 499 ms. In packaged T3 the verifier took 719 ms per repeat versus 1,044 ms stock and 261 ms with T3's cache. Warm thread opens took about 30 to 31 ms. The first full 16 MiB read took 32 ms versus 3 ms after alpha.4 had already read the checkout during status. A two-volume control caught a false clean in the first prototype. The revised proof rejected the unrelated volume and passed the edit controls. [Chart, device counters, browser trials and corrected proof](bench/apfs-generation-refresh/README.md)
+
 ## Requirements
 
 | Requirement | Evidence or remaining work |
