@@ -1,0 +1,1350 @@
+{
+  "state": "complete",
+  "filesystem": "btrfs",
+  "kernel": "7.2.15-1-omarchy",
+  "t3_version": "0.1.14-nightly.20261128.5413",
+  "t3_sha256": "d71f30db86ab301b7e0c59ab5aa9c8467806b21108ca613f438167c4b091850c",
+  "worker_sha256": "5a53127c7019104bfce3cce7e717b14314466c9eaf126942d99c6bc2aa2230b2",
+  "requested_worker_source": "43c076f8bf18",
+  "chromium": "Chromium 158.0.8127.88 Omarchy",
+  "chromedriver": "ChromeDriver 158.0.8127.88",
+  "orders": [
+    [
+      "stock",
+      "active"
+    ],
+    [
+      "active",
+      "stock"
+    ]
+  ],
+  "launch_delay_seconds": 0.015,
+  "blocks": [
+    {
+      "arm": "stock",
+      "profile_id": "browser-pair-6s35w9bg",
+      "version": "0.1.14-nightly.20261128.5413",
+      "creates": [
+        {
+          "ms": 260.261214,
+          "start_ns": 137214237676203,
+          "end_ns": 137214497937417,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-72caa76fe1e09ba4",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 322.104163,
+          "start_ns": 137214498170217,
+          "end_ns": 137214820274380,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-a8858ad439a5279a",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 482.760828,
+          "start_ns": 137214820476205,
+          "end_ns": 137215303237033,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-8d678f624c54e9ec",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 303.671363,
+          "start_ns": 137215303439920,
+          "end_ns": 137215607111283,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-90b4e942b3610827",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/usr/bin/git",
+      "path": "/usr/bin:/bin",
+      "startup_ms": 1949.362486,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 614.6999999880791,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 264.59999999403954,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 169.30000001192093,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 174.19999998807907,
+          "href": "/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 91.90000000596046,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 78.5,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 77.09999999403954,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 75.09999999403954,
+          "href": "/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 77,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73.90000000596046,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 72.7999999821186,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 71.30000001192093,
+          "href": "/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 73.09999999403954,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73.09999999403954,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 73.2999999821186,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 71.2000000178814,
+          "href": "/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 72.5,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 70.80000001192093,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 72.5,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 70.5,
+          "href": "/fixture-3"
+        }
+      ],
+      "browser_started_ns": 137219174625221,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <trial>/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   75930325..  75930340:     16:             last,eof\n<trial>/fixture/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-0-72caa76fe1e09ba4/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-0-72caa76fe1e09ba4/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-1-a8858ad439a5279a/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-1-a8858ad439a5279a/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-2-8d678f624c54e9ec/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-2-8d678f624c54e9ec/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-3-90b4e942b3610827/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-3-90b4e942b3610827/d0/f0: 1 extent found",
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "clicks": [
+        {
+          "arm": "stock",
+          "ms": 91.90000000596046,
+          "click_window_ns": [
+            137233427006992,
+            137233475170826
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 78.5,
+          "click_window_ns": [
+            137233538769940,
+            137233596772582
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 77.09999999403954,
+          "click_window_ns": [
+            137233637180958,
+            137233692458451
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 75.09999999403954,
+          "click_window_ns": [
+            137233741493797,
+            137233787472749
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 77,
+          "click_window_ns": [
+            137233835396482,
+            137233891964915
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 73.90000000596046,
+          "click_window_ns": [
+            137233930647458,
+            137233984387634
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 72.7999999821186,
+          "click_window_ns": [
+            137234026346228,
+            137234075441740
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 71.30000001192093,
+          "click_window_ns": [
+            137234115241039,
+            137234168542682
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "active",
+          "ms": 73.09999999403954,
+          "click_window_ns": [
+            137234203447179,
+            137234257997110
+          ],
+          "fully_inside_calls": 0,
+          "possibly_intersecting_calls": 0
+        },
+        {
+          "arm": "active",
+          "ms": 73.09999999403954,
+          "click_window_ns": [
+            137234440476148,
+            137234495921769
+          ],
+          "fully_inside_calls": 4,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 73.2999999821186,
+          "click_window_ns": [
+            137234535894155,
+            137234584997695
+          ],
+          "fully_inside_calls": 4,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 71.2000000178814,
+          "click_window_ns": [
+            137234625324363,
+            137234678536806
+          ],
+          "fully_inside_calls": 4,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 72.5,
+          "click_window_ns": [
+            137234717080552,
+            137234767157538
+          ],
+          "fully_inside_calls": 4,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 70.80000001192093,
+          "click_window_ns": [
+            137234814037392,
+            137234858528587
+          ],
+          "fully_inside_calls": 3,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 72.5,
+          "click_window_ns": [
+            137234900394076,
+            137234955517960
+          ],
+          "fully_inside_calls": 4,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 70.5,
+          "click_window_ns": [
+            137234988498359,
+            137235041542345
+          ],
+          "fully_inside_calls": 2,
+          "possibly_intersecting_calls": 2
+        }
+      ],
+      "workers": [
+        {
+          "uncertainty_ns": 1002114,
+          "calls": [
+            {
+              "start_ns": 137234384233243,
+              "end_ns": 137234384883256,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234384933465,
+              "end_ns": 137234385552841,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234385610894,
+              "end_ns": 137234386238680,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234386304743,
+              "end_ns": 137234386925294,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 41,
+            "donor_checks": 1,
+            "files_checked": 2,
+            "hint_matches": 0,
+            "hints_added": 1,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1001234,
+          "calls": [
+            {
+              "start_ns": 137234449266189,
+              "end_ns": 137234450004404,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234450205809,
+              "end_ns": 137234450935095,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234451019241,
+              "end_ns": 137234451717093,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234451830731,
+              "end_ns": 137234452464205,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1001045,
+          "calls": [
+            {
+              "start_ns": 137234537586871,
+              "end_ns": 137234538401612,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234538588958,
+              "end_ns": 137234539352512,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234539475342,
+              "end_ns": 137234540233221,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234540377247,
+              "end_ns": 137234541261368,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1001098,
+          "calls": [
+            {
+              "start_ns": 137234633943230,
+              "end_ns": 137234634706650,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234634869884,
+              "end_ns": 137234635718473,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234635799747,
+              "end_ns": 137234636470309,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234636582014,
+              "end_ns": 137234637279020,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1000872,
+          "calls": [
+            {
+              "start_ns": 137234720796086,
+              "end_ns": 137234721573822,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234721813180,
+              "end_ns": 137234722553479,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234722676120,
+              "end_ns": 137234723500553,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234723594415,
+              "end_ns": 137234724464495,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1001151,
+          "calls": [
+            {
+              "start_ns": 137234814969339,
+              "end_ns": 137234815648437,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234815788861,
+              "end_ns": 137234816669589,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234816815484,
+              "end_ns": 137234817617213,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234817764101,
+              "end_ns": 137234818641829,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1001034,
+          "calls": [
+            {
+              "start_ns": 137234915213669,
+              "end_ns": 137234915936710,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234916113651,
+              "end_ns": 137234916771859,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234916832933,
+              "end_ns": 137234917469841,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234917553036,
+              "end_ns": 137234918215601,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1001263,
+          "calls": [
+            {
+              "start_ns": 137234998261389,
+              "end_ns": 137234999027254,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137234999204891,
+              "end_ns": 137234999976134,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 8388608,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 8388608,
+            "directory_operations": 11,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 1,
+            "hints_added": 0,
+            "ioctl_calls": 2,
+            "large_max_window_bytes": 4194304,
+            "limited": false
+          }
+        }
+      ],
+      "content_checks": {
+        "payloads": [
+          "41a9c9dead7dc0f7d8940062c76670b86dba957d6d3307be020e4e79bd7d29b5",
+          "41a9c9dead7dc0f7d8940062c76670b86dba957d6d3307be020e4e79bd7d29b5"
+        ],
+        "tracked": [
+          "02022e52e399c2db65787f2fdb7f1293a575814a39a8bd39f6ce0cd64451a3bb",
+          "02022e52e399c2db65787f2fdb7f1293a575814a39a8bd39f6ce0cd64451a3bb"
+        ],
+        "status": [
+          "",
+          ""
+        ],
+        "distinct_inodes": true
+      },
+      "initially_unshared_finally_shared": true,
+      "qualified_clicks": 7,
+      "whole_inside_4mib_calls": 25,
+      "block": 1,
+      "order": [
+        "stock",
+        "active"
+      ],
+      "load_before": [
+        7.47216796875,
+        9.47265625,
+        7.45947265625
+      ],
+      "load_after": [
+        8.44384765625,
+        9.55859375,
+        7.5419921875
+      ]
+    },
+    {
+      "arm": "stock",
+      "profile_id": "browser-pair-mb95aonh",
+      "version": "0.1.14-nightly.20261128.5413",
+      "creates": [
+        {
+          "ms": 246.549298,
+          "start_ns": 137239558388922,
+          "end_ns": 137239804938220,
+          "branch": "bench-0",
+          "directory": "worktrees/fixture/bench-0-408e744ab9744e89",
+          "target_was_absent": true,
+          "parent_was_absent": true,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 293.225273,
+          "start_ns": 137239805143933,
+          "end_ns": 137240098369206,
+          "branch": "bench-1",
+          "directory": "worktrees/fixture/bench-1-0fb62bbdf94cff62",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 276.778998,
+          "start_ns": 137240098557178,
+          "end_ns": 137240375336176,
+          "branch": "bench-2",
+          "directory": "worktrees/fixture/bench-2-14007eb0132f3500",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        },
+        {
+          "ms": 2006.267337,
+          "start_ns": 137240375523111,
+          "end_ns": 137242381790448,
+          "branch": "bench-3",
+          "directory": "worktrees/fixture/bench-3-ee557e219f76f223",
+          "target_was_absent": true,
+          "parent_was_absent": false,
+          "seed_hits": 0,
+          "head": "81e76305c7610b730e8953ad31dd34498d339e4b",
+          "git_status": "",
+          "checkout_sha256": "809bee6b3bfeda84c3023d781798f8f27898364a685bacae58991941432ed602"
+        }
+      ],
+      "git": "/usr/bin/git",
+      "path": "/usr/bin:/bin",
+      "startup_ms": 1768.34871,
+      "cold": [
+        {
+          "thread": 0,
+          "ms": 806.5,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 542.4000000059605,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 216.09999999403954,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 238.40000000596046,
+          "href": "/fixture-3"
+        }
+      ],
+      "warm": [
+        {
+          "thread": 0,
+          "ms": 97.59999999403954,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 83.19999998807907,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 84.69999998807907,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 81.40000000596046,
+          "href": "/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 81.7000000178814,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 76.40000000596046,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 76.7000000178814,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 76.30000001192093,
+          "href": "/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 78.69999998807907,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 73.30000001192093,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 72.40000000596046,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 72.5,
+          "href": "/fixture-3"
+        },
+        {
+          "thread": 0,
+          "ms": 72.59999999403954,
+          "href": "/fixture-0"
+        },
+        {
+          "thread": 1,
+          "ms": 77.5,
+          "href": "/fixture-1"
+        },
+        {
+          "thread": 2,
+          "ms": 73.59999999403954,
+          "href": "/fixture-2"
+        },
+        {
+          "thread": 3,
+          "ms": 71.7000000178814,
+          "href": "/fixture-3"
+        }
+      ],
+      "browser_started_ns": 137248716479334,
+      "maintenance": [],
+      "seed_hits": 0,
+      "extent_evidence": "Filesystem type is: 9123683e\nFile size of <trial>/fixture/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   76085520..  76085535:     16:             last,eof\n<trial>/fixture/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-0-408e744ab9744e89/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   75845507..  75845522:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-0-408e744ab9744e89/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-1-0fb62bbdf94cff62/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:   75903787..  75903802:     16:             last,eof\n<trial>/profile/worktrees/fixture/bench-1-0fb62bbdf94cff62/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-2-14007eb0132f3500/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-2-14007eb0132f3500/d0/f0: 1 extent found\nFile size of <trial>/profile/worktrees/fixture/bench-3-ee557e219f76f223/d0/f0 is 65536 (16 blocks of 4096 bytes)\n ext:     logical_offset:        physical_offset: length:   expected: flags:\n   0:        0..      15:          0..         0:      0:             last,unknown_loc,delalloc,eof\n<trial>/profile/worktrees/fixture/bench-3-ee557e219f76f223/d0/f0: 1 extent found",
+      "accepted_bytes": 0,
+      "product_verified": null,
+      "clicks": [
+        {
+          "arm": "active",
+          "ms": 97.59999999403954,
+          "click_window_ns": [
+            137262761805962,
+            137262795564453
+          ],
+          "fully_inside_calls": 0,
+          "possibly_intersecting_calls": 0
+        },
+        {
+          "arm": "active",
+          "ms": 83.19999998807907,
+          "click_window_ns": [
+            137263027145883,
+            137263094924251
+          ],
+          "fully_inside_calls": 4,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 84.69999998807907,
+          "click_window_ns": [
+            137263143453400,
+            137263193805783
+          ],
+          "fully_inside_calls": 0,
+          "possibly_intersecting_calls": 1
+        },
+        {
+          "arm": "active",
+          "ms": 81.40000000596046,
+          "click_window_ns": [
+            137263251037023,
+            137263307676191
+          ],
+          "fully_inside_calls": 4,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 81.7000000178814,
+          "click_window_ns": [
+            137263353003447,
+            137263412395032
+          ],
+          "fully_inside_calls": 4,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 76.40000000596046,
+          "click_window_ns": [
+            137263463407360,
+            137263521357156
+          ],
+          "fully_inside_calls": 4,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 76.7000000178814,
+          "click_window_ns": [
+            137263566809968,
+            137263614782235
+          ],
+          "fully_inside_calls": 4,
+          "possibly_intersecting_calls": 4
+        },
+        {
+          "arm": "active",
+          "ms": 76.30000001192093,
+          "click_window_ns": [
+            137263672178830,
+            137263718251829
+          ],
+          "fully_inside_calls": 0,
+          "possibly_intersecting_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 78.69999998807907,
+          "click_window_ns": [
+            137263763931732,
+            137263826102068
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 73.30000001192093,
+          "click_window_ns": [
+            137263862072837,
+            137263914027047
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 72.40000000596046,
+          "click_window_ns": [
+            137263961206936,
+            137264005871919
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 72.5,
+          "click_window_ns": [
+            137264050896455,
+            137264104198970
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 72.59999999403954,
+          "click_window_ns": [
+            137264142883368,
+            137264194095013
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 77.5,
+          "click_window_ns": [
+            137264240426506,
+            137264291075358
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 73.59999999403954,
+          "click_window_ns": [
+            137264340657122,
+            137264390237894
+          ],
+          "fully_inside_calls": 0
+        },
+        {
+          "arm": "stock",
+          "ms": 71.7000000178814,
+          "click_window_ns": [
+            137264428725745,
+            137264484051582
+          ],
+          "fully_inside_calls": 0
+        }
+      ],
+      "workers": [
+        {
+          "uncertainty_ns": 1000926,
+          "calls": [
+            {
+              "start_ns": 137262970613242,
+              "end_ns": 137262971317421,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137262971393215,
+              "end_ns": 137262972115459,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137262972184013,
+              "end_ns": 137262972878623,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137262972954137,
+              "end_ns": 137262973619512,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 41,
+            "donor_checks": 1,
+            "files_checked": 2,
+            "hint_matches": 0,
+            "hints_added": 1,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1000865,
+          "calls": [
+            {
+              "start_ns": 137263038850653,
+              "end_ns": 137263039774918,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263039934047,
+              "end_ns": 137263040958217,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263041055274,
+              "end_ns": 137263041848952,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263041940270,
+              "end_ns": 137263042829722,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1001239,
+          "calls": [
+            {
+              "start_ns": 137263138772689,
+              "end_ns": 137263139723349,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263139927247,
+              "end_ns": 137263140748201,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263140938593,
+              "end_ns": 137263141728613,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263141809832,
+              "end_ns": 137263142822418,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1001074,
+          "calls": [
+            {
+              "start_ns": 137263253453438,
+              "end_ns": 137263254425227,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263254568558,
+              "end_ns": 137263255329609,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263255485378,
+              "end_ns": 137263256791427,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263256898871,
+              "end_ns": 137263257791700,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1001129,
+          "calls": [
+            {
+              "start_ns": 137263360811872,
+              "end_ns": 137263361816822,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263362056521,
+              "end_ns": 137263362908563,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263363008162,
+              "end_ns": 137263363947080,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263364043032,
+              "end_ns": 137263365088965,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1001145,
+          "calls": [
+            {
+              "start_ns": 137263475121903,
+              "end_ns": 137263475806883,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263475939574,
+              "end_ns": 137263476683870,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263476758589,
+              "end_ns": 137263477453042,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263477532049,
+              "end_ns": 137263478240712,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1000978,
+          "calls": [
+            {
+              "start_ns": 137263570418545,
+              "end_ns": 137263571464576,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263571620640,
+              "end_ns": 137263572649992,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263572774636,
+              "end_ns": 137263573791434,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263573893576,
+              "end_ns": 137263574886412,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 16777216,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 16777216,
+            "directory_operations": 2,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 0,
+            "hints_added": 0,
+            "ioctl_calls": 4,
+            "large_max_window_bytes": 4194304,
+            "limited": true
+          }
+        },
+        {
+          "uncertainty_ns": 1000991,
+          "calls": [
+            {
+              "start_ns": 137263668107455,
+              "end_ns": 137263668890743,
+              "accepted_bytes": 4194304
+            },
+            {
+              "start_ns": 137263669070166,
+              "end_ns": 137263669863106,
+              "accepted_bytes": 4194304
+            }
+          ],
+          "bun": {
+            "bytes_accepted": 8388608,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_skipped_verified_pair": 0,
+            "bytes_submitted": 8388608,
+            "directory_operations": 11,
+            "donor_checks": 1,
+            "files_checked": 1,
+            "hint_matches": 1,
+            "hints_added": 0,
+            "ioctl_calls": 2,
+            "large_max_window_bytes": 4194304,
+            "limited": false
+          }
+        }
+      ],
+      "content_checks": {
+        "payloads": [
+          "41a9c9dead7dc0f7d8940062c76670b86dba957d6d3307be020e4e79bd7d29b5",
+          "41a9c9dead7dc0f7d8940062c76670b86dba957d6d3307be020e4e79bd7d29b5"
+        ],
+        "tracked": [
+          "02022e52e399c2db65787f2fdb7f1293a575814a39a8bd39f6ce0cd64451a3bb",
+          "02022e52e399c2db65787f2fdb7f1293a575814a39a8bd39f6ce0cd64451a3bb"
+        ],
+        "status": [
+          "",
+          ""
+        ],
+        "distinct_inodes": true
+      },
+      "initially_unshared_finally_shared": true,
+      "qualified_clicks": 5,
+      "whole_inside_4mib_calls": 20,
+      "block": 2,
+      "order": [
+        "active",
+        "stock"
+      ],
+      "load_before": [
+        8.44384765625,
+        9.55859375,
+        7.5419921875
+      ],
+      "load_after": [
+        8.98583984375,
+        9.5244140625,
+        7.603515625
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1708 @@
+{
+  "status": "COMPLETE",
+  "base_commit": "43c076f8bf1844b6910ace92d296c232da91c0a3",
+  "worker_sha256": {
+    "baseline": "5a53127c7019104bfce3cce7e717b14314466c9eaf126942d99c6bc2aa2230b2",
+    "skip": "4d53802cf1962e1762a1c4659b0eb1827100dc935ec27d2b9fbfb8d8eacd22ea"
+  },
+  "inputs_sha256": {
+    "run.py": "20ddefd38856c819b0d3f9df3b2710d309a9ea115eaea7394098c6ad72e4212d",
+    "guest.py": "030732cc293cdf30c6437160a7ce075f6ac4126083bc302b782970107689c5d4",
+    "queue_stage.py": "59cea8873cb856adc3c986c0f8893098865b0d9b34762f93b3ba390652f0bbf0",
+    "device_io.py": "5bf76eca3c50f9a2dde400b1b95117873f6a57079bf05233d2b9ff1a2a8f4418",
+    "fixture_guest.py": "8c3e029137df2eecfe7ad2ab4c140ccbdb883dfec68f80f1fa0abe7d130d1763",
+    "physical-skip.patch": "22d503282bdeb866d479d71e01b5f749321a7020026902a92bd943829deba945",
+    "kernel": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+    "qemu_launcher": "f15692312c557197f46c55eeec86a427ec76d2f914049403fec286000f3c6c57",
+    "bios-256k.bin": "b7dea28b1ab93d43f427232f5f6ab07c828fd97765d9b1daaf1b1712b39946e2",
+    "qemu_binary": "019b1b48156d0eb84b3042bdab29120a5464b2d6707563858461d6880a491d54"
+  },
+  "compression": "compress-force=zstd:3",
+  "format": "data single, metadata DUP",
+  "runs": [
+    {
+      "arm": "baseline",
+      "position": 1,
+      "verified": true,
+      "kernel": "7.2.15-4-omarchy",
+      "fixture_sha256": "35b8f5ebf00e7d75cc0056f55f6bd8352c89597227c772469d34df8c3ddfb9c5",
+      "file_bytes": 66123120,
+      "counter_control": {
+        "write_and_remount": {
+          "wall_ms": 43.301,
+          "process_cpu_ms": 2.443,
+          "guest_busy_cpu_ms": 10.0,
+          "vdb": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 1355776,
+            "write_ops": 25
+          }
+        },
+        "read": {
+          "wall_ms": 4.656,
+          "process_cpu_ms": 0.791,
+          "guest_busy_cpu_ms": 0.0,
+          "vdb": {
+            "read_bytes": 1048576,
+            "read_ops": 1,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "empty_allocation": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768,
+        "total": 327680
+      },
+      "before_first_allocation": {
+        "data": 67239936,
+        "metadata": 819200,
+        "system": 32768,
+        "total": 68091904
+      },
+      "before_first_fiemap": [
+        {
+          "extents": 265,
+          "encoded_logical_bytes": 33554432,
+          "shared_flag_logical_bytes": 0
+        },
+        {
+          "extents": 265,
+          "encoded_logical_bytes": 33554432,
+          "shared_flag_logical_bytes": 0
+        }
+      ],
+      "first": {
+        "passes": [
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 41,
+              "donor_checks": 1,
+              "files_checked": 2,
+              "hint_matches": 0,
+              "hints_added": 1,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 669.751,
+              "process_cpu_ms": 58.478,
+              "guest_busy_cpu_ms": 100.0,
+              "vdb": {
+                "read_bytes": 17350656,
+                "read_ops": 4227,
+                "write_bytes": 2514944,
+                "write_ops": 210
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 518.838,
+              "process_cpu_ms": 52.554,
+              "guest_busy_cpu_ms": 80.0,
+              "vdb": {
+                "read_bytes": 17334272,
+                "read_ops": 4226,
+                "write_bytes": 1187840,
+                "write_ops": 84
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 779.026,
+              "process_cpu_ms": 64.176,
+              "guest_busy_cpu_ms": 150.0,
+              "vdb": {
+                "read_bytes": 17317888,
+                "read_ops": 4225,
+                "write_bytes": 1122304,
+                "write_ops": 80
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 15791472,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 15791472,
+              "directory_operations": 11,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 1,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": false
+            },
+            "cost": {
+              "wall_ms": 465.29,
+              "process_cpu_ms": 49.309,
+              "guest_busy_cpu_ms": 80.0,
+              "vdb": {
+                "read_bytes": 15335424,
+                "read_ops": 3744,
+                "write_bytes": 1024000,
+                "write_ops": 74
+              }
+            }
+          }
+        ],
+        "worker_totals": {
+          "bytes_submitted": 66123120,
+          "bytes_accepted": 66123120,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_skipped_verified_pair": 0,
+          "ioctl_calls": 16
+        },
+        "through_flush": {
+          "wall_ms": 2433.591,
+          "process_cpu_ms": 225.457,
+          "guest_busy_cpu_ms": 410.0,
+          "vdb": {
+            "read_bytes": 67338240,
+            "read_ops": 16422,
+            "write_bytes": 5849088,
+            "write_ops": 448
+          }
+        },
+        "settle_remount": {
+          "wall_ms": 22.963,
+          "process_cpu_ms": 14.438,
+          "guest_busy_cpu_ms": 10.0,
+          "vdb": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "through_remount": {
+          "wall_ms": 2456.553,
+          "process_cpu_ms": 239.895,
+          "guest_busy_cpu_ms": 420.0,
+          "vdb": {
+            "read_bytes": 67547136,
+            "read_ops": 16437,
+            "write_bytes": 5849088,
+            "write_ops": 448
+          }
+        },
+        "settled_allocation": {
+          "data": 33632256,
+          "metadata": 720896,
+          "system": 32768,
+          "total": 34385920
+        },
+        "fiemap": [
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          },
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          }
+        ]
+      },
+      "next_scan_reset": {
+        "wall_ms": 30.955,
+        "process_cpu_ms": 3.85,
+        "guest_busy_cpu_ms": 10.0,
+        "vdb": {
+          "read_bytes": 245760,
+          "read_ops": 21,
+          "write_bytes": 761856,
+          "write_ops": 58
+        }
+      },
+      "memo_state_before_second": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "memo_state_after_second": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "before_second_allocation": {
+        "data": 33632256,
+        "metadata": 720896,
+        "system": 32768,
+        "total": 34385920
+      },
+      "second": {
+        "passes": [
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 41,
+              "donor_checks": 1,
+              "files_checked": 2,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 737.007,
+              "process_cpu_ms": 44.396,
+              "guest_busy_cpu_ms": 70.0,
+              "vdb": {
+                "read_bytes": 17448960,
+                "read_ops": 4236,
+                "write_bytes": 827392,
+                "write_ops": 62
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 734.309,
+              "process_cpu_ms": 45.587,
+              "guest_busy_cpu_ms": 80.0,
+              "vdb": {
+                "read_bytes": 17317888,
+                "read_ops": 4225,
+                "write_bytes": 794624,
+                "write_ops": 60
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 761.285,
+              "process_cpu_ms": 54.19,
+              "guest_busy_cpu_ms": 90.0,
+              "vdb": {
+                "read_bytes": 17301504,
+                "read_ops": 4224,
+                "write_bytes": 794624,
+                "write_ops": 60
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 15791472,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 15791472,
+              "directory_operations": 11,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 1,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": false
+            },
+            "cost": {
+              "wall_ms": 708.019,
+              "process_cpu_ms": 50.639,
+              "guest_busy_cpu_ms": 70.0,
+              "vdb": {
+                "read_bytes": 15351808,
+                "read_ops": 3745,
+                "write_bytes": 794624,
+                "write_ops": 60
+              }
+            }
+          }
+        ],
+        "worker_totals": {
+          "bytes_submitted": 66123120,
+          "bytes_accepted": 66123120,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_skipped_verified_pair": 0,
+          "ioctl_calls": 16
+        },
+        "through_flush": {
+          "wall_ms": 2941.202,
+          "process_cpu_ms": 195.605,
+          "guest_busy_cpu_ms": 310.0,
+          "vdb": {
+            "read_bytes": 67420160,
+            "read_ops": 16430,
+            "write_bytes": 3211264,
+            "write_ops": 242
+          }
+        },
+        "settle_remount": {
+          "wall_ms": 21.704,
+          "process_cpu_ms": 14.911,
+          "guest_busy_cpu_ms": 10.0,
+          "vdb": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "through_remount": {
+          "wall_ms": 2962.906,
+          "process_cpu_ms": 210.516,
+          "guest_busy_cpu_ms": 320.0,
+          "vdb": {
+            "read_bytes": 67629056,
+            "read_ops": 16445,
+            "write_bytes": 3211264,
+            "write_ops": 242
+          }
+        },
+        "settled_allocation": {
+          "data": 33632256,
+          "metadata": 720896,
+          "system": 32768,
+          "total": 34385920
+        },
+        "fiemap": [
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          },
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          }
+        ]
+      }
+    },
+    {
+      "arm": "skip",
+      "position": 2,
+      "verified": true,
+      "kernel": "7.2.15-4-omarchy",
+      "fixture_sha256": "35b8f5ebf00e7d75cc0056f55f6bd8352c89597227c772469d34df8c3ddfb9c5",
+      "file_bytes": 66123120,
+      "counter_control": {
+        "write_and_remount": {
+          "wall_ms": 22.796,
+          "process_cpu_ms": 2.223,
+          "guest_busy_cpu_ms": 0.0,
+          "vdb": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 1355776,
+            "write_ops": 25
+          }
+        },
+        "read": {
+          "wall_ms": 5.182,
+          "process_cpu_ms": 1.168,
+          "guest_busy_cpu_ms": 0.0,
+          "vdb": {
+            "read_bytes": 1048576,
+            "read_ops": 1,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "empty_allocation": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768,
+        "total": 327680
+      },
+      "before_first_allocation": {
+        "data": 67239936,
+        "metadata": 819200,
+        "system": 32768,
+        "total": 68091904
+      },
+      "before_first_fiemap": [
+        {
+          "extents": 265,
+          "encoded_logical_bytes": 33554432,
+          "shared_flag_logical_bytes": 0
+        },
+        {
+          "extents": 265,
+          "encoded_logical_bytes": 33554432,
+          "shared_flag_logical_bytes": 0
+        }
+      ],
+      "first": {
+        "passes": [
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 41,
+              "donor_checks": 1,
+              "files_checked": 2,
+              "hint_matches": 0,
+              "hints_added": 1,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 651.517,
+              "process_cpu_ms": 57.166,
+              "guest_busy_cpu_ms": 80.0,
+              "vdb": {
+                "read_bytes": 17350656,
+                "read_ops": 4227,
+                "write_bytes": 2514944,
+                "write_ops": 210
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 511.828,
+              "process_cpu_ms": 48.025,
+              "guest_busy_cpu_ms": 80.0,
+              "vdb": {
+                "read_bytes": 17334272,
+                "read_ops": 4226,
+                "write_bytes": 1228800,
+                "write_ops": 87
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 537.728,
+              "process_cpu_ms": 54.244,
+              "guest_busy_cpu_ms": 110.0,
+              "vdb": {
+                "read_bytes": 17317888,
+                "read_ops": 4225,
+                "write_bytes": 1032192,
+                "write_ops": 75
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 15791472,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 15791472,
+              "directory_operations": 11,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 1,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": false
+            },
+            "cost": {
+              "wall_ms": 480.625,
+              "process_cpu_ms": 51.241,
+              "guest_busy_cpu_ms": 70.0,
+              "vdb": {
+                "read_bytes": 15335424,
+                "read_ops": 3744,
+                "write_bytes": 1064960,
+                "write_ops": 77
+              }
+            }
+          }
+        ],
+        "worker_totals": {
+          "bytes_submitted": 66123120,
+          "bytes_accepted": 66123120,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_skipped_verified_pair": 0,
+          "ioctl_calls": 16
+        },
+        "through_flush": {
+          "wall_ms": 2182.358,
+          "process_cpu_ms": 211.613,
+          "guest_busy_cpu_ms": 340.0,
+          "vdb": {
+            "read_bytes": 67338240,
+            "read_ops": 16422,
+            "write_bytes": 5840896,
+            "write_ops": 449
+          }
+        },
+        "settle_remount": {
+          "wall_ms": 21.533,
+          "process_cpu_ms": 14.442,
+          "guest_busy_cpu_ms": 20.0,
+          "vdb": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "through_remount": {
+          "wall_ms": 2203.892,
+          "process_cpu_ms": 226.055,
+          "guest_busy_cpu_ms": 360.0,
+          "vdb": {
+            "read_bytes": 67547136,
+            "read_ops": 16437,
+            "write_bytes": 5840896,
+            "write_ops": 449
+          }
+        },
+        "settled_allocation": {
+          "data": 33640448,
+          "metadata": 720896,
+          "system": 32768,
+          "total": 34394112
+        },
+        "fiemap": [
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          },
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          }
+        ]
+      },
+      "next_scan_reset": {
+        "wall_ms": 30.619,
+        "process_cpu_ms": 3.893,
+        "guest_busy_cpu_ms": 10.0,
+        "vdb": {
+          "read_bytes": 241664,
+          "read_ops": 20,
+          "write_bytes": 761856,
+          "write_ops": 58
+        }
+      },
+      "memo_state_before_second": {
+        "rows": 8,
+        "sha256": "9f53caf03fe5373896a1b1306e6daca18890fd2268505d819501e354d67b87ec",
+        "keys_sha256": "f4098eb941b89e9c2d954aa25ef02812eb870c00269fbfe5a231114b4a2b5fcf"
+      },
+      "memo_state_after_second": {
+        "rows": 8,
+        "sha256": "f0695995ab812028bfa461afe4d4cae66a1616ccb45695ac363964bc9d54388b",
+        "keys_sha256": "f4098eb941b89e9c2d954aa25ef02812eb870c00269fbfe5a231114b4a2b5fcf"
+      },
+      "before_second_allocation": {
+        "data": 33640448,
+        "metadata": 720896,
+        "system": 32768,
+        "total": 34394112
+      },
+      "second": {
+        "passes": [
+          {
+            "worker": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 8388608,
+              "bytes_skipped_verified_pair": 8388608,
+              "bytes_submitted": 0,
+              "directory_operations": 41,
+              "donor_checks": 1,
+              "files_checked": 2,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 0,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 32.351,
+              "process_cpu_ms": 6.612,
+              "guest_busy_cpu_ms": 0.0,
+              "vdb": {
+                "read_bytes": 151552,
+                "read_ops": 16,
+                "write_bytes": 770048,
+                "write_ops": 61
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 8388608,
+              "bytes_skipped_verified_pair": 8388608,
+              "bytes_submitted": 0,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 0,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 25.36,
+              "process_cpu_ms": 5.971,
+              "guest_busy_cpu_ms": 10.0,
+              "vdb": {
+                "read_bytes": 16384,
+                "read_ops": 1,
+                "write_bytes": 770048,
+                "write_ops": 60
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 8388608,
+              "bytes_skipped_verified_pair": 8388608,
+              "bytes_submitted": 0,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 0,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 23.576,
+              "process_cpu_ms": 6.068,
+              "guest_busy_cpu_ms": 10.0,
+              "vdb": {
+                "read_bytes": 0,
+                "read_ops": 0,
+                "write_bytes": 770048,
+                "write_ops": 61
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 7402864,
+              "bytes_skipped_verified_pair": 8388608,
+              "bytes_submitted": 0,
+              "directory_operations": 11,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 1,
+              "hints_added": 0,
+              "ioctl_calls": 0,
+              "limited": false
+            },
+            "cost": {
+              "wall_ms": 24.07,
+              "process_cpu_ms": 5.919,
+              "guest_busy_cpu_ms": 0.0,
+              "vdb": {
+                "read_bytes": 0,
+                "read_ops": 0,
+                "write_bytes": 770048,
+                "write_ops": 60
+              }
+            }
+          }
+        ],
+        "worker_totals": {
+          "bytes_submitted": 0,
+          "bytes_accepted": 0,
+          "bytes_skipped_mapped_shared": 32568688,
+          "bytes_skipped_verified_pair": 33554432,
+          "ioctl_calls": 0
+        },
+        "through_flush": {
+          "wall_ms": 105.944,
+          "process_cpu_ms": 25.382,
+          "guest_busy_cpu_ms": 20.0,
+          "vdb": {
+            "read_bytes": 167936,
+            "read_ops": 17,
+            "write_bytes": 3080192,
+            "write_ops": 242
+          }
+        },
+        "settle_remount": {
+          "wall_ms": 18.339,
+          "process_cpu_ms": 1.766,
+          "guest_busy_cpu_ms": 0.0,
+          "vdb": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "through_remount": {
+          "wall_ms": 124.283,
+          "process_cpu_ms": 27.148,
+          "guest_busy_cpu_ms": 20.0,
+          "vdb": {
+            "read_bytes": 376832,
+            "read_ops": 32,
+            "write_bytes": 3080192,
+            "write_ops": 242
+          }
+        },
+        "settled_allocation": {
+          "data": 33640448,
+          "metadata": 720896,
+          "system": 32768,
+          "total": 34394112
+        },
+        "fiemap": [
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          },
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          }
+        ]
+      }
+    },
+    {
+      "arm": "skip",
+      "position": 3,
+      "verified": true,
+      "kernel": "7.2.15-4-omarchy",
+      "fixture_sha256": "35b8f5ebf00e7d75cc0056f55f6bd8352c89597227c772469d34df8c3ddfb9c5",
+      "file_bytes": 66123120,
+      "counter_control": {
+        "write_and_remount": {
+          "wall_ms": 25.936,
+          "process_cpu_ms": 4.35,
+          "guest_busy_cpu_ms": 20.0,
+          "vdb": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 1355776,
+            "write_ops": 25
+          }
+        },
+        "read": {
+          "wall_ms": 5.267,
+          "process_cpu_ms": 1.426,
+          "guest_busy_cpu_ms": 0.0,
+          "vdb": {
+            "read_bytes": 1048576,
+            "read_ops": 1,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "empty_allocation": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768,
+        "total": 327680
+      },
+      "before_first_allocation": {
+        "data": 67239936,
+        "metadata": 819200,
+        "system": 32768,
+        "total": 68091904
+      },
+      "before_first_fiemap": [
+        {
+          "extents": 265,
+          "encoded_logical_bytes": 33554432,
+          "shared_flag_logical_bytes": 0
+        },
+        {
+          "extents": 265,
+          "encoded_logical_bytes": 33554432,
+          "shared_flag_logical_bytes": 0
+        }
+      ],
+      "first": {
+        "passes": [
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 41,
+              "donor_checks": 1,
+              "files_checked": 2,
+              "hint_matches": 0,
+              "hints_added": 1,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 779.884,
+              "process_cpu_ms": 60.52,
+              "guest_busy_cpu_ms": 100.0,
+              "vdb": {
+                "read_bytes": 17383424,
+                "read_ops": 4229,
+                "write_bytes": 2547712,
+                "write_ops": 212
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 539.066,
+              "process_cpu_ms": 47.916,
+              "guest_busy_cpu_ms": 80.0,
+              "vdb": {
+                "read_bytes": 17301504,
+                "read_ops": 4224,
+                "write_bytes": 1228800,
+                "write_ops": 87
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 972.48,
+              "process_cpu_ms": 75.181,
+              "guest_busy_cpu_ms": 220.0,
+              "vdb": {
+                "read_bytes": 17317888,
+                "read_ops": 4225,
+                "write_bytes": 1097728,
+                "write_ops": 79
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 15791472,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 15791472,
+              "directory_operations": 11,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 1,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": false
+            },
+            "cost": {
+              "wall_ms": 727.696,
+              "process_cpu_ms": 60.277,
+              "guest_busy_cpu_ms": 160.0,
+              "vdb": {
+                "read_bytes": 15335424,
+                "read_ops": 3744,
+                "write_bytes": 933888,
+                "write_ops": 69
+              }
+            }
+          }
+        ],
+        "worker_totals": {
+          "bytes_submitted": 66123120,
+          "bytes_accepted": 66123120,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_skipped_verified_pair": 0,
+          "ioctl_calls": 16
+        },
+        "through_flush": {
+          "wall_ms": 3019.799,
+          "process_cpu_ms": 244.906,
+          "guest_busy_cpu_ms": 560.0,
+          "vdb": {
+            "read_bytes": 67338240,
+            "read_ops": 16422,
+            "write_bytes": 5808128,
+            "write_ops": 447
+          }
+        },
+        "settle_remount": {
+          "wall_ms": 25.724,
+          "process_cpu_ms": 14.656,
+          "guest_busy_cpu_ms": 20.0,
+          "vdb": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "through_remount": {
+          "wall_ms": 3045.523,
+          "process_cpu_ms": 259.562,
+          "guest_busy_cpu_ms": 580.0,
+          "vdb": {
+            "read_bytes": 67547136,
+            "read_ops": 16437,
+            "write_bytes": 5808128,
+            "write_ops": 447
+          }
+        },
+        "settled_allocation": {
+          "data": 33640448,
+          "metadata": 720896,
+          "system": 32768,
+          "total": 34394112
+        },
+        "fiemap": [
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          },
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          }
+        ]
+      },
+      "next_scan_reset": {
+        "wall_ms": 42.831,
+        "process_cpu_ms": 3.893,
+        "guest_busy_cpu_ms": 0.0,
+        "vdb": {
+          "read_bytes": 241664,
+          "read_ops": 20,
+          "write_bytes": 761856,
+          "write_ops": 58
+        }
+      },
+      "memo_state_before_second": {
+        "rows": 8,
+        "sha256": "3e88edf7b39700f84eccb5177eddcb28015d39e6b84c3aeb84203273c3200b88",
+        "keys_sha256": "9773b729dd6920168979c425a9238758204b88b24aa125de670f7b2ab2353a23"
+      },
+      "memo_state_after_second": {
+        "rows": 8,
+        "sha256": "4b63bee0fdb0db5cb7c02e206ccfe3a599dd7ee774e0f4286d1753b21b4bfdab",
+        "keys_sha256": "9773b729dd6920168979c425a9238758204b88b24aa125de670f7b2ab2353a23"
+      },
+      "before_second_allocation": {
+        "data": 33640448,
+        "metadata": 720896,
+        "system": 32768,
+        "total": 34394112
+      },
+      "second": {
+        "passes": [
+          {
+            "worker": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 8388608,
+              "bytes_skipped_verified_pair": 8388608,
+              "bytes_submitted": 0,
+              "directory_operations": 41,
+              "donor_checks": 1,
+              "files_checked": 2,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 0,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 37.328,
+              "process_cpu_ms": 7.136,
+              "guest_busy_cpu_ms": 10.0,
+              "vdb": {
+                "read_bytes": 151552,
+                "read_ops": 16,
+                "write_bytes": 770048,
+                "write_ops": 61
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 8388608,
+              "bytes_skipped_verified_pair": 8388608,
+              "bytes_submitted": 0,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 0,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 27.675,
+              "process_cpu_ms": 6.134,
+              "guest_busy_cpu_ms": 10.0,
+              "vdb": {
+                "read_bytes": 16384,
+                "read_ops": 1,
+                "write_bytes": 770048,
+                "write_ops": 60
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 8388608,
+              "bytes_skipped_verified_pair": 8388608,
+              "bytes_submitted": 0,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 0,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 26.117,
+              "process_cpu_ms": 5.939,
+              "guest_busy_cpu_ms": 20.0,
+              "vdb": {
+                "read_bytes": 0,
+                "read_ops": 0,
+                "write_bytes": 770048,
+                "write_ops": 61
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 0,
+              "bytes_skipped_mapped_shared": 7402864,
+              "bytes_skipped_verified_pair": 8388608,
+              "bytes_submitted": 0,
+              "directory_operations": 11,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 1,
+              "hints_added": 0,
+              "ioctl_calls": 0,
+              "limited": false
+            },
+            "cost": {
+              "wall_ms": 29.432,
+              "process_cpu_ms": 6.018,
+              "guest_busy_cpu_ms": 0.0,
+              "vdb": {
+                "read_bytes": 0,
+                "read_ops": 0,
+                "write_bytes": 770048,
+                "write_ops": 60
+              }
+            }
+          }
+        ],
+        "worker_totals": {
+          "bytes_submitted": 0,
+          "bytes_accepted": 0,
+          "bytes_skipped_mapped_shared": 32568688,
+          "bytes_skipped_verified_pair": 33554432,
+          "ioctl_calls": 0
+        },
+        "through_flush": {
+          "wall_ms": 121.136,
+          "process_cpu_ms": 26.07,
+          "guest_busy_cpu_ms": 40.0,
+          "vdb": {
+            "read_bytes": 167936,
+            "read_ops": 17,
+            "write_bytes": 3080192,
+            "write_ops": 242
+          }
+        },
+        "settle_remount": {
+          "wall_ms": 12.018,
+          "process_cpu_ms": 1.695,
+          "guest_busy_cpu_ms": 0.0,
+          "vdb": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "through_remount": {
+          "wall_ms": 133.154,
+          "process_cpu_ms": 27.765,
+          "guest_busy_cpu_ms": 40.0,
+          "vdb": {
+            "read_bytes": 376832,
+            "read_ops": 32,
+            "write_bytes": 3080192,
+            "write_ops": 242
+          }
+        },
+        "settled_allocation": {
+          "data": 33640448,
+          "metadata": 720896,
+          "system": 32768,
+          "total": 34394112
+        },
+        "fiemap": [
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          },
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          }
+        ]
+      }
+    },
+    {
+      "arm": "baseline",
+      "position": 4,
+      "verified": true,
+      "kernel": "7.2.15-4-omarchy",
+      "fixture_sha256": "35b8f5ebf00e7d75cc0056f55f6bd8352c89597227c772469d34df8c3ddfb9c5",
+      "file_bytes": 66123120,
+      "counter_control": {
+        "write_and_remount": {
+          "wall_ms": 22.59,
+          "process_cpu_ms": 2.037,
+          "guest_busy_cpu_ms": 10.0,
+          "vdb": {
+            "read_bytes": 176128,
+            "read_ops": 13,
+            "write_bytes": 1355776,
+            "write_ops": 25
+          }
+        },
+        "read": {
+          "wall_ms": 4.947,
+          "process_cpu_ms": 0.821,
+          "guest_busy_cpu_ms": 0.0,
+          "vdb": {
+            "read_bytes": 1048576,
+            "read_ops": 1,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      },
+      "empty_allocation": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768,
+        "total": 327680
+      },
+      "before_first_allocation": {
+        "data": 67239936,
+        "metadata": 819200,
+        "system": 32768,
+        "total": 68091904
+      },
+      "before_first_fiemap": [
+        {
+          "extents": 265,
+          "encoded_logical_bytes": 33554432,
+          "shared_flag_logical_bytes": 0
+        },
+        {
+          "extents": 265,
+          "encoded_logical_bytes": 33554432,
+          "shared_flag_logical_bytes": 0
+        }
+      ],
+      "first": {
+        "passes": [
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 41,
+              "donor_checks": 1,
+              "files_checked": 2,
+              "hint_matches": 0,
+              "hints_added": 1,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 767.533,
+              "process_cpu_ms": 72.335,
+              "guest_busy_cpu_ms": 140.0,
+              "vdb": {
+                "read_bytes": 17383424,
+                "read_ops": 4229,
+                "write_bytes": 2547712,
+                "write_ops": 212
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 675.779,
+              "process_cpu_ms": 58.707,
+              "guest_busy_cpu_ms": 110.0,
+              "vdb": {
+                "read_bytes": 17301504,
+                "read_ops": 4224,
+                "write_bytes": 1253376,
+                "write_ops": 88
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 497.425,
+              "process_cpu_ms": 47.065,
+              "guest_busy_cpu_ms": 70.0,
+              "vdb": {
+                "read_bytes": 17317888,
+                "read_ops": 4225,
+                "write_bytes": 1187840,
+                "write_ops": 84
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 15791472,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 15791472,
+              "directory_operations": 11,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 1,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": false
+            },
+            "cost": {
+              "wall_ms": 469.819,
+              "process_cpu_ms": 47.298,
+              "guest_busy_cpu_ms": 60.0,
+              "vdb": {
+                "read_bytes": 15335424,
+                "read_ops": 3744,
+                "write_bytes": 1024000,
+                "write_ops": 74
+              }
+            }
+          }
+        ],
+        "worker_totals": {
+          "bytes_submitted": 66123120,
+          "bytes_accepted": 66123120,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_skipped_verified_pair": 0,
+          "ioctl_calls": 16
+        },
+        "through_flush": {
+          "wall_ms": 2411.224,
+          "process_cpu_ms": 226.47,
+          "guest_busy_cpu_ms": 380.0,
+          "vdb": {
+            "read_bytes": 67338240,
+            "read_ops": 16422,
+            "write_bytes": 6012928,
+            "write_ops": 458
+          }
+        },
+        "settle_remount": {
+          "wall_ms": 25.157,
+          "process_cpu_ms": 14.997,
+          "guest_busy_cpu_ms": 20.0,
+          "vdb": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "through_remount": {
+          "wall_ms": 2436.381,
+          "process_cpu_ms": 241.467,
+          "guest_busy_cpu_ms": 400.0,
+          "vdb": {
+            "read_bytes": 67547136,
+            "read_ops": 16437,
+            "write_bytes": 6012928,
+            "write_ops": 458
+          }
+        },
+        "settled_allocation": {
+          "data": 33632256,
+          "metadata": 720896,
+          "system": 32768,
+          "total": 34385920
+        },
+        "fiemap": [
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          },
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          }
+        ]
+      },
+      "next_scan_reset": {
+        "wall_ms": 44.896,
+        "process_cpu_ms": 4.39,
+        "guest_busy_cpu_ms": 10.0,
+        "vdb": {
+          "read_bytes": 245760,
+          "read_ops": 21,
+          "write_bytes": 761856,
+          "write_ops": 58
+        }
+      },
+      "memo_state_before_second": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "memo_state_after_second": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "before_second_allocation": {
+        "data": 33632256,
+        "metadata": 720896,
+        "system": 32768,
+        "total": 34385920
+      },
+      "second": {
+        "passes": [
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 41,
+              "donor_checks": 1,
+              "files_checked": 2,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 2149.668,
+              "process_cpu_ms": 89.858,
+              "guest_busy_cpu_ms": 310.0,
+              "vdb": {
+                "read_bytes": 17465344,
+                "read_ops": 4237,
+                "write_bytes": 827392,
+                "write_ops": 62
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 1028.671,
+              "process_cpu_ms": 64.649,
+              "guest_busy_cpu_ms": 160.0,
+              "vdb": {
+                "read_bytes": 17301504,
+                "read_ops": 4224,
+                "write_bytes": 794624,
+                "write_ops": 60
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 16777216,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 16777216,
+              "directory_operations": 2,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 0,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": true
+            },
+            "cost": {
+              "wall_ms": 784.215,
+              "process_cpu_ms": 53.996,
+              "guest_busy_cpu_ms": 110.0,
+              "vdb": {
+                "read_bytes": 17317888,
+                "read_ops": 4225,
+                "write_bytes": 794624,
+                "write_ops": 60
+              }
+            }
+          },
+          {
+            "worker": {
+              "bytes_accepted": 15791472,
+              "bytes_skipped_mapped_shared": 0,
+              "bytes_skipped_verified_pair": 0,
+              "bytes_submitted": 15791472,
+              "directory_operations": 11,
+              "donor_checks": 1,
+              "files_checked": 1,
+              "hint_matches": 1,
+              "hints_added": 0,
+              "ioctl_calls": 4,
+              "large_max_window_bytes": 4194304,
+              "limited": false
+            },
+            "cost": {
+              "wall_ms": 732.443,
+              "process_cpu_ms": 50.797,
+              "guest_busy_cpu_ms": 130.0,
+              "vdb": {
+                "read_bytes": 15335424,
+                "read_ops": 3744,
+                "write_bytes": 794624,
+                "write_ops": 60
+              }
+            }
+          }
+        ],
+        "worker_totals": {
+          "bytes_submitted": 66123120,
+          "bytes_accepted": 66123120,
+          "bytes_skipped_mapped_shared": 0,
+          "bytes_skipped_verified_pair": 0,
+          "ioctl_calls": 16
+        },
+        "through_flush": {
+          "wall_ms": 4695.641,
+          "process_cpu_ms": 260.279,
+          "guest_busy_cpu_ms": 710.0,
+          "vdb": {
+            "read_bytes": 67420160,
+            "read_ops": 16430,
+            "write_bytes": 3211264,
+            "write_ops": 242
+          }
+        },
+        "settle_remount": {
+          "wall_ms": 26.608,
+          "process_cpu_ms": 16.105,
+          "guest_busy_cpu_ms": 20.0,
+          "vdb": {
+            "read_bytes": 208896,
+            "read_ops": 15,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        },
+        "through_remount": {
+          "wall_ms": 4722.249,
+          "process_cpu_ms": 276.384,
+          "guest_busy_cpu_ms": 730.0,
+          "vdb": {
+            "read_bytes": 67629056,
+            "read_ops": 16445,
+            "write_bytes": 3211264,
+            "write_ops": 242
+          }
+        },
+        "settled_allocation": {
+          "data": 33632256,
+          "metadata": 720896,
+          "system": 32768,
+          "total": 34385920
+        },
+        "fiemap": [
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          },
+          {
+            "extents": 265,
+            "encoded_logical_bytes": 33554432,
+            "shared_flag_logical_bytes": 66123120
+          }
+        ]
+      }
+    }
+  ]
+}
