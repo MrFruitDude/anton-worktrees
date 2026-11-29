@@ -11,12 +11,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "monitor-app"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "direct"))
 import bootstrap_index as bootstrap
 import run as standalone
 
 root = Path(os.environ["STRATA_HOME"]).parent
 receipt_file = root / "receipt.json"
 paths = root / "paths.nul"
+
+
+original_git = bootstrap.git
 
 
 def issue(repo, *args, **kwargs):
@@ -64,25 +68,43 @@ def certify():
         )
 
 
-if sys.argv[1] == "certify":
-    certify()
-elif receipt_file.exists():
+def post(wt):
     before = time.monotonic_ns()
     receipt = json.loads(receipt_file.read_text())
     bundle = Path(receipt["bundle"])
     receipt["identity"] = tuple(receipt["identity"])
-    (wt,) = [
-        Path(p)
-        for p in sys.argv[2:]
-        if Path(p).is_absolute()
-        and Path(p).parent == root / "profile/worktrees/fixture"
-    ]
-    original_git = bootstrap.git
     bootstrap.git = issue
+    token_observation = {}
+    if cli := os.environ.get("ANTON_BENCH_TOKEN_CLIENT"):
+        from issue import obtain
+
+        def query(repo, admin):
+            extension, timing = obtain(
+                cli, repo, admin, bootstrap.native_token, bootstrap.git
+            )
+            token_observation.update(timing)
+            return extension, timing
+
+        standalone.native_token = query
     result = standalone.install(
         wt, bundle, receipt, Path(os.environ["PROOF_EXE"]), paths
     )
+    if token_observation:
+        result["token_query"] = token_observation
     result["helper_body_ms"] = (time.monotonic_ns() - before) / 1e6
     with (root / "handoff.jsonl").open("a") as log:
         print(json.dumps(result), file=log)
     assert result["installed"], result
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "certify":
+        certify()
+    elif receipt_file.exists():
+        (wt,) = [
+            Path(p)
+            for p in sys.argv[2:]
+            if Path(p).is_absolute()
+            and Path(p).parent == root / "profile/worktrees/fixture"
+        ]
+        post(wt)

@@ -27,6 +27,12 @@ def profile_config(a, root, home, env):
         private_config.write_bytes(client_file.read_bytes())
         with client_file.open("a") as stream:
             stream.write("[core]\n\tfsmonitor = true\n")
+            if getattr(a, "apfs_device", False):
+                # A provider may clone its own repositories in the disposable
+                # home. Keep their daemons outside this checkout benchmark.
+                ignored = home / "provider.gitconfig"
+                ignored.write_text("[core]\n\tfsmonitor = false\n")
+                stream.write(f'[includeIf "gitdir:{home}/"]\n\tpath = {ignored}\n')
         materializer["GIT_CONFIG_GLOBAL"] = str(private_config)
     return materializer
 
@@ -38,9 +44,13 @@ def prepare(a, root, shim, env):
     (shim / "git").unlink()
     helper = HERE / "helper.py"
     env.update(PROOF_EXE=str(a.proof), PYTHONPATH=os.environ["PYTHONPATH"])
+    if a.use_direct:
+        env["ANTON_BENCH_TOKEN_CLIENT"] = str(a.direct_token)
     # The test setting applies only to commands issued through this disposable adapter.
     # The release handles worktree creation with its usual native-Git settings.
     # A real install would need an explicit user opt-in and native integration.
+    if a.inline:
+        env["ANTON_BENCH_INLINE"] = "1"
     if a.variant == "service":
         helper = HERE / "service.py"
         a.service = subprocess.Popen(
@@ -62,6 +72,10 @@ case " $* " in
 esac
 exec NATIVE -c core.fsmonitor=true "$@"
 """
+    if a.inline:
+        script = script.replace(
+            "exec PYTHON HELPER post", "exec " + shlex.quote(str(a.notify))
+        )
     if a.client_monitor:
         script = script.replace(
             "PATH=RELEASE_PATH RELEASE_GIT",

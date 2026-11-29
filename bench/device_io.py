@@ -47,7 +47,7 @@ def mac_stats(registry, bsd):
             stats = node.get("Statistics", {})
             if (all(key in stats for key in MAC_KEYS) and
                 any(child.get("BSD Name") == bsd and child.get("Whole") is True
-                    for child in descendants(node))):
+                    for child in node.get("IORegistryEntryChildren", []))):
                 matches.append(dict(zip(KEYS, (stats[key] for key in MAC_KEYS))))
     if len(matches) != 1:
         raise ValueError(f"expected one block driver for {bsd}, found {len(matches)}")

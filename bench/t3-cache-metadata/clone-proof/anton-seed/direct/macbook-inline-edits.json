@@ -1,0 +1,229 @@
+{
+  "t3_sha256": "d87544dd9f34ec6337c74e01a684a2dd97de10f75b37e9d8f8d4d7aca5c2a1fe",
+  "anton_sha256": "9df7c7412c5bd1b185e5dccf791e13247bc976107e2fd3fbbf603a1d2c05cb31",
+  "status": "COMPLETE",
+  "client_monitor": true,
+  "profiles": [
+    {
+      "block": 0,
+      "arm": "inline",
+      "requests": [
+        {
+          "index": 0,
+          "rpc_ms": 1311.427209,
+          "status_ms": 35.459792,
+          "verified_hit": false,
+          "refresh": [
+            {
+              "ms": 575.397,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "6001",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "rpc_ms": 608.423292,
+          "status_ms": 24.956,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 5.44,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "rpc_ms": 501.280917,
+          "status_ms": 25.257,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 5.007,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "rpc_ms": 499.289584,
+          "status_ms": 25.184083,
+          "verified_hit": true,
+          "refresh": [
+            {
+              "ms": 14.384,
+              "alternate_index": false,
+              "exit": 0,
+              "counters": {
+                "refresh/sum_lstat": "0",
+                "refresh/sum_scan": "0"
+              }
+            }
+          ]
+        }
+      ],
+      "readiness_ms": 1311.615791,
+      "handoffs": [
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 31.576,
+            "reasons": []
+          },
+          "daemon_ms": 15.022708,
+          "token_ms": 10.713292000000001,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 15.022708,
+            "token_ms": 10.713292000000001,
+            "source": "socket",
+            "elapsed_ms": 25.73725
+          },
+          "helper_body_ms": 83.695708
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 29.114,
+            "reasons": []
+          },
+          "daemon_ms": 12.02775,
+          "token_ms": 11.175375,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 12.02775,
+            "token_ms": 11.175375,
+            "source": "socket",
+            "elapsed_ms": 23.203834
+          },
+          "helper_body_ms": 63.337292
+        },
+        {
+          "proof": {
+            "code": 0,
+            "files": 6001,
+            "fallback": 0,
+            "ms": 31.022,
+            "reasons": []
+          },
+          "daemon_ms": 11.305292,
+          "token_ms": 16.335833,
+          "installed": true,
+          "token_query": {
+            "daemon_ms": 11.305292,
+            "token_ms": 16.335833,
+            "source": "socket",
+            "elapsed_ms": 27.641709
+          },
+          "helper_body_ms": 69.204625
+        }
+      ],
+      "monitor_epochs": [
+        {
+          "had_token": false,
+          "wrote_token": true,
+          "same_daemon": null,
+          "full_invalidation": true
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        },
+        {
+          "had_token": true,
+          "wrote_token": true,
+          "same_daemon": true,
+          "full_invalidation": false
+        }
+      ],
+      "warm_receipts": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "restored_mtime_detected": {
+        "monitor": true,
+        "default": true
+      },
+      "full_fixture_verified": true,
+      "independent_edit_verified": true,
+      "immediate_edits": [
+        {
+          "config": [],
+          "detected": true,
+          "oracle_detected": true,
+          "shared_before_edit": true,
+          "shared_after_restore": false
+        },
+        {
+          "config": [
+            "-c",
+            "core.trustctime=false"
+          ],
+          "detected": true,
+          "oracle_detected": true,
+          "shared_before_edit": true,
+          "shared_after_restore": false
+        },
+        {
+          "config": [
+            "-c",
+            "core.checkStat=minimal"
+          ],
+          "detected": true,
+          "oracle_detected": true,
+          "shared_before_edit": true,
+          "shared_after_restore": false
+        }
+      ]
+    }
+  ]
+}

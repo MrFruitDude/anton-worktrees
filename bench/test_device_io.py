@@ -22,6 +22,15 @@ class DeviceIoTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mac_stats(registry, "disk9")
 
+    def test_virtual_disk_does_not_charge_parent_device(self):
+        keys = ("Bytes (Read)", "Operations (Read)", "Bytes (Write)", "Operations (Write)")
+        virtual = {"Statistics": dict.fromkeys(keys, 7), "IORegistryEntryChildren": [
+            {"BSD Name": "disk5", "Whole": True}]}
+        physical = {"Statistics": dict.fromkeys(keys, 100), "IORegistryEntryChildren": [
+            {"BSD Name": "disk0", "Whole": True, "IORegistryEntryChildren": [virtual]}]}
+        self.assertEqual(mac_stats([physical], "disk5")["read_bytes"], 7)
+        self.assertEqual(mac_stats([physical], "disk0")["read_bytes"], 100)
+
     def test_detects_counter_reset(self):
         before = linux_stats("3 0 64 0 2 0 2048")
         with self.assertRaises(RuntimeError):

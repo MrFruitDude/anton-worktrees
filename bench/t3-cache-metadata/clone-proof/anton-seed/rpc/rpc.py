@@ -4,7 +4,9 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 import checks
@@ -74,11 +76,28 @@ def validate_after_edit(row, arm, head, cases):
         request["observed_cache_hit"] = hit
 
 
+@contextmanager
+def profile_folder(args):
+    if args.apfs_device:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "direct"))
+        from device_trial import image_profile
+
+        with image_profile() as profile:
+            yield profile
+    else:
+        with tempfile.TemporaryDirectory(dir=args.scratch) as folder:
+            yield Path(folder), None
+
+
 def main():
     p = argparse.ArgumentParser()
     for name in ("t3", "rust", "fixture-repo", "proof", "output", "scratch"):
         p.add_argument("--" + name, type=lambda x: Path(x).resolve(), required=True)
+    p.add_argument("--direct-token", type=lambda x: Path(x).resolve())
+    p.add_argument("--notify", type=lambda x: Path(x).resolve())
     p.add_argument("--watcher", type=lambda x: Path(x).resolve())
+    p.add_argument("--apfs-device", action="store_true")
+    p.add_argument("--browser-assets", type=lambda x: Path(x).resolve())
     p.add_argument("--immediate-edit", action="store_true")
     p.add_argument("--status-trace", action="store_true")
     p.add_argument("--client-monitor", action="store_true")
@@ -94,6 +113,16 @@ def main():
         False,
         4,
     )
+    if a.browser_assets:
+        if a.apfs_device or a.immediate_edit:
+            p.error("run browser timings separately from device and edit controls")
+        a.skip_browser = False
+        a.rounds = 16
+        a.chromium = str(
+            a.browser_assets
+            / "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"
+        )
+        a.chromedriver = a.browser_assets / "chromedriver-mac-arm64/chromedriver"
     assert measured.sha(a.t3) == checks.SHA256["t3"]
     result = {
         "t3_sha256": measured.sha(a.t3),
@@ -102,6 +131,11 @@ def main():
         "client_monitor": a.client_monitor,
         "profiles": [],
     }
+    if a.browser_assets:
+        result["browser"] = {
+            "chrome": measured.output(a.chromium, "--version"),
+            "driver": measured.output(a.chromedriver, "--version"),
+        }
     assert (
         result["anton_sha256"]
         == "9df7c7412c5bd1b185e5dccf791e13247bc976107e2fd3fbbf603a1d2c05cb31"
@@ -112,7 +146,18 @@ def main():
             "the released adapter declines a monitor-enabled repo; compare service and builtin"
         )
     for block, order in enumerate(a.orders.split(";")):
-        for a.variant in order.split(","):
+        for route in order.split(","):
+            a.use_direct = route in ("direct", "inline")
+            a.variant = "service" if a.use_direct else route
+            a.inline = route == "inline"
+            if a.inline and (a.notify is None or not a.notify.is_file()):
+                raise ValueError("inline route requires a compiled --notify client")
+            if a.use_direct and (
+                a.direct_token is None or not a.direct_token.is_file()
+            ):
+                raise ValueError(
+                    "direct route requires a compiled --direct-token client"
+                )
             arm = (
                 "builtin"
                 if a.variant in ("builtin", "resident", "watcher")
@@ -121,13 +166,12 @@ def main():
             if a.variant == "stock":
                 arm = "stock"
             a.edit_cases = []
-            with tempfile.TemporaryDirectory(dir=a.scratch) as d:
-                root = Path(d)
+            with profile_folder(a) as (root, sample):
                 try:
                     row = measured.trial(a, root, arm, None)
                     print(
                         "warm receipts",
-                        a.variant,
+                        route,
                         row["warm_command_output"],
                         flush=True,
                     )
@@ -194,6 +238,10 @@ def main():
                         assert len(handoffs) == 3 and all(
                             h["installed"] for h in handoffs
                         )
+                    if a.use_direct:
+                        assert all(
+                            h["token_query"]["source"] == "socket" for h in handoffs
+                        ), "direct token query fell back to Git"
                     stats = {}
                     for entry in events:
                         if entry.get("key") in (
@@ -248,7 +296,7 @@ def main():
                     result["profiles"].append(
                         {
                             "block": block,
-                            "arm": a.variant,
+                            "arm": route,
                             "requests": requests,
                             "readiness_ms": row[
                                 "after_first_response_to_cache_observed_ms"
@@ -257,6 +305,7 @@ def main():
                             "monitor_epochs": monitor_epochs,
                             "warm_receipts": row["warm_command_output"],
                             "restored_mtime_detected": edit_status,
+                            "final_file_allocation": row["creates"][-1]["storage"],
                             "full_fixture_verified": True,
                             "independent_edit_verified": True,
                         }
@@ -275,6 +324,13 @@ def main():
                     if a.immediate_edit:
                         assert len(a.edit_cases) == 3
                         result["profiles"][-1]["immediate_edits"] = a.edit_cases
+                    if a.browser_assets:
+                        for label, count in [("cold", 4), ("warm", a.rounds)]:
+                            assert len(row[label]) == count
+                            result["profiles"][-1][label + "_opens"] = [
+                                {"thread": obs["thread"], "ms": obs["ms"]}
+                                for obs in row[label]
+                            ]
                     if a.variant == "watcher":
                         log = root / "watcher.jsonl"
                         result["profiles"][-1]["watcher_events"] = (
@@ -285,7 +341,7 @@ def main():
                     a.output.write_text(json.dumps(result, indent=2) + "\n")
                     print(
                         block,
-                        a.variant,
+                        route,
                         [round(r["rpc_ms"]) for r in requests],
                         flush=True,
                     )
@@ -295,9 +351,20 @@ def main():
                     ):
                         a.service.terminate()
                         a.service.wait(timeout=10)
+                    home = (
+                        root.parent.parent / "home" if a.apfs_device else root / "home"
+                    )
+                    provider_sockets = home.glob(
+                        ".codex/.tmp/plugins-clone-*/.git/fsmonitor--daemon.ipc"
+                    )
                     for wt in [
                         root / "fixture",
                         *(root / "profile/worktrees/fixture").glob("*"),
+                        *(
+                            sock.parent.parent
+                            for sock in provider_sockets
+                            if sock.is_socket()
+                        ),
                     ]:
                         if wt.is_dir():
                             subprocess.run(
@@ -306,7 +373,11 @@ def main():
                                 check=False,
                                 timeout=10,
                             )
-                    if (root / "anton").exists():
+                    if sample is not None:
+                        if sys.exc_info()[0] is None:
+                            result["profiles"][-1]["device"] = sample(arm)
+                            a.output.write_text(json.dumps(result, indent=2) + "\n")
+                    elif (root / "anton").exists():
                         subprocess.run(
                             [a.rust, "clear-seeds"],
                             env={
