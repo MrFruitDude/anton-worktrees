@@ -49,7 +49,9 @@ Existing worktrees stay usable.
 
 ## Benchmarks
 
-In release measurements, twelve Btrfs worktrees dominated by identical compiled Rust dependencies retained 246.1 MB stock vs 22.3 MB with the worker (11.02×), with about 8% more device writes. On a separate 128 MiB binary fixture, prepared CLI create dropped from 277 to 42 ms, while create + first status went from 982 to 1,426 ms. Runs also recorded 96 successful warm T3 thread opens with mixed latency. See [Alpha.5 measurements](bench/results/package-alpha5/README.md).
+On the released alpha.5 optional Linux Btrfs Cargo worker, replaying all 1,480 eligible Rust build outputs from 12 repository worktrees across two reversed pairs on fresh zstd-compressed Btrfs volumes used 353 MB with Anton versus 890 to 892 MB stock, 60% less. Cold maintenance read 649 MB and wrote 82 to 83 MB. A separate scaling fixture dominated by four copied Rust outputs per tree reached 11.02× less storage. See [Mixed worktrees](bench/cargo-outputs/mixed/README.md) and [Duplicate-heavy fixture](bench/cargo-outputs/large/README.md).
+
+On a separate 128 MiB binary fixture, prepared CLI create dropped from 277 to 42 ms, while create + first status went from 982 to 1,426 ms. Runs also recorded 96 successful warm T3 thread opens with mixed latency. See [Alpha.5 measurements](bench/results/package-alpha5/README.md).
 
 ![Earlier RC1 comparison on the public T3 server corpus](bench/figures/t3-native-cache.png)
 

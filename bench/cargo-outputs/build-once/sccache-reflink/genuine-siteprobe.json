@@ -1,0 +1,212 @@
+{
+  "policy": "sccache",
+  "initial_stats": {
+    "compile_requests": 1,
+    "requests_unsupported_compiler": 0,
+    "requests_not_compile": 0,
+    "requests_not_cacheable": 1,
+    "requests_executed": 0,
+    "cache_errors": {
+      "counts": {},
+      "adv_counts": {}
+    },
+    "cache_hits": {
+      "counts": {},
+      "adv_counts": {}
+    },
+    "cache_misses": {
+      "counts": {},
+      "adv_counts": {}
+    },
+    "cache_timeouts": 0,
+    "cache_read_errors": 0,
+    "non_cacheable_compilations": 0,
+    "forced_recaches": 0,
+    "cache_write_errors": 0,
+    "cache_writes": 0,
+    "cache_write_duration": {
+      "secs": 0,
+      "nanos": 0
+    },
+    "cache_read_hit_duration": {
+      "secs": 0,
+      "nanos": 0
+    },
+    "compilations": 0,
+    "compiler_write_duration": {
+      "secs": 0,
+      "nanos": 0
+    },
+    "compile_fails": 0,
+    "not_cached": {
+      "missing input": 1
+    },
+    "dist_compiles": {},
+    "dist_errors": 0,
+    "multi_level": null
+  },
+  "checkouts": [
+    {
+      "tree": "a",
+      "reported": "<fixture>/a/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+      "expected_cargo_out_dir": "<fixture>/a/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+      "passed": true,
+      "units": [
+        {
+          "target": "build-script-build",
+          "kind": [
+            "custom-build"
+          ],
+          "fresh": false
+        },
+        {
+          "target": "siteprobe",
+          "kind": [
+            "lib"
+          ],
+          "fresh": false
+        },
+        {
+          "target": "consumer",
+          "kind": [
+            "bin"
+          ],
+          "fresh": false
+        }
+      ],
+      "stats": {
+        "compile_requests": 7,
+        "requests_unsupported_compiler": 0,
+        "requests_not_compile": 0,
+        "requests_not_cacheable": 6,
+        "requests_executed": 1,
+        "cache_errors": {
+          "counts": {},
+          "adv_counts": {}
+        },
+        "cache_hits": {
+          "counts": {},
+          "adv_counts": {}
+        },
+        "cache_misses": {
+          "counts": {
+            "Rust": 1
+          },
+          "adv_counts": {
+            "rust": 1
+          }
+        },
+        "cache_timeouts": 0,
+        "cache_read_errors": 0,
+        "non_cacheable_compilations": 0,
+        "forced_recaches": 0,
+        "cache_write_errors": 0,
+        "cache_writes": 1,
+        "cache_write_duration": {
+          "secs": 0,
+          "nanos": 306661
+        },
+        "cache_read_hit_duration": {
+          "secs": 0,
+          "nanos": 0
+        },
+        "compilations": 1,
+        "compiler_write_duration": {
+          "secs": 0,
+          "nanos": 18843600
+        },
+        "compile_fails": 0,
+        "not_cached": {
+          "missing input": 3,
+          "-": 1,
+          "crate-type (bin)": 2
+        },
+        "dist_compiles": {},
+        "dist_errors": 0,
+        "multi_level": null
+      }
+    },
+    {
+      "tree": "b",
+      "reported": "<fixture>/b/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+      "expected_cargo_out_dir": "<fixture>/b/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+      "passed": true,
+      "units": [
+        {
+          "target": "build-script-build",
+          "kind": [
+            "custom-build"
+          ],
+          "fresh": false
+        },
+        {
+          "target": "siteprobe",
+          "kind": [
+            "lib"
+          ],
+          "fresh": false
+        },
+        {
+          "target": "consumer",
+          "kind": [
+            "bin"
+          ],
+          "fresh": false
+        }
+      ],
+      "stats": {
+        "compile_requests": 13,
+        "requests_unsupported_compiler": 0,
+        "requests_not_compile": 0,
+        "requests_not_cacheable": 11,
+        "requests_executed": 2,
+        "cache_errors": {
+          "counts": {},
+          "adv_counts": {}
+        },
+        "cache_hits": {
+          "counts": {},
+          "adv_counts": {}
+        },
+        "cache_misses": {
+          "counts": {
+            "Rust": 2
+          },
+          "adv_counts": {
+            "rust": 2
+          }
+        },
+        "cache_timeouts": 0,
+        "cache_read_errors": 0,
+        "non_cacheable_compilations": 0,
+        "forced_recaches": 0,
+        "cache_write_errors": 0,
+        "cache_writes": 2,
+        "cache_write_duration": {
+          "secs": 0,
+          "nanos": 566111
+        },
+        "cache_read_hit_duration": {
+          "secs": 0,
+          "nanos": 0
+        },
+        "compilations": 2,
+        "compiler_write_duration": {
+          "secs": 0,
+          "nanos": 37127932
+        },
+        "compile_fails": 0,
+        "not_cached": {
+          "-": 2,
+          "crate-type (bin)": 4,
+          "missing input": 5
+        },
+        "dist_compiles": {},
+        "dist_errors": 0,
+        "multi_level": null
+      }
+    }
+  ],
+  "sha256": "abb4252ecf8e403e4383fa64773607a213cb5f3679efc8bed0a0872994f44e89",
+  "status": "complete"
+}

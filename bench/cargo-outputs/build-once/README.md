@@ -54,6 +54,8 @@ Stock wrote 399.2 to 399.6 MB and recorded zero data-device reads. The private-c
 
 A separate build-script control showed exactly why unrestricted reuse changes behavior. A vendored Rust dependency recorded Cargo's output directory in its library. Stock Cargo returned the destination worktree's path. The cloned library returned the seed's path, even though Cargo reported the dependency fresh. The control that detected the custom build script and let Cargo rebuild locally returned the expected path. In the same fixture, sccache missed the cache in both worktrees and produced the correct worktree-specific paths. This limits automatic reuse of arbitrary Cargo intermediates. [Compiler-cache control](sccache-path/README.md) [Control and measured fallback](relocation.json) · [Reproduce](relocation.py)
 
+A subsequent Linux prototype waited for sccache itself to decide which Rust builds were reusable. It restored two compiled objects from verified, sealed copies on Btrfs. Median warm builds improved in both reversed pairs. Paying for the first restore and creating the sealed copies made the first four hits slower in both pairs. The path-sensitive builds compiled normally and reported each worktree’s own output path. [Verified compiler-cache integration](sccache-reflink/README.md)
+
 ## Reproduce
 
 Use a disposable directory on Btrfs and a local registry cache containing the locked crate archives. Set `CARGO` to the compiler toolchain's Cargo executable and `REGISTRY_HOME` to the existing Cargo home. The runners copy registry inputs into a temporary home. From this directory run

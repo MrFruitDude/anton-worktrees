@@ -1,0 +1,277 @@
+--- a/src/compiler/compiler.rs
++++ b/src/compiler/compiler.rs
+@@ -13,6 +13,10 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++#[cfg(target_os = "linux")]
++#[path = "reflink_experiment.rs"]
++mod reflink_experiment;
++
+ use crate::cache::{Cache, CacheWrite, DecompressionFailure, FileObjectSource, Storage};
+ use crate::compiler::args::*;
+ use crate::compiler::c::{CCompiler, CCompilerKind};
+@@ -692,6 +696,20 @@
+                 };
+ 
+                 let hit = CompileResult::CacheHit(duration);
++                #[cfg(target_os = "linux")]
++                let reflink = (self.language() == Language::Rust)
++                    .then(reflink_experiment::active)
++                    .flatten()
++                    .zip(entry.local_generation.clone());
++                #[cfg(target_os = "linux")]
++                if let Some((root, generation)) = &reflink {
++                    if reflink_experiment::try_clone(root, &key, generation, &filtered_outputs)
++                        || (reflink_experiment::populate(root, &key, *generation, &mut entry, &filtered_outputs)
++                            && reflink_experiment::try_clone(root, &key, generation, &filtered_outputs))
++                    {
++                        return Ok((hit, output));
++                    }
++                }
+                 match entry.extract_objects(filtered_outputs, &pool).await {
+                     Ok(()) => Ok(CacheLookupResult::Success(hit, output)),
+                     Err(e) => {
+@@ -847,6 +865,10 @@
+                 // entry. We'll get the result back elsewhere.
+                 let future = async move {
+                     let start = Instant::now();
++                    #[cfg(target_os = "linux")]
++                    if reflink_experiment::active().is_some() {
++                        reflink_experiment::invalidate(&key);
++                    }
+                     match storage.put(&key, entry).await {
+                         Ok(_) => {
+                             debug!("[{}]: Stored in cache successfully!", out_pretty2);
+--- a/src/cache/cache_io.rs
++++ b/src/cache/cache_io.rs
+@@ -74,6 +74,8 @@
+ /// Data stored in the compiler cache.
+ pub struct CacheRead {
+     zip: ZipArchive<Box<dyn ReadSeek>>,
++    #[cfg(target_os = "linux")]
++    pub(crate) local_generation: Option<blake3::Hash>,
+ }
+ 
+ /// Represents a failure to decompress stored object data.
+@@ -101,7 +103,11 @@
+         };
+         let z = ZipArchive::with_config(config, Box::new(reader) as Box<dyn ReadSeek>)
+             .context("Failed to parse cache entry")?;
+-        Ok(CacheRead { zip: z })
++        Ok(CacheRead {
++            zip: z,
++            #[cfg(target_os = "linux")]
++            local_generation: None,
++        })
+     }
+ 
+     /// Get an object from this cache entry at `name` and write it to `to`.
+--- a/src/cache/disk.rs
++++ b/src/cache/disk.rs
+@@ -107,6 +107,30 @@
+ 
+         self.pool
+             .spawn_blocking(move || {
++                #[cfg(target_os = "linux")]
++                if rw_mode == CacheMode::ReadWrite
++                    && std::env::var_os("SCCACHE_EXPERIMENT_REFLINK_DIR").is_some()
++                {
++                    let mut file = match lru.lock().unwrap().get_or_init()?.get_file(&path) {
++                        Ok(file) => file,
++                        Err(LruError::FileNotInCache) => return Ok(Cache::Miss),
++                        Err(error) => return Err(error.into()),
++                    };
++                    const MAX_EXPERIMENT_ARCHIVE: u64 = 64 << 20;
++                    if file.metadata()?.len() <= MAX_EXPERIMENT_ARCHIVE {
++                        use std::io::{Cursor, Seek};
++                        let mut snapshot = Vec::new();
++                        (&mut file).take(MAX_EXPERIMENT_ARCHIVE + 1).read_to_end(&mut snapshot)?;
++                        if snapshot.len() as u64 <= MAX_EXPERIMENT_ARCHIVE {
++                            let generation = blake3::hash(&snapshot);
++                            let mut hit = CacheRead::from(Cursor::new(snapshot))?;
++                            hit.local_generation = Some(generation);
++                            return Ok(Cache::Hit(hit));
++                        }
++                        file.rewind()?;
++                    }
++                    return Ok(Cache::Hit(CacheRead::from(file)?));
++                }
+                 let io = match open_entry(lru.lock().unwrap().get_or_init()?, &path, rw_mode) {
+                     Ok(f) => f,
+                     Err(LruError::FileNotInCache) => {
+--- /dev/null
++++ b/src/compiler/reflink_experiment.rs
+@@ -0,0 +1,172 @@
++// Linux-only local proof. Enabled only in a disposable daemon with a private sidecar path.
++#![cfg(target_os = "linux")]
++use crate::cache::{CacheRead, FileObjectSource};
++use std::fs::{File, OpenOptions, Permissions};
++use std::io::{self, Write};
++use std::os::fd::AsRawFd;
++use std::os::unix::fs::{MetadataExt, OpenOptionsExt, PermissionsExt};
++use std::path::Path;
++use std::sync::{Arc, LazyLock, Mutex};
++use tempfile::{NamedTempFile, TempDir};
++
++#[derive(Clone)]
++struct Object {
++    slot: String,
++    file: std::path::PathBuf,
++    length: u64,
++    mode: u32,
++    root: [u8; 32],
++}
++#[derive(Clone)]
++struct Entry {
++    key: String,
++    generation: blake3::Hash,
++    items: Vec<Object>,
++    _staging: Arc<TempDir>,
++}
++static OBJECTS: LazyLock<Mutex<Option<Entry>>> = LazyLock::new(|| Mutex::new(None));
++
++pub fn active() -> Option<std::path::PathBuf> {
++    let path = std::path::PathBuf::from(std::env::var_os("SCCACHE_EXPERIMENT_REFLINK_DIR")?);
++    let info = path.symlink_metadata().ok()?;
++    if info.is_dir() && info.mode() & 0o777 == 0o700 {
++        Some(path)
++    } else {
++        None
++    }
++}
++
++pub fn invalidate(key: &str) {
++    let mut entry = OBJECTS.lock().unwrap();
++    if entry.as_ref().is_some_and(|current| current.key == key) {
++        entry.take();
++    }
++}
++
++fn must(result: libc::c_int) -> io::Result<()> {
++    if result < 0 { Err(io::Error::last_os_error()) } else { Ok(()) }
++}
++
++fn clone(src: &File, dst: &File) -> io::Result<()> {
++    must(unsafe { libc::ioctl(dst.as_raw_fd(), 0x40049409, src.as_raw_fd()) })
++}
++
++fn verity(file: &File) -> io::Result<[u8; 32]> {
++    #[repr(C)]
++    struct Digest { algorithm: u16, size: u16, bytes: [u8; 32] }
++    let mut digest = Digest { algorithm: 0, size: 32, bytes: [0; 32] };
++    must(unsafe { libc::ioctl(file.as_raw_fd(), 0xc0046686u64, &mut digest) })?;
++    if digest.algorithm != 1 || digest.size != 32 {
++        return Err(io::Error::other("invalid seal digest"));
++    }
++    Ok(digest.bytes)
++}
++
++struct CappedWrite<'a> {
++    file: &'a mut File,
++    remaining: u64,
++}
++
++impl Write for CappedWrite<'_> {
++    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
++        if bytes.len() as u64 > self.remaining {
++            return Err(io::Error::other("expanded cache objects exceed fixture bound"));
++        }
++        let written = self.file.write(bytes)?;
++        self.remaining -= written as u64;
++        Ok(written)
++    }
++
++    fn flush(&mut self) -> io::Result<()> {
++        self.file.flush()
++    }
++}
++
++fn stage(
++    root: &Path,
++    key: &str,
++    generation: blake3::Hash,
++    archive: &mut CacheRead,
++    out: &[FileObjectSource],
++) -> anyhow::Result<Entry> {
++    let staging = Arc::new(tempfile::tempdir_in(root)?);
++    let mut remaining = 64 << 20;
++    let mut items = Vec::new();
++    for (index, output) in out.iter().enumerate() {
++        let mut pending = NamedTempFile::new_in(staging.path())?;
++        let mut writer = CappedWrite { file: pending.as_file_mut(), remaining };
++        let mode = archive.get_object(&output.key, &mut writer)?.unwrap_or(0o600);
++        remaining = writer.remaining;
++        pending.as_file().sync_all()?;
++        let path = staging.path().join(index.to_string());
++        drop(pending.persist(&path)?);
++        let file = File::open(&path)?;
++        let mut opts = [0u64; 16];
++        opts[0] = 1 | (1u64 << 32); // version=1, SHA-256
++        opts[1] = 4096;
++        must(unsafe { libc::ioctl(file.as_raw_fd(), 0x40806685u64, &opts) })?;
++        let root = verity(&file)?;
++        file.sync_all()?;
++        items.push(Object { slot: output.key.clone(), file: path, length: file.metadata()?.len(), mode, root });
++    }
++    File::open(staging.path())?.sync_all()?;
++    Ok(Entry { key: key.to_owned(), generation, items, _staging: staging })
++}
++
++pub fn populate(
++    root: &Path,
++    key: &str,
++    generation: blake3::Hash,
++    archive: &mut CacheRead,
++    out: &[FileObjectSource],
++) -> bool {
++    if let Ok(entry) = stage(root, key, generation, archive, out) {
++        *OBJECTS.lock().unwrap() = Some(entry);
++        event(root, "populate");
++        true
++    } else {
++        false
++    }
++}
++
++pub fn try_clone(root: &Path, key: &str, generation: &blake3::Hash, out: &[FileObjectSource]) -> bool {
++    let Some(entry) = OBJECTS.lock().unwrap().clone() else { return false; };
++    if entry.key != key || entry.items.len() != out.len() { return false; }
++    let staged = (|| -> io::Result<_> {
++        let mut staged = Vec::new();
++        if &entry.generation != generation {
++            return Err(io::Error::other("archive bytes changed"));
++        }
++        for destination in out {
++            let item = entry.items.iter().find(|item| item.slot == destination.key)
++                .ok_or_else(|| io::Error::other("output slot changed"))?;
++            let donor = OpenOptions::new().read(true).custom_flags(libc::O_NOFOLLOW).open(&item.file)?;
++            if verity(&donor)? != item.root || donor.metadata()?.len() != item.length {
++                return Err(io::Error::other("seal mismatch"));
++            }
++            let file = NamedTempFile::new_in(destination.path.parent().ok_or_else(|| io::Error::other("invalid output parent"))?)?;
++            clone(&donor, file.as_file())?;
++            if file.as_file().metadata()?.len() != item.length {
++                return Err(io::Error::other("length mismatch"));
++            }
++            file.as_file().set_permissions(Permissions::from_mode(item.mode & 0o7777))?;
++            staged.push((file, &destination.path));
++        }
++        Ok(staged)
++    })();
++    if let Ok(staged) = staged {
++        if staged.into_iter().all(|(tmp, path)| tmp.persist(path).is_ok()) {
++            event(root, "clone");
++            return true;
++        }
++    }
++    event(root, "fallback");
++    false
++}
++
++fn event(root: &Path, event: &str) {
++    use std::io::Write;
++    if let Ok(mut log) = OpenOptions::new().append(true).create(true).open(root.join("witness")) {
++        let _ = writeln!(log, "{event}");
++    }
++}

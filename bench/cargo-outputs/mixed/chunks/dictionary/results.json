@@ -1,0 +1,363 @@
+{
+  "state": "COMPLETE",
+  "tool_sha256": "d372e2a14ccfb692e138c92328f631c2e92bc5054c91e1131b9cea1cc6644449",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "files": 1480,
+  "unique_files": 415,
+  "logical_bytes": 2661710220,
+  "zstd_library": "1.5.7",
+  "runs": [
+    {
+      "case": "gear16-base",
+      "target": 16384,
+      "archive_sha256": "04782c868755b3f2d0e8685a259907f714d23e2a5ca71eb6a07d73950210de7e",
+      "pack": {
+        "bytes": 124138550,
+        "dictionary_bytes": 0,
+        "dictionary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "files": 1480,
+        "level": 3,
+        "logical": 2661710220,
+        "pack_s": 29.909601479,
+        "payload": 123093331,
+        "sample_bytes": 0,
+        "sample_count": 0,
+        "train_s": 1.44e-07,
+        "unique_chunks": 13580,
+        "unique_recipes": 415,
+        "cpu_s": 28.964357000000003,
+        "process_s": 29.93951590100187,
+        "cumulative_peak_rss_kib": 525404
+      },
+      "verify": {
+        "files_verified": 1480,
+        "native_read": {
+          "p50_us": 1.042,
+          "p95_us": 1.201
+        },
+        "open_ms": 8.897051,
+        "packed_advised_cold_read": {
+          "p50_us": 41.876,
+          "p95_us": 255.129
+        },
+        "packed_read": {
+          "p50_us": 42.604,
+          "p95_us": 85.58
+        },
+        "reads_verified": 1024,
+        "verify_s": 14.40031887,
+        "cpu_s": 14.265666999999995,
+        "process_s": 14.600914387992816,
+        "cumulative_peak_rss_kib": 525404
+      }
+    },
+    {
+      "case": "gear16-dict",
+      "target": 16384,
+      "archive_sha256": "a2b33d09375e1abe89ddf4faf275798df764079c7873d5f9cc140a6c79357369",
+      "pack": {
+        "bytes": 122531013,
+        "dictionary_bytes": 114688,
+        "dictionary_sha256": "78e6a4e4e8eb63bbc1ee7a6c774fd13b695e6cae33cee5846a91a1139c540df5",
+        "files": 1480,
+        "level": 3,
+        "logical": 2661710220,
+        "pack_s": 31.326675865,
+        "payload": 121371346,
+        "sample_bytes": 7184384,
+        "sample_count": 7016,
+        "train_s": 0.683934389,
+        "unique_chunks": 13580,
+        "unique_recipes": 415,
+        "cpu_s": 30.897871,
+        "process_s": 31.35990985200624,
+        "cumulative_peak_rss_kib": 525824
+      },
+      "verify": {
+        "files_verified": 1480,
+        "native_read": {
+          "p50_us": 1.231,
+          "p95_us": 1.752
+        },
+        "open_ms": 6.913177,
+        "packed_advised_cold_read": {
+          "p50_us": 48.906,
+          "p95_us": 299.678
+        },
+        "packed_read": {
+          "p50_us": 46.989,
+          "p95_us": 100.759
+        },
+        "reads_verified": 1024,
+        "verify_s": 16.993233024,
+        "cpu_s": 14.60435099999999,
+        "process_s": 17.266506326996023,
+        "cumulative_peak_rss_kib": 525824
+      }
+    },
+    {
+      "case": "gear4-base",
+      "target": 4096,
+      "archive_sha256": "1d7022f851ebc35c172c586b7686085dea5a63fc2759eee49b061dfa6df184c7",
+      "pack": {
+        "bytes": 119613887,
+        "dictionary_bytes": 0,
+        "dictionary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "files": 1480,
+        "level": 3,
+        "logical": 2661710220,
+        "pack_s": 29.528989756,
+        "payload": 116353607,
+        "sample_bytes": 0,
+        "sample_count": 0,
+        "train_s": 1.42e-07,
+        "unique_chunks": 50617,
+        "unique_recipes": 415,
+        "cpu_s": 29.156692000000007,
+        "process_s": 29.56320323800901,
+        "cumulative_peak_rss_kib": 525824
+      },
+      "verify": {
+        "files_verified": 1480,
+        "native_read": {
+          "p50_us": 1.014,
+          "p95_us": 1.206
+        },
+        "open_ms": 19.695599,
+        "packed_advised_cold_read": {
+          "p50_us": 23.094,
+          "p95_us": 273.063
+        },
+        "packed_read": {
+          "p50_us": 19.295,
+          "p95_us": 37.457
+        },
+        "reads_verified": 1024,
+        "verify_s": 16.715117938,
+        "cpu_s": 15.224544999999976,
+        "process_s": 16.987348082999233,
+        "cumulative_peak_rss_kib": 525824
+      }
+    },
+    {
+      "case": "gear4-dict",
+      "target": 4096,
+      "archive_sha256": "05010122cee037aeb154db39c0cdfb7468fa879106f05b737940864e8293f147",
+      "pack": {
+        "bytes": 120679407,
+        "dictionary_bytes": 114688,
+        "dictionary_sha256": "78e6a4e4e8eb63bbc1ee7a6c774fd13b695e6cae33cee5846a91a1139c540df5",
+        "files": 1480,
+        "level": 3,
+        "logical": 2661710220,
+        "pack_s": 32.36948181,
+        "payload": 117303413,
+        "sample_bytes": 7184384,
+        "sample_count": 7016,
+        "train_s": 0.792664407,
+        "unique_chunks": 50617,
+        "unique_recipes": 415,
+        "cpu_s": 30.439891000000035,
+        "process_s": 32.41588109199074,
+        "cumulative_peak_rss_kib": 525824
+      },
+      "verify": {
+        "files_verified": 1480,
+        "native_read": {
+          "p50_us": 1.072,
+          "p95_us": 1.381
+        },
+        "open_ms": 334.167372,
+        "packed_advised_cold_read": {
+          "p50_us": 19.054,
+          "p95_us": 1840.309
+        },
+        "packed_read": {
+          "p50_us": 17.185,
+          "p95_us": 35.288
+        },
+        "reads_verified": 1024,
+        "verify_s": 18.05334084,
+        "cpu_s": 15.364770000000005,
+        "process_s": 19.74769210102386,
+        "cumulative_peak_rss_kib": 525824
+      }
+    },
+    {
+      "case": "gear8-12-dict",
+      "target": 8192,
+      "archive_sha256": "d57afab993a00b0edef9b2e57f1b75b779dd456d9de24269bbd93b79e89833d7",
+      "pack": {
+        "bytes": 109412717,
+        "dictionary_bytes": 114688,
+        "dictionary_sha256": "78e6a4e4e8eb63bbc1ee7a6c774fd13b695e6cae33cee5846a91a1139c540df5",
+        "files": 1480,
+        "level": 12,
+        "logical": 2661710220,
+        "pack_s": 70.052129568,
+        "payload": 107405998,
+        "sample_bytes": 7184384,
+        "sample_count": 7016,
+        "train_s": 0.765791613,
+        "unique_chunks": 27920,
+        "unique_recipes": 415,
+        "cpu_s": 59.33721499999999,
+        "process_s": 70.09082561399555,
+        "cumulative_peak_rss_kib": 525824
+      },
+      "verify": {
+        "files_verified": 1480,
+        "native_read": {
+          "p50_us": 1.035,
+          "p95_us": 1.173
+        },
+        "open_ms": 11.480864,
+        "packed_advised_cold_read": {
+          "p50_us": 26.326,
+          "p95_us": 61.331
+        },
+        "packed_read": {
+          "p50_us": 27.437,
+          "p95_us": 54.929
+        },
+        "reads_verified": 1024,
+        "verify_s": 14.990223509,
+        "cpu_s": 14.748628000000005,
+        "process_s": 15.132072200009134,
+        "cumulative_peak_rss_kib": 525824
+      }
+    },
+    {
+      "case": "gear16-12-dict",
+      "target": 16384,
+      "archive_sha256": "d56de2adf3b57cc02af37e7b2e3c3b36dd83fa80406f724222b8ac4fa2d3fff7",
+      "pack": {
+        "bytes": 112285955,
+        "dictionary_bytes": 114688,
+        "dictionary_sha256": "78e6a4e4e8eb63bbc1ee7a6c774fd13b695e6cae33cee5846a91a1139c540df5",
+        "files": 1480,
+        "level": 12,
+        "logical": 2661710220,
+        "pack_s": 61.492224737,
+        "payload": 111128421,
+        "sample_bytes": 7184384,
+        "sample_count": 7016,
+        "train_s": 0.719672598,
+        "unique_chunks": 13580,
+        "unique_recipes": 415,
+        "cpu_s": 58.20256900000004,
+        "process_s": 61.530268442991655,
+        "cumulative_peak_rss_kib": 525824
+      },
+      "verify": {
+        "files_verified": 1480,
+        "native_read": {
+          "p50_us": 1.105,
+          "p95_us": 1.279
+        },
+        "open_ms": 908.794028,
+        "packed_advised_cold_read": {
+          "p50_us": 44.516,
+          "p95_us": 104.576
+        },
+        "packed_read": {
+          "p50_us": 45.005,
+          "p95_us": 92.378
+        },
+        "reads_verified": 1024,
+        "verify_s": 15.927054468,
+        "cpu_s": 14.361394999999987,
+        "process_s": 17.025124548992608,
+        "cumulative_peak_rss_kib": 525824
+      }
+    },
+    {
+      "case": "gear16-12-base",
+      "target": 16384,
+      "archive_sha256": "1f573ed4a7978fab8ce16c749420ae0e810a257d2a927d5e436a35fc4e6cca12",
+      "pack": {
+        "bytes": 115675687,
+        "dictionary_bytes": 0,
+        "dictionary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "files": 1480,
+        "level": 12,
+        "logical": 2661710220,
+        "pack_s": 52.195809442,
+        "payload": 114632226,
+        "sample_bytes": 0,
+        "sample_count": 0,
+        "train_s": 1.34e-07,
+        "unique_chunks": 13580,
+        "unique_recipes": 415,
+        "cpu_s": 51.596252000000035,
+        "process_s": 52.23394796298817,
+        "cumulative_peak_rss_kib": 525824
+      },
+      "verify": {
+        "files_verified": 1480,
+        "native_read": {
+          "p50_us": 1.101,
+          "p95_us": 1.345
+        },
+        "open_ms": 6.263376999999999,
+        "packed_advised_cold_read": {
+          "p50_us": 45.557,
+          "p95_us": 325.797
+        },
+        "packed_read": {
+          "p50_us": 43.389,
+          "p95_us": 86.174
+        },
+        "reads_verified": 1024,
+        "verify_s": 14.165733152,
+        "cpu_s": 14.266020999999988,
+        "process_s": 14.381982935010456,
+        "cumulative_peak_rss_kib": 525824
+      }
+    },
+    {
+      "case": "gear4-12-dict",
+      "target": 4096,
+      "archive_sha256": "db72ece8ffa11367fcf2a1efb23445d51d775471313e2643d9fd57c46b541f77",
+      "pack": {
+        "bytes": 109040467,
+        "dictionary_bytes": 114688,
+        "dictionary_sha256": "78e6a4e4e8eb63bbc1ee7a6c774fd13b695e6cae33cee5846a91a1139c540df5",
+        "files": 1480,
+        "level": 12,
+        "logical": 2661710220,
+        "pack_s": 54.583085802,
+        "payload": 105672845,
+        "sample_bytes": 7184384,
+        "sample_count": 7016,
+        "train_s": 0.699226345,
+        "unique_chunks": 50617,
+        "unique_recipes": 415,
+        "cpu_s": 54.14524600000001,
+        "process_s": 54.64398512200569,
+        "cumulative_peak_rss_kib": 525824
+      },
+      "verify": {
+        "files_verified": 1480,
+        "native_read": {
+          "p50_us": 1.119,
+          "p95_us": 2.0
+        },
+        "open_ms": 1458.1728819999998,
+        "packed_advised_cold_read": {
+          "p50_us": 236.702,
+          "p95_us": 2875.057
+        },
+        "packed_read": {
+          "p50_us": 19.7,
+          "p95_us": 51.543
+        },
+        "reads_verified": 1024,
+        "verify_s": 41.100192803,
+        "cpu_s": 16.162832000000044,
+        "process_s": 44.012290693994146,
+        "cumulative_peak_rss_kib": 525824
+      }
+    }
+  ]
+}

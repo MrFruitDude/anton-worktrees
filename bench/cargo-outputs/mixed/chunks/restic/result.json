@@ -1,0 +1,192 @@
+{
+  "state": "COMPLETE",
+  "version": "restic 0.20.0 compiled with go1.27.4 on linux/amd64",
+  "binary_sha256": "c109579d3a1a4d26094bef5400ac5645fceb1043414c05f51b8fb48272001c72",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "runner_sha256": "a32e7decff38e90141655a4eccaadbb7c51c399bdb55cadedbb778e2450fe327",
+  "host_filesystem": "ext4 /mnt/data",
+  "network": "Linux isolated namespace, loopback only and no routes",
+  "initial_cache": "each staged file fsync and POSIX_FADV_DONTNEED before backup",
+  "runs": [
+    {
+      "compression": "auto",
+      "initialize": {
+        "wall_seconds": 2.7787745220120996,
+        "cpu_seconds": 2.388542,
+        "peak_rss_KiB": 95064
+      },
+      "backup": {
+        "wall_seconds": 23.111097404005704,
+        "cpu_seconds": 20.828812,
+        "peak_rss_KiB": 229504
+      },
+      "backup_summary": {
+        "message_type": "summary",
+        "files_new": 1480,
+        "files_changed": 0,
+        "files_unmodified": 0,
+        "dirs_new": 57,
+        "dirs_changed": 0,
+        "dirs_unmodified": 0,
+        "data_blobs": 1329,
+        "tree_blobs": 58,
+        "data_added": 782090895,
+        "data_added_packed": 204599165,
+        "total_files_processed": 1480,
+        "total_bytes_processed": 2661710220,
+        "total_duration": 23.059030863,
+        "backup_start": "2026-11-29T19:05:12.666183346Z",
+        "backup_end": "2026-11-29T19:05:35.725214209Z",
+        "snapshot_id": "0079b6bcb68b9d6c20628a7bb2d0d340b77a34916e22887a891a4bb935460905"
+      },
+      "repository": {
+        "totals": {
+          "regular_files": 18,
+          "file_bytes": 204668667,
+          "allocated_bytes": 205778944
+        },
+        "by_tree": {
+          ".": {
+            "regular_files": 0,
+            "file_bytes": 0,
+            "allocated_bytes": 4096
+          },
+          "locks": {
+            "regular_files": 0,
+            "file_bytes": 0,
+            "allocated_bytes": 4096
+          },
+          "config": {
+            "regular_files": 1,
+            "file_bytes": 155,
+            "allocated_bytes": 4096
+          },
+          "snapshots": {
+            "regular_files": 1,
+            "file_bytes": 386,
+            "allocated_bytes": 8192
+          },
+          "keys": {
+            "regular_files": 1,
+            "file_bytes": 445,
+            "allocated_bytes": 8192
+          },
+          "index": {
+            "regular_files": 1,
+            "file_bytes": 68408,
+            "allocated_bytes": 73728
+          },
+          "data": {
+            "regular_files": 14,
+            "file_bytes": 204599273,
+            "allocated_bytes": 205676544
+          }
+        }
+      },
+      "check": {
+        "wall_seconds": 2.3617942450218834,
+        "cpu_seconds": 3.7548099999999995,
+        "peak_rss_KiB": 70396
+      },
+      "restore": {
+        "wall_seconds": 74.06745142801083,
+        "cpu_seconds": 6.915645,
+        "peak_rss_KiB": 138760
+      },
+      "independent_restore_sha256_verification": {
+        "files": 1480,
+        "logical_bytes": 2661710220
+      }
+    },
+    {
+      "compression": "max",
+      "initialize": {
+        "wall_seconds": 2.738166760012973,
+        "cpu_seconds": 2.4752840000000003,
+        "peak_rss_KiB": 94324
+      },
+      "backup": {
+        "wall_seconds": 28.239078318001702,
+        "cpu_seconds": 48.282540999999995,
+        "peak_rss_KiB": 527432
+      },
+      "backup_summary": {
+        "message_type": "summary",
+        "files_new": 1480,
+        "files_changed": 0,
+        "files_unmodified": 0,
+        "dirs_new": 57,
+        "dirs_changed": 0,
+        "dirs_unmodified": 0,
+        "data_blobs": 1311,
+        "tree_blobs": 58,
+        "data_added": 793168292,
+        "data_added_packed": 195975931,
+        "total_files_processed": 1480,
+        "total_bytes_processed": 2661710220,
+        "total_duration": 28.165106245,
+        "backup_start": "2026-11-29T19:07:08.698847706Z",
+        "backup_end": "2026-11-29T19:07:36.863953939Z",
+        "snapshot_id": "f118344a03095826d1b5282cfc75afbab87f67dff51954c5ea4ec5dceca24223"
+      },
+      "repository": {
+        "totals": {
+          "regular_files": 17,
+          "file_bytes": 196045055,
+          "allocated_bytes": 197165056
+        },
+        "by_tree": {
+          ".": {
+            "regular_files": 0,
+            "file_bytes": 0,
+            "allocated_bytes": 4096
+          },
+          "locks": {
+            "regular_files": 0,
+            "file_bytes": 0,
+            "allocated_bytes": 4096
+          },
+          "config": {
+            "regular_files": 1,
+            "file_bytes": 155,
+            "allocated_bytes": 4096
+          },
+          "snapshots": {
+            "regular_files": 1,
+            "file_bytes": 385,
+            "allocated_bytes": 8192
+          },
+          "keys": {
+            "regular_files": 1,
+            "file_bytes": 445,
+            "allocated_bytes": 8192
+          },
+          "index": {
+            "regular_files": 1,
+            "file_bytes": 68031,
+            "allocated_bytes": 73728
+          },
+          "data": {
+            "regular_files": 13,
+            "file_bytes": 195976039,
+            "allocated_bytes": 197062656
+          }
+        }
+      },
+      "check": {
+        "wall_seconds": 2.5806547610263806,
+        "cpu_seconds": 3.805061,
+        "peak_rss_KiB": 112696
+      },
+      "restore": {
+        "wall_seconds": 73.39724043000024,
+        "cpu_seconds": 4.253639,
+        "peak_rss_KiB": 245264
+      },
+      "independent_restore_sha256_verification": {
+        "files": 1480,
+        "logical_bytes": 2661710220
+      }
+    }
+  ]
+}

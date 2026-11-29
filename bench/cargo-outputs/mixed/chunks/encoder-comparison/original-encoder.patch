@@ -1,0 +1,121 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -111,17 +111,6 @@
+     Sha256::digest(bytes).into()
+ }
+ 
+-// Reuse an existing file recipe only after comparing every source byte.
+-fn same_bytes(mut input: &[u8], recipe: &[u32], chunks: &[Vec<u8>]) -> bool {
+-    for &id in recipe {
+-        let Some(rest) = input.strip_prefix(chunks[id as usize].as_slice()) else {
+-            return false;
+-        };
+-        input = rest;
+-    }
+-    input.is_empty()
+-}
+-
+ fn pack(manifest: &Path, dest: &Path, policy: Policy, target: usize) -> Result<()> {
+     ensure!(target.is_power_of_two() && (1024..=1024 * 1024).contains(&target));
+     let start = Instant::now();
+@@ -134,7 +123,7 @@
+     let staging = tempfile::NamedTempFile::new_in(parent)?;
+     let mut writer = BufWriter::new(staging.as_file());
+     let mut dict: HashMap<[u8; 32], Vec<u32>> = HashMap::new();
+-    let mut file_recipes: HashMap<String, Vec<u32>> = HashMap::new();
++    let mut dedup_recipes = HashMap::new();
+     let mut originals: Vec<Vec<u8>> = vec![];
+     let mut index = Index::default();
+     let mut codec = zstd::bulk::Compressor::new(3)?;
+@@ -157,53 +146,45 @@
+                 "inventory entry changed"
+             );
+             logical += plaintext.len();
+-            let earlier = file_recipes.entry(file.sha256.clone()).or_default();
+-            let found = earlier
+-                .iter()
+-                .copied()
+-                .find(|id| same_bytes(&plaintext, &index.recipes[*id as usize], &originals));
+-            let recipe_id = if let Some(id) = found {
++            let mut bytes = plaintext.as_slice();
++            let mut recipe = Vec::new();
++            while !bytes.is_empty() {
++                let end = boundary(bytes, target, policy, &gear);
++                let (this, rest) = bytes.split_at(end);
++                bytes = rest;
++                let candidates = dict.entry(key(this)).or_default();
++                let found = candidates
++                    .iter()
++                    .copied()
++                    .find(|id| originals[*id as usize] == this);
++                let id = if let Some(id) = found {
++                    id
++                } else {
++                    let compressed = codec.compress(this)?;
++                    let stored = if compressed.len() < this.len() {
++                        compressed.as_slice()
++                    } else {
++                        this
++                    };
++                    writer.write_all(stored)?;
++                    let id = u32::try_from(index.chunks.len())?;
++                    candidates.push(id);
++                    index.chunks.push(Chunk {
++                        offset,
++                        stored: stored.len() as u32,
++                        raw: this.len() as u32,
++                    });
++                    offset += stored.len() as u64;
++                    originals.push(this.to_vec());
++                    id
++                };
++                recipe.push(id);
++            }
++            let recipe_id = *dedup_recipes.entry(recipe.clone()).or_insert_with(|| {
++                let id = index.recipes.len() as u32;
++                index.recipes.push(recipe);
+                 id
+-            } else {
+-                let mut bytes = plaintext.as_slice();
+-                let mut recipe = Vec::new();
+-                while !bytes.is_empty() {
+-                    let end = boundary(bytes, target, policy, &gear);
+-                    let (this, rest) = bytes.split_at(end);
+-                    bytes = rest;
+-                    let candidates = dict.entry(key(this)).or_default();
+-                    let found = candidates
+-                        .iter()
+-                        .copied()
+-                        .find(|id| originals[*id as usize] == this);
+-                    let id = if let Some(id) = found {
+-                        id
+-                    } else {
+-                        let compressed = codec.compress(this)?;
+-                        let stored = if compressed.len() < this.len() {
+-                            compressed.as_slice()
+-                        } else {
+-                            this
+-                        };
+-                        writer.write_all(stored)?;
+-                        let id = u32::try_from(index.chunks.len())?;
+-                        candidates.push(id);
+-                        index.chunks.push(Chunk {
+-                            offset,
+-                            stored: stored.len() as u32,
+-                            raw: this.len() as u32,
+-                        });
+-                        offset += stored.len() as u64;
+-                        originals.push(this.to_vec());
+-                        id
+-                    };
+-                    recipe.push(id);
+-                }
+-                let id = u32::try_from(index.recipes.len())?;
+-                index.recipes.push(recipe);
+-                earlier.push(id);
+-                id
+-            };
++            });
+             index.items.push(Item {
+                 path: format!("tree-{number:02}/{}", relative.display()),
+                 recipe: recipe_id,

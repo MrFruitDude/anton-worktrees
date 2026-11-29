@@ -1,0 +1,443 @@
+//! A bounded fixture study of independently readable compressed chunks.
+use anyhow::{bail, ensure, Context, Result};
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use sha2::{Digest, Sha256};
+use std::collections::{BTreeMap, HashMap};
+use std::fs::{File, OpenOptions};
+use std::io::{BufReader, BufWriter, Read, Seek, SeekFrom, Write};
+use std::os::unix::fs::{FileExt, OpenOptionsExt};
+use std::path::{Component, Path, PathBuf};
+use std::time::Instant;
+
+const MAGIC: &[u8; 8] = b"ANTLAB01";
+const MAX_FILE: usize = 256 << 20;
+
+#[derive(Deserialize)]
+struct InputFile {
+    bytes: usize,
+    sha256: String,
+}
+#[derive(Deserialize)]
+struct Tree {
+    root: PathBuf,
+    files: BTreeMap<PathBuf, InputFile>,
+}
+#[derive(Deserialize)]
+struct Inventory {
+    groups: Vec<Tree>,
+}
+
+#[derive(Serialize, Deserialize)]
+struct Chunk {
+    offset: u64,
+    stored: u32,
+    raw: u32,
+}
+#[derive(Serialize, Deserialize)]
+struct Item {
+    path: String,
+    recipe: u32,
+    bytes: usize,
+    sha256: String,
+}
+#[derive(Default, Serialize, Deserialize)]
+struct Index {
+    chunks: Vec<Chunk>,
+    recipes: Vec<Vec<u32>>,
+    items: Vec<Item>,
+}
+
+#[derive(Clone, Copy)]
+enum Policy {
+    Whole,
+    Fixed,
+    Gear,
+}
+impl Policy {
+    fn parse(s: &str) -> Result<Self> {
+        match s {
+            "whole" => Ok(Self::Whole),
+            "fixed" => Ok(Self::Fixed),
+            "gear" => Ok(Self::Gear),
+            _ => bail!("unknown chunk policy"),
+        }
+    }
+}
+
+// Deterministic SplitMix64 constants generate a byte-to-u64 gear table.
+fn gear_table() -> [u64; 256] {
+    let mut seed = 0_u64;
+    std::array::from_fn(|_| {
+        seed = seed.wrapping_add(0x9e3779b97f4a7c15);
+        let mut z = (seed ^ (seed >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
+        z ^ (z >> 31)
+    })
+}
+
+fn boundary(bytes: &[u8], target: usize, policy: Policy, gear: &[u64; 256]) -> usize {
+    match policy {
+        Policy::Whole => return bytes.len(),
+        Policy::Fixed => return bytes.len().min(target),
+        Policy::Gear => {}
+    }
+    let min = target / 4;
+    let max = (target * 4).min(bytes.len());
+    let mut roll = 0_u64;
+    for (pos, &byte) in bytes.iter().take(max).enumerate().skip(min) {
+        roll = roll.wrapping_shl(1).wrapping_add(gear[byte as usize]);
+        let mask = if pos < target {
+            target * 2 - 1
+        } else {
+            target / 2 - 1
+        };
+        if roll & mask as u64 == 0 {
+            return pos + 1;
+        }
+    }
+    max
+}
+
+fn source(path: &Path) -> Result<File> {
+    let mut options = OpenOptions::new();
+    options.read(true).custom_flags(libc::O_NOFOLLOW);
+    #[cfg(target_os = "linux")]
+    options.custom_flags(libc::O_NOFOLLOW | libc::O_NOATIME);
+    Ok(options.open(path)?)
+}
+
+fn key(bytes: &[u8]) -> [u8; 32] {
+    Sha256::digest(bytes).into()
+}
+
+// Reuse an existing file recipe only after comparing every source byte.
+fn same_bytes(mut input: &[u8], recipe: &[u32], chunks: &[Vec<u8>]) -> bool {
+    for &id in recipe {
+        let Some(rest) = input.strip_prefix(chunks[id as usize].as_slice()) else {
+            return false;
+        };
+        input = rest;
+    }
+    input.is_empty()
+}
+
+fn pack(manifest: &Path, dest: &Path, policy: Policy, target: usize) -> Result<()> {
+    ensure!(target.is_power_of_two() && (1024..=1024 * 1024).contains(&target));
+    let start = Instant::now();
+    let inventory: Inventory = serde_json::from_reader(BufReader::new(File::open(manifest)?))?;
+    ensure!(!dest.try_exists()?, "destination exists");
+    let parent = dest
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    let staging = tempfile::NamedTempFile::new_in(parent)?;
+    let mut writer = BufWriter::new(staging.as_file());
+    let mut dict: HashMap<[u8; 32], Vec<u32>> = HashMap::new();
+    let mut file_recipes: HashMap<String, Vec<u32>> = HashMap::new();
+    let mut originals: Vec<Vec<u8>> = vec![];
+    let mut index = Index::default();
+    let mut codec = zstd::bulk::Compressor::new(3)?;
+    let gear = gear_table();
+    let mut offset = 0u64;
+    let mut logical = 0;
+    for (number, tree) in inventory.groups.iter().enumerate() {
+        for (relative, file) in &tree.files {
+            ensure!(relative
+                .components()
+                .all(|c| matches!(c, Component::Normal(_))));
+            ensure!(file.bytes <= MAX_FILE);
+            let mut plaintext = Vec::with_capacity(file.bytes);
+            source(&tree.root.join(relative))?
+                .take((MAX_FILE + 1) as u64)
+                .read_to_end(&mut plaintext)?;
+            ensure!(
+                plaintext.len() == file.bytes
+                    && format!("{:x}", Sha256::digest(&plaintext)) == file.sha256,
+                "inventory entry changed"
+            );
+            logical += plaintext.len();
+            let earlier = file_recipes.entry(file.sha256.clone()).or_default();
+            let found = earlier
+                .iter()
+                .copied()
+                .find(|id| same_bytes(&plaintext, &index.recipes[*id as usize], &originals));
+            let recipe_id = if let Some(id) = found {
+                id
+            } else {
+                let mut bytes = plaintext.as_slice();
+                let mut recipe = Vec::new();
+                while !bytes.is_empty() {
+                    let end = boundary(bytes, target, policy, &gear);
+                    let (this, rest) = bytes.split_at(end);
+                    bytes = rest;
+                    let candidates = dict.entry(key(this)).or_default();
+                    let found = candidates
+                        .iter()
+                        .copied()
+                        .find(|id| originals[*id as usize] == this);
+                    let id = if let Some(id) = found {
+                        id
+                    } else {
+                        let compressed = codec.compress(this)?;
+                        let stored = if compressed.len() < this.len() {
+                            compressed.as_slice()
+                        } else {
+                            this
+                        };
+                        writer.write_all(stored)?;
+                        let id = u32::try_from(index.chunks.len())?;
+                        candidates.push(id);
+                        index.chunks.push(Chunk {
+                            offset,
+                            stored: stored.len() as u32,
+                            raw: this.len() as u32,
+                        });
+                        offset += stored.len() as u64;
+                        originals.push(this.to_vec());
+                        id
+                    };
+                    recipe.push(id);
+                }
+                let id = u32::try_from(index.recipes.len())?;
+                index.recipes.push(recipe);
+                earlier.push(id);
+                id
+            };
+            index.items.push(Item {
+                path: format!("tree-{number:02}/{}", relative.display()),
+                recipe: recipe_id,
+                bytes: file.bytes,
+                sha256: file.sha256.clone(),
+            });
+        }
+    }
+    serde_json::to_writer(&mut writer, &index)?;
+    writer.write_all(&offset.to_le_bytes())?;
+    writer.write_all(MAGIC)?;
+    writer.flush()?;
+    writer.get_ref().sync_all()?;
+    let archive_bytes = writer.get_ref().metadata()?.len();
+    drop(writer);
+    staging.persist_noclobber(dest)?;
+    File::open(parent)?.sync_all()?;
+    println!(
+        "{}",
+        json!({"files":index.items.len(),"unique_chunks":index.chunks.len(),"unique_recipes":index.recipes.len(),
+        "logical":logical,"payload":offset,"bytes":archive_bytes,"pack_s":start.elapsed().as_secs_f64()})
+    );
+    Ok(())
+}
+
+struct Archive {
+    file: File,
+    index: Index,
+    starts: Vec<Vec<usize>>,
+    codec: zstd::bulk::Decompressor<'static>,
+}
+
+impl Archive {
+    fn open(path: &Path) -> Result<Self> {
+        let mut file = File::open(path)?;
+        let trailer = file.seek(SeekFrom::End(-16))?;
+        let mut tail = [0; 16];
+        file.read_exact(&mut tail)?;
+        ensure!(&tail[8..] == MAGIC, "invalid trailer");
+        let offset = u64::from_le_bytes(tail[..8].try_into()?);
+        ensure!(
+            offset <= trailer && trailer - offset < 256 << 20,
+            "invalid index length"
+        );
+        file.seek(SeekFrom::Start(offset))?;
+        let index: Index =
+            serde_json::from_reader(BufReader::new((&mut file).take(trailer - offset)))?;
+        for chunk in &index.chunks {
+            ensure!(
+                chunk.raw != 0
+                    && chunk.raw as usize <= MAX_FILE
+                    && chunk.stored != 0
+                    && chunk.stored <= chunk.raw
+            );
+            ensure!(chunk
+                .offset
+                .checked_add(chunk.stored as u64)
+                .is_some_and(|end| end <= offset));
+        }
+        let mut starts = Vec::with_capacity(index.recipes.len());
+        for recipe in &index.recipes {
+            let mut offsets = vec![0_usize];
+            for &id in recipe {
+                let chunk = index
+                    .chunks
+                    .get(id as usize)
+                    .context("invalid chunk index")?;
+                let end = offsets
+                    .last()
+                    .unwrap()
+                    .checked_add(chunk.raw as usize)
+                    .context("size overflow")?;
+                ensure!(end <= MAX_FILE);
+                offsets.push(end);
+            }
+            starts.push(offsets);
+        }
+        for item in &index.items {
+            ensure!(starts.get(item.recipe as usize).and_then(|v| v.last()) == Some(&item.bytes));
+        }
+        Ok(Self {
+            file,
+            index,
+            starts,
+            codec: zstd::bulk::Decompressor::new()?,
+        })
+    }
+
+    fn read_at(&mut self, item_id: usize, offset: usize, len: usize) -> Result<Vec<u8>> {
+        let item = &self.index.items[item_id];
+        ensure!(offset <= item.bytes && len <= item.bytes - offset);
+        let recipe = &self.index.recipes[item.recipe as usize];
+        let offsets = &self.starts[item.recipe as usize];
+        let mut block = offsets.partition_point(|p| *p <= offset) - 1;
+        let mut out = Vec::with_capacity(len);
+        while out.len() < len {
+            let c = &self.index.chunks[recipe[block] as usize];
+            let mut stored = vec![0; c.stored as usize];
+            self.file.read_exact_at(&mut stored, c.offset)?;
+            let plain = if c.stored == c.raw {
+                stored
+            } else {
+                self.codec.decompress(&stored, c.raw as usize)?
+            };
+            ensure!(plain.len() == c.raw as usize);
+            let from = (offset + out.len()) - offsets[block];
+            let count = (len - out.len()).min(plain.len() - from);
+            out.extend_from_slice(&plain[from..from + count]);
+            block += 1;
+        }
+        Ok(out)
+    }
+}
+
+fn verify(path: &Path, manifest: &Path) -> Result<()> {
+    let loaded = Instant::now();
+    let mut archive = Archive::open(path)?;
+    let open_ms = loaded.elapsed().as_secs_f64() * 1000.;
+    let inventory: Inventory = serde_json::from_reader(BufReader::new(File::open(manifest)?))?;
+    let mut expected = Vec::new();
+    for (n, group) in inventory.groups.iter().enumerate() {
+        for (rel, record) in &group.files {
+            let item = archive
+                .index
+                .items
+                .get(expected.len())
+                .context("file missing from archive")?;
+            ensure!(
+                item.path == format!("tree-{n:02}/{}", rel.display())
+                    && item.sha256 == record.sha256
+                    && item.bytes == record.bytes,
+                "wrong archive entry"
+            );
+            expected.push((group.root.join(rel), record));
+        }
+    }
+    ensure!(
+        expected.len() == archive.index.items.len() && !expected.is_empty(),
+        "empty or inconsistent inventory"
+    );
+    let start = Instant::now();
+    for (i, (_, record)) in expected.iter().enumerate() {
+        let bytes = archive.read_at(i, 0, record.bytes)?;
+        ensure!(
+            format!("{:x}", Sha256::digest(bytes)) == record.sha256,
+            "file content changed"
+        );
+    }
+    let verified_s = start.elapsed().as_secs_f64();
+    let mut packed = Vec::new();
+    let mut normal = Vec::new();
+    let mut state = 0x2219_u64;
+    let mut next = || {
+        state = state
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        state
+    };
+    for turn in 0..1024 {
+        let i = (next() as usize) % expected.len();
+        let (path, rec) = &expected[i];
+        ensure!(
+            archive.index.items[i].sha256 == rec.sha256
+                && archive.index.items[i].bytes == rec.bytes
+        );
+        let len = 4096.min(rec.bytes);
+        let offset = (next() as usize) % (rec.bytes - len + 1);
+        let file = source(path)?;
+
+        let raw = || -> Result<_> {
+            let t = Instant::now();
+
+            let mut bytes = vec![0; len];
+            file.read_exact_at(&mut bytes, offset as u64)?;
+            Ok((t.elapsed().as_nanos(), bytes))
+        };
+        let mut read = || -> Result<_> {
+            let t = Instant::now();
+            let bytes = archive.read_at(i, offset, len)?;
+            Ok((t.elapsed().as_nanos(), bytes))
+        };
+        {
+            // Both measured reads start with precisely these file ranges cached.
+            let (_, ordinary) = raw()?;
+            let (_, archived) = read()?;
+            ensure!(ordinary == archived);
+        }
+        let (a, b) = if turn % 2 == 0 {
+            (raw()?, read()?)
+        } else {
+            let b = read()?;
+            (raw()?, b)
+        };
+        ensure!(a.1 == b.1);
+        normal.push(a.0);
+        packed.push(b.0);
+    }
+    let percentiles = |v: &mut Vec<u128>| {
+        v.sort_unstable();
+        json!({"p50_us":v[511] as f64/1000.,
+        "p95_us":v[972] as f64/1000.})
+    };
+    println!(
+        "{}",
+        json!({"files_verified":expected.len(),"verify_s":verified_s,"open_ms":open_ms,
+        "reads_verified":1024,"native_read":percentiles(&mut normal),"packed_read":percentiles(&mut packed)})
+    );
+    Ok(())
+}
+
+fn read_range(path: &Path, name: &str, offset: usize, len: usize) -> Result<()> {
+    let mut archive = Archive::open(path)?;
+    let id = archive
+        .index
+        .items
+        .iter()
+        .position(|item| item.path == name)
+        .context("unknown archive path")?;
+    let bytes = archive.read_at(id, offset, len)?;
+    std::io::stdout().lock().write_all(&bytes)?;
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    let a: Vec<_> = std::env::args().collect();
+    match a.get(1).map(String::as_str) {
+        Some("pack") if a.len() == 6 => pack(
+            a[2].as_ref(),
+            a[3].as_ref(),
+            Policy::parse(&a[4])?,
+            a[5].parse()?,
+        ),
+        Some("verify") if a.len() == 4 => verify(a[2].as_ref(), a[3].as_ref()),
+        Some("read") if a.len()==6 => read_range(a[2].as_ref(),&a[3],a[4].parse()?,a[5].parse()?),
+        _ => bail!("pack INVENTORY NEW_FILE whole|fixed|gear TARGET or verify ARCHIVE INVENTORY or read ARCHIVE NAME OFFSET LENGTH"),
+    }
+}
