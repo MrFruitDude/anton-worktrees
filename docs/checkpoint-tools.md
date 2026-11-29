@@ -2,7 +2,7 @@
 
 This research kit lets a Linux application reopen selected Cargo build artifacts through a read-only archive and private writable OverlayFS layers. Ordinary Git continues to own the worktree. Switching an existing layer requires a maintenance window with closed files. The installed Anton Worktrees service has its own release and runs independently.
 
-The mounted checkpoint is suitable for build outputs whose readers close before another process rewrites them. On Linux OverlayFS, a read-only shared memory mapping opened before a file is copied into its writable layer can keep showing the old bytes. Keep files requiring live mapping updates on the native filesystem. [Linux OverlayFS behavior](https://docs.kernel.org/filesystems/overlayfs.html#non-standard-behavior)
+The mounted checkpoint is suitable for build outputs whose readers close before another process rewrites them. On Linux OverlayFS, a read-only shared memory mapping opened before a file is copied into its writable layer can keep showing the old bytes. Use native storage for files requiring live mapping updates. In the tested alternative, pinning each selected file into its native writable layer before first open preserved mapping updates and hardlink identity on Btrfs and ext4. [Pinned file results](../bench/cargo-outputs/mixed/chunks/managed-close/pinned-identity/README.md) · [Archive-backed controls](../bench/cargo-outputs/mixed/chunks/managed-close/overlay-identity/README.md) · [Linux OverlayFS behavior](https://docs.kernel.org/filesystems/overlayfs.html#non-standard-behavior)
 
 ## Install
 
