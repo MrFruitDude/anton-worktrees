@@ -10,4 +10,4 @@ You need Linux with /dev/fuse, OverlayFS and unprivileged user and mount namespa
 
 The demo builds the existing prototype tools, generates a tiny two-hop archive and creates two private Git worktrees. It edits one byte, grows one output to match another archived file and shrinks another to new bytes. It closes the files, unmounts the overlays and stops the lower daemon before taking the checkpoint. It then reopens both original worktree paths with empty writable uppers and verifies file hashes, Git status and a second edit isolated to one upper. All mounts and build outputs are temporary. The workload runs in private user, mount and network namespaces.
 
-The fixture is synthetic. Every path, file length and hash is checked after reopening. Only the two disposable worktrees are mounted.
+The fixture is synthetic. Every path, file length and hash is checked after reopening. Edited files also recover their ordinary mode, owner, group and nanosecond modification time. The untouched base still supplies synthetic metadata. Only the two disposable worktrees are mounted.

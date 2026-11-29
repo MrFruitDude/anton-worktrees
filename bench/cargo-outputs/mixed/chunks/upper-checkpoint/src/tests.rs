@@ -45,9 +45,9 @@ fn archive_peer_and_novel_replacements() -> Result<()> {
 
     stage(peer)?;
     let side = root.join("peer");
-    pack(&base, &upper, &manifest, &side, false)?;
+    pack(&base, &upper, &manifest, &side, PackMode::Automatic)?;
     let forced = root.join("forced-v2");
-    pack(&base, &upper, &manifest, &forced, true)?;
+    pack(&base, &upper, &manifest, &forced, PackMode::Recipes)?;
     assert_eq!(&fs::read(&forced)?[..8], RECIPE_MAGIC);
     assert_eq!(
         ReadView::open(&base, &forced)?.read(0, 0, peer.len())?,
@@ -81,10 +81,10 @@ fn archive_peer_and_novel_replacements() -> Result<()> {
     let novel = b"unseen bytes";
     stage(novel)?;
     let side = root.join("novel");
-    pack(&base, &upper, &manifest, &side, false)?;
+    pack(&base, &upper, &manifest, &side, PackMode::Automatic)?;
     assert_eq!(&fs::read(&side)?[..8], RECIPE_MAGIC);
     let control = root.join("novel-v2");
-    pack(&base, &upper, &manifest, &control, true)?;
+    pack(&base, &upper, &manifest, &control, PackMode::Recipes)?;
     assert_eq!(fs::read(&side)?, fs::read(control)?);
     assert_eq!(
         ReadView::open(&base, &side)?.read(0, 0, novel.len())?,

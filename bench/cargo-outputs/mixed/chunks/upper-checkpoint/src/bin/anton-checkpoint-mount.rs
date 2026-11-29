@@ -1,7 +1,7 @@
 use anyhow::{ensure, Context, Result};
 use fuser::{
     FileAttr, FileType, Filesystem, MountOption, ReplyAttr, ReplyData, ReplyDirectory, ReplyEntry,
-    ReplyOpen, Request,
+    ReplyOpen, ReplyXattr, Request,
 };
 use serde_json::json;
 use std::{
@@ -130,19 +130,22 @@ impl Mount {
         } else {
             FileType::Directory
         };
+        let metadata = node.file.and_then(|id| self.archive.metadata(id));
         Some(FileAttr {
             ino,
             size: node.bytes,
             blocks: node.bytes.div_ceil(512),
             atime: SystemTime::UNIX_EPOCH,
-            mtime: SystemTime::UNIX_EPOCH,
+            mtime: metadata.map_or(SystemTime::UNIX_EPOCH, |value| value.mtime()),
             ctime: SystemTime::UNIX_EPOCH,
             crtime: SystemTime::UNIX_EPOCH,
             kind,
-            perm: if node.file.is_some() { 0o644 } else { 0o755 },
+            perm: metadata.map_or(if node.file.is_some() { 0o644 } else { 0o755 }, |value| {
+                value.mode
+            }),
             nlink: if node.file.is_some() { 1 } else { 2 },
-            uid: self.uid,
-            gid: self.gid,
+            uid: metadata.map_or(self.uid, |value| value.uid),
+            gid: metadata.map_or(self.gid, |value| value.gid),
             rdev: 0,
             blksize: 4096,
             flags: 0,
@@ -177,6 +180,37 @@ impl Filesystem for Mount {
         match self.attr(ino) {
             Some(attr) => reply.attr(&TTL, &attr),
             None => reply.error(libc::ENOENT),
+        }
+    }
+
+    fn listxattr(&mut self, _req: &Request<'_>, ino: u64, size: u32, reply: ReplyXattr) {
+        match self.node(ino) {
+            None => reply.error(libc::ENOENT),
+            Some(node) if node.file.and_then(|id| self.archive.metadata(id)).is_some() => {
+                if size == 0 {
+                    reply.size(0);
+                } else {
+                    reply.data(&[]);
+                }
+            }
+            Some(_) => reply.error(libc::EOPNOTSUPP),
+        }
+    }
+
+    fn getxattr(
+        &mut self,
+        _req: &Request<'_>,
+        ino: u64,
+        _name: &OsStr,
+        _size: u32,
+        reply: ReplyXattr,
+    ) {
+        match self.node(ino) {
+            None => reply.error(libc::ENOENT),
+            Some(node) if node.file.and_then(|id| self.archive.metadata(id)).is_some() => {
+                reply.error(libc::ENODATA);
+            }
+            Some(_) => reply.error(libc::EOPNOTSUPP),
         }
     }
 

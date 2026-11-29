@@ -132,6 +132,20 @@ def demo(root, binaries, original_namespace):
     captured = json.loads(compare.command(binaries / "checkpoint", "pack", archive, layers,
                                            expected, sidecar))
     assert captured["files"] == 3 and captured["peer_files"] == 1 and captured["sidecar_version"] == 3
+    # Capture metadata from the detached upper, including a privately readable
+    # peer-matched file. Existing worktrees remain closed until the new mount.
+    attributes = {}
+    for ordinal, name, _, _ in replacements:
+        upper_file = layers / f"upper-{ordinal:02}" / name.relative_to("target")
+        if ordinal == 0 and name == RESIZED:
+            upper_file.chmod(0o640)
+            os.utime(upper_file, ns=(1_700_000_000_123_456_789,) * 2)
+        meta = upper_file.stat()
+        attributes[(ordinal, name)] = (meta.st_mode, meta.st_uid, meta.st_gid, meta.st_mtime_ns)
+    sidecar = root / "checkpoint-with-metadata"
+    captured = json.loads(compare.command(binaries / "checkpoint", "pack-metadata", archive,
+                                           layers, expected, sidecar))
+    assert captured["sidecar_version"] == 5 and captured["peer_files"] == 1
     shutil.rmtree(layers)
     layers.mkdir()
 
@@ -141,7 +155,10 @@ def demo(root, binaries, original_namespace):
             assert not any(path.is_file() for path in layers.rglob("*"))
             assert compare.verify(rows, trees, first_edits) == len(rows)
             for ordinal, name, _, final in replacements:
-                assert (trees[ordinal] / name).stat().st_size == len(final)
+                path = trees[ordinal] / name
+                meta = path.stat()
+                assert meta.st_size == len(final) and os.listxattr(path) == []
+                assert (meta.st_mode, meta.st_uid, meta.st_gid, meta.st_mtime_ns) == attributes[(ordinal, name)]
             other = edit(trees[1] / RELATIVE, 4096 + 21, contents)
             assert (layers / "upper-01" / RELATIVE.relative_to("target")).is_file()
             assert not any(path.is_file() for path in (layers / "upper-00").rglob("*"))
@@ -151,7 +168,7 @@ def demo(root, binaries, original_namespace):
     quiescent(lower, trees)
     assert compare.digest(archive) == before_archive
     print("PASS: V5 depth-two archive, existing peer and novel resize checkpoint, two remounted Git worktrees")
-    print("PASS: empty writable uppers on reopen, private edit and original hashes verified")
+    print("PASS: empty writable uppers on reopen, private edit, hashes and edited-file mode, owner and mtime verified")
 
 
 if __name__ == "__main__":

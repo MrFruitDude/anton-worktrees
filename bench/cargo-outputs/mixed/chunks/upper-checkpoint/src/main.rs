@@ -8,7 +8,7 @@ use std::io::{self, Cursor, Read, Write};
 use std::os::fd::AsRawFd;
 use std::os::unix::fs::{FileExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Component, Path, PathBuf};
-use std::time::Instant;
+use std::time::{Duration, Instant, SystemTime};
 
 mod archive;
 mod recipe;
@@ -18,6 +18,8 @@ use archive::Archive;
 const MAGIC: &[u8; 8] = b"ANTUPP01";
 const RECIPE_MAGIC: &[u8; 8] = b"ANTUPP02";
 const PEER_MAGIC: &[u8; 8] = b"ANTUPP03";
+const METADATA_MAGIC: &[u8; 8] = b"ANTUPP04";
+const PEER_METADATA_MAGIC: &[u8; 8] = b"ANTUPP05";
 const PEER_BIT: usize = 1 << 31;
 const SIDE_MAX: usize = 32 << 20;
 const RECIPE_SIDE_MAX: usize = 128 << 20;
@@ -45,6 +47,73 @@ struct Entry {
     after: [u8; 32],
     bytes: usize,
     patch: Patch,
+    metadata: Option<ArtifactMetadata>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ArtifactMetadata {
+    pub mode: u16,
+    pub uid: u32,
+    pub gid: u32,
+    mtime_ns: u64,
+}
+
+impl ArtifactMetadata {
+    fn capture(meta: &fs::Metadata) -> Result<Self> {
+        let seconds = u64::try_from(meta.mtime()).context("mtime before Unix epoch")?;
+        let nanos = u64::try_from(meta.mtime_nsec())?;
+        ensure!(nanos < 1_000_000_000, "invalid mtime nanosecond field");
+        let mtime_ns = seconds
+            .checked_mul(1_000_000_000)
+            .and_then(|value| value.checked_add(nanos))
+            .context("mtime outside supported interval")?;
+        let value = Self {
+            mode: (meta.mode() & 0o7777) as u16,
+            uid: meta.uid(),
+            gid: meta.gid(),
+            mtime_ns,
+        };
+        value.validate()?;
+        Ok(value)
+    }
+
+    fn validate(self) -> Result<()> {
+        ensure!(
+            self.mode & !0o777 == 0 && self.mode & 0o400 != 0,
+            "unsupported artifact permission bits"
+        );
+        ensure!(
+            self.uid == unsafe { libc::geteuid() } && self.gid == unsafe { libc::getegid() },
+            "artifact ownership does not match effective account"
+        );
+        ensure!(
+            self.mtime_ns <= i64::MAX as u64,
+            "mtime outside supported interval"
+        );
+        Ok(())
+    }
+
+    pub fn mtime(self) -> SystemTime {
+        SystemTime::UNIX_EPOCH + Duration::from_nanos(self.mtime_ns)
+    }
+
+    fn encode(self, out: &mut Vec<u8>) {
+        out.extend_from_slice(&self.mode.to_le_bytes());
+        out.extend_from_slice(&self.uid.to_le_bytes());
+        out.extend_from_slice(&self.gid.to_le_bytes());
+        out.extend_from_slice(&self.mtime_ns.to_le_bytes());
+    }
+
+    fn decode(c: &mut Cursor<&[u8]>) -> Result<Self> {
+        let value = Self {
+            mode: u16::from_le_bytes(fixed(c)?),
+            uid: u32::from_le_bytes(fixed(c)?),
+            gid: u32::from_le_bytes(fixed(c)?),
+            mtime_ns: u64::from_le_bytes(fixed(c)?),
+        };
+        value.validate()?;
+        Ok(value)
+    }
 }
 
 enum Patch {
@@ -171,9 +240,9 @@ fn exact_upper_paths(root: &Path, expected: &[Expected]) -> Result<()> {
     );
     Ok(())
 }
-fn check_upper_file(file: &File, metadata: &fs::Metadata) -> Result<()> {
+fn check_upper_file(file: &File, metadata: &fs::Metadata, capture_metadata: bool) -> Result<()> {
     ensure!(
-        metadata.mode() & 0o7777 == 0o644
+        (capture_metadata || metadata.mode() & 0o7777 == 0o644)
             && metadata.nlink() == 1
             && metadata.uid() == unsafe { libc::geteuid() }
             && metadata.gid() == unsafe { libc::getegid() },
@@ -242,12 +311,22 @@ fn number32(out: &mut Vec<u8>, value: usize) -> Result<()> {
     Ok(())
 }
 fn put(out: &Path, bytes: &[u8]) -> Result<()> {
-    put_with_mode(out, bytes, 0o600)
+    put_with_mode(out, bytes, 0o600, None)
 }
-fn put_artifact(out: &Path, bytes: &[u8]) -> Result<()> {
-    put_with_mode(out, bytes, 0o644)
+fn put_artifact(out: &Path, bytes: &[u8], meta: Option<ArtifactMetadata>) -> Result<()> {
+    put_with_mode(
+        out,
+        bytes,
+        meta.map_or(0o644, |value| u32::from(value.mode)),
+        meta,
+    )
 }
-fn put_with_mode(out: &Path, bytes: &[u8], mode: u32) -> Result<()> {
+fn put_with_mode(
+    out: &Path,
+    bytes: &[u8],
+    mode: u32,
+    meta: Option<ArtifactMetadata>,
+) -> Result<()> {
     let folder = out
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
@@ -256,6 +335,20 @@ fn put_with_mode(out: &Path, bytes: &[u8], mode: u32) -> Result<()> {
     temp.write_all(bytes)?;
     temp.as_file()
         .set_permissions(fs::Permissions::from_mode(mode))?;
+    if let Some(meta) = meta {
+        let actual = temp.as_file().metadata()?;
+        ensure!(
+            actual.uid() == meta.uid && actual.gid() == meta.gid,
+            "restore destination selected different ownership"
+        );
+        check_xattrs(temp.as_file(), false, false)?;
+        temp.as_file()
+            .set_times(fs::FileTimes::new().set_modified(meta.mtime()))?;
+        ensure!(
+            ArtifactMetadata::capture(&temp.as_file().metadata()?)? == meta,
+            "restore destination changed artifact metadata"
+        );
+    }
     temp.as_file().sync_all()?;
     temp.persist_noclobber(out)?;
     File::open(folder)?.sync_all()?;
@@ -278,7 +371,16 @@ fn get64(cursor: &mut Cursor<&[u8]>) -> Result<usize> {
 fn input(expected: &Path) -> Result<Vec<Expected>> {
     Ok(serde_json::from_reader(source(expected)?)?)
 }
-fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, force_v2: bool) -> Result<()> {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum PackMode {
+    Automatic,
+    Recipes,
+    Metadata,
+    MetadataWithPeers,
+}
+
+fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMode) -> Result<()> {
+    let capture_metadata = matches!(mode, PackMode::Metadata | PackMode::MetadataWithPeers);
     let start = Instant::now();
     let (archive_digest, mut archive) = bound_archive(base)?;
     let expected = input(expected)?;
@@ -301,18 +403,20 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, force_v2: boo
         );
     }
     let mut donors = BTreeMap::new();
-    if !force_v2 {
+    if matches!(mode, PackMode::Automatic | PackMode::MetadataWithPeers) {
         for (id, item) in archive.index.items.iter().enumerate() {
             donors
                 .entry((item.bytes, item.sha256.clone()))
                 .or_insert(id);
         }
     }
-    let recipe_format = force_v2
+    let recipe_format = mode != PackMode::Automatic
         || items.iter().any(|(&id, change)| {
             change.final_size() != change.bytes || donor_for(&donors, id, change).is_some()
         });
-    let mut out = if recipe_format {
+    let mut out = if capture_metadata {
+        METADATA_MAGIC.to_vec()
+    } else if recipe_format {
         RECIPE_MAGIC.to_vec()
     } else {
         MAGIC.to_vec()
@@ -333,17 +437,34 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, force_v2: boo
         );
         let orig = archive.read_at(id, 0, change.bytes)?;
         ensure!(hex(hash(&orig)) == change.before, "base checksum failure");
-        let file = source(&upper_path(upper, &change.path)?)?;
+        let mut file = source(&upper_path(upper, &change.path)?)?;
         let meta = file.metadata()?;
         let final_size = change.final_size();
         ensure!(
             meta.is_file() && final_size <= archive::MAX_FILE && meta.len() == final_size as u64,
             "unexpected edited file size"
         );
-        check_upper_file(&file, &meta)
+        check_upper_file(&file, &meta, capture_metadata)
             .with_context(|| format!("checking upper file {}", change.path))?;
         let mut mutated = Vec::with_capacity(final_size);
-        file.take(final_size as u64 + 1).read_to_end(&mut mutated)?;
+        (&mut file)
+            .take(final_size as u64 + 1)
+            .read_to_end(&mut mutated)?;
+        let metadata = if capture_metadata {
+            let artifact = ArtifactMetadata::capture(&meta)?;
+            let later = file.metadata()?;
+            ensure!(
+                ArtifactMetadata::capture(&later)? == artifact
+                    && later.len() == meta.len()
+                    && later.ctime() == meta.ctime()
+                    && later.ctime_nsec() == meta.ctime_nsec(),
+                "artifact metadata changed during capture"
+            );
+            check_upper_file(&file, &later, true)?;
+            Some(artifact)
+        } else {
+            None
+        };
         let after = hash(&mutated);
         ensure!(
             mutated.len() == final_size && hex(after) == change.after,
@@ -362,6 +483,9 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, force_v2: boo
             number64(&mut out, final_size);
         }
         out.extend_from_slice(&after);
+        if let Some(value) = metadata {
+            value.encode(&mut out);
+        }
         if let Some(donor) = peer {
             number32(&mut out, donor)?;
             ensure!(
@@ -401,16 +525,26 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, force_v2: boo
         }
         compared += mutated.len();
     }
-    if peer_files > 0 {
-        out[..PEER_MAGIC.len()].copy_from_slice(PEER_MAGIC);
-    }
+    let sidecar_version = match (capture_metadata, peer_files > 0, recipe_format) {
+        (true, true, _) => {
+            out[..PEER_METADATA_MAGIC.len()].copy_from_slice(PEER_METADATA_MAGIC);
+            5
+        }
+        (true, false, _) => 4,
+        (false, true, _) => {
+            out[..PEER_MAGIC.len()].copy_from_slice(PEER_MAGIC);
+            3
+        }
+        (false, false, true) => 2,
+        (false, false, false) => 1,
+    };
     out.extend_from_slice(&hash(&out));
     put(output, &out)?;
     println!(
         "{}",
         json!({"files":expected.len(),"compared_logical_bytes":compared,"stored_changed_bytes":changed_bytes,
          "spans":span_count,"recipe_pieces":recipe_pieces,"peer_files":peer_files,"peer_logical_bytes":peer_bytes,
-         "sidecar_version":if peer_files > 0 { 3 } else if recipe_format { 2 } else { 1 },"metadata":"content-only","sidecar_logical_bytes":out.len(),"base_sha256":hex(archive_digest),"pack_s":start.elapsed().as_secs_f64()})
+         "sidecar_version":sidecar_version,"metadata":if capture_metadata { "mode-uid-gid-mtime-empty-xattrs" } else { "content-only" },"sidecar_logical_bytes":out.len(),"base_sha256":hex(archive_digest),"pack_s":start.elapsed().as_secs_f64()})
     );
     Ok(())
 }
@@ -441,7 +575,7 @@ fn load(sidecar: &Path, expected_base: [u8; 32], archive: &Archive) -> Result<Ve
     file.read_exact(&mut version)?;
     let (recipe_format, size_limit) = match &version {
         MAGIC => (false, SIDE_MAX),
-        RECIPE_MAGIC | PEER_MAGIC => (true, RECIPE_SIDE_MAX),
+        RECIPE_MAGIC | PEER_MAGIC | METADATA_MAGIC | PEER_METADATA_MAGIC => (true, RECIPE_SIDE_MAX),
         _ => bail!("sidecar version"),
     };
     let mut bytes = version.to_vec();
@@ -457,9 +591,12 @@ fn load(sidecar: &Path, expected_base: [u8; 32], archive: &Archive) -> Result<Ve
     ensure!(count <= archive.index.items.len(), "invalid entry count");
     let mut entries: Vec<Entry> = Vec::new();
     let mut references = MAX_RECIPE_PIECES;
+    let mut any_peer = false;
     for _ in 0..count {
         let tagged_item = get32(&mut c)?;
-        let peer = &version == PEER_MAGIC && tagged_item & PEER_BIT != 0;
+        let peer =
+            matches!(&version, PEER_MAGIC | PEER_METADATA_MAGIC) && tagged_item & PEER_BIT != 0;
+        any_peer |= peer;
         let item = if peer {
             tagged_item & !PEER_BIT
         } else {
@@ -478,6 +615,11 @@ fn load(sidecar: &Path, expected_base: [u8; 32], archive: &Archive) -> Result<Ve
         };
         ensure!(bytes <= archive::MAX_FILE, "output exceeds file size limit");
         let after = fixed(&mut c)?;
+        let metadata = if matches!(&version, METADATA_MAGIC | PEER_METADATA_MAGIC) {
+            Some(ArtifactMetadata::decode(&mut c)?)
+        } else {
+            None
+        };
         let patch = if peer {
             let donor = get32(&mut c)?;
             let donor_info = archive
@@ -500,8 +642,13 @@ fn load(sidecar: &Path, expected_base: [u8; 32], archive: &Archive) -> Result<Ve
             after,
             bytes,
             patch,
+            metadata,
         });
     }
+    ensure!(
+        &version != PEER_METADATA_MAGIC || any_peer,
+        "metadata peer format has no peer entries"
+    );
     ensure!(c.position() as usize == data.len(), "trailing sidecar data");
     Ok(entries)
 }
@@ -593,6 +740,10 @@ impl ReadView {
             })
     }
 
+    pub fn metadata(&self, id: usize) -> Option<ArtifactMetadata> {
+        self.entry(id).and_then(|entry| entry.metadata)
+    }
+
     fn entry(&self, id: usize) -> Option<&Entry> {
         find_entry(&self.entries, id)
     }
@@ -660,7 +811,15 @@ fn verified(
             );
             let target = restored.join(&path);
             fs::create_dir_all(target.parent().unwrap())?;
-            put_artifact(&target, &output)?;
+            if let Some(meta) = change.metadata {
+                let native = f.metadata()?;
+                check_upper_file(&f, &native, true)?;
+                ensure!(
+                    ArtifactMetadata::capture(&native)? == meta,
+                    "upper metadata mismatch"
+                );
+            }
+            put_artifact(&target, &output, change.metadata)?;
             restored_bytes += bytes;
             for boundary in change.boundaries().chain(std::iter::once(bytes)) {
                 let offset = boundary.saturating_sub(17);
@@ -736,7 +895,7 @@ fn restore(base: &Path, sidecar: &Path, destination: &Path, all: bool) -> Result
             "reconstructed artifact checksum"
         );
         fs::create_dir_all(target.parent().unwrap())?;
-        put_artifact(&target, &data)?;
+        put_artifact(&target, &data, change.and_then(|entry| entry.metadata))?;
         logical += len;
         files += 1;
     }
@@ -771,11 +930,19 @@ fn verify_base(base: &Path) -> Result<()> {
 fn main() -> Result<()> {
     let a: Vec<_> = std::env::args().collect();
     match a.get(1).map(String::as_str) {
-        Some("pack" | "pack-v2") if a.len()==6 => pack(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(),a[5].as_ref(),a[1] == "pack-v2"),
+        Some("pack" | "pack-v2" | "pack-v4" | "pack-metadata") if a.len()==6 => {
+            let mode = match a[1].as_str() {
+                "pack-v2" => PackMode::Recipes,
+                "pack-v4" => PackMode::Metadata,
+                "pack-metadata" => PackMode::MetadataWithPeers,
+                _ => PackMode::Automatic,
+            };
+            pack(a[2].as_ref(), a[3].as_ref(), a[4].as_ref(), a[5].as_ref(), mode)
+        }
         Some("verify-restore") if a.len()==7 => verified(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(),a[5].as_ref(),a[6].as_ref()),
         Some("restore") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(), false),
         Some("restore-all") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(), true),
         Some("verify-base") if a.len()==3 => verify_base(a[2].as_ref()),
-        _ => bail!("expected pack[-v2] BASE LAYERS EXPECTED NEW_SIDECAR, verify-restore BASE SIDECAR LAYERS EXPECTED NEW_STAGING, restore[-all] BASE SIDECAR NEW_STAGING, or verify-base BASE"),
+        _ => bail!("expected pack[-v2|-v4|-metadata] BASE LAYERS EXPECTED NEW_SIDECAR, verify-restore BASE SIDECAR LAYERS EXPECTED NEW_STAGING, restore[-all] BASE SIDECAR NEW_STAGING, or verify-base BASE"),
     }
 }

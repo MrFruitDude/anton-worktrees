@@ -76,3 +76,7 @@ The expected file is a JSON array with `path`, `before` and `after` SHA-256, and
 `pack` uses a whole archived file when its bytes equal the updated file. Otherwise resized files use base ranges and literals. To reproduce the earlier range-and-literal benchmark, run `anton-chunk-study pack-v2 BASE_ARCHIVE LAYERS EXPECTED NEW_SIDECAR`. The same reader accepts all three sidecar versions. [Recorded resize measurements](../recorded-resizes/README.md)
 
 [V3 raw observations](v3-result.json) · [V5 raw observations](v5-result.json) · [V3 base recheck using the final reader](v3-base-recheck.json)
+
+## Preserve metadata of eligible edited files
+
+Use `pack-metadata BASE LAYERS EXPECTED NEW_SIDECAR` on detached, quiescent uppers to record regular-file permissions, the current account's UID/GID and nanosecond modification times. The lower can answer ordinary xattr queries for supported files with no visible xattrs. The writer uses V5 when a file can reuse another archived file and V4 for recipes alone. The reader opens earlier sidecars. Unchanged base entries still have synthetic attributes. A metadata-only edit, unsupported owner or private xattr needs its native upper. [Measurements and compatibility](../path-changes/metadata/README.md)

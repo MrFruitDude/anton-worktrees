@@ -16,10 +16,14 @@ def size(run, arm):
 
 for arm in ["native", "archive_with_full_uppers"]:
     assert size(v2, arm) == size(v3, arm)
+metadata = json.loads((root / "../path-changes/metadata/peer-result.json").read_text())
+assert metadata["state"] == "complete"
+qualified = metadata["versions"]["v5"]["capacity"]["physical_used_bytes"] / 1_000_000
+assert qualified == size(v3, "archive_with_checkpoint")
 labels = ["Native Git worktrees", "Archive with full edited files",
-          "Checkpoint with file deltas", "Checkpoint reusing archived files"]
+          "Checkpoint with file deltas", "Reuse with edited-file metadata"]
 amounts = [size(v3, "native"), size(v3, "archive_with_full_uppers"),
-           size(v2, "archive_with_checkpoint"), size(v3, "archive_with_checkpoint")]
+           size(v2, "archive_with_checkpoint"), qualified]
 fig, ax = plt.subplots(figsize=(8.4, 3.75), layout="constrained")
 bars = ax.barh(labels, amounts, color=["#596A79", "#718D98", "#3E827E", "#117263"], height=.58)
 ax.bar_label(bars, labels=[f"{v:.1f} MB" for v in amounts], padding=5)

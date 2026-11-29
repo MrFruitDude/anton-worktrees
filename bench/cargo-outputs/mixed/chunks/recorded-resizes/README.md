@@ -9,6 +9,8 @@ Replaying 155 recorded resizes across 12 worktrees used **76,251,136 occupied by
 | V5 + V2 byte recipes | 95,662,080 | 22,363,226 |
 | V5 + V3 peer references | 76,251,136 | 8,756 |
 
+The later metadata-capable checkpoint also used 76,251,136 bytes while recovering the 155 edited files’ ordinary modes, owners, groups and nanosecond modification times. [Metadata comparison](../path-changes/metadata/README.md)
+
 ![Occupied Btrfs storage by store](storage.png)
 
 The replay takes each destination with a same-path file of a different length and uses the first eligible peer by snapshot ordinal. It covers every eligible destination, with 21 growths and 134 shrinks. The resized files go from 495,856,964 to 487,083,985 logical bytes. Because the donors are recorded peer trees in the same archive, V3 could reference all 155 final byte sequences. V2 encoded the same files with 410,446 recipe pieces. Across 66 unordered pairs there were 594 size-changing and 4,126 one-sided occurrences. The replay preserves the one-sided paths as they appeared in each snapshot. It combines snapshots of observed bytes independently of build order.
