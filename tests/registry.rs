@@ -116,7 +116,27 @@ fn git_shim_selects_first_unique_executable_after_itself() {
     fs::write(&custom_git, "#!/bin/sh\nprintf 'after-shim-git\\n'\n").unwrap();
     fs::set_permissions(&custom_git, fs::Permissions::from_mode(0o755)).unwrap();
 
-    let path = std::env::join_paths([&before, &shim_dir, &alias, &after]).unwrap();
+    // An application may invoke its shim by absolute path with the same
+    // native Git on both sides, for example /usr/bin and /bin on Linux.
+    let duplicated = std::env::join_paths([&before, &shim_dir, &alias, &before]).unwrap();
+    let native_version = Command::new(before.join("git"))
+        .arg("--version")
+        .output()
+        .unwrap();
+    let duplicated_output = Command::new(&shim)
+        .arg("--version")
+        .env("PATH", duplicated)
+        .output()
+        .unwrap();
+    assert!(
+        duplicated_output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&duplicated_output.stderr)
+    );
+    assert_eq!(duplicated_output.stdout, native_version.stdout);
+
+    // A distinct following executable keeps its existing priority.
+    let path = std::env::join_paths([&before, &shim_dir, &alias, &before, &after]).unwrap();
     let output = Command::new(&shim)
         .arg0("git")
         .arg("--version")

@@ -48,8 +48,9 @@ pub fn git() -> Result<PathBuf> {
     let self_path = std::env::current_exe().ok();
     let self_meta = self_path.as_ref().and_then(|p| fs::metadata(p).ok());
     let path = std::env::var_os("PATH").unwrap_or_else(|| OsString::from("/usr/bin:/bin"));
-    let mut seen = HashSet::new();
+    let mut before_shim = HashSet::new();
     let mut first_native = None;
+    let mut repeated_native = None;
     let mut found_self = false;
     for dir in std::env::split_paths(&path) {
         let candidate = if dir.as_os_str().is_empty() {
@@ -61,7 +62,7 @@ pub fn git() -> Result<PathBuf> {
         let Ok(meta) = fs::metadata(&item) else {
             continue;
         };
-        if !meta.is_file() || !is_executable(&item) || !seen.insert((meta.dev(), meta.ino())) {
+        if !meta.is_file() || !is_executable(&item) {
             continue;
         }
         if self_meta
@@ -71,24 +72,31 @@ pub fn git() -> Result<PathBuf> {
             found_self = true;
             continue;
         }
+        let id = (meta.dev(), meta.ino());
+        if !found_self && !before_shim.insert(id) {
+            continue;
+        }
         let path = if item.is_absolute() {
             item
         } else {
             fs::canonicalize(item)?
         };
-        if first_native.is_none() {
-            first_native = Some(path.clone());
-        }
-        if found_self {
+        if !found_self {
+            first_native.get_or_insert(path);
+        } else if before_shim.contains(&id) {
+            // Prefer a distinct Git following the shim. If the only choice
+            // is a later alias of an earlier Git, it is still executable.
+            repeated_native.get_or_insert(path);
+        } else {
             return Ok(path);
         }
     }
-    if !found_self {
-        if let Some(path) = first_native {
-            return Ok(path);
-        }
-    }
-    bail!("native Git executable missing after Strata shim in PATH")
+    let fallback = if found_self {
+        repeated_native
+    } else {
+        first_native
+    };
+    fallback.context("native Git executable missing after Strata shim in PATH")
 }
 
 fn is_executable(path: &Path) -> bool {
