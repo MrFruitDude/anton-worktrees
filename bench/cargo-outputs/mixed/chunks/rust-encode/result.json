@@ -1,0 +1,229 @@
+{
+  "codec": "zstandard 0.1.9",
+  "codec_binary_sha256": "cd223ce9bb76b1dd2841f0f9a96fe722cc5d92d4627acd71cc110c4ef67be087",
+  "cpu": 5,
+  "encoder_level": 12,
+  "fixtures": {
+    "cargo_holdout": {
+      "arms": {
+        "released": {
+          "both_checks": {
+            "files_verified": 20,
+            "recipes_verified": 20
+          },
+          "dictionary_bytes": 0,
+          "donor_one_hop": 627,
+          "donor_two_hop": 877,
+          "format": "ANTLAB05",
+          "independent_frames": 1249,
+          "median_cpu_s": 4.973801,
+          "median_wall_s": 5.024009112996282,
+          "released_extract_hashes_verified": 20,
+          "samples": [
+            {
+              "bytes": 6431559,
+              "cpu_s": 4.960348,
+              "pack_s": 4.996593831,
+              "sha256": "7c2d74a285caa13a35c074c15450a6f08f1879b7664b5fb681b7f2e652ce6e3c",
+              "wall_s": 5.002749432984274
+            },
+            {
+              "bytes": 6431559,
+              "cpu_s": 4.987254,
+              "pack_s": 5.039038764,
+              "sha256": "7c2d74a285caa13a35c074c15450a6f08f1879b7664b5fb681b7f2e652ce6e3c",
+              "wall_s": 5.04526879300829
+            }
+          ],
+          "stored_raw": 103,
+          "unique_recipes": 20
+        },
+        "rust": {
+          "both_checks": {
+            "files_verified": 20,
+            "recipes_verified": 20
+          },
+          "dictionary_bytes": 0,
+          "donor_one_hop": 641,
+          "donor_two_hop": 864,
+          "format": "ANTLAB05",
+          "independent_frames": 1248,
+          "median_cpu_s": 13.1297025,
+          "median_wall_s": 13.211473369010491,
+          "released_extract_hashes_verified": 20,
+          "samples": [
+            {
+              "bytes": 6435306,
+              "cpu_s": 13.210584,
+              "pack_s": 13.276412868,
+              "sha256": "e5c485a90c1cf9b1903ed80255b1b5aece80c54a6b4ed3cb9e331adde912a9cd",
+              "wall_s": 13.282532273005927
+            },
+            {
+              "bytes": 6435306,
+              "cpu_s": 13.048821000000002,
+              "pack_s": 13.134260284,
+              "sha256": "e5c485a90c1cf9b1903ed80255b1b5aece80c54a6b4ed3cb9e331adde912a9cd",
+              "wall_s": 13.140414465015056
+            }
+          ],
+          "stored_raw": 103,
+          "unique_recipes": 20
+        }
+      },
+      "files": 20,
+      "logical_bytes": 23242742
+    },
+    "synthetic_depth_1": {
+      "arms": {
+        "released": {
+          "both_checks": {
+            "files_verified": 34,
+            "recipes_verified": 5
+          },
+          "dictionary_bytes": 0,
+          "donor_one_hop": 1,
+          "donor_two_hop": 0,
+          "format": "ANTLAB03",
+          "independent_frames": 3,
+          "median_cpu_s": 0.005213499999999999,
+          "median_wall_s": 0.011589732981519774,
+          "released_extract_hashes_verified": 34,
+          "samples": [
+            {
+              "bytes": 10523,
+              "cpu_s": 0.005226,
+              "pack_s": 0.009534969,
+              "sha256": "2440f4d7f2fb6b034506ab27b0575088fbef552d665dd3f11fa3e2ac5a27ba41",
+              "wall_s": 0.01177576498594135
+            },
+            {
+              "bytes": 10523,
+              "cpu_s": 0.005200999999999999,
+              "pack_s": 0.009144953,
+              "sha256": "2440f4d7f2fb6b034506ab27b0575088fbef552d665dd3f11fa3e2ac5a27ba41",
+              "wall_s": 0.011403700977098197
+            }
+          ],
+          "stored_raw": 3,
+          "unique_recipes": 5
+        },
+        "rust": {
+          "both_checks": {
+            "files_verified": 34,
+            "recipes_verified": 5
+          },
+          "dictionary_bytes": 0,
+          "donor_one_hop": 1,
+          "donor_two_hop": 0,
+          "format": "ANTLAB03",
+          "independent_frames": 3,
+          "median_cpu_s": 0.0054494999999999995,
+          "median_wall_s": 0.011034585011657327,
+          "released_extract_hashes_verified": 34,
+          "samples": [
+            {
+              "bytes": 10524,
+              "cpu_s": 0.005492999999999999,
+              "pack_s": 0.008499513,
+              "sha256": "b2eb96963df04a8841ff5005769ae090f2b7e91bcab7296284a4c2c0590d55a6",
+              "wall_s": 0.01077095401706174
+            },
+            {
+              "bytes": 10524,
+              "cpu_s": 0.005406,
+              "pack_s": 0.009181187,
+              "sha256": "b2eb96963df04a8841ff5005769ae090f2b7e91bcab7296284a4c2c0590d55a6",
+              "wall_s": 0.011298216006252915
+            }
+          ],
+          "stored_raw": 3,
+          "unique_recipes": 5
+        }
+      },
+      "files": 34,
+      "logical_bytes": 655360
+    },
+    "synthetic_depth_2": {
+      "arms": {
+        "released": {
+          "both_checks": {
+            "files_verified": 36,
+            "recipes_verified": 6
+          },
+          "dictionary_bytes": 0,
+          "donor_one_hop": 1,
+          "donor_two_hop": 1,
+          "format": "ANTLAB05",
+          "independent_frames": 3,
+          "median_cpu_s": 0.005065499999999997,
+          "median_wall_s": 0.010330602002795786,
+          "released_extract_hashes_verified": 36,
+          "samples": [
+            {
+              "bytes": 11369,
+              "cpu_s": 0.005018999999999996,
+              "pack_s": 0.008966292,
+              "sha256": "56299c2ba4dc222f33937227a7502ec8077f482bacb5a695650a9c733a8faa32",
+              "wall_s": 0.009949831000994891
+            },
+            {
+              "bytes": 11369,
+              "cpu_s": 0.0051119999999999985,
+              "pack_s": 0.008602905,
+              "sha256": "56299c2ba4dc222f33937227a7502ec8077f482bacb5a695650a9c733a8faa32",
+              "wall_s": 0.01071137300459668
+            }
+          ],
+          "stored_raw": 3,
+          "unique_recipes": 6
+        },
+        "rust": {
+          "both_checks": {
+            "files_verified": 36,
+            "recipes_verified": 6
+          },
+          "dictionary_bytes": 0,
+          "donor_one_hop": 1,
+          "donor_two_hop": 1,
+          "format": "ANTLAB05",
+          "independent_frames": 3,
+          "median_cpu_s": 0.005433,
+          "median_wall_s": 0.010467512998729944,
+          "released_extract_hashes_verified": 36,
+          "samples": [
+            {
+              "bytes": 11370,
+              "cpu_s": 0.005470999999999997,
+              "pack_s": 0.009021076,
+              "sha256": "e262fd54c2e4f8644c2524903782e878ce80cceb044fea94d3404eef69b75a71",
+              "wall_s": 0.01002638100180775
+            },
+            {
+              "bytes": 11370,
+              "cpu_s": 0.005395000000000004,
+              "pack_s": 0.00886598,
+              "sha256": "e262fd54c2e4f8644c2524903782e878ce80cceb044fea94d3404eef69b75a71",
+              "wall_s": 0.01090864499565214
+            }
+          ],
+          "stored_raw": 3,
+          "unique_recipes": 6
+        }
+      },
+      "files": 36,
+      "logical_bytes": 657408
+    }
+  },
+  "holdout_source_sha256": "038b8ad4c8f21359ef74e33b6ecb6693368f5b5b08de44134637fd8e00b17ef4",
+  "kernel": "7.2.15-1-omarchy",
+  "order": [
+    "released",
+    "rust",
+    "rust",
+    "released"
+  ],
+  "release": "anton-archive 0.1.0-alpha.2",
+  "release_binary_sha256": "57705f531cdcfa68351d733c70a16ad1b32ec3578652ab07f525178ff4ae83ab",
+  "scratch_removed": true
+}

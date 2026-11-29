@@ -1,0 +1,75 @@
+{
+  "state": "complete",
+  "kernel": "7.2.15-1-omarchy",
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "archive_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "release_version": "0.1.0-alpha.2",
+  "release_asset_sha256": "0da0c8bc8a04d8ffa276f552aa9e734b01c90eddcfe67fbd82ff7a758e96e94d",
+  "rust_codec": "ruzstd 0.9.1",
+  "secondary_sample_codec": "zstandard 0.1.9",
+  "mac_public_sample": {
+    "platform": "arm64 macOS 27.0.1",
+    "compiler": "rustc 1.93.0 (254b59607 2026-01-19)",
+    "features": "no-default-features",
+    "fixture": "depth-two.anton",
+    "codec": "ruzstd 0.9.1",
+    "verified_blocks": 3,
+    "output_sha256": "3ac7360e24402e5e21bc4c6c94d9bf5b468e340561deaf96088b584f80628f0b"
+  },
+  "order": [
+    "release",
+    "ruzstd"
+  ],
+  "linux_cpu": 5,
+  "archive_pre_read": true,
+  "samples": [
+    {
+      "fixture": "synthetic V3",
+      "raw_bytes": 34863,
+      "sha256": "7e244d41a50ff5bd1474453cef670e19e178ea97a5a4be5ca8c206616f3dfcac",
+      "blocks": 9,
+      "global_dictionary_bytes": 4096,
+      "all_three_sha256_match": true
+    },
+    {
+      "fixture": "public V5 depth two",
+      "raw_bytes": 12288,
+      "sha256": "3ac7360e24402e5e21bc4c6c94d9bf5b468e340561deaf96088b584f80628f0b",
+      "blocks": 3,
+      "global_dictionary_bytes": 0,
+      "all_three_sha256_match": true
+    },
+    {
+      "fixture": "pinned V5 first artifact",
+      "raw_bytes": 396834,
+      "sha256": "4bb6e2976ad7a888001a7d0ce830e1ae3865f85e24bcadf03cf269e6472fb150",
+      "blocks": 83,
+      "global_dictionary_bytes": 114688,
+      "all_three_sha256_match": true
+    }
+  ],
+  "observations": {
+    "release": {
+      "wall_s": 7.796120094979415,
+      "user_cpu_s": 7.622061,
+      "system_cpu_s": 0.14951799999999998,
+      "files_verified": 1480,
+      "recipes_verified": 415
+    },
+    "ruzstd": {
+      "wall_s": 16.096166261006147,
+      "user_cpu_s": 15.838171999999998,
+      "system_cpu_s": 0.05172499999999999,
+      "files_verified": 1480,
+      "recipes_verified": 415
+    }
+  },
+  "first_rust_only_run": {
+    "wall_s": 16.532033443974797,
+    "user_cpu_s": 16.119192,
+    "system_cpu_s": 0.052704,
+    "files_verified": 1480,
+    "recipes_verified": 415
+  }
+}
