@@ -1,0 +1,4204 @@
+{
+  "state": "complete",
+  "order": [
+    [
+      "native",
+      "mounted",
+      "native-hot"
+    ],
+    [
+      "native",
+      "native-hot",
+      "mounted"
+    ],
+    [
+      "mounted",
+      "native",
+      "native-hot"
+    ],
+    [
+      "mounted",
+      "native-hot",
+      "native"
+    ],
+    [
+      "native-hot",
+      "native",
+      "mounted"
+    ],
+    [
+      "native-hot",
+      "mounted",
+      "native"
+    ]
+  ],
+  "kernel": "7.2.15-1-omarchy",
+  "host_filesystem": "ext4",
+  "namespaces": [
+    "user",
+    "mount",
+    "network"
+  ],
+  "git": "git version 2.56.0",
+  "rustc": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "binary: rustc",
+    "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+    "commit-date: 2026-10-13",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.99.1",
+    "LLVM version: 23.1.1"
+  ],
+  "archive_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "mount_sha256": "3c3e6ac45c7181117ed16135a68b480e0a911a7d78657eee6cd1ded3229e529b",
+  "tool_sha256": "3b3addc4084e508f93e8aa95894ab2f8a80f6d7f019449effd3c24078783ac31",
+  "runner_sha256": "8a28c5bcc59d829c3c32fa6f8011cfd55b0c6de4a5f14282da107b0c1ae872af",
+  "payload_files": 1480,
+  "payload_logical_bytes": 2661710220,
+  "checkpoint_replacements": 101,
+  "warm_builds_per_arm": 5,
+  "selected_artifact": {
+    "tree": 0,
+    "path": "target/release/deps/libzerocopy-b3fd1b6cf1382ff7.rlib",
+    "bytes": 15778882,
+    "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3"
+  },
+  "triplets": [
+    {
+      "number": 1,
+      "arms": [
+        {
+          "arm": "native",
+          "native_copy_ms": 45384.638544,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 2190.686503,
+          "target_filesystem": "ext4",
+          "builds": [
+            {
+              "wall_ms": 883.489417,
+              "child_rusage": {
+                "utime": 0.03461200000000009,
+                "stime": 0.03455500000000003,
+                "minflt": 9319,
+                "majflt": 86,
+                "inblock": 17976,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.856683,
+                "child_rusage": {
+                  "utime": 0.0006900000000005235,
+                  "stime": 0.0,
+                  "minflt": 74,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.36054,
+              "child_rusage": {
+                "utime": 0.03184499999999968,
+                "stime": 0.03163299999999997,
+                "minflt": 9785,
+                "majflt": 27,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.784838,
+                "child_rusage": {
+                  "utime": 0.0006550000000000722,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.285726,
+              "child_rusage": {
+                "utime": 0.029194999999999638,
+                "stime": 0.03280900000000003,
+                "minflt": 9838,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.839976,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006629999999999692,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 53.030004,
+              "child_rusage": {
+                "utime": 0.03492300000000004,
+                "stime": 0.028027999999999997,
+                "minflt": 9852,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.889773,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0007110000000000172,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.650949,
+              "child_rusage": {
+                "utime": 0.0348550000000003,
+                "stime": 0.024583999999999995,
+                "minflt": 9807,
+                "majflt": 34,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.826079,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006599999999999939,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.199311,
+              "child_rusage": {
+                "utime": 0.027887999999999913,
+                "stime": 0.032198000000000004,
+                "minflt": 9776,
+                "majflt": 25,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.841468,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006610000000000227,
+                  "minflt": 79,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12
+        },
+        {
+          "arm": "mounted",
+          "fuse_start_ms": 364.959002,
+          "overlay_attach_ms": 83.778021,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 80.426356,
+              "child_rusage": {
+                "utime": 0.031006999999999785,
+                "stime": 0.03235200000000005,
+                "minflt": 8195,
+                "majflt": 93,
+                "inblock": 2672,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 51
+              },
+              "execute": {
+                "wall_ms": 0.830446,
+                "child_rusage": {
+                  "utime": 0.0006829999999995451,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.747937,
+              "child_rusage": {
+                "utime": 0.027946000000000026,
+                "stime": 0.03396699999999997,
+                "minflt": 9441,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.780427,
+                "child_rusage": {
+                  "utime": 0.0006650000000005818,
+                  "stime": 0.0,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.730641,
+              "child_rusage": {
+                "utime": 0.036748999999999477,
+                "stime": 0.023017000000000065,
+                "minflt": 9443,
+                "majflt": 26,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.771704,
+                "child_rusage": {
+                  "utime": 0.0006500000000002615,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.074288,
+              "child_rusage": {
+                "utime": 0.024560000000000137,
+                "stime": 0.03539899999999996,
+                "minflt": 9487,
+                "majflt": 27,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.814331,
+                "child_rusage": {
+                  "utime": 0.0006499999999993733,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.803357,
+              "child_rusage": {
+                "utime": 0.02925000000000022,
+                "stime": 0.03216600000000003,
+                "minflt": 9453,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.813459,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006530000000000147,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.028133,
+              "child_rusage": {
+                "utime": 0.03404499999999988,
+                "stime": 0.025949,
+                "minflt": 9546,
+                "majflt": 33,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.801139,
+                "child_rusage": {
+                  "utime": 0.0006550000000000722,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 0,
+          "fuse_counters_after_verification": {
+            "bytes": 2661710220,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10912
+          }
+        },
+        {
+          "arm": "native-hot",
+          "fuse_start_ms": 364.921107,
+          "native_hot_materialization": {
+            "copy_and_metadata_ms": 10.866043,
+            "bytes": 15778882,
+            "mode": "0o644",
+            "mtime_ns": 0
+          },
+          "overlay_attach_ms": 20.631309,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 49.541819,
+              "child_rusage": {
+                "utime": 0.032564000000000703,
+                "stime": 0.02729400000000015,
+                "minflt": 9501,
+                "majflt": 35,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.822319,
+                "child_rusage": {
+                  "utime": 0.0006479999999999819,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.918382,
+              "child_rusage": {
+                "utime": 0.031015000000000015,
+                "stime": 0.02956800000000004,
+                "minflt": 9050,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.831055,
+                "child_rusage": {
+                  "utime": 0.0006599999999998829,
+                  "stime": 0.0,
+                  "minflt": 74,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.397513,
+              "child_rusage": {
+                "utime": 0.02828899999999912,
+                "stime": 0.03251099999999996,
+                "minflt": 9609,
+                "majflt": 35,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.87617,
+                "child_rusage": {
+                  "utime": 0.0007029999999996761,
+                  "stime": 0.0,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.705251,
+              "child_rusage": {
+                "utime": 0.03136399999999995,
+                "stime": 0.03022199999999997,
+                "minflt": 9414,
+                "majflt": 30,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.81324,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006540000000001545,
+                  "minflt": 74,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 48.282135,
+              "child_rusage": {
+                "utime": 0.032854999999999634,
+                "stime": 0.026324999999999932,
+                "minflt": 9038,
+                "majflt": 33,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.772685,
+                "child_rusage": {
+                  "utime": 0.000653000000001569,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 48.945404,
+              "child_rusage": {
+                "utime": 0.024986000000000175,
+                "stime": 0.034479999999999844,
+                "minflt": 9555,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.827369,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.000668000000000113,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 1,
+          "fuse_counters_after_verification": {
+            "bytes": 2645931338,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10787
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "arms": [
+        {
+          "arm": "native",
+          "native_copy_ms": 29574.166621,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 1091.598343,
+          "target_filesystem": "ext4",
+          "builds": [
+            {
+              "wall_ms": 105.865859,
+              "child_rusage": {
+                "utime": 0.03163599999999889,
+                "stime": 0.0346280000000001,
+                "minflt": 9860,
+                "majflt": 79,
+                "inblock": 11520,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.836943,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006689999999998086,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 48.986778,
+              "child_rusage": {
+                "utime": 0.03510100000000094,
+                "stime": 0.024954000000000143,
+                "minflt": 9812,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.821979,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006559999999997679,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.93925,
+              "child_rusage": {
+                "utime": 0.034528999999999144,
+                "stime": 0.026834000000000024,
+                "minflt": 9795,
+                "majflt": 31,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.823058,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006570000000003517,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.677507,
+              "child_rusage": {
+                "utime": 0.030290000000000816,
+                "stime": 0.03116899999999978,
+                "minflt": 9785,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.836985,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006650000000001377,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 48.961851,
+              "child_rusage": {
+                "utime": 0.033453999999998985,
+                "stime": 0.026281,
+                "minflt": 9806,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.798468,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006669999999999732,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.072017,
+              "child_rusage": {
+                "utime": 0.032424999999999926,
+                "stime": 0.027410999999999852,
+                "minflt": 9799,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.826907,
+                "child_rusage": {
+                  "utime": 0.000658999999998855,
+                  "stime": 0.0,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12
+        },
+        {
+          "arm": "native-hot",
+          "fuse_start_ms": 364.448657,
+          "native_hot_materialization": {
+            "copy_and_metadata_ms": 19.357925,
+            "bytes": 15778882,
+            "mode": "0o644",
+            "mtime_ns": 0
+          },
+          "overlay_attach_ms": 22.583959,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 49.896442,
+              "child_rusage": {
+                "utime": 0.03128599999999793,
+                "stime": 0.029403999999999986,
+                "minflt": 9525,
+                "majflt": 30,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.807841,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006450000000000067,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.97672,
+              "child_rusage": {
+                "utime": 0.02491200000000049,
+                "stime": 0.03712499999999963,
+                "minflt": 9582,
+                "majflt": 30,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.828629,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.000668000000000113,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 56.072973,
+              "child_rusage": {
+                "utime": 0.031795999999999935,
+                "stime": 0.029790000000000205,
+                "minflt": 9344,
+                "majflt": 19,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 2.071893,
+                "child_rusage": {
+                  "utime": 0.0007429999999999382,
+                  "stime": 0.0,
+                  "minflt": 74,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.868896,
+              "child_rusage": {
+                "utime": 0.029745999999999384,
+                "stime": 0.030048999999999992,
+                "minflt": 9514,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.80059,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006309999999998261,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 53.572887,
+              "child_rusage": {
+                "utime": 0.024316000000002447,
+                "stime": 0.03674199999999983,
+                "minflt": 9352,
+                "majflt": 21,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.801687,
+                "child_rusage": {
+                  "utime": 0.0006799999999991257,
+                  "stime": 0.0,
+                  "minflt": 74,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.325039,
+              "child_rusage": {
+                "utime": 0.026336999999998056,
+                "stime": 0.03332400000000035,
+                "minflt": 9481,
+                "majflt": 34,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.812982,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006479999999999819,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 1,
+          "fuse_counters_after_verification": {
+            "bytes": 2645931338,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10787
+          }
+        },
+        {
+          "arm": "mounted",
+          "fuse_start_ms": 364.283936,
+          "overlay_attach_ms": 22.882373,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 90.364044,
+              "child_rusage": {
+                "utime": 0.02410499999999871,
+                "stime": 0.0425040000000001,
+                "minflt": 9736,
+                "majflt": 78,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 51
+              },
+              "execute": {
+                "wall_ms": 1.019753,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0007650000000003487,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 58.438695,
+              "child_rusage": {
+                "utime": 0.032143000000001365,
+                "stime": 0.03152499999999936,
+                "minflt": 9652,
+                "majflt": 19,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 2.025873,
+                "child_rusage": {
+                  "utime": 0.000738999999999379,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 55.028918,
+              "child_rusage": {
+                "utime": 0.03189700000000073,
+                "stime": 0.031009000000000064,
+                "minflt": 9783,
+                "majflt": 27,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.857448,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006970000000006138,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 56.63161,
+              "child_rusage": {
+                "utime": 0.02415099999999981,
+                "stime": 0.03745699999999985,
+                "minflt": 9696,
+                "majflt": 26,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.804331,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006709999999996441,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 55.502806,
+              "child_rusage": {
+                "utime": 0.0369269999999986,
+                "stime": 0.024811000000000583,
+                "minflt": 9710,
+                "majflt": 21,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.905578,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0007399999999995188,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 58.660061,
+              "child_rusage": {
+                "utime": 0.025638000000000716,
+                "stime": 0.03788999999999998,
+                "minflt": 9683,
+                "majflt": 21,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 1.970554,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0007060000000000954,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 0,
+          "fuse_counters_after_verification": {
+            "bytes": 2661710220,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10912
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "arms": [
+        {
+          "arm": "mounted",
+          "fuse_start_ms": 364.270979,
+          "overlay_attach_ms": 21.102328,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 71.370616,
+              "child_rusage": {
+                "utime": 0.02677900000000477,
+                "stime": 0.03491,
+                "minflt": 9528,
+                "majflt": 79,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 51
+              },
+              "execute": {
+                "wall_ms": 0.792683,
+                "child_rusage": {
+                  "utime": 0.0006469999999936249,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.884383,
+              "child_rusage": {
+                "utime": 0.0330550000000045,
+                "stime": 0.02895100000000017,
+                "minflt": 9758,
+                "majflt": 36,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.773742,
+                "child_rusage": {
+                  "utime": 0.0006459999999961497,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.323949,
+              "child_rusage": {
+                "utime": 0.03140499999999946,
+                "stime": 0.028345999999999982,
+                "minflt": 9542,
+                "majflt": 30,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.876862,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.000700000000000145,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 48.980991,
+              "child_rusage": {
+                "utime": 0.026516000000000872,
+                "stime": 0.0328520000000001,
+                "minflt": 9440,
+                "majflt": 27,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.777653,
+                "child_rusage": {
+                  "utime": 0.0006559999999993238,
+                  "stime": 0.0,
+                  "minflt": 74,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.905085,
+              "child_rusage": {
+                "utime": 0.029192000000001883,
+                "stime": 0.032572000000000045,
+                "minflt": 9793,
+                "majflt": 24,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.851843,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006599999999998829,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.248806,
+              "child_rusage": {
+                "utime": 0.03433600000000325,
+                "stime": 0.02581999999999951,
+                "minflt": 9756,
+                "majflt": 32,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.775074,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006219999999999004,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 0,
+          "fuse_counters_after_verification": {
+            "bytes": 2661710220,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10912
+          }
+        },
+        {
+          "arm": "native",
+          "native_copy_ms": 12961.217007,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 1226.016795,
+          "target_filesystem": "ext4",
+          "builds": [
+            {
+              "wall_ms": 152.896287,
+              "child_rusage": {
+                "utime": 0.03212299999999857,
+                "stime": 0.03532400000000013,
+                "minflt": 9758,
+                "majflt": 84,
+                "inblock": 11720,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.827229,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.000656000000000212,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 48.72134,
+              "child_rusage": {
+                "utime": 0.028939000000001158,
+                "stime": 0.030967999999999662,
+                "minflt": 9877,
+                "majflt": 34,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.802702,
+                "child_rusage": {
+                  "utime": 0.0006219999999999004,
+                  "stime": 0.0,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.203227,
+              "child_rusage": {
+                "utime": 0.03027399999999858,
+                "stime": 0.03109300000000026,
+                "minflt": 9763,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.855972,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006430000000001712,
+                  "minflt": 74,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 48.975175,
+              "child_rusage": {
+                "utime": 0.02701300000000373,
+                "stime": 0.032528999999999364,
+                "minflt": 9878,
+                "majflt": 36,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.857354,
+                "child_rusage": {
+                  "utime": 0.0006649999999979173,
+                  "stime": 0.0,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 48.690195,
+              "child_rusage": {
+                "utime": 0.028591999999996176,
+                "stime": 0.030886000000000635,
+                "minflt": 9830,
+                "majflt": 30,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.847299,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006649999999996936,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.70501,
+              "child_rusage": {
+                "utime": 0.029456000000003257,
+                "stime": 0.03031999999999968,
+                "minflt": 9818,
+                "majflt": 33,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 1.904882,
+                "child_rusage": {
+                  "utime": 0.0006830000000022096,
+                  "stime": 0.0,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12
+        },
+        {
+          "arm": "native-hot",
+          "fuse_start_ms": 364.300817,
+          "native_hot_materialization": {
+            "copy_and_metadata_ms": 22.071307,
+            "bytes": 15778882,
+            "mode": "0o644",
+            "mtime_ns": 0
+          },
+          "overlay_attach_ms": 20.718417,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 49.390188,
+              "child_rusage": {
+                "utime": 0.02681899999999615,
+                "stime": 0.032855999999999774,
+                "minflt": 7810,
+                "majflt": 27,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.809364,
+                "child_rusage": {
+                  "utime": 0.0006389999999996121,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 47.871955,
+              "child_rusage": {
+                "utime": 0.032910000000001105,
+                "stime": 0.025436000000000014,
+                "minflt": 8655,
+                "majflt": 24,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.81711,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006599999999998829,
+                  "minflt": 79,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.860092,
+              "child_rusage": {
+                "utime": 0.023518000000002814,
+                "stime": 0.036937,
+                "minflt": 8689,
+                "majflt": 37,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.804304,
+                "child_rusage": {
+                  "utime": 0.0006209999999953197,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.042028,
+              "child_rusage": {
+                "utime": 0.026371000000004585,
+                "stime": 0.03607600000000044,
+                "minflt": 9514,
+                "majflt": 33,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.785665,
+                "child_rusage": {
+                  "utime": 0.0006659999999953925,
+                  "stime": 0.0,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.000116,
+              "child_rusage": {
+                "utime": 0.023296999999999457,
+                "stime": 0.03647299999999998,
+                "minflt": 9508,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.830106,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006599999999998829,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.041941,
+              "child_rusage": {
+                "utime": 0.028909000000005847,
+                "stime": 0.03080499999999997,
+                "minflt": 9498,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.807038,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006539999999999324,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 1,
+          "fuse_counters_after_verification": {
+            "bytes": 2645931338,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10787
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "arms": [
+        {
+          "arm": "mounted",
+          "fuse_start_ms": 364.148252,
+          "overlay_attach_ms": 21.203768,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 71.920599,
+              "child_rusage": {
+                "utime": 0.03079899999999469,
+                "stime": 0.03278200000000009,
+                "minflt": 8821,
+                "majflt": 83,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 51
+              },
+              "execute": {
+                "wall_ms": 0.816581,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006519999999996529,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.631462,
+              "child_rusage": {
+                "utime": 0.03276200000000529,
+                "stime": 0.029334999999999667,
+                "minflt": 9464,
+                "majflt": 26,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.81303,
+                "child_rusage": {
+                  "utime": 0.000679999999995573,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.9075,
+              "child_rusage": {
+                "utime": 0.03062900000000468,
+                "stime": 0.030783000000001337,
+                "minflt": 9509,
+                "majflt": 35,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.796904,
+                "child_rusage": {
+                  "utime": 0.0006539999999972679,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.926945,
+              "child_rusage": {
+                "utime": 0.02759900000000215,
+                "stime": 0.03353800000000007,
+                "minflt": 9420,
+                "majflt": 24,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.832973,
+                "child_rusage": {
+                  "utime": 0.000656999999996799,
+                  "stime": 0.0,
+                  "minflt": 74,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.16872,
+              "child_rusage": {
+                "utime": 0.033720000000002415,
+                "stime": 0.026405999999999707,
+                "minflt": 9560,
+                "majflt": 32,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.80993,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006459999999997024,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.948654,
+              "child_rusage": {
+                "utime": 0.03361400000000003,
+                "stime": 0.02742300000000064,
+                "minflt": 9484,
+                "majflt": 27,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.803004,
+                "child_rusage": {
+                  "utime": 0.0006459999999961497,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 0,
+          "fuse_counters_after_verification": {
+            "bytes": 2661710220,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10912
+          }
+        },
+        {
+          "arm": "native-hot",
+          "fuse_start_ms": 363.971346,
+          "native_hot_materialization": {
+            "copy_and_metadata_ms": 16.175618,
+            "bytes": 15778882,
+            "mode": "0o644",
+            "mtime_ns": 0
+          },
+          "overlay_attach_ms": 20.54223,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 50.782272,
+              "child_rusage": {
+                "utime": 0.028377000000006092,
+                "stime": 0.03230399999999989,
+                "minflt": 9792,
+                "majflt": 33,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.864007,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006769999999995946,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.400509,
+              "child_rusage": {
+                "utime": 0.023190999999997075,
+                "stime": 0.03804900000000089,
+                "minflt": 9742,
+                "majflt": 31,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.806083,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006399999999988637,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.578453,
+              "child_rusage": {
+                "utime": 0.036004000000005476,
+                "stime": 0.02602900000000119,
+                "minflt": 9776,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.788427,
+                "child_rusage": {
+                  "utime": 0.0006669999999928677,
+                  "stime": 0.0,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.722289,
+              "child_rusage": {
+                "utime": 0.03539499999999407,
+                "stime": 0.024825999999999127,
+                "minflt": 9772,
+                "majflt": 32,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.779187,
+                "child_rusage": {
+                  "utime": 0.0006520000000023174,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.724697,
+              "child_rusage": {
+                "utime": 0.026060999999998558,
+                "stime": 0.0337259999999997,
+                "minflt": 9758,
+                "majflt": 26,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.830205,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006580000000013797,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.854709,
+              "child_rusage": {
+                "utime": 0.03264900000000637,
+                "stime": 0.027460999999998847,
+                "minflt": 9859,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.850286,
+                "child_rusage": {
+                  "utime": 0.0006750000000010914,
+                  "stime": 0.0,
+                  "minflt": 79,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 1,
+          "fuse_counters_after_verification": {
+            "bytes": 2645931338,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10787
+          }
+        },
+        {
+          "arm": "native",
+          "native_copy_ms": 17374.738559,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 312.125457,
+          "target_filesystem": "ext4",
+          "builds": [
+            {
+              "wall_ms": 102.124102,
+              "child_rusage": {
+                "utime": 0.026604000000006067,
+                "stime": 0.03575599999999923,
+                "minflt": 9713,
+                "majflt": 77,
+                "inblock": 11520,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.775714,
+                "child_rusage": {
+                  "utime": 0.000658999999998855,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.15431,
+              "child_rusage": {
+                "utime": 0.027491999999995187,
+                "stime": 0.03414199999999923,
+                "minflt": 9830,
+                "majflt": 27,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.844097,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006810000000001537,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 48.870855,
+              "child_rusage": {
+                "utime": 0.026513000000008446,
+                "stime": 0.032912000000001385,
+                "minflt": 9808,
+                "majflt": 31,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.795941,
+                "child_rusage": {
+                  "utime": 0.0006669999999928677,
+                  "stime": 0.0,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.62634,
+              "child_rusage": {
+                "utime": 0.02528300000000172,
+                "stime": 0.03630099999999992,
+                "minflt": 9746,
+                "majflt": 33,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.811433,
+                "child_rusage": {
+                  "utime": 0.0006699999999995043,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.742352,
+              "child_rusage": {
+                "utime": 0.03732499999999561,
+                "stime": 0.0223040000000001,
+                "minflt": 9831,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.838834,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006809999999983773,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 48.936226,
+              "child_rusage": {
+                "utime": 0.028109000000000606,
+                "stime": 0.03193400000000146,
+                "minflt": 9863,
+                "majflt": 38,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.814121,
+                "child_rusage": {
+                  "utime": 0.0006430000000108294,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "arms": [
+        {
+          "arm": "native-hot",
+          "fuse_start_ms": 364.288677,
+          "native_hot_materialization": {
+            "copy_and_metadata_ms": 5.477439,
+            "bytes": 15778882,
+            "mode": "0o644",
+            "mtime_ns": 0
+          },
+          "overlay_attach_ms": 20.556746,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 50.234291,
+              "child_rusage": {
+                "utime": 0.03596199999999783,
+                "stime": 0.025422999999999973,
+                "minflt": 8451,
+                "majflt": 34,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.877449,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006859999999999644,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 53.971565,
+              "child_rusage": {
+                "utime": 0.0357970000000023,
+                "stime": 0.02785800000000016,
+                "minflt": 9522,
+                "majflt": 30,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.834547,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0007049999999999557,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.208814,
+              "child_rusage": {
+                "utime": 0.031217999999995527,
+                "stime": 0.028681999999999874,
+                "minflt": 9495,
+                "majflt": 30,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.798037,
+                "child_rusage": {
+                  "utime": 0.000641000000001668,
+                  "stime": 0.0,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.813059,
+              "child_rusage": {
+                "utime": 0.026930000000007226,
+                "stime": 0.03446199999999955,
+                "minflt": 9492,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.869128,
+                "child_rusage": {
+                  "utime": 0.000727999999995177,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.759919,
+              "child_rusage": {
+                "utime": 0.02851400000000126,
+                "stime": 0.033163000000000054,
+                "minflt": 9367,
+                "majflt": 34,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.791249,
+                "child_rusage": {
+                  "utime": 0.0006709999999969796,
+                  "stime": 0.0,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 53.786602,
+              "child_rusage": {
+                "utime": 0.02610400000000368,
+                "stime": 0.03527799999999992,
+                "minflt": 9456,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.804159,
+                "child_rusage": {
+                  "utime": 0.0006570000000039045,
+                  "stime": 0.0,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 1,
+          "fuse_counters_after_verification": {
+            "bytes": 2645931338,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10787
+          }
+        },
+        {
+          "arm": "native",
+          "native_copy_ms": 17917.09793,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 313.624286,
+          "target_filesystem": "ext4",
+          "builds": [
+            {
+              "wall_ms": 112.389449,
+              "child_rusage": {
+                "utime": 0.026026999999999134,
+                "stime": 0.038774000000000086,
+                "minflt": 9651,
+                "majflt": 72,
+                "inblock": 11520,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.883213,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0007090000000005148,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.969995,
+              "child_rusage": {
+                "utime": 0.031007999999999925,
+                "stime": 0.028851999999998768,
+                "minflt": 9798,
+                "majflt": 27,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.874,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006870000000009924,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.741389,
+              "child_rusage": {
+                "utime": 0.03400800000000004,
+                "stime": 0.02721700000000027,
+                "minflt": 9764,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.831479,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006659999999989452,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.277834,
+              "child_rusage": {
+                "utime": 0.031303000000008296,
+                "stime": 0.0300060000000002,
+                "minflt": 9810,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.843901,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006780000000006225,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.373693,
+              "child_rusage": {
+                "utime": 0.029198999999991315,
+                "stime": 0.032405999999999935,
+                "minflt": 9772,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.784779,
+                "child_rusage": {
+                  "utime": 0.0006610000000080163,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 50.477915,
+              "child_rusage": {
+                "utime": 0.02965600000000279,
+                "stime": 0.029755999999999005,
+                "minflt": 9867,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.851899,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006850000000007128,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12
+        },
+        {
+          "arm": "mounted",
+          "fuse_start_ms": 375.080705,
+          "overlay_attach_ms": 20.880935,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 78.210183,
+              "child_rusage": {
+                "utime": 0.03363000000000227,
+                "stime": 0.029891000000001,
+                "minflt": 9328,
+                "majflt": 68,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 51
+              },
+              "execute": {
+                "wall_ms": 0.94987,
+                "child_rusage": {
+                  "utime": 0.00070999999999799,
+                  "stime": 0.0,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.358025,
+              "child_rusage": {
+                "utime": 0.033746000000007825,
+                "stime": 0.027156999999998988,
+                "minflt": 9495,
+                "majflt": 25,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.809944,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006789999999998741,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.93081,
+              "child_rusage": {
+                "utime": 0.027270999999998935,
+                "stime": 0.03447800000000001,
+                "minflt": 9731,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.79135,
+                "child_rusage": {
+                  "utime": 0.0006739999999894053,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.918746,
+              "child_rusage": {
+                "utime": 0.02777400000000796,
+                "stime": 0.03354900000000072,
+                "minflt": 9561,
+                "majflt": 26,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.816781,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006649999999996936,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.180109,
+              "child_rusage": {
+                "utime": 0.033771999999999025,
+                "stime": 0.02583399999999969,
+                "minflt": 9538,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.8411,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006750000000010914,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.121687,
+              "child_rusage": {
+                "utime": 0.028897999999998092,
+                "stime": 0.0315259999999995,
+                "minflt": 9507,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.756229,
+                "child_rusage": {
+                  "utime": 0.0006149999999962574,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 0,
+          "fuse_counters_after_verification": {
+            "bytes": 2661710220,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10912
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "arms": [
+        {
+          "arm": "native-hot",
+          "fuse_start_ms": 388.182254,
+          "native_hot_materialization": {
+            "copy_and_metadata_ms": 5.296707,
+            "bytes": 15778882,
+            "mode": "0o644",
+            "mtime_ns": 0
+          },
+          "overlay_attach_ms": 21.203885,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 67.264587,
+              "child_rusage": {
+                "utime": 0.03760499999999922,
+                "stime": 0.024299999999998434,
+                "minflt": 9662,
+                "majflt": 22,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 4.108542,
+                "child_rusage": {
+                  "utime": 0.0007420000000024629,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 58.211254,
+              "child_rusage": {
+                "utime": 0.03316100000000688,
+                "stime": 0.030276999999999887,
+                "minflt": 9643,
+                "majflt": 24,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.781235,
+                "child_rusage": {
+                  "utime": 0.0006539999999972679,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 56.896279,
+              "child_rusage": {
+                "utime": 0.026763000000002535,
+                "stime": 0.03471100000000149,
+                "minflt": 9676,
+                "majflt": 22,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.723456,
+                "child_rusage": {
+                  "utime": 0.0006029999999981328,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 69.928944,
+              "child_rusage": {
+                "utime": 0.02965599999998858,
+                "stime": 0.03293999999999997,
+                "minflt": 9595,
+                "majflt": 17,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.877191,
+                "child_rusage": {
+                  "utime": 0.0006940000000099644,
+                  "stime": 0.0,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.928182,
+              "child_rusage": {
+                "utime": 0.030168000000003303,
+                "stime": 0.03107900000000008,
+                "minflt": 9700,
+                "majflt": 26,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.779647,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006279999999989627,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 53.29345,
+              "child_rusage": {
+                "utime": 0.03538799999999753,
+                "stime": 0.026521000000000683,
+                "minflt": 9752,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.833697,
+                "child_rusage": {
+                  "utime": 0.0006739999999894053,
+                  "stime": 0.0,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 1,
+          "fuse_counters_after_verification": {
+            "bytes": 2645931338,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10787
+          }
+        },
+        {
+          "arm": "mounted",
+          "fuse_start_ms": 364.494471,
+          "overlay_attach_ms": 20.945323,
+          "lower_filesystem": "fuse",
+          "target_filesystem": "overlay",
+          "builds": [
+            {
+              "wall_ms": 75.761465,
+              "child_rusage": {
+                "utime": 0.030169999999998254,
+                "stime": 0.03480099999999986,
+                "minflt": 9696,
+                "majflt": 80,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 51
+              },
+              "execute": {
+                "wall_ms": 0.830389,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006629999999994141,
+                  "minflt": 74,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.495593,
+              "child_rusage": {
+                "utime": 0.029200000000003,
+                "stime": 0.03247499999999981,
+                "minflt": 9788,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.822271,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006599999999998829,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.955035,
+              "child_rusage": {
+                "utime": 0.03219699999999648,
+                "stime": 0.02940300000000029,
+                "minflt": 9714,
+                "majflt": 25,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.791093,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006369999999993325,
+                  "minflt": 77,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 55.069555,
+              "child_rusage": {
+                "utime": 0.031092000000001008,
+                "stime": 0.03124500000000019,
+                "minflt": 9732,
+                "majflt": 26,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.79768,
+                "child_rusage": {
+                  "utime": 0.0006759999999985666,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 53.682269,
+              "child_rusage": {
+                "utime": 0.02703300000000297,
+                "stime": 0.034000000000000696,
+                "minflt": 9682,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.809412,
+                "child_rusage": {
+                  "utime": 0.0006619999999912807,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.807148,
+              "child_rusage": {
+                "utime": 0.030266000000011672,
+                "stime": 0.032097000000000264,
+                "minflt": 9782,
+                "majflt": 29,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "compiler_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "execute": {
+                "wall_ms": 0.783785,
+                "child_rusage": {
+                  "utime": 0.0006659999999953925,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "execute_fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12,
+          "upper_regular_files": 0,
+          "fuse_counters_after_verification": {
+            "bytes": 2661710220,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 10912
+          }
+        },
+        {
+          "arm": "native",
+          "native_copy_ms": 31051.816664,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 46.357641,
+          "target_filesystem": "ext4",
+          "builds": [
+            {
+              "wall_ms": 82.866587,
+              "child_rusage": {
+                "utime": 0.03201599999999871,
+                "stime": 0.033023000000000025,
+                "minflt": 9663,
+                "majflt": 75,
+                "inblock": 11520,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.868918,
+                "child_rusage": {
+                  "utime": 0.000727999999995177,
+                  "stime": 0.0,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "cold",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.469901,
+              "child_rusage": {
+                "utime": 0.031032000000010385,
+                "stime": 0.028230000000000643,
+                "minflt": 9675,
+                "majflt": 25,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.836564,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006659999999989452,
+                  "minflt": 74,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.434919,
+              "child_rusage": {
+                "utime": 0.027898999999990792,
+                "stime": 0.033544000000000906,
+                "minflt": 9714,
+                "majflt": 28,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.807184,
+                "child_rusage": {
+                  "utime": 0.0006800000000026785,
+                  "stime": 0.0,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 51.663028,
+              "child_rusage": {
+                "utime": 0.024173000000004663,
+                "stime": 0.035286999999998514,
+                "minflt": 9657,
+                "majflt": 22,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.873822,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006990000000008934,
+                  "minflt": 75,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 49.385975,
+              "child_rusage": {
+                "utime": 0.031537999999997623,
+                "stime": 0.027782999999999447,
+                "minflt": 9861,
+                "majflt": 27,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.80723,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0006740000000000634,
+                  "minflt": 78,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            },
+            {
+              "wall_ms": 52.09345,
+              "child_rusage": {
+                "utime": 0.0314340000000044,
+                "stime": 0.029790999999999457,
+                "minflt": 9779,
+                "majflt": 30,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "execute": {
+                "wall_ms": 0.903458,
+                "child_rusage": {
+                  "utime": 0.0,
+                  "stime": 0.0007180000000008846,
+                  "minflt": 76,
+                  "majflt": 0,
+                  "inblock": 0,
+                  "oublock": 0
+                }
+              },
+              "phase": "warm",
+              "stdout": "98\n",
+              "compiler_exit_code": 0,
+              "execute_exit_code": 0,
+              "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6"
+            }
+          ],
+          "payload_hashes_checked": 1480,
+          "git_worktrees_clean": 12
+        }
+      ]
+    }
+  ],
+  "checkpoint_preparation": {
+    "files": 101,
+    "setup_wall_ms": 7840.986666977406,
+    "sha256": "27c7a570d21c737c92a5e3a037b7d0720c29f0c8f85b6407f3a14e5fadf93297",
+    "bytes": 5732
+  },
+  "scratch_removed": true
+}

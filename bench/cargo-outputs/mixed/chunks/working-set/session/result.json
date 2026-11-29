@@ -1,0 +1,322 @@
+{
+  "state": "complete",
+  "kernel": "7.2.15-1-omarchy",
+  "filesystem": "ext4",
+  "archive_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "rustc": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "binary: rustc",
+    "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+    "commit-date: 2026-10-13",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.99.1",
+    "LLVM version: 23.1.1"
+  ],
+  "runner_sha256": "8dec4b8f6fb1a64e5c067dd2ea9aa39151002726e3171459159c3891160f12d6",
+  "binaries": {
+    "supervisor": "e861893a026f7edca04e967bd79b04dba831f7bedcfa95698b4c8ee401ce83cd",
+    "study": "1484d868c48f8fa090598944468195b73b662987412b43ae5a57421913787c49",
+    "mount_binary": "41c5bbb46c2d3077e5af596abea10021e4f591f4cb1004cca18028a96c49c4c0",
+    "tool": "8a3a86bd003425d87da731ee6d433e9193eedbd24b0e6612611db01f93c5cffc",
+    "rustc": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853"
+  },
+  "cache_controls": {
+    "cases": {
+      "unusable_permissions": {
+        "exit_code": 29,
+        "cache_bypassed": true
+      },
+      "unavailable_cache_parent": {
+        "exit_code": 29,
+        "cache_bypassed": true
+      },
+      "invalid_profile": {
+        "exit_code": 29,
+        "cache_bypassed": true
+      },
+      "ignored_profile_symlink": {
+        "exit_code": 29,
+        "cache_bypassed": true
+      },
+      "ignored_cache_symlink": {
+        "exit_code": 29,
+        "cache_bypassed": true
+      },
+      "invalid_generation_token": {
+        "exit_code": 29,
+        "cache_bypassed": true
+      },
+      "ignored_projection_symlink": {
+        "exit_code": 29,
+        "cache_bypassed": true
+      },
+      "missing_helper": {
+        "exit_code": 29,
+        "cache_bypassed": true
+      }
+    },
+    "cache_and_symlink_target_unchanged": true,
+    "fuse_delta": {
+      "bytes": 0,
+      "decode_errors": 0,
+      "opens": 0,
+      "reads": 0
+    },
+    "failed_command_never_published": true
+  },
+  "sessions": [
+    {
+      "arm": "first",
+      "fuse_ready_ms": 455.71702599409036,
+      "wall_ms": 444.410467,
+      "supervisor_trace": [
+        {
+          "detail": null,
+          "event": "profile-miss",
+          "wall_ms": 0.15089699999999998
+        },
+        {
+          "detail": null,
+          "event": "command-finished",
+          "wall_ms": 409.204338
+        },
+        {
+          "detail": null,
+          "event": "profile-published",
+          "wall_ms": 32.122535
+        }
+      ],
+      "before_compiler_fuse_delta": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "after_command_fuse_delta": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "total_fuse_delta": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 51
+      },
+      "compiler": {
+        "wall_ms": 153.154121,
+        "child_rusage": {
+          "utime": 0.029244,
+          "stime": 0.058913999999999994,
+          "minflt": 9861,
+          "majflt": 65,
+          "inblock": 912,
+          "oublock": 8896
+        },
+        "fuse_delta": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 1,
+          "reads": 51
+        }
+      },
+      "execute": {
+        "wall_ms": 2.348944,
+        "child_rusage": {
+          "utime": 0.0,
+          "stime": 0.0009180000000000021,
+          "minflt": 78,
+          "majflt": 0,
+          "inblock": 0,
+          "oublock": 0
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 0
+        }
+      },
+      "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+      "fuse_before_compiler": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "fuse_after_command": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 51
+      }
+    },
+    {
+      "arm": "repeat",
+      "fuse_ready_ms": 513.5748559841886,
+      "wall_ms": 385.826546,
+      "supervisor_trace": [
+        {
+          "detail": null,
+          "event": "profile-warmed",
+          "wall_ms": 28.06973
+        },
+        {
+          "detail": null,
+          "event": "command-finished",
+          "wall_ms": 353.39635699999997
+        }
+      ],
+      "before_compiler_fuse_delta": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 49
+      },
+      "after_command_fuse_delta": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "total_fuse_delta": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 49
+      },
+      "compiler": {
+        "wall_ms": 104.022554,
+        "child_rusage": {
+          "utime": 0.033736999999999996,
+          "stime": 0.037311,
+          "minflt": 9690,
+          "majflt": 19,
+          "inblock": 0,
+          "oublock": 8896
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 0
+        }
+      },
+      "execute": {
+        "wall_ms": 2.263121,
+        "child_rusage": {
+          "utime": 0.000782999999999999,
+          "stime": 0.0,
+          "minflt": 78,
+          "majflt": 0,
+          "inblock": 0,
+          "oublock": 0
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 0
+        }
+      },
+      "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+      "fuse_before_compiler": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 49
+      },
+      "fuse_after_command": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 49
+      }
+    }
+  ],
+  "profile": {
+    "file_bytes": 762,
+    "selected_pages": 1440,
+    "payload_bytes": 5895234,
+    "directory_mode": "0700",
+    "profile_mode": "0600"
+  },
+  "clean_unmounts": true,
+  "upper_regular_files": 0,
+  "direct_rustc": [
+    {
+      "arm": "first",
+      "fuse_ready_ms": 455.9162390069105,
+      "supervisor_wall_ms": 124.206922,
+      "supervisor_trace": [
+        {
+          "detail": null,
+          "event": "profile-miss",
+          "wall_ms": 0.166137
+        },
+        {
+          "detail": null,
+          "event": "command-finished",
+          "wall_ms": 95.46325999999999
+        },
+        {
+          "detail": null,
+          "event": "profile-published",
+          "wall_ms": 26.818347
+        }
+      ],
+      "fuse_total": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 51
+      },
+      "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+      "output": "98\n"
+    },
+    {
+      "arm": "repeat",
+      "fuse_ready_ms": 392.71504600765184,
+      "supervisor_wall_ms": 84.257642,
+      "supervisor_trace": [
+        {
+          "detail": null,
+          "event": "profile-warmed",
+          "wall_ms": 20.101059
+        },
+        {
+          "detail": null,
+          "event": "command-finished",
+          "wall_ms": 63.049965
+        }
+      ],
+      "fuse_total": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 49
+      },
+      "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+      "output": "98\n"
+    }
+  ],
+  "native_fallback": {
+    "returned_nonzero": 37,
+    "direct_argv_preserved": true,
+    "cwd_preserved": true,
+    "cache_not_created": true,
+    "command_not_found": 127,
+    "command_not_executable": 126,
+    "directed_sigterm_status": -15
+  },
+  "concurrent": {
+    "first_processes": 2,
+    "profiles_published": 1,
+    "profiles_retained": 1,
+    "no_temp_files": true
+  },
+  "scratch_removed": true,
+  "archive_unchanged": true
+}

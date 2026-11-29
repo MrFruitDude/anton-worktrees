@@ -1,0 +1,108 @@
+{
+  "package": "anton-checkpoint-tools",
+  "version": "0.1.0-alpha.1",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "manifest_sha256": "321123d7203bbaf82487805cbbeacc1a0dcd8c61905482ac00616edf491c6dd1",
+  "lockfile_sha256": "c28caab8739f66b72519993d6b2b7ac43feed4fc72d0e7a683a78fc91fc9dcc7",
+  "cargo_receipt": "anton-checkpoint-tools 0.1.0-alpha.1 (path source)",
+  "binaries_sha256": {
+    "anton-checkpoint": "a7a8dbe28c1b5bc86727015e7032070fac13f32cff4c1fa921afe58b6dc4f7b8",
+    "anton-checkpoint-mount": "d75dca4c27bfabad82e3aa2f937fc425f1317c481e2be088378c2ab5a3ca5a0d",
+    "anton-pin": "6da7e18e8b265fcb6845cbbd24deb0921e0637ccc327015e03cc0a922f97c049",
+    "anton-read-session": "aac79ede65c8db96a602de895cdf7fa671b9d4622db5352525c1ad2a271ed292",
+    "anton-working-set-study": "263d132b6b880e80e7dac21f9e9b64f1a68bd440d4e08ed040f48812b51377d8"
+  },
+  "native_fallback": {
+    "exit_code": 37,
+    "argv_and_cwd_preserved": true,
+    "profile_created": false,
+    "cache_bypass": "projection is not a read-only FUSE filesystem"
+  },
+  "offline": {
+    "archive_sha256": "52494cd53e93c7fd052debb6f0c8620099e6829218cbf569a1c2a822e90e4814",
+    "files_verified": 7,
+    "logical_bytes": 1403422,
+    "verify_s": 0.009144444
+  },
+  "base_packer_sha256": "b97921b9782bf87db1f11ed38700256135d7c4d9da968c67fa41a4ea479e4d42",
+  "mounted": {
+    "state": "complete",
+    "demo_checks": [
+      "PASS: V5 depth-two archive, existing peer and novel resize checkpoint, two remounted Git worktrees",
+      "PASS: private edit, hashes, base and edited file attributes and projected directory mtimes verified",
+      "PASS: a real rustc recompile used learned pages, issued zero new FUSE reads and ran the same executable"
+    ],
+    "read_session": {
+      "adjacent_helper_used": true,
+      "checks": [
+        {
+          "phase": "miss",
+          "events": [
+            "profile-miss",
+            "command-finished",
+            "profile-published"
+          ],
+          "executable_sha256": "216d50daea64b66071b4e6bcafe1951453816da3774ecc104cc35a42f207c5b0",
+          "fuse": {
+            "bytes": 472330,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 5
+          }
+        },
+        {
+          "phase": "hit",
+          "events": [
+            "profile-warmed",
+            "command-finished"
+          ],
+          "executable_sha256": "216d50daea64b66071b4e6bcafe1951453816da3774ecc104cc35a42f207c5b0",
+          "fuse": {
+            "bytes": 472330,
+            "decode_errors": 0,
+            "opens": 1,
+            "reads": 4
+          }
+        }
+      ],
+      "profile_bytes": 219
+    },
+    "pin": {
+      "files": [
+        {
+          "metadata": {
+            "gid": 0,
+            "mode": 420,
+            "mtime_nanoseconds": 987654321,
+            "mtime_seconds": 1690000000,
+            "uid": 0
+          },
+          "path": "tree-00/target/debug/deps/libanton_demo.rlib",
+          "reflink": false,
+          "sha256": "0d007dfffea355d2e197480291dffa3cccd3cd1d00651061a5660660a6dd7e7d",
+          "size": 517386
+        },
+        {
+          "metadata": {
+            "gid": 0,
+            "mode": 420,
+            "mtime_nanoseconds": 987654322,
+            "mtime_seconds": 1690000000,
+            "uid": 0
+          },
+          "path": "tree-01/target/debug/deps/libanton_demo.rlib",
+          "reflink": false,
+          "sha256": "0d007dfffea355d2e197480291dffa3cccd3cd1d00651061a5660660a6dd7e7d",
+          "size": 517386
+        }
+      ],
+      "manifest_sha256": "02bce0806f0dff9c41abbb78b118ceb5b85423648b9aaa048f6cff42306146a1",
+      "trees": 2
+    },
+    "mounts_closed": true
+  },
+  "scratch_removed": true,
+  "kernel": "7.2.15-1-omarchy",
+  "verifier_sha256": "89e582b04575c70227a873c1f10939390604ce9133d2cdba5d9a904517677231"
+}

@@ -1,0 +1,2311 @@
+{
+  "state": "complete",
+  "t3": "t3 v0.1.14-nightly.20261127.5345",
+  "kernel": "7.2.15-1-omarchy",
+  "filesystem": "ext4",
+  "loopback_only": true,
+  "measured_rpcs": [
+    "terminal.open",
+    "terminal.attach",
+    "terminal.write",
+    "terminal.close"
+  ],
+  "selected_artifact": {
+    "tree": 0,
+    "path": "target/release/deps/libzerocopy-b3fd1b6cf1382ff7.rlib",
+    "bytes": 15778882,
+    "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3"
+  },
+  "payload_files": 501,
+  "checkpoint_replacements": 32,
+  "triplets": [
+    {
+      "number": 1,
+      "arms": [
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1997.4986410140991,
+          "t3_worktree_create_ms": [
+            300.42042100429535,
+            240.05771398544312,
+            209.79403200745583,
+            208.6319269835949
+          ],
+          "native_copy_ms": 9440.938618004322,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 690.658333003521,
+          "terminal": {
+            "terminal_open_ms": 59.363619000000014,
+            "terminal_attach_ms": 9.996528000000012,
+            "shell_ready_ms": 6.763678999999996,
+            "samples": [
+              {
+                "compiler_ms": 463.767311,
+                "execute_ms": 0.864958,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 514.367793
+              },
+              {
+                "compiler_ms": 53.300856,
+                "execute_ms": 0.786421,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 100.46129800000006
+              },
+              {
+                "compiler_ms": 51.659061,
+                "execute_ms": 0.823497,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 99.80742699999996
+              },
+              {
+                "compiler_ms": 75.979874,
+                "execute_ms": 1.147446,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 122.971049
+              }
+            ]
+          },
+          "arm": "native",
+          "target_filesystem": "ext4",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1857.9166260063648,
+          "t3_worktree_create_ms": [
+            193.19231900572777,
+            186.52831801772118,
+            186.46878498792648,
+            179.22236800193787
+          ],
+          "fuse_start_ms": 365.21694499254227,
+          "overlay_attach_ms": 72.8387640118599,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 17.403615,
+              "child_rusage": {
+                "utime": 0.0015930000000032862,
+                "stime": 0.008719999999999839,
+                "minflt": 94,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "terminal": {
+            "terminal_open_ms": 38.33108699999998,
+            "terminal_attach_ms": 9.771615999999995,
+            "shell_ready_ms": 6.432794000000001,
+            "samples": [
+              {
+                "compiler_ms": 75.341981,
+                "execute_ms": 0.820533,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 5895234,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 51
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 183.92657400000002
+              },
+              {
+                "compiler_ms": 49.258288,
+                "execute_ms": 0.753379,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 97.48713900000001
+              },
+              {
+                "compiler_ms": 49.508131,
+                "execute_ms": 0.768019,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 97.57021700000007
+              },
+              {
+                "compiler_ms": 52.117148,
+                "execute_ms": 0.793999,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 100.16296
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 51
+          },
+          "arm": "on-demand",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1726.3737260103226,
+          "t3_worktree_create_ms": [
+            191.4511990249157,
+            190.9110500216484,
+            177.9544059932232,
+            187.5263520181179
+          ],
+          "fuse_start_ms": 364.59995901584625,
+          "overlay_attach_ms": 6.577118992805481,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 14.008919,
+              "child_rusage": {
+                "utime": 0.003244000000002245,
+                "stime": 0.006480999999999959,
+                "minflt": 94,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "priming": {
+            "wall_ms": 21.647723,
+            "child_rusage": {
+              "utime": 0.0009130000000041605,
+              "stime": 0.0018570000000002196,
+              "minflt": 116,
+              "majflt": 0,
+              "inblock": 8,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 49
+            },
+            "requested_bytes": 5895234
+          },
+          "terminal": {
+            "terminal_open_ms": 37.52128400000001,
+            "terminal_attach_ms": 7.955695999999989,
+            "shell_ready_ms": 6.370770000000022,
+            "samples": [
+              {
+                "compiler_ms": 52.483647,
+                "execute_ms": 0.825122,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 96.505809
+              },
+              {
+                "compiler_ms": 49.686115,
+                "execute_ms": 0.847031,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 97.23924900000003
+              },
+              {
+                "compiler_ms": 49.72901,
+                "execute_ms": 0.840505,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 97.18630300000001
+              },
+              {
+                "compiler_ms": 49.84522,
+                "execute_ms": 0.768016,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 98.18998599999998
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 0,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 0
+          },
+          "arm": "primed",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "arms": [
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 2302.0819349884987,
+          "t3_worktree_create_ms": [
+            200.46586799621582,
+            228.5423400104046,
+            217.6028329730034,
+            317.42301601171494
+          ],
+          "native_copy_ms": 5399.712120980024,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 1309.2955650091171,
+          "terminal": {
+            "terminal_open_ms": 42.41215700000001,
+            "terminal_attach_ms": 8.030734000000024,
+            "shell_ready_ms": 7.551056999999986,
+            "samples": [
+              {
+                "compiler_ms": 115.086955,
+                "execute_ms": 0.833595,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 157.029249
+              },
+              {
+                "compiler_ms": 50.867843,
+                "execute_ms": 0.785082,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 96.75965500000001
+              },
+              {
+                "compiler_ms": 50.831468,
+                "execute_ms": 0.824104,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 96.762248
+              },
+              {
+                "compiler_ms": 53.517045,
+                "execute_ms": 0.817352,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 99.37470300000001
+              }
+            ]
+          },
+          "arm": "native",
+          "target_filesystem": "ext4",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1994.6165990233421,
+          "t3_worktree_create_ms": [
+            190.3915170133114,
+            189.51823300123215,
+            178.48998799920082,
+            178.1808150112629
+          ],
+          "fuse_start_ms": 375.23925000429153,
+          "overlay_attach_ms": 7.73599299788475,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 14.74225,
+              "child_rusage": {
+                "utime": 0.0010990000000035138,
+                "stime": 0.008850999999999942,
+                "minflt": 94,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "priming": {
+            "wall_ms": 22.37295,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.0026740000000007313,
+              "minflt": 116,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 49
+            },
+            "requested_bytes": 5895234
+          },
+          "terminal": {
+            "terminal_open_ms": 42.196583000000004,
+            "terminal_attach_ms": 9.80588800000001,
+            "shell_ready_ms": 8.410875000000004,
+            "samples": [
+              {
+                "compiler_ms": 68.970808,
+                "execute_ms": 0.915962,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 117.33951599999997
+              },
+              {
+                "compiler_ms": 55.866379,
+                "execute_ms": 0.850616,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 107.14907800000003
+              },
+              {
+                "compiler_ms": 56.591049,
+                "execute_ms": 0.806551,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 107.696391
+              },
+              {
+                "compiler_ms": 58.631147,
+                "execute_ms": 0.947218,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 110.60938000000004
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 0,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 0
+          },
+          "arm": "primed",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1687.8793469965458,
+          "t3_worktree_create_ms": [
+            185.66082400083542,
+            181.89510402083397,
+            178.23777401447296,
+            173.70603600144386
+          ],
+          "fuse_start_ms": 364.31052801012993,
+          "overlay_attach_ms": 8.490247994661331,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 18.202332,
+              "child_rusage": {
+                "utime": 0.0031460000000009813,
+                "stime": 0.007352999999998389,
+                "minflt": 95,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "terminal": {
+            "terminal_open_ms": 38.42758399999998,
+            "terminal_attach_ms": 8.563103000000012,
+            "shell_ready_ms": 6.56340800000001,
+            "samples": [
+              {
+                "compiler_ms": 72.793572,
+                "execute_ms": 0.811927,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 5895234,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 51
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 118.66553499999998
+              },
+              {
+                "compiler_ms": 53.412371,
+                "execute_ms": 0.81721,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 101.91702800000002
+              },
+              {
+                "compiler_ms": 54.654556,
+                "execute_ms": 0.812098,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 107.27155299999998
+              },
+              {
+                "compiler_ms": 52.556058,
+                "execute_ms": 0.802778,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 102.39423799999997
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 51
+          },
+          "arm": "on-demand",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "arms": [
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1744.8738470077515,
+          "t3_worktree_create_ms": [
+            188.7672500014305,
+            177.55351999402046,
+            176.87862199544907,
+            176.98666298389435
+          ],
+          "fuse_start_ms": 375.6593550145626,
+          "overlay_attach_ms": 7.672437012195587,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 17.626672,
+              "child_rusage": {
+                "utime": 0.001285999999993237,
+                "stime": 0.008998999999999313,
+                "minflt": 93,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "terminal": {
+            "terminal_open_ms": 47.006718000000006,
+            "terminal_attach_ms": 19.546356000000003,
+            "shell_ready_ms": 19.46751499999999,
+            "samples": [
+              {
+                "compiler_ms": 92.84534,
+                "execute_ms": 0.879415,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 5895234,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 51
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 180.462537
+              },
+              {
+                "compiler_ms": 74.781858,
+                "execute_ms": 0.817942,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 134.21672900000004
+              },
+              {
+                "compiler_ms": 58.170034,
+                "execute_ms": 0.854726,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 112.654361
+              },
+              {
+                "compiler_ms": 56.881806,
+                "execute_ms": 0.811032,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 107.60965399999998
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 51
+          },
+          "arm": "on-demand",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1690.652104973793,
+          "t3_worktree_create_ms": [
+            182.49378100037575,
+            179.18413299322128,
+            179.43341299891472,
+            177.6660089790821
+          ],
+          "native_copy_ms": 3454.5458050072193,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 251.60613298416138,
+          "terminal": {
+            "terminal_open_ms": 37.67159500000001,
+            "terminal_attach_ms": 8.058386999999982,
+            "shell_ready_ms": 7.894621000000001,
+            "samples": [
+              {
+                "compiler_ms": 81.966233,
+                "execute_ms": 0.850332,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 124.32251499999998
+              },
+              {
+                "compiler_ms": 49.260889,
+                "execute_ms": 0.772686,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 95.37620100000004
+              },
+              {
+                "compiler_ms": 50.724139,
+                "execute_ms": 0.81516,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 96.431577
+              },
+              {
+                "compiler_ms": 51.2142,
+                "execute_ms": 0.809099,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 96.76236599999999
+              }
+            ]
+          },
+          "arm": "native",
+          "target_filesystem": "ext4",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1708.3519290089607,
+          "t3_worktree_create_ms": [
+            192.19763800501823,
+            186.0616799890995,
+            176.30091401934624,
+            179.319856017828
+          ],
+          "fuse_start_ms": 364.1674340069294,
+          "overlay_attach_ms": 6.599595010280609,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 14.673341,
+              "child_rusage": {
+                "utime": 0.0007639999999895508,
+                "stime": 0.009159000000000361,
+                "minflt": 95,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "priming": {
+            "wall_ms": 21.027924,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.00263900000000028,
+              "minflt": 116,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 49
+            },
+            "requested_bytes": 5895234
+          },
+          "terminal": {
+            "terminal_open_ms": 37.656203000000005,
+            "terminal_attach_ms": 7.967092000000008,
+            "shell_ready_ms": 6.796871999999979,
+            "samples": [
+              {
+                "compiler_ms": 49.588552,
+                "execute_ms": 0.807622,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 93.187925
+              },
+              {
+                "compiler_ms": 49.374375,
+                "execute_ms": 0.807719,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 96.879489
+              },
+              {
+                "compiler_ms": 50.550601,
+                "execute_ms": 0.750152,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 98.11824000000001
+              },
+              {
+                "compiler_ms": 49.286191,
+                "execute_ms": 0.807589,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 97.134028
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 0,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 0
+          },
+          "arm": "primed",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "arms": [
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1680.4001549780369,
+          "t3_worktree_create_ms": [
+            190.6719550192356,
+            184.6410059928894,
+            182.70961499214172,
+            176.73977100849152
+          ],
+          "fuse_start_ms": 364.11984699964523,
+          "overlay_attach_ms": 6.626424014568329,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 13.962756,
+              "child_rusage": {
+                "utime": 0.0038229999999970232,
+                "stime": 0.005770000000000053,
+                "minflt": 95,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "terminal": {
+            "terminal_open_ms": 36.612990999999994,
+            "terminal_attach_ms": 7.9102709999999945,
+            "shell_ready_ms": 6.121552999999977,
+            "samples": [
+              {
+                "compiler_ms": 73.234492,
+                "execute_ms": 0.761383,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 5895234,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 51
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 117.49033200000002
+              },
+              {
+                "compiler_ms": 49.311954,
+                "execute_ms": 0.813044,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 96.90318300000001
+              },
+              {
+                "compiler_ms": 51.355017,
+                "execute_ms": 0.855815,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 99.139724
+              },
+              {
+                "compiler_ms": 50.881274,
+                "execute_ms": 0.8024,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 98.64942500000001
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 51
+          },
+          "arm": "on-demand",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 2362.3419620096684,
+          "t3_worktree_create_ms": [
+            345.3887469768524,
+            451.72071200609207,
+            365.48962700366974,
+            340.05868500471115
+          ],
+          "fuse_start_ms": 533.1047469973564,
+          "overlay_attach_ms": 19.89690798521042,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 37.530608,
+              "child_rusage": {
+                "utime": 0.0,
+                "stime": 0.014385000000000758,
+                "minflt": 93,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "priming": {
+            "wall_ms": 42.079867,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.00350999999999857,
+              "minflt": 118,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 49
+            },
+            "requested_bytes": 5895234
+          },
+          "terminal": {
+            "terminal_open_ms": 55.247359,
+            "terminal_attach_ms": 13.725130000000007,
+            "shell_ready_ms": 13.90309099999999,
+            "samples": [
+              {
+                "compiler_ms": 85.780831,
+                "execute_ms": 2.163632,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 152.966693
+              },
+              {
+                "compiler_ms": 79.625059,
+                "execute_ms": 4.137189,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 188.63309400000003
+              },
+              {
+                "compiler_ms": 78.984732,
+                "execute_ms": 4.102515,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 153.76595699999996
+              },
+              {
+                "compiler_ms": 123.958673,
+                "execute_ms": 3.155618,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 203.110901
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 0,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 0
+          },
+          "arm": "primed",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1696.3608329892159,
+          "t3_worktree_create_ms": [
+            186.13448199629784,
+            192.67947798967361,
+            178.99900701642036,
+            178.4198969900608
+          ],
+          "native_copy_ms": 4408.920409977436,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 776.6279339790344,
+          "terminal": {
+            "terminal_open_ms": 37.703536000000014,
+            "terminal_attach_ms": 8.025402000000014,
+            "shell_ready_ms": 6.350273000000016,
+            "samples": [
+              {
+                "compiler_ms": 105.078039,
+                "execute_ms": 0.77539,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 146.43454499999999
+              },
+              {
+                "compiler_ms": 50.442754,
+                "execute_ms": 0.839849,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 95.599493
+              },
+              {
+                "compiler_ms": 48.949064,
+                "execute_ms": 0.854323,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 94.29730799999999
+              },
+              {
+                "compiler_ms": 50.507364,
+                "execute_ms": 0.802324,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 95.59067600000003
+              }
+            ]
+          },
+          "arm": "native",
+          "target_filesystem": "ext4",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "arms": [
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 2827.8855589926243,
+          "t3_worktree_create_ms": [
+            196.7040919959545,
+            183.8168099820614,
+            177.2096049785614,
+            179.50936299562454
+          ],
+          "fuse_start_ms": 466.00124302506447,
+          "overlay_attach_ms": 11.370528012514114,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 20.806653,
+              "child_rusage": {
+                "utime": 0.0016750000000058662,
+                "stime": 0.008870999999999185,
+                "minflt": 94,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "priming": {
+            "wall_ms": 24.759128,
+            "child_rusage": {
+              "utime": 0.0018419999999821357,
+              "stime": 0.0018540000000015766,
+              "minflt": 119,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 49
+            },
+            "requested_bytes": 5895234
+          },
+          "terminal": {
+            "terminal_open_ms": 81.78260599999999,
+            "terminal_attach_ms": 16.566531999999995,
+            "shell_ready_ms": 13.589365000000015,
+            "samples": [
+              {
+                "compiler_ms": 91.081601,
+                "execute_ms": 2.856301,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 208.76983800000002
+              },
+              {
+                "compiler_ms": 99.821487,
+                "execute_ms": 2.218229,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 188.67764099999994
+              },
+              {
+                "compiler_ms": 93.919575,
+                "execute_ms": 2.512663,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 192.24358599999994
+              },
+              {
+                "compiler_ms": 88.718661,
+                "execute_ms": 2.195093,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 155.32869200000005
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 0,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 0
+          },
+          "arm": "primed",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1772.8104079961777,
+          "t3_worktree_create_ms": [
+            253.1697660088539,
+            309.85824900865555,
+            255.23602199554443,
+            232.69817301630974
+          ],
+          "native_copy_ms": 2077.090166002512,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 537.8989019989967,
+          "terminal": {
+            "terminal_open_ms": 39.70241899999999,
+            "terminal_attach_ms": 12.410480000000007,
+            "shell_ready_ms": 6.580950999999999,
+            "samples": [
+              {
+                "compiler_ms": 86.829565,
+                "execute_ms": 0.834775,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 129.485426
+              },
+              {
+                "compiler_ms": 50.404772,
+                "execute_ms": 0.827587,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 96.065943
+              },
+              {
+                "compiler_ms": 52.302401,
+                "execute_ms": 0.783153,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 97.59403699999996
+              },
+              {
+                "compiler_ms": 52.726868,
+                "execute_ms": 0.793852,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 97.90445400000004
+              }
+            ]
+          },
+          "arm": "native",
+          "target_filesystem": "ext4",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1677.947489976883,
+          "t3_worktree_create_ms": [
+            197.0541590154171,
+            183.22547900676727,
+            176.07719799876213,
+            170.71665197610855
+          ],
+          "fuse_start_ms": 518.3513050079346,
+          "overlay_attach_ms": 16.12295699119568,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 22.94613,
+              "child_rusage": {
+                "utime": 0.004110999999994647,
+                "stime": 0.009581999999998203,
+                "minflt": 94,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "terminal": {
+            "terminal_open_ms": 63.62328499999998,
+            "terminal_attach_ms": 14.940065000000004,
+            "shell_ready_ms": 12.743248999999992,
+            "samples": [
+              {
+                "compiler_ms": 167.238431,
+                "execute_ms": 33.053378,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 5895234,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 51
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 277.405818
+              },
+              {
+                "compiler_ms": 84.376112,
+                "execute_ms": 3.336304,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 171.046195
+              },
+              {
+                "compiler_ms": 105.66393,
+                "execute_ms": 1.182554,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 190.7966859999999
+              },
+              {
+                "compiler_ms": 90.303925,
+                "execute_ms": 1.823053,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 163.21356800000012
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 51
+          },
+          "arm": "on-demand",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "arms": [
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 2353.538686990738,
+          "t3_worktree_create_ms": [
+            319.3617340028286,
+            314.7139320075512,
+            323.9108199775219,
+            323.08106100559235
+          ],
+          "fuse_start_ms": 364.9286099970341,
+          "overlay_attach_ms": 7.069496005773544,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 15.000379,
+              "child_rusage": {
+                "utime": 0.002456999999992604,
+                "stime": 0.0073499999999988574,
+                "minflt": 94,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "priming": {
+            "wall_ms": 21.262325,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.0026650000000003615,
+              "minflt": 118,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 49
+            },
+            "requested_bytes": 5895234
+          },
+          "terminal": {
+            "terminal_open_ms": 40.14788399999999,
+            "terminal_attach_ms": 8.26670999999999,
+            "shell_ready_ms": 7.169060999999999,
+            "samples": [
+              {
+                "compiler_ms": 54.622486,
+                "execute_ms": 0.824887,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 99.51549699999998
+              },
+              {
+                "compiler_ms": 52.618835,
+                "execute_ms": 0.830865,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 101.78070600000001
+              },
+              {
+                "compiler_ms": 52.186582,
+                "execute_ms": 0.815434,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 100.41708799999998
+              },
+              {
+                "compiler_ms": 52.867297,
+                "execute_ms": 0.822971,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 101.16986100000003
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 0,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 0
+          },
+          "arm": "primed",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1728.067290008068,
+          "t3_worktree_create_ms": [
+            187.9326490163803,
+            188.22990399599075,
+            181.184435993433,
+            175.5573579967022
+          ],
+          "fuse_start_ms": 364.5594980120659,
+          "overlay_attach_ms": 6.660999983549118,
+          "initial_residency": {
+            "files_examined": 205,
+            "files_with_pages": 0,
+            "spans": 0,
+            "pages": 0,
+            "bytes": 0,
+            "selected_artifact_pages": 0,
+            "limit_reached": false,
+            "cost": {
+              "wall_ms": 14.134369,
+              "child_rusage": {
+                "utime": 0.0012270000000000891,
+                "stime": 0.008573999999999415,
+                "minflt": 93,
+                "majflt": 0,
+                "inblock": 0,
+                "oublock": 0
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 1,
+                "reads": 0
+              }
+            }
+          },
+          "terminal": {
+            "terminal_open_ms": 38.947053999999994,
+            "terminal_attach_ms": 8.068283000000008,
+            "shell_ready_ms": 6.917921000000007,
+            "samples": [
+              {
+                "compiler_ms": 70.728703,
+                "execute_ms": 0.7614,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 5895234,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 51
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 115.30966099999998
+              },
+              {
+                "compiler_ms": 49.15042,
+                "execute_ms": 0.815703,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 96.944545
+              },
+              {
+                "compiler_ms": 50.970807,
+                "execute_ms": 0.835277,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 99.092805
+              },
+              {
+                "compiler_ms": 51.546885,
+                "execute_ms": 0.758701,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "compiler_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "execute_fuse_delta": {
+                  "bytes": 0,
+                  "decode_errors": 0,
+                  "opens": 0,
+                  "reads": 0
+                },
+                "command_to_marker_ms": 99.31068499999998
+              }
+            ]
+          },
+          "terminal_fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 51
+          },
+          "arm": "on-demand",
+          "target_filesystem": "overlay",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        },
+        {
+          "t3_version": "0.1.14-nightly.20261127.5345",
+          "profile_reopen_ms": 1696.8785100281239,
+          "t3_worktree_create_ms": [
+            191.07693600654602,
+            183.44696101546288,
+            183.3640289902687,
+            174.64488700032234
+          ],
+          "native_copy_ms": 1978.9776530265808,
+          "native_fadvise_files": 83,
+          "native_fadvise_ms": 451.47942900657654,
+          "terminal": {
+            "terminal_open_ms": 37.43547599999998,
+            "terminal_attach_ms": 8.165976,
+            "shell_ready_ms": 6.235470000000021,
+            "samples": [
+              {
+                "compiler_ms": 88.255907,
+                "execute_ms": 0.817838,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 130.434547
+              },
+              {
+                "compiler_ms": 50.723585,
+                "execute_ms": 0.823995,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 96.49548800000002
+              },
+              {
+                "compiler_ms": 54.196337,
+                "execute_ms": 0.966312,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 102.25293299999998
+              },
+              {
+                "compiler_ms": 52.574756,
+                "execute_ms": 0.756199,
+                "stdout": "98\n",
+                "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+                "compiler_exit_code": 0,
+                "execute_exit_code": 0,
+                "command_to_marker_ms": 101.069009
+              }
+            ]
+          },
+          "arm": "native",
+          "target_filesystem": "ext4",
+          "payload_sha256_checks": 501,
+          "git_worktrees_clean": 4
+        }
+      ]
+    }
+  ],
+  "identities": {
+    "t3": "c7af827718066e3ab1b3f060214b8983439dd6248bdb2357f074e665f79c1a07",
+    "inventory": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+    "archive": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+    "tool": "3b3addc4084e508f93e8aa95894ab2f8a80f6d7f019449effd3c24078783ac31",
+    "mount_binary": "3c3e6ac45c7181117ed16135a68b480e0a911a7d78657eee6cd1ded3229e529b",
+    "study": "1484d868c48f8fa090598944468195b73b662987412b43ae5a57421913787c49",
+    "rustc": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853"
+  },
+  "runner_identities": {
+    "run.py": "44cddaf6c68a5a7e65fa53010cc15b35f1fa8da5033764145e0695490f3a1870",
+    "consumer.py": "50e2ccfd580c005f9601b9b56fd2dcb04e8b581b7a9ec2c08a106c503c510067",
+    "terminal.mjs": "4780674ad0b547149b641577a4d5f9df18dca99e4a187803ea3a4ea4577b9592"
+  },
+  "checkpoint_preparation": {
+    "files": 32,
+    "sha256": "9c4c46b598cb7291b75ee3037dee1c6695552aba823e4ad1e7b81f1b70ab2eb3",
+    "setup_wall_ms": 2188.7037920057774
+  },
+  "training": {
+    "t3_version": "0.1.14-nightly.20261127.5345",
+    "profile_reopen_ms": 2287.917795985937,
+    "t3_worktree_create_ms": [
+      198.0092059969902,
+      196.23774701356888,
+      190.5763380229473,
+      188.44029900431633
+    ],
+    "fuse_start_ms": 409.520309984684,
+    "overlay_attach_ms": 12.727149993181229,
+    "initial_residency": {
+      "files_examined": 205,
+      "files_with_pages": 0,
+      "spans": 0,
+      "pages": 0,
+      "bytes": 0,
+      "selected_artifact_pages": 0,
+      "limit_reached": false,
+      "cost": {
+        "wall_ms": 17.538409,
+        "child_rusage": {
+          "utime": 0.0,
+          "stime": 0.010357999999999978,
+          "minflt": 93,
+          "majflt": 0,
+          "inblock": 0,
+          "oublock": 0
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 1,
+          "reads": 0
+        }
+      }
+    },
+    "terminal": {
+      "terminal_open_ms": 49.23911800000002,
+      "terminal_attach_ms": 13.099028000000004,
+      "shell_ready_ms": 11.589121000000006,
+      "samples": [
+        {
+          "compiler_ms": 116.680834,
+          "execute_ms": 2.141057,
+          "stdout": "98\n",
+          "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+          "compiler_exit_code": 0,
+          "execute_exit_code": 0,
+          "compiler_fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 51
+          },
+          "execute_fuse_delta": {
+            "bytes": 0,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 0
+          },
+          "command_to_marker_ms": 184.37054899999998
+        }
+      ]
+    },
+    "terminal_fuse_delta": {
+      "bytes": 5895234,
+      "decode_errors": 0,
+      "opens": 0,
+      "reads": 51
+    },
+    "learned_residency": {
+      "files_examined": 205,
+      "files_with_pages": 1,
+      "spans": 32,
+      "pages": 1440,
+      "bytes": 5895234,
+      "selected_artifact_pages": 1440,
+      "limit_reached": false,
+      "cost": {
+        "wall_ms": 14.354467,
+        "child_rusage": {
+          "utime": 0.0010550000000009163,
+          "stime": 0.00844300000000009,
+          "minflt": 95,
+          "majflt": 0,
+          "inblock": 0,
+          "oublock": 0
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 0
+        }
+      }
+    },
+    "arm": "training",
+    "target_filesystem": "overlay",
+    "payload_sha256_checks": 501,
+    "git_worktrees_clean": 4
+  },
+  "scratch_removed": true
+}

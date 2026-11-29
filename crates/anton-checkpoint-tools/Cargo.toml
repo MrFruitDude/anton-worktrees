@@ -1,0 +1,40 @@
+[package]
+name = "anton-checkpoint-tools"
+version = "0.1.0-alpha.1"
+edition = "2021"
+license = "MIT"
+publish = false
+repository = "https://github.com/MrFruitDude/anton-worktrees"
+description = "Experimental Linux tools for writable build-artifact checkpoints"
+
+# Compile the qualified implementations directly from this repository checkout.
+[[bin]]
+name = "anton-checkpoint"
+path = "../../bench/cargo-outputs/mixed/chunks/upper-checkpoint/src/main.rs"
+
+[[bin]]
+name = "anton-checkpoint-mount"
+path = "../../bench/cargo-outputs/mixed/chunks/upper-checkpoint/src/bin/anton-checkpoint-mount.rs"
+
+[[bin]]
+name = "anton-pin"
+path = "../../bench/cargo-outputs/mixed/chunks/hot-capacity/pin/src/main.rs"
+
+[[bin]]
+name = "anton-working-set-study"
+path = "../../bench/cargo-outputs/mixed/chunks/working-set/src/main.rs"
+
+[[bin]]
+name = "anton-read-session"
+path = "../../bench/cargo-outputs/mixed/chunks/working-set/session/src/main.rs"
+
+[dependencies]
+anyhow = "1"
+fuser = { version = "=0.16.0", default-features = false, features = ["abi-7-31"] }
+libc = "0.2"
+rustix = { version = "1", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10.9"
+tempfile = "3"
+zstd = "=0.13.4"

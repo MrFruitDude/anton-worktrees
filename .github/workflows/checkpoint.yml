@@ -2,18 +2,27 @@ name: Linux checkpoint
 on:
   push:
     branches: [main]
+    tags: ['checkpoint-v*']
     paths:
+      - 'crates/anton-checkpoint-tools/**'
       - 'bench/cargo-outputs/mixed/chunks/upper-checkpoint/**'
       - 'bench/cargo-outputs/mixed/chunks/demo/**'
       - 'bench/cargo-outputs/mixed/chunks/portable/**'
       - 'bench/cargo-outputs/mixed/chunks/two-hop/**'
       - 'bench/cargo-outputs/mixed/chunks/mount/**'
       - 'bench/cargo-outputs/mixed/chunks/metadata/**'
+      - 'bench/cargo-outputs/mixed/chunks/working-set/src/**'
+      - 'bench/cargo-outputs/mixed/chunks/working-set/Cargo.*'
+      - 'bench/cargo-outputs/mixed/chunks/working-set/session/src/**'
+      - 'bench/cargo-outputs/mixed/chunks/hot-capacity/pin/src/**'
+      - 'docs/checkpoint-tools.md'
       - 'bench/cargo-outputs/mixed/chunks/capacity/compare.py'
       - '.github/workflows/checkpoint.yml'
   pull_request:
     paths:
+      - 'crates/anton-checkpoint-tools/**'
       - 'bench/cargo-outputs/mixed/chunks/**'
+      - 'docs/checkpoint-tools.md'
       - '.github/workflows/checkpoint.yml'
   workflow_dispatch:
 permissions:
@@ -34,3 +43,55 @@ jobs:
           command -v fusermount3 >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y fuse3; }
           test -c /dev/fuse || sudo modprobe fuse
           sh bench/cargo-outputs/mixed/chunks/demo/run.sh
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
+    runs-on: ${{ matrix.os }}
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test and install the native kit
+        run: |
+          manifest=crates/anton-checkpoint-tools/Cargo.toml
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/checkpoint-build"
+          cargo test --release --locked --manifest-path "$manifest"
+          cargo install --locked --path crates/anton-checkpoint-tools --root "$RUNNER_TEMP/kit"
+          bins="$RUNNER_TEMP/kit/bin"
+          for bin in anton-checkpoint anton-checkpoint-mount anton-pin anton-working-set-study anton-read-session; do
+            test -x "$bins/$bin"
+          done
+          test "$("$bins/anton-read-session" "$RUNNER_TEMP/profile" demo "$RUNNER_TEMP" -- printf ok)" = ok
+          mkdir dist
+          archive="anton-checkpoint-tools-$TARGET.tar.gz"
+          tar czf "dist/$archive" -C "$bins" anton-checkpoint anton-checkpoint-mount anton-pin anton-working-set-study anton-read-session -C "$GITHUB_WORKSPACE" LICENSE -C "$GITHUB_WORKSPACE/docs" checkpoint-tools.md
+          (cd dist && sha256sum "$archive" > "$archive.sha256")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checkpoint-${{ matrix.target }}
+          path: dist/*
+  release:
+    if: startsWith(github.ref, 'refs/tags/checkpoint-v')
+    needs: [reopen, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: checkpoint-*
+          path: dist
+          merge-multiple: true
+      - name: Publish Linux checkpoint research kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist
+          for checksum in *.sha256; do sha256sum -c "$checksum"; done
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Anton Checkpoint Tools ${TAG#checkpoint-v}" --notes "Linux research kit for writable Cargo artifact checkpoints. Includes the FUSE mount, native file pinning and learned page profiles. Installation does not enable a service. See docs/checkpoint-tools.md in this tag for the demo and scope." ./*.tar.gz ./*.sha256

@@ -1,0 +1,2658 @@
+{
+  "kernel": "7.2.15-1-omarchy",
+  "host_fs": "ext4",
+  "rustc": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "binary: rustc",
+    "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+    "commit-date: 2026-10-13",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.99.1",
+    "LLVM version: 23.1.1"
+  ],
+  "archive_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "runner_sha256": "a03372e95ae20d7056d58f6622d9f91e85d445d37d279cdbf9caeef452e5c4b1",
+  "binary_sha256": {
+    "tool": "8a3a86bd003425d87da731ee6d433e9193eedbd24b0e6612611db01f93c5cffc",
+    "mount_binary": "41c5bbb46c2d3077e5af596abea10021e4f591f4cb1004cca18028a96c49c4c0",
+    "study": "1484d868c48f8fa090598944468195b73b662987412b43ae5a57421913787c49",
+    "rustc": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853"
+  },
+  "selected_artifact": {
+    "tree_index": 0,
+    "extension": ".rlib",
+    "content_sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3",
+    "bytes": 15778882
+  },
+  "candidate_files": 205,
+  "mounts_per_arm": 6,
+  "planned_order": [
+    [
+      "on-demand",
+      "prewarm",
+      "prewarm-exact"
+    ],
+    [
+      "on-demand",
+      "prewarm-exact",
+      "prewarm"
+    ],
+    [
+      "prewarm",
+      "on-demand",
+      "prewarm-exact"
+    ],
+    [
+      "prewarm",
+      "prewarm-exact",
+      "on-demand"
+    ],
+    [
+      "prewarm-exact",
+      "on-demand",
+      "prewarm"
+    ],
+    [
+      "prewarm-exact",
+      "prewarm",
+      "on-demand"
+    ]
+  ],
+  "trials": [
+    [
+      {
+        "arm": "on-demand",
+        "fuse_ready_ms": 362.29678901145235,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 13.870378,
+            "child_rusage": {
+              "utime": 0.0013849999999999696,
+              "stime": 0.008310000000000012,
+              "minflt": 94,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": null,
+        "consumer": {
+          "compiler": {
+            "wall_ms": 70.211001,
+            "child_rusage": {
+              "utime": 0.03643400000000008,
+              "stime": 0.025672999999999974,
+              "minflt": 9831,
+              "majflt": 79,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 51
+            }
+          },
+          "execution": {
+            "wall_ms": 0.829193,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.0006670000000000287,
+              "minflt": 76,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 12.357055,
+            "child_rusage": {
+              "utime": 0.0009699999999999154,
+              "stime": 0.007753999999999983,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 70.211001,
+        "warm_plus_compile_child_cpu_s": 0.06210700000000005,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 51
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "prewarm",
+        "fuse_ready_ms": 365.96387400641106,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 15.271766,
+            "child_rusage": {
+              "utime": 0.0009680000000000799,
+              "stime": 0.008604999999999974,
+              "minflt": 95,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 23.634507,
+          "child_rusage": {
+            "utime": 0.0,
+            "stime": 0.002784999999999982,
+            "minflt": 117,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 7103554,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 55
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 55.892062,
+            "child_rusage": {
+              "utime": 0.02864700000000009,
+              "stime": 0.03448799999999996,
+              "minflt": 9723,
+              "majflt": 26,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 0.780793,
+            "child_rusage": {
+              "utime": 0.0006309999999998261,
+              "stime": 0.0,
+              "minflt": 74,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 29,
+          "pages": 1735,
+          "bytes": 7103554,
+          "selected_artifact_pages": 1735,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 12.612501,
+            "child_rusage": {
+              "utime": 0.002537999999999929,
+              "stime": 0.006347000000000047,
+              "minflt": 93,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": {
+          "exit_code": 1,
+          "fuse_delta": {
+            "bytes": 0,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 0
+          }
+        },
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 295,
+        "warm_plus_compile_ms": 79.526569,
+        "warm_plus_compile_child_cpu_s": 0.06592000000000003,
+        "warm_plus_compile_fuse": {
+          "bytes": 7103554,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 55
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "prewarm-exact",
+        "fuse_ready_ms": 362.62893897946924,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 14.110349,
+            "child_rusage": {
+              "utime": 0.0010759999999998549,
+              "stime": 0.008597999999999995,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 20.64646,
+          "child_rusage": {
+            "utime": 0.0,
+            "stime": 0.0025079999999999547,
+            "minflt": 118,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 49
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 51.70669,
+            "child_rusage": {
+              "utime": 0.029438000000000075,
+              "stime": 0.03303100000000003,
+              "minflt": 9832,
+              "majflt": 30,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 0.805426,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.0006420000000000314,
+              "minflt": 76,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 12.059527,
+            "child_rusage": {
+              "utime": 0.0018920000000000048,
+              "stime": 0.006618000000000013,
+              "minflt": 94,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": {
+          "exit_code": 1,
+          "fuse_delta": {
+            "bytes": 0,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 0
+          }
+        },
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 72.35315,
+        "warm_plus_compile_child_cpu_s": 0.06497700000000006,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 49
+        },
+        "clean_unmount": true
+      }
+    ],
+    [
+      {
+        "arm": "on-demand",
+        "fuse_ready_ms": 363.06209402391687,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 13.833852,
+            "child_rusage": {
+              "utime": 0.0023660000000003123,
+              "stime": 0.007116000000000011,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": null,
+        "consumer": {
+          "compiler": {
+            "wall_ms": 76.127678,
+            "child_rusage": {
+              "utime": 0.030114999999999892,
+              "stime": 0.03432899999999994,
+              "minflt": 9795,
+              "majflt": 82,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 51
+            }
+          },
+          "execution": {
+            "wall_ms": 0.819098,
+            "child_rusage": {
+              "utime": 0.0006659999999998334,
+              "stime": 0.0,
+              "minflt": 76,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 11.901525,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.008503999999999956,
+              "minflt": 94,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 76.127678,
+        "warm_plus_compile_child_cpu_s": 0.06444399999999983,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 51
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "prewarm-exact",
+        "fuse_ready_ms": 357.37954202340916,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 13.958676,
+            "child_rusage": {
+              "utime": 0.0013809999999998546,
+              "stime": 0.008261000000000074,
+              "minflt": 93,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 20.819177,
+          "child_rusage": {
+            "utime": 0.0,
+            "stime": 0.0026279999999999637,
+            "minflt": 117,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 49
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 52.018487,
+            "child_rusage": {
+              "utime": 0.02937499999999993,
+              "stime": 0.03358400000000006,
+              "minflt": 9837,
+              "majflt": 30,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 0.875536,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.0007129999999999637,
+              "minflt": 77,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 13.335916,
+            "child_rusage": {
+              "utime": 0.0021500000000003183,
+              "stime": 0.006472999999999951,
+              "minflt": 95,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 72.837664,
+        "warm_plus_compile_child_cpu_s": 0.06558699999999995,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 49
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "prewarm",
+        "fuse_ready_ms": 362.27768097887747,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 14.056756,
+            "child_rusage": {
+              "utime": 0.0009709999999998331,
+              "stime": 0.008755000000000068,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 23.593598,
+          "child_rusage": {
+            "utime": 0.0,
+            "stime": 0.002703000000000011,
+            "minflt": 118,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 7103554,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 55
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 52.823919,
+            "child_rusage": {
+              "utime": 0.03229300000000013,
+              "stime": 0.03178399999999992,
+              "minflt": 9839,
+              "majflt": 26,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 0.868629,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.0006970000000001697,
+              "minflt": 76,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 29,
+          "pages": 1735,
+          "bytes": 7103554,
+          "selected_artifact_pages": 1735,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 11.816801,
+            "child_rusage": {
+              "utime": 0.0008529999999997706,
+              "stime": 0.007696999999999843,
+              "minflt": 94,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 295,
+        "warm_plus_compile_ms": 76.417517,
+        "warm_plus_compile_child_cpu_s": 0.06678000000000006,
+        "warm_plus_compile_fuse": {
+          "bytes": 7103554,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 55
+        },
+        "clean_unmount": true
+      }
+    ],
+    [
+      {
+        "arm": "prewarm",
+        "fuse_ready_ms": 364.5618949958589,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 15.614613,
+            "child_rusage": {
+              "utime": 0.0017610000000001236,
+              "stime": 0.008055000000000145,
+              "minflt": 95,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 27.882528,
+          "child_rusage": {
+            "utime": 0.0011009999999997966,
+            "stime": 0.0022039999999998727,
+            "minflt": 117,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 7103554,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 55
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 59.147861,
+            "child_rusage": {
+              "utime": 0.03162200000000004,
+              "stime": 0.03170899999999999,
+              "minflt": 9736,
+              "majflt": 21,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 0.941025,
+            "child_rusage": {
+              "utime": 0.0007549999999998391,
+              "stime": 0.0,
+              "minflt": 78,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 29,
+          "pages": 1735,
+          "bytes": 7103554,
+          "selected_artifact_pages": 1735,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 12.2955,
+            "child_rusage": {
+              "utime": 0.003847000000000378,
+              "stime": 0.004798999999999998,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 295,
+        "warm_plus_compile_ms": 87.030389,
+        "warm_plus_compile_child_cpu_s": 0.0666359999999997,
+        "warm_plus_compile_fuse": {
+          "bytes": 7103554,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 55
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "on-demand",
+        "fuse_ready_ms": 369.8256530042272,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 14.377166,
+            "child_rusage": {
+              "utime": 0.001084000000000085,
+              "stime": 0.008839000000000041,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": null,
+        "consumer": {
+          "compiler": {
+            "wall_ms": 83.284252,
+            "child_rusage": {
+              "utime": 0.025711999999999957,
+              "stime": 0.04106299999999985,
+              "minflt": 9666,
+              "majflt": 69,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 51
+            }
+          },
+          "execution": {
+            "wall_ms": 0.912301,
+            "child_rusage": {
+              "utime": 0.0007619999999999294,
+              "stime": 0.0,
+              "minflt": 77,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 14.273909,
+            "child_rusage": {
+              "utime": 0.0009369999999999656,
+              "stime": 0.008445000000000036,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 83.284252,
+        "warm_plus_compile_child_cpu_s": 0.0667749999999998,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 51
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "prewarm-exact",
+        "fuse_ready_ms": 376.6816440038383,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 15.17193,
+            "child_rusage": {
+              "utime": 0.004072000000000742,
+              "stime": 0.005889999999999951,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 21.646359,
+          "child_rusage": {
+            "utime": 0.0,
+            "stime": 0.0027130000000001875,
+            "minflt": 118,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 49
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 68.639127,
+            "child_rusage": {
+              "utime": 0.031473000000000084,
+              "stime": 0.033537999999999846,
+              "minflt": 9563,
+              "majflt": 12,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 0.844599,
+            "child_rusage": {
+              "utime": 0.0007159999999997169,
+              "stime": 0.0,
+              "minflt": 78,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 12.440801,
+            "child_rusage": {
+              "utime": 0.0014649999999996055,
+              "stime": 0.007345000000000157,
+              "minflt": 93,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 90.285486,
+        "warm_plus_compile_child_cpu_s": 0.06772400000000012,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 49
+        },
+        "clean_unmount": true
+      }
+    ],
+    [
+      {
+        "arm": "prewarm",
+        "fuse_ready_ms": 368.7105379940476,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 14.112558,
+            "child_rusage": {
+              "utime": 0.0011060000000000514,
+              "stime": 0.008811000000000124,
+              "minflt": 95,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 25.038051,
+          "child_rusage": {
+            "utime": 0.003051000000000137,
+            "stime": 0.0,
+            "minflt": 117,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 7103554,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 55
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 58.506661,
+            "child_rusage": {
+              "utime": 0.028112000000000137,
+              "stime": 0.03617999999999988,
+              "minflt": 9658,
+              "majflt": 24,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 0.89207,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.0007380000000001274,
+              "minflt": 77,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 29,
+          "pages": 1735,
+          "bytes": 7103554,
+          "selected_artifact_pages": 1735,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 12.499068,
+            "child_rusage": {
+              "utime": 0.0012959999999999638,
+              "stime": 0.007743999999999973,
+              "minflt": 94,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 295,
+        "warm_plus_compile_ms": 83.544712,
+        "warm_plus_compile_child_cpu_s": 0.06734300000000015,
+        "warm_plus_compile_fuse": {
+          "bytes": 7103554,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 55
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "prewarm-exact",
+        "fuse_ready_ms": 376.95462099509314,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 17.165459,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.010339999999999794,
+              "minflt": 94,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 21.208511,
+          "child_rusage": {
+            "utime": 0.0,
+            "stime": 0.0025610000000000355,
+            "minflt": 115,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 49
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 58.989739,
+            "child_rusage": {
+              "utime": 0.03277000000000019,
+              "stime": 0.03213899999999992,
+              "minflt": 9761,
+              "majflt": 20,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 0.876139,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.0007399999999999629,
+              "minflt": 76,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 13.089685,
+            "child_rusage": {
+              "utime": 0.0011259999999992942,
+              "stime": 0.007861000000000118,
+              "minflt": 96,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 80.19825,
+        "warm_plus_compile_child_cpu_s": 0.06747000000000014,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 49
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "on-demand",
+        "fuse_ready_ms": 370.3086040040944,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 15.999159,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.010059999999999958,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": null,
+        "consumer": {
+          "compiler": {
+            "wall_ms": 80.649153,
+            "child_rusage": {
+              "utime": 0.03594800000000031,
+              "stime": 0.03075300000000003,
+              "minflt": 9687,
+              "majflt": 77,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 51
+            }
+          },
+          "execution": {
+            "wall_ms": 0.968932,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.0007789999999998631,
+              "minflt": 77,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 12.769295,
+            "child_rusage": {
+              "utime": 0.0035919999999993735,
+              "stime": 0.005385000000000195,
+              "minflt": 93,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 80.649153,
+        "warm_plus_compile_child_cpu_s": 0.06670100000000034,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 51
+        },
+        "clean_unmount": true
+      }
+    ],
+    [
+      {
+        "arm": "prewarm-exact",
+        "fuse_ready_ms": 374.8615029908251,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 14.096944,
+            "child_rusage": {
+              "utime": 0.004393000000000313,
+              "stime": 0.00549199999999983,
+              "minflt": 95,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 20.917169,
+          "child_rusage": {
+            "utime": 0.0,
+            "stime": 0.0027250000000003105,
+            "minflt": 115,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 49
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 59.478165,
+            "child_rusage": {
+              "utime": 0.03773599999999977,
+              "stime": 0.026401999999999592,
+              "minflt": 9790,
+              "majflt": 24,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 0.861105,
+            "child_rusage": {
+              "utime": 0.0007229999999998071,
+              "stime": 0.0,
+              "minflt": 77,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 12.24394,
+            "child_rusage": {
+              "utime": 0.0011020000000003805,
+              "stime": 0.007761000000000351,
+              "minflt": 93,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 80.39533399999999,
+        "warm_plus_compile_child_cpu_s": 0.06686299999999967,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 49
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "on-demand",
+        "fuse_ready_ms": 374.04823102406226,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 15.295962,
+            "child_rusage": {
+              "utime": 0.0033680000000000376,
+              "stime": 0.006709999999999994,
+              "minflt": 93,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": null,
+        "consumer": {
+          "compiler": {
+            "wall_ms": 91.69663,
+            "child_rusage": {
+              "utime": 0.0312910000000004,
+              "stime": 0.0371100000000002,
+              "minflt": 9571,
+              "majflt": 67,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 51
+            }
+          },
+          "execution": {
+            "wall_ms": 1.05663,
+            "child_rusage": {
+              "utime": 0.0008119999999998129,
+              "stime": 0.0,
+              "minflt": 75,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 16.000942,
+            "child_rusage": {
+              "utime": 0.002889999999999837,
+              "stime": 0.006761999999999713,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 91.69663,
+        "warm_plus_compile_child_cpu_s": 0.0684010000000006,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 51
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "prewarm",
+        "fuse_ready_ms": 370.70364999817684,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 14.946091,
+            "child_rusage": {
+              "utime": 0.004254999999999676,
+              "stime": 0.005943999999999949,
+              "minflt": 93,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 25.434649,
+          "child_rusage": {
+            "utime": 0.0,
+            "stime": 0.003293999999999908,
+            "minflt": 115,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 7103554,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 55
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 63.928609,
+            "child_rusage": {
+              "utime": 0.03512200000000032,
+              "stime": 0.031011000000000344,
+              "minflt": 9732,
+              "majflt": 24,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 1.066396,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.0008369999999997546,
+              "minflt": 74,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 29,
+          "pages": 1735,
+          "bytes": 7103554,
+          "selected_artifact_pages": 1735,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 15.210923,
+            "child_rusage": {
+              "utime": 0.002718999999999916,
+              "stime": 0.006346000000000185,
+              "minflt": 91,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 295,
+        "warm_plus_compile_ms": 89.363258,
+        "warm_plus_compile_child_cpu_s": 0.06942700000000057,
+        "warm_plus_compile_fuse": {
+          "bytes": 7103554,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 55
+        },
+        "clean_unmount": true
+      }
+    ],
+    [
+      {
+        "arm": "prewarm-exact",
+        "fuse_ready_ms": 375.3428240015637,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 15.47102,
+            "child_rusage": {
+              "utime": 0.002050999999999803,
+              "stime": 0.00821700000000014,
+              "minflt": 93,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 21.922696,
+          "child_rusage": {
+            "utime": 0.0,
+            "stime": 0.0027650000000001285,
+            "minflt": 118,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 5895234,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 49
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 57.119021,
+            "child_rusage": {
+              "utime": 0.03399399999999986,
+              "stime": 0.03130200000000016,
+              "minflt": 9718,
+              "majflt": 27,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 1.004659,
+            "child_rusage": {
+              "utime": 0.0007540000000005875,
+              "stime": 0.0,
+              "minflt": 75,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 12.636326,
+            "child_rusage": {
+              "utime": 0.0036319999999996355,
+              "stime": 0.005462999999999774,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 79.04171699999999,
+        "warm_plus_compile_child_cpu_s": 0.06806100000000015,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 49
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "prewarm",
+        "fuse_ready_ms": 375.30424699070863,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 14.994034,
+            "child_rusage": {
+              "utime": 0.0010239999999992477,
+              "stime": 0.009168999999999983,
+              "minflt": 93,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": {
+          "wall_ms": 25.046432,
+          "child_rusage": {
+            "utime": 0.0010329999999996176,
+            "stime": 0.002062999999999704,
+            "minflt": 116,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 7103554,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 55
+          },
+          "requested_bytes": 5895234
+        },
+        "consumer": {
+          "compiler": {
+            "wall_ms": 59.25615,
+            "child_rusage": {
+              "utime": 0.030438000000000187,
+              "stime": 0.034965000000000135,
+              "minflt": 9650,
+              "majflt": 23,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "execution": {
+            "wall_ms": 1.163198,
+            "child_rusage": {
+              "utime": 0.0007420000000006866,
+              "stime": 0.0,
+              "minflt": 77,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 29,
+          "pages": 1735,
+          "bytes": 7103554,
+          "selected_artifact_pages": 1735,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 12.504486,
+            "child_rusage": {
+              "utime": 0.0024300000000003763,
+              "stime": 0.006464999999999943,
+              "minflt": 92,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 295,
+        "warm_plus_compile_ms": 84.302582,
+        "warm_plus_compile_child_cpu_s": 0.06849899999999964,
+        "warm_plus_compile_fuse": {
+          "bytes": 7103554,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 55
+        },
+        "clean_unmount": true
+      },
+      {
+        "arm": "on-demand",
+        "fuse_ready_ms": 375.8769459964242,
+        "initial_scan": {
+          "files_examined": 205,
+          "files_with_pages": 0,
+          "spans": 0,
+          "pages": 0,
+          "bytes": 0,
+          "selected_artifact_pages": 0,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 15.607799,
+            "child_rusage": {
+              "utime": 0.0017019999999998703,
+              "stime": 0.008470999999999673,
+              "minflt": 91,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 1,
+              "reads": 0
+            }
+          }
+        },
+        "warm": null,
+        "consumer": {
+          "compiler": {
+            "wall_ms": 89.549614,
+            "child_rusage": {
+              "utime": 0.03048200000000101,
+              "stime": 0.03747800000000012,
+              "minflt": 9531,
+              "majflt": 61,
+              "inblock": 0,
+              "oublock": 8896
+            },
+            "fuse_delta": {
+              "bytes": 5895234,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 51
+            }
+          },
+          "execution": {
+            "wall_ms": 0.896242,
+            "child_rusage": {
+              "utime": 0.0,
+              "stime": 0.000748000000000193,
+              "minflt": 77,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          },
+          "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+          "output": "98\n",
+          "executable_removed": true
+        },
+        "final_scan": {
+          "files_examined": 205,
+          "files_with_pages": 1,
+          "spans": 32,
+          "pages": 1440,
+          "bytes": 5895234,
+          "selected_artifact_pages": 1440,
+          "limit_reached": false,
+          "cost": {
+            "wall_ms": 14.387376,
+            "child_rusage": {
+              "utime": 0.001044000000000267,
+              "stime": 0.00836199999999998,
+              "minflt": 93,
+              "majflt": 0,
+              "inblock": 0,
+              "oublock": 0
+            },
+            "fuse_delta": {
+              "bytes": 0,
+              "decode_errors": 0,
+              "opens": 0,
+              "reads": 0
+            }
+          }
+        },
+        "generation_guard": null,
+        "upper_regular_files": 0,
+        "git_worktrees_clean": 12,
+        "learned_pages_missing_after_compile": 0,
+        "additional_pages_after_compile": 0,
+        "warm_plus_compile_ms": 89.549614,
+        "warm_plus_compile_child_cpu_s": 0.06796000000000113,
+        "warm_plus_compile_fuse": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 51
+        },
+        "clean_unmount": true
+      }
+    ]
+  ],
+  "training": {
+    "fuse_ready_ms": 362.42771698744036,
+    "fresh_scan": {
+      "files_examined": 205,
+      "files_with_pages": 0,
+      "spans": 0,
+      "pages": 0,
+      "bytes": 0,
+      "selected_artifact_pages": 0,
+      "limit_reached": false,
+      "cost": {
+        "wall_ms": 13.605884,
+        "child_rusage": {
+          "utime": 0.0020749999999999935,
+          "stime": 0.007276000000000005,
+          "minflt": 93,
+          "majflt": 0,
+          "inblock": 0,
+          "oublock": 0
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 1,
+          "reads": 0
+        }
+      }
+    },
+    "compiler": {
+      "compiler": {
+        "wall_ms": 71.015971,
+        "child_rusage": {
+          "utime": 0.029850000000000043,
+          "stime": 0.032555,
+          "minflt": 9804,
+          "majflt": 79,
+          "inblock": 0,
+          "oublock": 8896
+        },
+        "fuse_delta": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 51
+        }
+      },
+      "execution": {
+        "wall_ms": 0.809346,
+        "child_rusage": {
+          "utime": 0.0,
+          "stime": 0.0006439999999999918,
+          "minflt": 76,
+          "majflt": 0,
+          "inblock": 0,
+          "oublock": 0
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 0
+        }
+      },
+      "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+      "output": "98\n",
+      "executable_removed": true
+    },
+    "learned_scan": {
+      "files_examined": 205,
+      "files_with_pages": 1,
+      "spans": 32,
+      "pages": 1440,
+      "bytes": 5895234,
+      "selected_artifact_pages": 1440,
+      "limit_reached": false,
+      "cost": {
+        "wall_ms": 11.482139,
+        "child_rusage": {
+          "utime": 0.0020939999999999848,
+          "stime": 0.006276000000000004,
+          "minflt": 92,
+          "majflt": 0,
+          "inblock": 0,
+          "oublock": 0
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 0
+        }
+      }
+    },
+    "profile_logical_bytes": 762,
+    "scan_payload_bytes": 0,
+    "valid": true,
+    "failed_scan_control": null
+  },
+  "checkpoint_sha256": "ea0f019fc71d5e12af658f0840a2fe2170cfc8d7654f8c6afb007fa12a0503bc",
+  "checkpoint_bytes": 76,
+  "generation": "e0143c98d4851032a0cfe4e9129cc75057e70d4ff7d475d1d5545fbf765237f3",
+  "state": "complete",
+  "paired": {
+    "prewarm_vs_on-demand": {
+      "warm_ms": {
+        "before_arm": "on-demand",
+        "before_median": 0.0,
+        "after_arm": "prewarm",
+        "after_median": 25.0422415,
+        "paired_after_minus_before": [
+          23.634507,
+          23.593598,
+          27.882528,
+          25.038051,
+          25.434649,
+          25.046432
+        ],
+        "paired_median_delta": 25.0422415
+      },
+      "compile_ms": {
+        "before_arm": "on-demand",
+        "before_median": 81.9667025,
+        "after_arm": "prewarm",
+        "after_median": 58.827261,
+        "paired_after_minus_before": [
+          -14.318938999999993,
+          -23.303759000000007,
+          -24.136390999999996,
+          -22.142491999999997,
+          -27.768020999999997,
+          -30.293464000000007
+        ],
+        "paired_median_delta": -23.720075
+      },
+      "warm_plus_compile_ms": {
+        "before_arm": "on-demand",
+        "before_median": 81.9667025,
+        "after_arm": "prewarm",
+        "after_median": 83.923647,
+        "paired_after_minus_before": [
+          9.315567999999999,
+          0.2898390000000006,
+          3.7461370000000045,
+          2.8955590000000058,
+          -2.333371999999997,
+          -5.247032000000004
+        ],
+        "paired_median_delta": 1.5926990000000032
+      },
+      "warm_plus_compile_child_cpu_s": {
+        "before_arm": "on-demand",
+        "before_median": 0.06673800000000008,
+        "after_arm": "prewarm",
+        "after_median": 0.06706150000000011,
+        "paired_after_minus_before": [
+          0.003812999999999983,
+          0.002336000000000227,
+          -0.00013900000000011126,
+          0.0006419999999998094,
+          0.0010259999999999714,
+          0.0005389999999985129
+        ],
+        "paired_median_delta": 0.0008339999999998904
+      },
+      "compile_fuse_bytes": {
+        "before_arm": "on-demand",
+        "before_median": 5895234.0,
+        "after_arm": "prewarm",
+        "after_median": 0.0,
+        "paired_after_minus_before": [
+          -5895234,
+          -5895234,
+          -5895234,
+          -5895234,
+          -5895234,
+          -5895234
+        ],
+        "paired_median_delta": -5895234.0
+      },
+      "warm_plus_compile_fuse_bytes": {
+        "before_arm": "on-demand",
+        "before_median": 5895234.0,
+        "after_arm": "prewarm",
+        "after_median": 7103554.0,
+        "paired_after_minus_before": [
+          1208320,
+          1208320,
+          1208320,
+          1208320,
+          1208320,
+          1208320
+        ],
+        "paired_median_delta": 1208320.0
+      }
+    },
+    "prewarm-exact_vs_on-demand": {
+      "warm_ms": {
+        "before_arm": "on-demand",
+        "before_median": 0.0,
+        "after_arm": "prewarm-exact",
+        "after_median": 21.06284,
+        "paired_after_minus_before": [
+          20.64646,
+          20.819177,
+          21.646359,
+          21.208511,
+          20.917169,
+          21.922696
+        ],
+        "paired_median_delta": 21.06284
+      },
+      "compile_ms": {
+        "before_arm": "on-demand",
+        "before_median": 81.9667025,
+        "after_arm": "prewarm-exact",
+        "after_median": 58.054379999999995,
+        "paired_after_minus_before": [
+          -18.504310999999994,
+          -24.109191000000003,
+          -14.645124999999993,
+          -21.659413999999998,
+          -32.218465,
+          -32.43059300000001
+        ],
+        "paired_median_delta": -22.8843025
+      },
+      "warm_plus_compile_ms": {
+        "before_arm": "on-demand",
+        "before_median": 81.9667025,
+        "after_arm": "prewarm-exact",
+        "after_median": 79.61998349999999,
+        "paired_after_minus_before": [
+          2.1421490000000034,
+          -3.2900139999999993,
+          7.001234000000011,
+          -0.4509029999999967,
+          -11.301296000000008,
+          -10.507897000000014
+        ],
+        "paired_median_delta": -1.870458499999998
+      },
+      "warm_plus_compile_child_cpu_s": {
+        "before_arm": "on-demand",
+        "before_median": 0.06673800000000008,
+        "after_arm": "prewarm-exact",
+        "after_median": 0.0671664999999999,
+        "paired_after_minus_before": [
+          0.0028700000000000114,
+          0.0011430000000001161,
+          0.0009490000000003107,
+          0.0007689999999997976,
+          -0.0015380000000009275,
+          0.00010099999999901854
+        ],
+        "paired_median_delta": 0.0008590000000000542
+      },
+      "compile_fuse_bytes": {
+        "before_arm": "on-demand",
+        "before_median": 5895234.0,
+        "after_arm": "prewarm-exact",
+        "after_median": 0.0,
+        "paired_after_minus_before": [
+          -5895234,
+          -5895234,
+          -5895234,
+          -5895234,
+          -5895234,
+          -5895234
+        ],
+        "paired_median_delta": -5895234.0
+      },
+      "warm_plus_compile_fuse_bytes": {
+        "before_arm": "on-demand",
+        "before_median": 5895234.0,
+        "after_arm": "prewarm-exact",
+        "after_median": 5895234.0,
+        "paired_after_minus_before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paired_median_delta": 0.0
+      }
+    },
+    "prewarm-exact_vs_prewarm": {
+      "warm_ms": {
+        "before_arm": "prewarm",
+        "before_median": 25.0422415,
+        "after_arm": "prewarm-exact",
+        "after_median": 21.06284,
+        "paired_after_minus_before": [
+          -2.988046999999998,
+          -2.7744210000000002,
+          -6.236169,
+          -3.829539999999998,
+          -4.517479999999999,
+          -3.123736000000001
+        ],
+        "paired_median_delta": -3.4766379999999995
+      },
+      "compile_ms": {
+        "before_arm": "prewarm",
+        "before_median": 58.827261,
+        "after_arm": "prewarm-exact",
+        "after_median": 58.054379999999995,
+        "paired_after_minus_before": [
+          -4.185372000000001,
+          -0.8054319999999962,
+          9.491266000000003,
+          0.483077999999999,
+          -4.4504440000000045,
+          -2.1371290000000016
+        ],
+        "paired_median_delta": -1.4712804999999989
+      },
+      "warm_plus_compile_ms": {
+        "before_arm": "prewarm",
+        "before_median": 83.923647,
+        "after_arm": "prewarm-exact",
+        "after_median": 79.61998349999999,
+        "paired_after_minus_before": [
+          -7.1734189999999955,
+          -3.579853,
+          3.2550970000000063,
+          -3.3464620000000025,
+          -8.96792400000001,
+          -5.26086500000001
+        ],
+        "paired_median_delta": -4.420359000000005
+      },
+      "warm_plus_compile_child_cpu_s": {
+        "before_arm": "prewarm",
+        "before_median": 0.06706150000000011,
+        "after_arm": "prewarm-exact",
+        "after_median": 0.0671664999999999,
+        "paired_after_minus_before": [
+          -0.0009429999999999716,
+          -0.0011930000000001106,
+          0.001088000000000422,
+          0.00012699999999998823,
+          -0.002564000000000899,
+          -0.00043799999999949435
+        ],
+        "paired_median_delta": -0.000690499999999733
+      },
+      "compile_fuse_bytes": {
+        "before_arm": "prewarm",
+        "before_median": 0.0,
+        "after_arm": "prewarm-exact",
+        "after_median": 0.0,
+        "paired_after_minus_before": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paired_median_delta": 0.0
+      },
+      "warm_plus_compile_fuse_bytes": {
+        "before_arm": "prewarm",
+        "before_median": 7103554.0,
+        "after_arm": "prewarm-exact",
+        "after_median": 5895234.0,
+        "paired_after_minus_before": [
+          -1208320,
+          -1208320,
+          -1208320,
+          -1208320,
+          -1208320,
+          -1208320
+        ],
+        "paired_median_delta": -1208320.0
+      }
+    }
+  },
+  "scratch_removed": true,
+  "archive_unchanged": true
+}

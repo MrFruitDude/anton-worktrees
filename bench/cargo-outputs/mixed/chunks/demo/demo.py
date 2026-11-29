@@ -13,13 +13,14 @@ sys.path[:0] = [str(CHUNKS / name) for name in ("capacity", "metadata", "upper-c
 
 import compare
 import capture
-from mount_replay import mount_lower
+from mount_replay import mount_lower, telemetry
 
 RELATIVE = Path("target/debug/deps/libfixture.rmeta")
 
 
 RESIZED = RELATIVE.with_name("libresized.rmeta")
 STAMPED = RELATIVE.with_name("libstamp.rmeta")
+LIBRARY = RELATIVE.with_name("libanton_demo.rlib")
 PEER_SUFFIX = b"peer build"
 
 
@@ -54,12 +55,26 @@ def fixture(root):
     middle = first[:2048] + random_bytes(2048)
     last = random_bytes(2048) + middle[2048:]
     contents = (first + middle + last) * 6
+    project = root / "compiler"
+    project.mkdir()
+    data = random_bytes(160 << 10)
+    (project / "data.bin").write_bytes(data)
+    library_source = project / "lib.rs"
+    library_source.write_text(
+        'static DATA: &[u8] = include_bytes!("data.bin");\n'
+        '#[inline(never)] pub fn sum() -> u64 { DATA.iter().map(|&v| u64::from(v)).sum() }\n')
+    built = project / LIBRARY.name
+    compare.command("rustc", "--edition=2021", "--crate-name", "anton_demo", "--crate-type=rlib",
+                    library_source, "-o", built)
+    compiled_library = built.read_bytes()
+    (project / "consumer.rs").write_text('fn main() { println!("{}", anton_demo::sum()); }\n')
+    (project / "expected").write_text(str(sum(data)))
     groups, rows = [], []
     for ordinal in range(2):
         group = root / "inputs" / f"tree-{ordinal:02}"
         files = {}
         resized = contents + (PEER_SUFFIX if ordinal else b"")
-        inputs = [(RELATIVE, contents), (RESIZED, resized)]
+        inputs = [(RELATIVE, contents), (RESIZED, resized), (LIBRARY, compiled_library)]
         if ordinal == 0:
             inputs.append((STAMPED, contents))
         for name, data in inputs:
@@ -95,6 +110,16 @@ def quiescent(lower, trees):
     assert not mounted(lower) and all(not mounted(tree / "target") for tree in trees)
 
 
+def compile_and_run(project, tree):
+    exe = project / "consumer"
+    compare.command("rustc", "--edition=2021", project / "consumer.rs", "--extern",
+                    f"anton_demo={tree / LIBRARY}", "-o", exe)
+    assert compare.command(exe) == (project / "expected").read_text()
+    output_hash = compare.digest(exe)
+    exe.unlink()
+    return output_hash
+
+
 def prepare(root, binaries):
     manifest, groups, _, _ = fixture(root)
     archive = root / "base.anton"
@@ -103,7 +128,7 @@ def prepare(root, binaries):
     assert encoded["second_hop_chunks"] == verify_depth(archive) >= 1
     inventory = {"groups": groups}
     dirs, files, coverage = capture.capture(inventory, verify_content=True)
-    assert coverage["captured_files"] == 5 and coverage["rejected_file_paths"] == {}
+    assert coverage["captured_files"] == 7 and coverage["rejected_file_paths"] == {}
     capture.emit(root / "base-metadata", capture.bind_archive(archive, inventory), dirs, files)
 
 
@@ -131,9 +156,21 @@ def demo(root, binaries, original_namespace):
     empty = root / "empty.json"
     empty.write_text("[]")
     compare.command(binaries / "checkpoint", "pack-metadata", archive, layers, empty, root / "empty-checkpoint")
+    study, profile = binaries / "working-set", root / "learned-pages.json"
+    generation = before_archive + compare.digest(root / "empty-checkpoint")
+    projection = lower / "tree-01/target"
     with mount_lower(compare, binaries / "mount-checkpoint", archive, root / "empty-checkpoint",
                      lower, root / "base.sock", base_args):
         with compare.connect(layers, trees, lower):
+            assert not json.loads(compare.command(study, "scan", projection, generation))["files"]
+            assert telemetry(root / "base.sock")["reads"] == 0
+            executable_hash = compile_and_run(root / "compiler", trees[1])
+            first_reads = telemetry(root / "base.sock")["reads"]
+            assert first_reads > 0
+            profile.write_text(compare.command(study, "scan", projection, generation))
+            files = json.loads(profile.read_text())["files"]
+            assert str(LIBRARY.relative_to("target")) in [file["path"] for file in files]
+            assert telemetry(root / "base.sock")["reads"] == first_reads
             assert compare.verify(rows, trees, {}) == len(rows)
             edited = edit(trees[0] / RELATIVE, 8192 + 21, contents)
             peer = (trees[1] / RESIZED).read_bytes()
@@ -158,6 +195,11 @@ def demo(root, binaries, original_namespace):
     with mount_lower(compare, binaries / "mount-checkpoint", archive, root / "empty-checkpoint",
                      lower, root / "touch.sock", base_args):
         with compare.connect(layers, trees, lower):
+            assert int(compare.command(study, "warm-exact", projection, generation, profile)) >= 4096
+            ready = telemetry(root / "touch.sock")
+            assert ready["reads"] > 0
+            assert compile_and_run(root / "compiler", trees[1]) == executable_hash
+            assert telemetry(root / "touch.sock")["reads"] == ready["reads"]
             stamped = trees[0] / STAMPED
             os.utime(stamped, ns=(1_749_000_000_321_654_987,) * 2)
             assert stamped.read_bytes() == contents
@@ -214,6 +256,7 @@ def demo(root, binaries, original_namespace):
     assert compare.digest(archive) == before_archive
     print("PASS: V5 depth-two archive, existing peer and novel resize checkpoint, two remounted Git worktrees")
     print("PASS: private edit, hashes, base and edited file attributes and projected directory mtimes verified")
+    print("PASS: a real rustc recompile used learned pages, issued zero new FUSE reads and ran the same executable")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,116 @@
+{
+  "checkpoint": {
+    "base_sha256": "fb70f61399e2f0ed33620f291ee4e1ee1f45e26f0d6532e769ff28e9603342a2",
+    "compared_logical_bytes": 73738,
+    "files": 1,
+    "metadata": "mode-uid-gid-mtime-empty-xattrs",
+    "metadata_only_files": 0,
+    "pack_s": 0.004813159,
+    "peer_files": 1,
+    "peer_logical_bytes": 73738,
+    "recipe_pieces": 0,
+    "sidecar_logical_bytes": 150,
+    "sidecar_version": 5,
+    "spans": 0,
+    "stored_changed_bytes": 0
+  },
+  "btrfs": {
+    "files": [
+      {
+        "metadata": {
+          "gid": 0,
+          "mode": 416,
+          "mtime_nanoseconds": 123456789,
+          "mtime_seconds": 1700000000,
+          "uid": 0
+        },
+        "path": "tree-00/target/debug/deps/libresized.rmeta",
+        "reflink": false,
+        "sha256": "f4f27daa644a106b14728c7b457e20823d25db1db8da7add9b37ef9b0d1482a6",
+        "size": 73738
+      },
+      {
+        "metadata": {
+          "gid": 0,
+          "mode": 420,
+          "mtime_nanoseconds": 987654322,
+          "mtime_seconds": 1690000000,
+          "uid": 0
+        },
+        "path": "tree-01/target/debug/deps/libresized.rmeta",
+        "reflink": true,
+        "sha256": "f4f27daa644a106b14728c7b457e20823d25db1db8da7add9b37ef9b0d1482a6",
+        "size": 73738
+      }
+    ],
+    "manifest_sha256": "e4ee6785fd4d6218ad1a8730099df170c20d8e5e84872aa2af19905b07d570d8",
+    "trees": 2
+  },
+  "ext4_fallback": {
+    "files": [
+      {
+        "metadata": {
+          "gid": 0,
+          "mode": 416,
+          "mtime_nanoseconds": 123456789,
+          "mtime_seconds": 1700000000,
+          "uid": 0
+        },
+        "path": "tree-00/target/debug/deps/libresized.rmeta",
+        "reflink": false,
+        "sha256": "f4f27daa644a106b14728c7b457e20823d25db1db8da7add9b37ef9b0d1482a6",
+        "size": 73738
+      },
+      {
+        "metadata": {
+          "gid": 0,
+          "mode": 420,
+          "mtime_nanoseconds": 987654322,
+          "mtime_seconds": 1690000000,
+          "uid": 0
+        },
+        "path": "tree-01/target/debug/deps/libresized.rmeta",
+        "reflink": false,
+        "sha256": "f4f27daa644a106b14728c7b457e20823d25db1db8da7add9b37ef9b0d1482a6",
+        "size": 73738
+      }
+    ],
+    "manifest_sha256": "e4ee6785fd4d6218ad1a8730099df170c20d8e5e84872aa2af19905b07d570d8",
+    "trees": 2
+  },
+  "native_extent_flags": [
+    "last,shared,eof",
+    "last,shared,eof"
+  ],
+  "failures": {
+    "wrong_version": "Error: selected path SHA-256 differs: tree-01/target/debug/deps/libresized.rmeta",
+    "wrong_metadata": "Error: selected path size or attributes differ: tree-01/target/debug/deps/libresized.rmeta",
+    "traversal": "Error: invalid artifact path",
+    "non_fuse": "Error: expected a FUSE root",
+    "existing_destination": "Error: destination already exists",
+    "unverified_xattrs": "Error: cannot verify empty xattrs"
+  },
+  "contention_winners": 1,
+  "verified_merged_paths": 5,
+  "independent_cow_writes": 2,
+  "cow_sha256": [
+    "3f824cc1909d285ca40974321347e553f7f1bf0df8690c302ed689eaa1de2089",
+    "4e2d433fdd72ba34d2be4191be558c6c17089c56c8bc59a8162ea41137d80b2b"
+  ],
+  "reopened_cow_paths": 2,
+  "mounts_closed": true,
+  "inputs_sha256": {
+    "archive": "fb70f61399e2f0ed33620f291ee4e1ee1f45e26f0d6532e769ff28e9603342a2",
+    "checkpoint": "fc26404b916855a0cd65448ffda59247131819563ff9aa642ac8c834a52fae55",
+    "base_metadata": "6bf9d57ad7757e29c83d2c590fdd7157e0fa18ab0a792f4c2c86daae7f0e19d0"
+  },
+  "state": "complete",
+  "scratch_removed": true,
+  "kernel": "7.2.15-1-omarchy",
+  "binary_sha256": {
+    "pin": "5871431f69d9c5e7d7c46353e51cbaf38ad50010f1a712157d011cb966bc8dd2",
+    "packer": "b97921b9782bf87db1f11ed38700256135d7c4d9da968c67fa41a4ea479e4d42",
+    "tool": "8a3a86bd003425d87da731ee6d433e9193eedbd24b0e6612611db01f93c5cffc",
+    "mount": "41c5bbb46c2d3077e5af596abea10021e4f591f4cb1004cca18028a96c49c4c0"
+  }
+}
