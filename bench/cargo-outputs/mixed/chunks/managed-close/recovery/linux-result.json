@@ -1,0 +1,41 @@
+{
+  "refusals": {
+    "active_overlay": "Error: detach the active writable overlay before closing",
+    "held_directory_flock": "Error: another session holds the layers directory lock",
+    "bad_previous": "Error: sidecar checksum",
+    "bad_base_metadata": "Error: sidecar checksum mismatch",
+    "bad_base": "Error: invalid trailer",
+    "symlink_previous": "Error: unexpected input type: <scratch>/linked.side",
+    "bad_previous_on_native_path": "Error: sidecar checksum"
+  },
+  "retained_receipt_readback": true,
+  "stop_point": "renameat2 entry with RENAME_NOREPLACE",
+  "interrupted": {
+    "signal": 9,
+    "complete_private_staging": true,
+    "final_path_absent": true,
+    "hidden_orphan_count": 1,
+    "retry_reopened": true,
+    "original_layers_intact": true
+  },
+  "race": {
+    "distinct_layer_locks": true,
+    "both_candidates_staged": true,
+    "winner_candidate_sha256": "1d8b2839d03fab8353dac5a5262b75d3734175b43153c0200fd4a3f44b51c3ec",
+    "loser_candidate_sha256": "0d1316f1b60ae438c04b6aa5af6f2cb267efda4d89fbc26712ec8dd0f2ebcf18",
+    "loser_errno": "EEXIST",
+    "winner_unchanged": true,
+    "winner_reopened": true
+  },
+  "mounts_closed": true,
+  "immutable_inputs_unchanged": true,
+  "state": "complete",
+  "kernel": "7.2.15-1-omarchy",
+  "scratch_removed": true,
+  "runner_sha256": "209d6ee3ee08f616213a42dfd0bc048576e7c68f189da8d360df78202ee18b2b",
+  "binaries_sha256": {
+    "anton-archive": "efc48b8a1451f1f3e0cc8b3f94b37e83f285ad555632b0f94e24cb597292128e",
+    "anton-checkpoint": "7f40e49ba081be13696785c6df9cd033c307f9fcd7860ef54a8f088d740a2111",
+    "anton-checkpoint-mount": "d53b5136ad289c443f8edee9c5d30b63ed1d879a642f5a9980d4283fcf4e03c8"
+  }
+}

@@ -11,7 +11,13 @@ use std::path::{Component, Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime};
 
 mod archive;
+mod auto_capture;
 mod base_capture;
+mod compose;
+pub(crate) mod managed_close;
+#[allow(dead_code)]
+#[path = "../../metadata/src/metadata.rs"]
+pub(crate) mod metadata;
 mod recipe;
 #[cfg(test)]
 mod tests;
@@ -136,7 +142,7 @@ impl Entry {
 fn hash(data: &[u8]) -> [u8; 32] {
     Sha256::digest(data).into()
 }
-fn hex(digest: [u8; 32]) -> String {
+pub(crate) fn hex(digest: [u8; 32]) -> String {
     digest.iter().map(|b| format!("{b:02x}")).collect()
 }
 fn digest_file(path: &Path) -> Result<[u8; 32]> {
@@ -172,7 +178,7 @@ fn bound_archive(path: &Path) -> Result<([u8; 32], Archive)> {
 pub fn source(path: &Path) -> Result<File> {
     Ok(OpenOptions::new()
         .read(true)
-        .custom_flags(libc::O_NOFOLLOW | libc::O_NOATIME)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NOATIME | libc::O_NONBLOCK)
         .open(path)?)
 }
 fn upper_path(root: &Path, path: &str) -> Result<PathBuf> {
@@ -262,10 +268,11 @@ fn check_xattrs(file: &File, directory: bool, upper_root: bool) -> Result<()> {
     if size == 0 {
         return Ok(());
     }
-    ensure!(
-        size <= 64 << 10,
-        "upper extended attribute list exceeds size cap"
-    );
+    if size > 64 << 10 {
+        return Err(auto_capture::unsupported(
+            "upper extended attribute list exceeds size cap",
+        ));
+    }
     let mut names = vec![0_u8; size as usize];
     let read = unsafe { libc::flistxattr(fd, names.as_mut_ptr().cast(), names.len()) };
     ensure!(read == size, "upper extended attribute list changed");
@@ -274,19 +281,30 @@ fn check_xattrs(file: &File, directory: bool, upper_root: bool) -> Result<()> {
     // File content is authenticated against the archive and manifest separately.
     for name in names.split_inclusive(|&byte| byte == 0) {
         let label = std::ffi::CStr::from_bytes_with_nul(name)?;
+        let (expected_size, marker) = match label.to_bytes() {
+            b"user.overlay.origin" => (0, None),
+            b"user.overlay.impure" if directory => (1, Some(b'y')),
+            b"user.overlay.uuid" if upper_root => (16, None),
+            _ => {
+                return Err(auto_capture::unsupported(format!(
+                    "unsupported upper extended attributes: {label:?}"
+                )))
+            }
+        };
         let mut value = [0_u8; 16];
         let len =
             unsafe { libc::fgetxattr(fd, label.as_ptr(), value.as_mut_ptr().cast(), value.len()) };
-        let supported = match label.to_bytes() {
-            b"user.overlay.origin" => len == 0,
-            b"user.overlay.impure" => directory && len == 1 && value[0] == b'y',
-            b"user.overlay.uuid" => upper_root && len == 16,
-            _ => false,
-        };
-        ensure!(
-            supported,
-            "unsupported upper extended attributes: {label:?}"
-        );
+        if len < 0 {
+            let error = io::Error::last_os_error();
+            if error.raw_os_error() != Some(libc::ERANGE) {
+                return Err(error).context("reading upper extended attribute");
+            }
+        }
+        if len != expected_size || marker.is_some_and(|byte| byte != value[0]) {
+            return Err(auto_capture::unsupported(format!(
+                "unsupported upper extended attributes: {label:?}"
+            )));
+        }
     }
     Ok(())
 }
@@ -313,7 +331,11 @@ fn number32(out: &mut Vec<u8>, value: usize) -> Result<()> {
     Ok(())
 }
 fn put(out: &Path, bytes: &[u8]) -> Result<()> {
-    put_with_mode(out, bytes, 0o600, None)
+    put_checked(out, bytes, || Ok(()))
+}
+
+fn put_checked(out: &Path, bytes: &[u8], ready: impl FnOnce() -> Result<()>) -> Result<()> {
+    put_with_mode(out, bytes, 0o600, None, ready)
 }
 fn put_artifact(out: &Path, bytes: &[u8], meta: Option<ArtifactMetadata>) -> Result<()> {
     put_with_mode(
@@ -321,6 +343,7 @@ fn put_artifact(out: &Path, bytes: &[u8], meta: Option<ArtifactMetadata>) -> Res
         bytes,
         meta.map_or(0o644, |value| u32::from(value.mode)),
         meta,
+        || Ok(()),
     )
 }
 fn put_with_mode(
@@ -328,6 +351,7 @@ fn put_with_mode(
     bytes: &[u8],
     mode: u32,
     meta: Option<ArtifactMetadata>,
+    ready: impl FnOnce() -> Result<()>,
 ) -> Result<()> {
     let folder = out
         .parent()
@@ -352,6 +376,7 @@ fn put_with_mode(
         );
     }
     temp.as_file().sync_all()?;
+    ready()?;
     temp.persist_noclobber(out)?;
     File::open(folder)?.sync_all()?;
     Ok(())
@@ -381,12 +406,59 @@ enum PackMode {
     MetadataWithPeers,
 }
 
+struct PackEntry {
+    path: String,
+    before: String,
+    after: Option<String>,
+    bytes: usize,
+    final_size: usize,
+}
+
+impl From<Expected> for PackEntry {
+    fn from(change: Expected) -> Self {
+        let final_size = change.final_size();
+        Self {
+            path: change.path,
+            before: change.before,
+            after: Some(change.after),
+            bytes: change.bytes,
+            final_size,
+        }
+    }
+}
+
 fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMode) -> Result<()> {
-    let capture_metadata = matches!(mode, PackMode::Metadata | PackMode::MetadataWithPeers);
     let start = Instant::now();
     let (archive_digest, mut archive) = bound_archive(base)?;
     let expected = input(expected)?;
     exact_upper_paths(upper, &expected)?;
+    let changes: Vec<_> = expected.into_iter().map(PackEntry::from).collect();
+    let stats = pack_entries(
+        archive_digest,
+        &mut archive,
+        &changes,
+        output,
+        mode,
+        start,
+        |change| source(&upper_path(upper, &change.path)?),
+        || Ok(()),
+    )?;
+    println!("{stats}");
+    Ok(())
+}
+
+#[allow(clippy::too_many_arguments)]
+fn pack_entries(
+    archive_digest: [u8; 32],
+    archive: &mut Archive,
+    expected: &[PackEntry],
+    output: &Path,
+    mode: PackMode,
+    start: Instant,
+    open_upper: impl Fn(&PackEntry) -> Result<File>,
+    validate_before_publish: impl FnOnce() -> Result<()>,
+) -> Result<serde_json::Value> {
+    let capture_metadata = matches!(mode, PackMode::Metadata | PackMode::MetadataWithPeers);
     let names: BTreeMap<_, _> = archive
         .index
         .items
@@ -395,7 +467,7 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMod
         .map(|(id, item)| (item.path.clone(), id))
         .collect();
     let mut items = BTreeMap::new();
-    for change in &expected {
+    for change in expected {
         let id = *names
             .get(&change.path)
             .context("expected artifact absent from base")?;
@@ -414,7 +486,11 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMod
     }
     let recipe_format = mode != PackMode::Automatic
         || items.iter().any(|(&id, change)| {
-            change.final_size() != change.bytes || donor_for(&donors, id, change).is_some()
+            change.final_size != change.bytes
+                || change
+                    .after
+                    .as_ref()
+                    .is_some_and(|after| donor_for(&donors, id, change.final_size, after).is_some())
         });
     let mut out = if capture_metadata {
         METADATA_MAGIC.to_vec()
@@ -440,9 +516,9 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMod
         );
         let orig = archive.read_at(id, 0, change.bytes)?;
         ensure!(hex(hash(&orig)) == change.before, "base checksum failure");
-        let mut file = source(&upper_path(upper, &change.path)?)?;
+        let mut file = open_upper(change)?;
         let meta = file.metadata()?;
-        let final_size = change.final_size();
+        let final_size = change.final_size;
         ensure!(
             meta.is_file() && final_size <= archive::MAX_FILE && meta.len() == final_size as u64,
             "unexpected edited file size"
@@ -469,8 +545,10 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMod
             None
         };
         let after = hash(&mutated);
+        let after_hex = hex(after);
         ensure!(
-            mutated.len() == final_size && hex(after) == change.after,
+            mutated.len() == final_size
+                && change.after.as_ref().is_none_or(|want| *want == after_hex),
             "unexpected edited content"
         );
         let same_content = orig == mutated;
@@ -481,8 +559,8 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMod
         let mut peer = None;
         if same_content {
             metadata_only_files += 1;
-        } else if let Some(donor) = donor_for(&donors, id, change) {
-            if matches_peer(&mut archive, donor, &mutated)? {
+        } else if let Some(donor) = donor_for(&donors, id, final_size, &after_hex) {
+            if matches_peer(archive, donor, &mutated)? {
                 peer = Some(donor);
             }
         }
@@ -555,23 +633,22 @@ fn pack(base: &Path, upper: &Path, expected: &Path, output: &Path, mode: PackMod
         (false, false, false) => 1,
     };
     out.extend_from_slice(&hash(&out));
-    put(output, &out)?;
-    println!(
-        "{}",
+    put_checked(output, &out, validate_before_publish)?;
+    Ok(
         json!({"files":expected.len(),"compared_logical_bytes":compared,"stored_changed_bytes":changed_bytes,
          "spans":span_count,"recipe_pieces":recipe_pieces,"peer_files":peer_files,"peer_logical_bytes":peer_bytes,
          "metadata_only_files":metadata_only_files,
-         "sidecar_version":sidecar_version,"metadata":if capture_metadata { "mode-uid-gid-mtime-empty-xattrs" } else { "content-only" },"sidecar_logical_bytes":out.len(),"base_sha256":hex(archive_digest),"pack_s":start.elapsed().as_secs_f64()})
-    );
-    Ok(())
+         "sidecar_version":sidecar_version,"metadata":if capture_metadata { "mode-uid-gid-mtime-empty-xattrs" } else { "content-only" },"sidecar_logical_bytes":out.len(),"base_sha256":hex(archive_digest),"pack_s":start.elapsed().as_secs_f64()}),
+    )
 }
 fn donor_for(
     donors: &BTreeMap<(usize, String), usize>,
     id: usize,
-    change: &Expected,
+    final_size: usize,
+    after: &str,
 ) -> Option<usize> {
     donors
-        .get(&(change.final_size(), change.after.clone()))
+        .get(&(final_size, after.to_owned()))
         .copied()
         .filter(|&donor| donor != id)
 }
@@ -587,6 +664,17 @@ fn matches_peer(archive: &mut Archive, donor: usize, expected: &[u8]) -> Result<
 }
 
 fn load(sidecar: &Path, expected_base: [u8; 32], archive: &Archive) -> Result<Vec<Entry>> {
+    read_records(sidecar, expected_base, archive, |entry, _| Ok(entry))
+}
+
+// The mount keeps decoded entries. Composition copies the validated wire records so
+// that neither file payloads nor compressed recipes need to be decoded a second time.
+fn read_records<T>(
+    sidecar: &Path,
+    expected_base: [u8; 32],
+    archive: &Archive,
+    mut record: impl FnMut(Entry, &[u8]) -> Result<T>,
+) -> Result<Vec<T>> {
     let mut file = source(sidecar)?;
     let mut version = [0; 8];
     file.read_exact(&mut version)?;
@@ -606,10 +694,12 @@ fn load(sidecar: &Path, expected_base: [u8; 32], archive: &Archive) -> Result<Ve
     ensure!(fixed::<32>(&mut c)? == expected_base, "wrong base digest");
     let count = get32(&mut c)?;
     ensure!(count <= archive.index.items.len(), "invalid entry count");
-    let mut entries: Vec<Entry> = Vec::new();
+    let mut entries = Vec::new();
+    let mut previous = None;
     let mut references = MAX_RECIPE_PIECES;
     let mut any_peer = false;
     for _ in 0..count {
+        let start = c.position() as usize;
         let tagged_item = get32(&mut c)?;
         let peer =
             matches!(&version, PEER_MAGIC | PEER_METADATA_MAGIC) && tagged_item & PEER_BIT != 0;
@@ -620,7 +710,7 @@ fn load(sidecar: &Path, expected_base: [u8; 32], archive: &Archive) -> Result<Ve
             tagged_item
         };
         ensure!(
-            entries.last().is_none_or(|old| old.item < item),
+            previous.is_none_or(|old| old < item),
             "entries not distinct and sorted"
         );
         let info = archive.index.items.get(item).context("unknown item id")?;
@@ -654,13 +744,15 @@ fn load(sidecar: &Path, expected_base: [u8; 32], archive: &Archive) -> Result<Ve
         } else {
             Patch::Fixed(load_spans(&mut c, info.bytes)?)
         };
-        entries.push(Entry {
+        previous = Some(item);
+        let entry = Entry {
             item,
             after,
             bytes,
             patch,
             metadata,
-        });
+        };
+        entries.push(record(entry, &data[start..c.position() as usize])?);
     }
     ensure!(
         &version != PEER_METADATA_MAGIC || any_peer,
@@ -977,11 +1069,28 @@ fn main() -> Result<()> {
             };
             pack(a[2].as_ref(), a[3].as_ref(), a[4].as_ref(), a[5].as_ref(), mode)
         }
+        Some("pack-auto") if a.len() == 5 || a.len() == 7 && a[5] == "--base-metadata" => {
+            let metadata = a.get(6).map(Path::new);
+            match auto_capture::run(Path::new(&a[2]), Path::new(&a[3]), Path::new(&a[4]), metadata) {
+                Err(error) if auto_capture::is_unsupported(&error) => {
+                    eprintln!("{error:#}");
+                    std::process::exit(3);
+                }
+                result => result,
+            }
+        }
+        Some("compose") if a.len() == 6 =>
+            compose::compose(Path::new(&a[2]), Path::new(&a[3]), Path::new(&a[4]), Path::new(&a[5])),
+        Some("close") if a.len() == 6 || a.len() == 8 && a[6] == "--base-metadata" =>
+            managed_close::close(Path::new(&a[2]), Path::new(&a[3]), Path::new(&a[4]),
+                                 Path::new(&a[5]), a.get(7).map(Path::new)),
+        Some("close-next") if a.len() == 4 => managed_close::close_next(a[2].as_ref(), a[3].as_ref()),
+        Some("advance") if a.len() == 3 => managed_close::advance(a[2].as_ref()),
         Some("verify-restore") if a.len()==7 => verified(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(),a[5].as_ref(),a[6].as_ref()),
         Some("restore") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(), false),
         Some("restore-all") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(), true),
         Some("capture-base-metadata") if a.len()>=5 => base_capture::run(a[2].as_ref(), a[3].as_ref(), &a[4..]),
         Some("verify-base") if a.len()==3 => verify_base(a[2].as_ref()),
-        _ => bail!("expected pack[-v2|-v4|-metadata] BASE LAYERS EXPECTED NEW_SIDECAR, verify-restore BASE SIDECAR LAYERS EXPECTED NEW_STAGING, restore[-all] BASE SIDECAR NEW_STAGING, verify-base BASE, or capture-base-metadata BASE NEW_METADATA TREE [TREE ...]"),
+        _ => bail!("expected pack[-v2|-v4|-metadata] BASE LAYERS EXPECTED NEW_SIDECAR, pack-auto BASE LAYERS NEW_SIDECAR [--base-metadata FILE], compose BASE OLD NEW NEW_SIDECAR, close BASE CURRENT LAYERS NEW_GENERATION [--base-metadata FILE], close-next PREVIOUS_GENERATION NEW_GENERATION, advance STORE, verify-restore BASE SIDECAR LAYERS EXPECTED NEW_STAGING, restore[-all] BASE SIDECAR NEW_STAGING, verify-base BASE, or capture-base-metadata BASE NEW_METADATA TREE [TREE ...]"),
     }
 }

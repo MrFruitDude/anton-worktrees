@@ -55,6 +55,8 @@ On the released alpha.5 optional Linux Btrfs Cargo worker, replaying all 1,480 e
 
 Anton Worktrees provides a Rust Linux checkpoint kit that bundles an archive writer, captures original modes and mtimes, and reopens selected Cargo files as writable paths after closing active layers. A Btrfs replay of 155 recorded size changes across 1,480 artifacts in twelve Git worktrees used 76.25 MB vs 848.61 MB stock. A separate packaged T3 terminal test had 72 verified builds. Preloading eliminated FUSE reads during all 24 builds in that group, though only three of six pairs finished sooner including preparation. [Linux kit](docs/checkpoint-tools.md) · [T3 build measurements](bench/cargo-outputs/mixed/chunks/t3-compiler/README.md)
 
+Linux checkpoint tools alpha.3 ships in the Rust kit for maintenance after apps close and detach worktrees. The kit discovers changes to Cargo build files automatically. When renames or deletes occur, reopening uses the checkpoint and layers to preserve them. [Setup and integration](docs/checkpoint-tools.md#close-and-reopen-a-writable-session)
+
 On a separate 128 MiB binary fixture, prepared CLI create dropped from 277 to 42 ms, while create + first status went from 982 to 1,426 ms. Runs also recorded 96 successful warm T3 thread opens with mixed latency. See [Alpha.5 measurements](bench/results/package-alpha5/README.md).
 
 ![Earlier RC1 comparison on the public T3 server corpus](bench/figures/t3-native-cache.png)

@@ -41,7 +41,7 @@ jobs:
           python-version: '3.12'
       - uses: dtolnay/rust-toolchain@stable
       - name: Check checkpoint formats and archive references
-        run: cargo test --release --locked --manifest-path bench/cargo-outputs/mixed/chunks/upper-checkpoint/Cargo.toml
+        run: TMPDIR="$RUNNER_TEMP" cargo test --release --locked --manifest-path bench/cargo-outputs/mixed/chunks/upper-checkpoint/Cargo.toml
       - name: Reopen two real worktrees through FUSE and OverlayFS
         run: |
           command -v fusermount3 >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y fuse3; }
@@ -63,6 +63,7 @@ jobs:
       - name: Test and install the native kit
         run: |
           manifest=crates/anton-checkpoint-tools/Cargo.toml
+          export TMPDIR="$RUNNER_TEMP"
           export CARGO_TARGET_DIR="$RUNNER_TEMP/checkpoint-build"
           cargo test --release --locked --manifest-path "$manifest"
           cargo install --locked --path crates/anton-checkpoint-tools --root "$RUNNER_TEMP/kit"
@@ -116,4 +117,4 @@ jobs:
         run: |
           cd dist
           for checksum in *.sha256; do sha256sum -c "$checksum"; done
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Anton Checkpoint Tools ${TAG#checkpoint-v}" --notes "Linux research kit for writable Cargo artifact checkpoints. Includes the portable archive writer, native metadata capture, writable mounts, file pinning and learned page profiles. Setup is opt-in. See docs/checkpoint-tools.md in this tag for the demo and scope." ./*.tar.gz ./*.sha256
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Anton Checkpoint Tools ${TAG#checkpoint-v}" --notes "Linux research kit for applications managing writable Cargo worktrees. A post-stop hook can capture supported edits, keep native layers for other changes, and publish the next generation. Includes the archive writer, checkpoint mount, file pinning and learned page profiles. See docs/checkpoint-tools.md in this tag for install and integration." ./*.tar.gz ./*.sha256

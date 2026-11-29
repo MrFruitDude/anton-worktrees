@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import ExitStack, contextmanager
+import fcntl
 import hashlib
 import json
 import os
@@ -77,13 +78,15 @@ def fixture(root):
 
 
 @contextmanager
-def lower_mount(root, binary, attempt):
+def lower_mount(root, binary, attempt, generation=None):
     lower = root / "lower"
     lower.mkdir(exist_ok=True)
     flags = ["--block-cache"] if attempt == "reopen" else []
+    inputs = (["--generation", generation, lower, f"{attempt}.sock"] if generation is not None
+              else [root / "base.anton", root / "empty.side", lower, f"{attempt}.sock",
+                    "--base-metadata", root / "base-metadata"])
     with (root / "mount.log").open("w") as log:
-        child = subprocess.Popen([binary, root / "base.anton", root / "empty.side", lower,
-                                  f"{attempt}.sock", "--base-metadata", root / "base-metadata", "--no-open", *flags],
+        child = subprocess.Popen([binary, *inputs, "--no-open", *flags],
                                  cwd=root, stdout=log, stderr=log)
         try:
             deadline = time.monotonic() + 12
@@ -104,15 +107,19 @@ def lower_mount(root, binary, attempt):
         assert child.returncode == 0
 
 
-def storage(root, lower):
+def storage(root, lower, layers=None):
     stack = ExitStack()
     try:
         for index in range(2):
             active = root / f"view-{index:02}/target"
-            upper, work = (root / "layers" / f"{kind}-{index:02}" for kind in ("upper", "work"))
-            upper.mkdir(exist_ok=True)
-            work.mkdir(exist_ok=True)
+            upper, work = ((layers or root / "layers") / f"{kind}-{index:02}" for kind in ("upper", "work"))
             src = lower / f"tree-{index:02}/target"
+            if not upper.exists():
+                upper.mkdir()
+                info = src.stat()
+                upper.chmod(stat.S_IMODE(info.st_mode))
+                os.utime(upper, ns=(info.st_atime_ns, info.st_mtime_ns))
+            work.mkdir(exist_ok=True)
             options = f"lowerdir={src},upperdir={upper},workdir={work},userxattr,index=off"
             run("mount", "-t", "overlay", "overlay", "-o", options, active)
             stack.callback(run, "umount", active)
@@ -132,6 +139,104 @@ def scoped_metadata(path, expected):
     wanted |= dict(uid=os.geteuid(), gid=os.getegid())
     assert attrs(path) == wanted
     assert os.listxattr(path) == []
+
+
+def managed_generations(root, mount, changed, peer, first_hash):
+    checkpoint = mount.with_name("anton-checkpoint")
+    store = root / "store"
+    store.mkdir(mode=0o700)
+    first, second, fallback = (store / name for name in ("first", "second", "fallback"))
+    result = json.loads(run(checkpoint, "close", root / "base.anton", root / "empty.side",
+                            root / "layers", first, "--base-metadata", root / "base-metadata"))
+
+    def reopen(label, folder, receipt):
+        disk = json.loads((folder / "reopen.json").read_text())
+        assert disk == receipt
+        assert disk["archive"] == str(root / "base.anton")
+        assert disk["base_metadata"] == str(root / "base-metadata")
+        stack = ExitStack()
+        try:
+            lower = stack.enter_context(lower_mount(root, mount, label, folder))
+            duplicate = subprocess.run([mount, "--generation", folder, root / "lower", "duplicate.sock"],
+                                       cwd=root, capture_output=True, timeout=5)
+            assert duplicate.returncode != 0 and b"directory lock" in duplicate.stderr
+            # The lower alone holds a cooperative lease, even in another mount namespace.
+            candidate = root / "while-leased"
+            refusal = subprocess.run(["unshare", "-m", "--", checkpoint, "close-next", folder, candidate],
+                                     capture_output=True, timeout=30)
+            assert refusal.returncode != 0 and b"directory lock" in refusal.stderr and not candidate.exists()
+            stack.enter_context(storage(root, lower, Path(disk["layers"])))
+            return stack
+        except BaseException:
+            stack.close()
+            raise
+
+    assert result["outcome"] == "checkpointed" and stat.S_IMODE(first.stat().st_mode) == 0o700
+    idle = root / "idle-generation"
+    unchanged = json.loads(run(checkpoint, "close-next", first, idle))
+    assert unchanged["outcome"] == "unchanged" and unchanged["checkpoint"] == result["checkpoint"]
+    with reopen("generation0", first, result):
+        assert digest(changed) == first_hash
+        assert not list((first / "layers").rglob("*.rlib"))
+        peer.write_bytes(b"smaller peer")
+        peer.chmod(0o640)
+        os.utime(peer, ns=(1_740_000_000_000_000_045,) * 2)
+        peer_expected = attrs(peer)
+
+    result = json.loads(run(checkpoint, "close-next", first, second))
+    assert result["outcome"] == "checkpointed"
+    current = store / "current"
+    current.symlink_to(second.name)
+    fd = os.open(store, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        for spelling in (str(current), f"{current}/", f"{current}/."):
+            held = subprocess.run([checkpoint, "close-next", spelling, root / "busy-store"], capture_output=True)
+            assert held.returncode != 0 and b"directory lock" in held.stderr
+            assert not (root / "busy-store").exists()
+    finally:
+        os.close(fd)
+    with reopen("generation1", current, result):
+        locked = subprocess.run([checkpoint, "advance", store], capture_output=True)
+        assert locked.returncode != 0 and b"directory lock" in locked.stderr
+        assert digest(changed) == first_hash
+        assert peer.read_bytes() == b"smaller peer" and attrs(peer) == peer_expected
+        changed.write_bytes(b"third generation")
+    result = json.loads(run(checkpoint, "advance", store))
+    assert result["outcome"] == "checkpointed"
+    third = current.resolve()
+    assert third != second and third.parent == store
+    before = set(store.iterdir())
+    assert json.loads(run(checkpoint, "advance", store))["outcome"] == "unchanged"
+    assert current.resolve() == third and set(store.iterdir()) == before
+    with reopen("generation2", current, result):
+        assert changed.read_bytes() == b"third generation"
+        assert peer.read_bytes() == b"smaller peer" and attrs(peer) == peer_expected
+        changed.rename(changed.with_suffix(".saved"))
+        peer.with_suffix(".link").symlink_to(peer.name)
+    assert json.loads(run(checkpoint, "advance", store))["outcome"] == "retained"
+    assert current.resolve() == third and set(store.iterdir()) == before
+    retained = json.loads(run(checkpoint, "close-next", third, fallback))
+    assert retained["outcome"] == "retained"
+    assert all(retained[key] == result[key] for key in ("archive", "base_metadata", "checkpoint", "layers"))
+    with reopen("generation3", fallback, retained):
+        assert not changed.exists() and changed.with_suffix(".saved").read_bytes() == b"third generation"
+        assert peer.with_suffix(".link").is_symlink() and peer.with_suffix(".link").read_bytes() == b"smaller peer"
+        assert attrs(peer) == peer_expected
+        for i in range(2):
+            assert run("git", "-C", root / f"view-{i:02}", "status", "--porcelain=v1") == ""
+    # A different but valid predecessor from the same archive must be refused.
+    side = Path(result["checkpoint"])
+    saved = side.read_bytes()
+    side.write_bytes((root / "empty.side").read_bytes())
+    try:
+        wrong = subprocess.run([checkpoint, "close-next", third, root / "wrong-generation"], capture_output=True)
+        assert wrong.returncode != 0 and b"checkpoint changed" in wrong.stderr
+        assert not (root / "wrong-generation").exists()
+    finally:
+        side.write_bytes(saved)
+    return {"checkpointed": 3, "native_retained": 1, "unchanged": 1, "namespace_changes_reopened": True,
+            "cross_namespace_lease": True, "wrong_predecessor_refused": True, "atomic_store_advance": True}
 
 
 def mounted(root, binary, previous_ns):
@@ -170,6 +275,7 @@ def mounted(root, binary, previous_ns):
                     assert after_hash != files[changed_name]["sha256"]
                     assert digest(peer) == files[peer_name]["sha256"]
                     assert digest(lower / changed_name) == files[changed_name]["sha256"]
+    generations = managed_generations(root, binary, changed, peer, after_hash)
     assert not os.path.ismount(root / "lower")
     assert not any(os.path.ismount(root / f"view-{index:02}/target") for index in range(2))
     for name, expected in files.items():
@@ -178,7 +284,7 @@ def mounted(root, binary, previous_ns):
         scoped_metadata(path, expected)
     print(json.dumps(dict(files=files, directories=directories, mounts_closed=True,
                           verified_files_per_mount=len(files), verified_lower_dirs_per_mount=len(directories),
-                          block_cache_on_reopen=True,
+                          block_cache_on_reopen=True, managed_closes=generations,
                           independent_write=dict(path=changed_name, before_sha256=files[changed_name]["sha256"],
                                                  after_sha256=after_hash, persisted_after_reopen=True,
                                                  peer_and_native_source_unchanged=True))))

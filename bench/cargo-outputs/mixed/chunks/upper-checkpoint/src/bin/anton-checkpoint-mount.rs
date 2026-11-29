@@ -20,11 +20,7 @@ use std::{
 #[allow(dead_code)]
 #[path = "../main.rs"]
 mod checkpoint;
-use checkpoint::{DecodeStats, ReadView};
-
-#[allow(dead_code)]
-#[path = "../../../metadata/src/metadata.rs"]
-mod metadata;
+use checkpoint::{managed_close::Reopen, metadata, DecodeStats, ReadView};
 
 const TTL: Duration = Duration::from_secs(300);
 
@@ -372,7 +368,11 @@ impl Filesystem for Mount {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().collect();
-    ensure!(args.len() >= 5, "usage: anton-checkpoint-mount ARCHIVE CHECKPOINT EMPTY_MOUNT SOCKET [--no-open] [--base-metadata FILE] [--block-cache] [--decode-stats]");
+    ensure!(
+        args.len() >= 5,
+        "usage: anton-checkpoint-mount ARCHIVE CHECKPOINT EMPTY_MOUNT SOCKET [--no-open] [--base-metadata FILE] [--block-cache] [--decode-stats]\n       anton-checkpoint-mount --generation GENERATION EMPTY_MOUNT SOCKET [--no-open] [--block-cache] [--decode-stats]"
+    );
+    let generation_mode = args[1] == "--generation";
     let mut no_open = false;
     let mut block_cache = false;
     let mut decode_stats = false;
@@ -386,13 +386,41 @@ fn main() -> Result<()> {
         } else if flag == "--decode-stats" && !decode_stats {
             decode_stats = true;
         } else if flag == "--base-metadata" && base_metadata.is_none() {
+            ensure!(
+                !generation_mode,
+                "--base-metadata cannot override a generation"
+            );
             let path = flags.next().context("--base-metadata requires a file")?;
-            base_metadata = Some(metadata::Sidecar::open(Path::new(path))?);
+            base_metadata = Some(Path::new(path));
         } else {
             anyhow::bail!("unknown or repeated option: {}", flag.to_string_lossy());
         }
     }
-    let mut archive = ReadView::open(Path::new(&args[1]), Path::new(&args[2]))?;
+    let saved = generation_mode
+        .then(|| Reopen::load(Path::new(&args[2])))
+        .transpose()?;
+    // Keep exclusive ownership of the writable layers until the FUSE daemon exits.
+    let _lease = saved.as_ref().map(Reopen::lease).transpose()?;
+    let archive_path = saved.as_ref().map_or(Path::new(&args[1]), |generation| {
+        generation.archive.as_path()
+    });
+    let checkpoint_path = saved.as_ref().map_or(Path::new(&args[2]), |generation| {
+        generation.checkpoint.as_path()
+    });
+    let base_metadata = saved
+        .as_ref()
+        .map_or(base_metadata, |generation| {
+            generation.base_metadata.as_deref()
+        })
+        .map(metadata::Sidecar::open)
+        .transpose()?;
+    let mut archive = ReadView::open(archive_path, checkpoint_path)?;
+    if let Some(generation) = &saved {
+        ensure!(
+            checkpoint::hex(archive.base_digest) == generation.base_sha256,
+            "generation base archive digest differs"
+        );
+    }
     let decoder = archive.configure_block_cache(block_cache, decode_stats);
     let mount = Path::new(&args[3]);
     ensure!(

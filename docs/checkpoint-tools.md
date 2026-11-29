@@ -4,11 +4,11 @@ This research kit lets a Linux application reopen selected Cargo build artifacts
 
 ## Install
 
-Download the bundle and its adjacent SHA-256 file from the release, or use the GitHub CLI below in an empty directory. Linux x86-64 and ARM64 packages include all six executables. [Download the Linux bundle](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.2)
+Download the bundle and its adjacent SHA-256 file from the release, or use the GitHub CLI below in an empty directory. Linux x86-64 and ARM64 packages include all six executables. [Download the Linux bundle](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.3)
 
 ```sh
 file="anton-checkpoint-tools-$(uname -m)-unknown-linux-gnu.tar.gz"
-gh release download checkpoint-v0.1.0-alpha.2 --repo MrFruitDude/anton-worktrees --pattern "$file*"
+gh release download checkpoint-v0.1.0-alpha.3 --repo MrFruitDude/anton-worktrees --pattern "$file*"
 sha256sum -c "$file.sha256" &&
 mkdir -p anton-checkpoint-tools &&
 tar -xzf "$file" -C anton-checkpoint-tools
@@ -33,10 +33,42 @@ Use the repository checkout at the matching release tag. The downloaded bundle s
 
 ## Integration
 
+### Close and reopen a writable session
+
+An application that owns its mount namespace can run these commands after a worktree session closes. Stop new writers and normally unmount every overlay and the lower in all managed namespaces. Use the same user mapping for each close and reopen. On the first close, pass the immutable archive, the checkpoint used for that session, the detached layers directory, and a new generation directory.
+
+```sh
+anton-checkpoint close "$base" "$checkpoint" "$layers" "$next" --base-metadata "$metadata"
+anton-checkpoint-mount --generation "$next" "$empty_lower" "$socket"
+```
+
+The mount command serves the read-only lower in the foreground and holds the writable layers for one mount owner. The caller attaches its overlay for each tree with the layers named in `$next/reopen.json`. Use the same tree ordinals and mount options as before. Initialize each first upper root with its lower target's mode and exact mtime. The kernel exposes that upper root at the worktree path.
+
+For a recurring stop hook, use a private store. In this example `$next` above is `$store/first`, with `$store` created by `mkdir -m 700`. Initialize its pointer once.
+
+```sh
+ln -s first "$store/current"
+anton-checkpoint-mount --generation "$store/current" "$empty_lower" "$socket"
+```
+
+After the app has detached its mounts, its stop hook can run `anton-checkpoint advance "$store"`. The next start uses the same `$store/current` path. A new generation becomes current through an atomic rename after its receipt and checkpoint are durably published. The systemd example runs this step from a user service after a clean shutdown. [Stop hook and restart test](../bench/cargo-outputs/mixed/chunks/managed-close/systemd/README.md) An unchanged or retained result keeps the current pointer. For callers that already manage their own pointer, `anton-checkpoint close-next "$next" "$later"` publishes a separate generation in a new directory.
+
+| Receipt outcome | What to reopen |
+|---|---|
+| `checkpointed` | The combined checkpoint retains earlier edits and folds in the latest file changes. Fresh writable layers accept the next edits. |
+| `retained` | The original checkpoint and native layers retain additions, removals, renames, or attributes the format cannot encode. |
+| `unchanged` | The session had no copied-up files to compact. The receipt reuses its inputs. |
+
+Keep the input generations until the application has drained every client and retired them. Retained generations continue to occupy space. A busy lock, damaged input or existing output name stops publication. A process killed before publication may leave a hidden staging directory. The previous generation can reopen and the same unused output name can be retried. A cooperative lock covers clients using the generation mount command. Manual mounts and external processes still require coordination. [Native fallback](../bench/cargo-outputs/mixed/chunks/managed-close/native-fallback/README.md) · [Crash and concurrency tests](../bench/cargo-outputs/mixed/chunks/managed-close/recovery/README.md)
+
+Automatic compaction checks ordinary dense ext4 and Btrfs upper files. Sparse files, inode policies such as `nodump`, and unknown backing filesystems stay in the native layer. Use an ext4 or Btrfs `TMPDIR` for the native Cargo test fixtures.
+
+### Commands
+
 | Command | Role |
 |---|---|
 | `anton-archive` | Create and verify the read-only base archive from a selected Cargo inventory. |
-| `anton-checkpoint` | Capture original modes and modification times, verify a base archive, capture selected changes from detached writable layers, or restore file contents into a fresh directory. |
+| `anton-checkpoint` | Capture original modes and modification times, verify a base archive, discover changes at close, or restore file contents into a fresh directory. |
 | `anton-checkpoint-mount` | Mount an immutable archive plus checkpoint. An optional base metadata file supplies modes and modification times for unchanged entries. |
 | `anton-pin` | Prepare a new set of private writable layers with selected, verified files kept native. Identical pins can share Btrfs extents while remaining independently writable. |
 | `anton-read-session` | Run a command in the current worktree, learn resident pages after a successful first run and prime them on a repeat of that immutable generation. |
@@ -49,7 +81,7 @@ The supported file projection consists of caller-owned regular build artifacts w
 
 ## Prepare a base with the bundle
 
-Use `anton-archive create-indexed` with the worktree roots and selected `target/…` paths. That preserves the path the compiler will open. With the source trees quiescent, run `anton-checkpoint capture-base-metadata BASE NEW_METADATA TREE [TREE ...]` in the source account, in the same tree order as the inventory. It verifies file bytes against the archive, rejects unsupported attributes and writes a new sidecar outside the source roots. For an empty starting checkpoint, use `pack-metadata` with an empty layer directory and an empty JSON array. [Copyable bundle-only recipe](../bench/results/checkpoint-tools/bundled/README.md)
+Use `anton-archive create-indexed` with the worktree roots and selected `target/…` paths. That preserves the path the compiler will open. With the source trees quiescent, run `anton-checkpoint capture-base-metadata BASE NEW_METADATA TREE [TREE ...]` in the source account, in the same tree order as the inventory. It verifies file bytes against the archive, rejects unsupported attributes and writes a new sidecar outside the source roots. To initialize a checkpoint without a change list, run `anton-checkpoint pack-auto BASE EMPTY_LAYER_DIRECTORY NEW_CHECKPOINT --base-metadata METADATA` in the owning mount namespace. [Copyable bundle-only recipe](../bench/results/checkpoint-tools/bundled/README.md)
 
 Use `warm-missing` when repeated consumers are expected to have populated the kernel page cache. On the measured fully resident workload it skipped 49 userspace reads. The cold and partly resident workload took longer to prime with that option. A service running in the mount owner's namespace can prime independently, though racing a compiler increased FUSE traffic in both measured runs. [Working-set measurements](../bench/cargo-outputs/mixed/chunks/working-set/resident/README.md) · [Systemd integration experiment](../bench/cargo-outputs/mixed/chunks/t3-compiler/background/README.md)
 
