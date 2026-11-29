@@ -1,0 +1,23 @@
+GitHub Actions Rust binaries run 46203766322, 63300b5. Both Apple runners.
+native (macos-15, aarch64-apple-darwin)	Require filesystem acceleration in qualification tests	2026-11-28T23:54:11.6020390Z test installed_git_gives_all_checkout_entries_fresh_apfs_times ... FAILED
+native (macos-15, aarch64-apple-darwin)	Require filesystem acceleration in qualification tests	2026-11-28T23:54:12.9015760Z ---- installed_git_gives_all_checkout_entries_fresh_apfs_times stdout ----
+native (macos-15, aarch64-apple-darwin)	Require filesystem acceleration in qualification tests	2026-11-28T23:54:12.9017620Z thread 'installed_git_gives_all_checkout_entries_fresh_apfs_times' (46845) panicked at tests/install.rs:577:9:
+native (macos-15, aarch64-apple-darwin)	Require filesystem acceleration in qualification tests	2026-11-28T23:54:12.9018470Z APFS seed unavailable
+native (macos-15, aarch64-apple-darwin)	Require filesystem acceleration in qualification tests	2026-11-28T23:54:12.9019750Z     installed_git_gives_all_checkout_entries_fresh_apfs_times
+native (macos-15-intel, x86_64-apple-darwin)	Require filesystem acceleration in qualification tests	2026-11-28T23:54:43.0827690Z test installed_git_gives_all_checkout_entries_fresh_apfs_times ... FAILED
+native (macos-15-intel, x86_64-apple-darwin)	Require filesystem acceleration in qualification tests	2026-11-28T23:54:44.9056530Z ---- installed_git_gives_all_checkout_entries_fresh_apfs_times stdout ----
+native (macos-15-intel, x86_64-apple-darwin)	Require filesystem acceleration in qualification tests	2026-11-28T23:54:44.9071880Z thread 'installed_git_gives_all_checkout_entries_fresh_apfs_times' (20737) panicked at tests/install.rs:577:9:
+native (macos-15-intel, x86_64-apple-darwin)	Require filesystem acceleration in qualification tests	2026-11-28T23:54:44.9074780Z APFS seed unavailable
+native (macos-15-intel, x86_64-apple-darwin)	Require filesystem acceleration in qualification tests	2026-11-28T23:54:44.9084020Z     installed_git_gives_all_checkout_entries_fresh_apfs_times
+
+Unmodified 63300b5 with ordinary /var/folders TMPDIR
+thread 'installed_git_gives_all_checkout_entries_fresh_apfs_times' (55543115) panicked at tests/install.rs:577:9:
+APFS seed unavailable
+test installed_git_gives_all_checkout_entries_fresh_apfs_times ... FAILED
+    installed_git_gives_all_checkout_entries_fresh_apfs_times
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.57s
+
+
+Unmodified 63300b5 with canonical /private/var TMPDIR
+test installed_git_gives_all_checkout_entries_fresh_apfs_times ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.64s

@@ -2,6 +2,14 @@
 
 The target is at least 10× less physical storage on representative repeated Git worktrees, with independent writes and normal reads. A file’s byte length is part of its contents as seen by an application. Shared disk blocks reduce allocation while preserving that length. Extent sharing alone saves at most N× on N identical copies before metadata and the object store. Unique bytes and physical metadata set the floor for each workload.
 
+## November 28, 2026
+
+On 40 worktrees of the same public T3 source revision, stock Git used 5,429.86 MB on APFS, T3’s cache used 550.15 MB, Anton’s exact-only cache used 550.07 MB and source sharing used **434.43 MB**. That is **12.50× less space than stock** and **21.0% less than T3’s cache**. All 160 checkouts passed. Median repeat creation took 3.00 s with stock, 1.81 s with T3’s cache and 2.68 s with source sharing. Each route ran once with 39 repeat requests. [Four-arm comparison](bench/results/apfs-source-rc4/strict-provenance/README.md) · [Chart](bench/figures/alpha3-apfs.png)
+
+Putting the same sharing logic directly inside T3’s cache cut four-checkout volume growth by 42–43% in both trial orders. It also added about 3.1 s before the cache was ready. On Linux, background sharing of compiled Cargo files cut retained Btrfs growth by 73.4% in both pairs, with higher writes and CPU. Existing worktrees remain ordinary files. The optional Rust preview ships for six targets. The upstream T3 integration remains on hold. [T3 measurements](bench/apfs-native-source-sharing/README.md) · [Cargo device measurements](bench/cargo-outputs/device/README.md) · [Verified preview package](bench/results/package-alpha3/README.md)
+
+## Requirements
+
 | Requirement | Evidence or remaining work |
 | --- | --- |
 | Lossless and native Git compatibility | Rust passes native worktree add, edit, stage, move, remove, hooks and independent hard-link checks. Additional configurations fall through to Git. A speculative index optimization missed a preserved-mtime edit under a later config override on APFS. After removing it, Git detected all 48 such edits on Btrfs and APFS, including 12 forced timestamp crossings. [Native Git differential](bench/results/index-compatibility.md). |
