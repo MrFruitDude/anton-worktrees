@@ -1,0 +1,50 @@
+{
+  "runtime": [
+    {
+      "image": "debian:bullseye-slim",
+      "image_id": "sha256:e5b6442dd2e9684cf5e87d8338b5968f3b348636fc0be6d7850a381e3731a2bd",
+      "libc": "glibc 2.31",
+      "variant": "gnu",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/package/anton-worktrees: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.32' not found (required by /package/anton-worktrees)\n/package/anton-worktrees: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.33' not found (required by /package/anton-worktrees)\n/package/anton-worktrees: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.34' not found (required by /package/anton-worktrees)\n/package/anton-worktrees: /lib/x86_64-linux-gnu/libc.so.6: weak version `GLIBC_2.39' not found (required by /package/anton-worktrees)"
+    },
+    {
+      "image": "debian:bullseye-slim",
+      "image_id": "sha256:e5b6442dd2e9684cf5e87d8338b5968f3b348636fc0be6d7850a381e3731a2bd",
+      "libc": "glibc 2.31",
+      "variant": "musl",
+      "status": 0,
+      "stdout": "strata-worktrees 0.2.0-rc.5",
+      "stderr": ""
+    },
+    {
+      "image": "debian:bookworm-slim",
+      "image_id": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+      "libc": "glibc 2.36",
+      "variant": "gnu",
+      "status": 0,
+      "stdout": "strata-worktrees 0.2.0-rc.5",
+      "stderr": "/package/anton-worktrees: /lib/x86_64-linux-gnu/libc.so.6: weak version `GLIBC_2.39' not found (required by /package/anton-worktrees)"
+    },
+    {
+      "image": "debian:bookworm-slim",
+      "image_id": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+      "libc": "glibc 2.36",
+      "variant": "musl",
+      "status": 0,
+      "stdout": "strata-worktrees 0.2.0-rc.5",
+      "stderr": ""
+    }
+  ],
+  "elf_glibc_version_requirements": {
+    "x86_64": {
+      "highest_required_version": "2.34",
+      "highest_weak_version": "2.39"
+    },
+    "aarch64": {
+      "highest_required_version": "2.39",
+      "highest_weak_version": null
+    }
+  }
+}

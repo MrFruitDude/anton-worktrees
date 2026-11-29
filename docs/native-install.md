@@ -4,7 +4,7 @@ Anton Worktrees installs one Rust executable under both `anton-worktrees` and th
 
 ## Install or upgrade
 
-Download the archive and its matching `.sha256` file for your operating system and processor from [GitHub Releases](https://github.com/MrFruitDude/anton-worktrees/releases). RC2 provides six native builds. Linux glibc x86-64 requires glibc 2.34 or newer and references optional symbols available in 2.39. Linux glibc ARM64 requires glibc 2.39 or newer. The Linux musl builds are static and avoid a glibc runtime requirement. RC2 x86-64 musl also ran on Debian 11.11 with glibc 2.31. See the [package qualification record](../bench/results/package-rc2.json) for all archive and binary SHA-256 values and smoke results.
+Download the archive and matching `.sha256` file for your operating system and processor. RC5 has six builds. The Linux x86-64 glibc binary references required symbols through glibc 2.34 and optional symbols in 2.39. The ARM64 glibc binary declares a 2.39 requirement. Use the static musl build on older Linux systems. The downloaded x86-64 musl executable started on Debian with glibc 2.31 and 2.36. The glibc build started on 2.36. [RC5 packages](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.5) · [Checksums and architecture checks](../bench/discovery-mount/leaf-markers/assets.json) · [Linux startup checks](../bench/discovery-mount/leaf-markers/released-portability.json)
 
 | System | Archive target |
 | --- | --- |
@@ -44,7 +44,7 @@ To upgrade a Python installation, run the native installer with the same home an
 "$HOME/.local/bin/anton-worktrees" register /path/to/repository
 ```
 
-On Btrfs, the timer can find existing Git worktrees under watched directories and share identical tracked data. On APFS, enable the Git adapter and warm a registered repository to share blocks during new checkouts. Standard Git handles unsupported cases.
+On Btrfs, the timer can find existing Git worktrees under watched directories and share identical tracked data. A power loss can replay part of a directory scan. Watch settings and registered repositories are synced separately. On APFS, enable the Git adapter and warm a registered repository to share blocks during new checkouts. Standard Git handles unsupported cases.
 
 ## Enable Git on PATH
 

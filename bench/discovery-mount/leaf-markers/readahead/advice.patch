@@ -1,0 +1,160 @@
+--- a/src/seed/native_mac.rs
++++ b/src/seed/native_mac.rs
+@@ -2,11 +2,13 @@
+ //! getattrlistbulk returns names, types and BSD flags in one directory read.
+ use super::{check, unseal_and_stamp};
+ use anyhow::{ensure, Context, Result};
+-use std::ffi::OsStr;
+-use std::fs::OpenOptions;
+-use std::os::fd::AsRawFd;
++use std::ffi::{CString, OsStr};
++use std::fs::{File, OpenOptions};
++use std::os::fd::{AsRawFd, FromRawFd};
+ use std::os::unix::{ffi::OsStrExt, fs::OpenOptionsExt};
+ use std::path::{Path, PathBuf};
++use std::sync::{mpsc, Arc};
++use std::io::Write;
+
+ const REQUESTED: u32 = libc::ATTR_CMN_RETURNED_ATTRS
+     | libc::ATTR_CMN_NAME
+@@ -29,7 +31,110 @@
+     Ok(flags & !libc::UF_IMMUTABLE)
+ }
+
++const READ_AHEAD_WORKERS: usize = 8;
++
++struct ReadAhead {
++    parent: Arc<File>,
++    name: CString,
++}
++
++impl ReadAhead {
++    fn issue(self) -> (u64, u64) {
++        let fd = unsafe {
++            libc::openat(
++                self.parent.as_raw_fd(),
++                self.name.as_ptr(),
++                libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC,
++            )
++        };
++        if fd < 0 {
++            return (0, 0);
++        }
++        let file = unsafe { File::from_raw_fd(fd) };
++        let Ok(info) = file.metadata() else {
++            return (0, 0);
++        };
++        if !info.is_file() {
++            return (0, 0);
++        }
++        let mut offset = 0;
++        // Darwin accepts an int count. Advise every byte, including small files.
++        while offset < info.len() {
++            let count = (info.len() - offset).min(i32::MAX as u64);
++            #[repr(C)]
++            struct Advice {
++                offset: libc::off_t,
++                count: libc::c_int,
++            }
++            let advice = Advice {
++                offset: offset as libc::off_t,
++                count: count as libc::c_int,
++            };
++            if unsafe { libc::fcntl(file.as_raw_fd(), libc::F_RDADVISE, &advice) } < 0 {
++                break;
++            }
++            offset += count;
++        }
++        (u64::from(offset == info.len()), offset)
++    }
++}
++
+ pub(super) fn prepare(root: &Path) -> Result<()> {
++    // This variant is for disposable profiles only.
++    if std::env::var("STRATA_EXPERIMENT_APFS_ADVICE").as_deref() != Ok("1") {
++        return stamp(root, |_, _| {});
++    }
++    let started = std::time::Instant::now();
++    std::thread::scope(|scope| {
++        let mut queues = Vec::new();
++        let mut workers = Vec::new();
++        for _ in 0..READ_AHEAD_WORKERS {
++            let (tx, rx) = mpsc::sync_channel::<ReadAhead>(8);
++            let Ok(worker) = std::thread::Builder::new().spawn_scoped(scope, move || {
++                let mut files = 0;
++                let mut bytes = 0;
++                while let Ok(task) = rx.recv() {
++                    let (accepted_file, accepted_bytes) = task.issue();
++                    files += accepted_file;
++                    bytes += accepted_bytes;
++                }
++                (files, bytes)
++            }) else {
++                break;
++            };
++            queues.push(tx);
++            workers.push(worker);
++        }
++        let mut ordinal = 0;
++        let result = stamp(root, |parent, name| {
++            if !queues.is_empty() {
++                let task = ReadAhead {
++                    parent: Arc::clone(parent),
++                    name: CString::new(name).expect("validated APFS component"),
++                };
++                let _ = queues[ordinal % queues.len()].send(task);
++                ordinal += 1;
++            }
++        });
++        drop(queues);
++        let mut files = 0;
++        let mut bytes = 0;
++        for worker in workers {
++            if let Ok((accepted_files, accepted_bytes)) = worker.join() {
++                files += accepted_files;
++                bytes += accepted_bytes;
++            }
++        }
++        if let Some(path) = std::env::var_os("STRATA_TRACE") {
++            if let Ok(mut log) = OpenOptions::new().create(true).append(true).open(path) {
++                let _ = writeln!(log, "readahead {files} {bytes} {}", started.elapsed().as_nanos());
++            }
++        }
++        result
++    })
++}
++
++fn stamp(root: &Path, mut advise: impl FnMut(&Arc<File>, &[u8])) -> Result<()> {
+     use std::os::macos::fs::MetadataExt;
+     let root_flags = unlock(root, root.symlink_metadata()?.st_flags())?;
+     let mut now = libc::timespec {
+@@ -49,10 +154,12 @@
+         forkattr: 0,
+     };
+     while let Some((dir, dir_flags)) = pending.pop() {
+-        let file = OpenOptions::new()
+-            .read(true)
+-            .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW)
+-            .open(&dir)?;
++        let file = Arc::new(
++            OpenOptions::new()
++                .read(true)
++                .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW)
++                .open(&dir)?,
++        );
+         loop {
+             let count = unsafe {
+                 libc::getattrlistbulk(
+@@ -101,7 +208,11 @@
+                         // VDIR
+                         pending.push((path, flags));
+                     }
+-                    1 | 5 => unseal_and_stamp(&path, flags, now)?, // VREG, VLNK
++                    1 => {
++                        advise(&file, bytes);
++                        unseal_and_stamp(&path, flags, now)?;
++                    }
++                    5 => unseal_and_stamp(&path, flags, now)?,
+                     _ => anyhow::bail!("unexpected APFS seed entry"),
+                 }
+                 remaining = &remaining[length..];

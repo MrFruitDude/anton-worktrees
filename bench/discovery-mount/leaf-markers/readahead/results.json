@@ -1,0 +1,1808 @@
+{
+  "status": "COMPLETE",
+  "t3_commit": "58a4e599629d8cb5eaf8e61145ce8c790e4b1236",
+  "anton_commit": "d769c3337cf020c26fab433403de7cf6cbb56adf",
+  "sha256": {
+    "t3": "7e5f388e297a4027cb5c14480216a38ee57b5008440fa0ac8dd043d436b9b42d",
+    "t3_archive": "9fd6e418330d7a351ed1ea8f7401a362e3c751e41e4bced252fdec1832906b5d",
+    "anton": "9b961e61ba5275ef14d51b717dde02995f9879dd274762cc441d9fb6a0191cac",
+    "candidate": "47a34221040b272e087cf8bbb278cf1d4d156e7a81916f28d3cb5793fe83dbc9",
+    "fixture_bundle": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8"
+  },
+  "orders": [
+    [
+      "anton",
+      "advice",
+      "builtin"
+    ],
+    [
+      "builtin",
+      "advice",
+      "anton"
+    ],
+    [
+      "anton",
+      "advice"
+    ]
+  ],
+  "trials": [
+    {
+      "arm": "anton",
+      "profile": "fresh private APFS",
+      "default_setting": false,
+      "readback_setting": false,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261129.5452",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 39.951584,
+          "cache_wait_after_status_ms": 1131.251583,
+          "ms": 2120.506209,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 128409600,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": false,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 295587840,
+            "write_ops": 13578
+          },
+          "cpu": {
+            "server_user_ns": 1367624,
+            "server_system_ns": 574662,
+            "child_user_ns": 35449353,
+            "child_system_ns": 28733671
+          }
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 32.053166,
+          "cache_wait_after_status_ms": null,
+          "ms": 2527.236708,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 7360,
+            "write_bytes": 10936320,
+            "write_ops": 705
+          },
+          "cpu": {
+            "server_user_ns": 887197,
+            "server_system_ns": 257875,
+            "child_user_ns": 17759096,
+            "child_system_ns": 14270485
+          }
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 31.772875,
+          "cache_wait_after_status_ms": null,
+          "ms": 2052.839125,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 7574,
+            "write_bytes": 7929856,
+            "write_ops": 523
+          },
+          "cpu": {
+            "server_user_ns": 2067778,
+            "server_system_ns": 595938,
+            "child_user_ns": 70643978,
+            "child_system_ns": 33075690
+          }
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 31.263459,
+          "cache_wait_after_status_ms": null,
+          "ms": 1923.791458,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127676416,
+            "read_ops": 7561,
+            "write_bytes": 8478720,
+            "write_ops": 595
+          },
+          "cpu": {
+            "server_user_ns": 1925246,
+            "server_system_ns": 559250,
+            "child_user_ns": 68179063,
+            "child_system_ns": 30355540
+          }
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 1171.299542,
+      "warm_command_output": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "edit_control": {
+        "branch": "bench-3",
+        "file": "apps/server/src/assets/AssetAccess.test.ts",
+        "peers_unchanged": 4,
+        "same_size": true,
+        "exact_mtime_restored": true,
+        "status_detected": true,
+        "file_mtime_age_ms": 3279.025,
+        "same_second_as_file_mtime": false,
+        "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+      },
+      "advice": [],
+      "counter_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "traced": false,
+      "block": 0
+    },
+    {
+      "arm": "advice",
+      "profile": "fresh private APFS",
+      "default_setting": false,
+      "readback_setting": false,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261129.5452",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 38.046084,
+          "cache_wait_after_status_ms": 1138.149208,
+          "ms": 1720.241125,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 128409600,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": false,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 217739264,
+            "write_ops": 7618
+          },
+          "cpu": {
+            "server_user_ns": 1125364,
+            "server_system_ns": 277878,
+            "child_user_ns": 29721023,
+            "child_system_ns": 26201005
+          }
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 40.019917,
+          "cache_wait_after_status_ms": null,
+          "ms": 1776.446667,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 6006,
+            "write_bytes": 8015872,
+            "write_ops": 503
+          },
+          "cpu": {
+            "server_user_ns": 774621,
+            "server_system_ns": 247313,
+            "child_user_ns": 17746053,
+            "child_system_ns": 17770217
+          }
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 41.264667,
+          "cache_wait_after_status_ms": null,
+          "ms": 1806.068333,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 6006,
+            "write_bytes": 8462336,
+            "write_ops": 539
+          },
+          "cpu": {
+            "server_user_ns": 2138385,
+            "server_system_ns": 567053,
+            "child_user_ns": 60035188,
+            "child_system_ns": 32380692
+          }
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 32.269708,
+          "cache_wait_after_status_ms": null,
+          "ms": 1761.50775,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 6006,
+            "write_bytes": 8708096,
+            "write_ops": 610
+          },
+          "cpu": {
+            "server_user_ns": 1256325,
+            "server_system_ns": 441668,
+            "child_user_ns": 28209878,
+            "child_system_ns": 21933526
+          }
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 1176.27425,
+      "warm_command_output": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "edit_control": {
+        "branch": "bench-3",
+        "file": "apps/server/src/assets/AssetAccess.test.ts",
+        "peers_unchanged": 4,
+        "same_size": true,
+        "exact_mtime_restored": true,
+        "status_detected": true,
+        "file_mtime_age_ms": 3159.483,
+        "same_second_as_file_mtime": false,
+        "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+      },
+      "advice": [
+        {
+          "files": 6001,
+          "accepted_hint_bytes": 114354961,
+          "stamp_and_dispatch_ms": 588.901167
+        },
+        {
+          "files": 6001,
+          "accepted_hint_bytes": 114354961,
+          "stamp_and_dispatch_ms": 545.385791
+        },
+        {
+          "files": 6001,
+          "accepted_hint_bytes": 114354961,
+          "stamp_and_dispatch_ms": 601.333125
+        }
+      ],
+      "counter_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "traced": false,
+      "block": 0
+    },
+    {
+      "arm": "builtin",
+      "profile": "fresh private APFS",
+      "default_setting": false,
+      "readback_setting": true,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261129.5452",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 40.144583,
+          "cache_wait_after_status_ms": 380.107583,
+          "ms": 1741.333917,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 128425984,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": false,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 312590336,
+            "write_ops": 12658
+          },
+          "cpu": {
+            "server_user_ns": 6528843,
+            "server_system_ns": 789293,
+            "child_user_ns": 46757944,
+            "child_system_ns": 31403552
+          }
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 32.730583,
+          "cache_wait_after_status_ms": null,
+          "ms": 540.205167,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 21585920,
+            "write_ops": 1462
+          },
+          "cpu": {
+            "server_user_ns": 3104019,
+            "server_system_ns": 4453433,
+            "child_user_ns": 15217524,
+            "child_system_ns": 6758493
+          }
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 30.47,
+          "cache_wait_after_status_ms": null,
+          "ms": 584.202417,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 22867968,
+            "write_ops": 1594
+          },
+          "cpu": {
+            "server_user_ns": 2489206,
+            "server_system_ns": 4089353,
+            "child_user_ns": 14000991,
+            "child_system_ns": 5339689
+          }
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 29.816958,
+          "cache_wait_after_status_ms": null,
+          "ms": 761.003667,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 23945216,
+            "write_ops": 1793
+          },
+          "cpu": {
+            "server_user_ns": 7125031,
+            "server_system_ns": 4448078,
+            "child_user_ns": 27373248,
+            "child_system_ns": 9680179
+          }
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 420.330667,
+      "warm_command_output": null,
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "edit_control": {
+        "branch": "bench-3",
+        "file": "apps/server/src/assets/AssetAccess.test.ts",
+        "peers_unchanged": 4,
+        "same_size": true,
+        "exact_mtime_restored": true,
+        "status_detected": true,
+        "file_mtime_age_ms": 9011.736969,
+        "same_second_as_file_mtime": false,
+        "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+      },
+      "advice": [],
+      "counter_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "traced": false,
+      "block": 0
+    },
+    {
+      "arm": "builtin",
+      "profile": "fresh private APFS",
+      "default_setting": false,
+      "readback_setting": true,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261129.5452",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 516.25125,
+          "cache_wait_after_status_ms": 273.711542,
+          "ms": 1571.071625,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 128425984,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": false,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 290598912,
+            "write_ops": 10998
+          },
+          "cpu": {
+            "server_user_ns": 6884982,
+            "server_system_ns": 766302,
+            "child_user_ns": 15088588,
+            "child_system_ns": 20918994
+          }
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 32.153792,
+          "cache_wait_after_status_ms": null,
+          "ms": 518.381167,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 4096,
+            "read_ops": 1,
+            "write_bytes": 20807680,
+            "write_ops": 1394
+          },
+          "cpu": {
+            "server_user_ns": 1969774,
+            "server_system_ns": 3372502,
+            "child_user_ns": 1595985,
+            "child_system_ns": 1651991
+          }
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 31.270083,
+          "cache_wait_after_status_ms": null,
+          "ms": 548.808875,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 4096,
+            "read_ops": 1,
+            "write_bytes": 21704704,
+            "write_ops": 1531
+          },
+          "cpu": {
+            "server_user_ns": 1963946,
+            "server_system_ns": 3610932,
+            "child_user_ns": 1550483,
+            "child_system_ns": 1674470
+          }
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 31.799875,
+          "cache_wait_after_status_ms": null,
+          "ms": 622.725833,
+          "seed_hits": 0,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6003,
+            "cache_allocated_bytes": 128425984,
+            "cache_private_file_bytes": 757760,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383762432,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 22650880,
+            "write_ops": 1594
+          },
+          "cpu": {
+            "server_user_ns": 6268727,
+            "server_system_ns": 4002123,
+            "child_user_ns": 1595845,
+            "child_system_ns": 1731745
+          }
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 790.1225,
+      "warm_command_output": null,
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "edit_control": {
+        "branch": "bench-3",
+        "file": "apps/server/src/assets/AssetAccess.test.ts",
+        "peers_unchanged": 4,
+        "same_size": true,
+        "exact_mtime_restored": true,
+        "status_detected": true,
+        "file_mtime_age_ms": 9160.194433,
+        "same_second_as_file_mtime": false,
+        "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+      },
+      "advice": [],
+      "counter_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "traced": false,
+      "block": 1
+    },
+    {
+      "arm": "advice",
+      "profile": "fresh private APFS",
+      "default_setting": false,
+      "readback_setting": false,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261129.5452",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 74.485334,
+          "cache_wait_after_status_ms": 1488.228458,
+          "ms": 1288.134667,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 128409600,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": false,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 217579520,
+            "write_ops": 8509
+          },
+          "cpu": {
+            "server_user_ns": 1202613,
+            "server_system_ns": 333935,
+            "child_user_ns": 8213481,
+            "child_system_ns": 17874517
+          }
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 31.156917,
+          "cache_wait_after_status_ms": null,
+          "ms": 1850.584292,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127733760,
+            "read_ops": 6010,
+            "write_bytes": 9707520,
+            "write_ops": 840
+          },
+          "cpu": {
+            "server_user_ns": 967045,
+            "server_system_ns": 290215,
+            "child_user_ns": 17336295,
+            "child_system_ns": 18126954
+          }
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 30.233167,
+          "cache_wait_after_status_ms": null,
+          "ms": 2274.212125,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 6006,
+            "write_bytes": 11776000,
+            "write_ops": 779
+          },
+          "cpu": {
+            "server_user_ns": 2078409,
+            "server_system_ns": 640138,
+            "child_user_ns": 68750745,
+            "child_system_ns": 35305305
+          }
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 31.797875,
+          "cache_wait_after_status_ms": null,
+          "ms": 1886.896375,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127672320,
+            "read_ops": 6007,
+            "write_bytes": 10526720,
+            "write_ops": 679
+          },
+          "cpu": {
+            "server_user_ns": 1824245,
+            "server_system_ns": 550407,
+            "child_user_ns": 67804372,
+            "child_system_ns": 32517067
+          }
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 1562.815,
+      "warm_command_output": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "edit_control": {
+        "branch": "bench-3",
+        "file": "apps/server/src/assets/AssetAccess.test.ts",
+        "peers_unchanged": 4,
+        "same_size": true,
+        "exact_mtime_restored": true,
+        "status_detected": true,
+        "file_mtime_age_ms": 3219.937,
+        "same_second_as_file_mtime": false,
+        "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+      },
+      "advice": [
+        {
+          "files": 6001,
+          "accepted_hint_bytes": 114354961,
+          "stamp_and_dispatch_ms": 650.103
+        },
+        {
+          "files": 6001,
+          "accepted_hint_bytes": 114354961,
+          "stamp_and_dispatch_ms": 598.524208
+        },
+        {
+          "files": 6001,
+          "accepted_hint_bytes": 114354961,
+          "stamp_and_dispatch_ms": 649.333375
+        }
+      ],
+      "counter_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "traced": false,
+      "block": 1
+    },
+    {
+      "arm": "anton",
+      "profile": "fresh private APFS",
+      "default_setting": false,
+      "readback_setting": false,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261129.5452",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 40.988042,
+          "cache_wait_after_status_ms": 1068.930375,
+          "ms": 1932.274792,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 128409600,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": false,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 275980288,
+            "write_ops": 13122
+          },
+          "cpu": {
+            "server_user_ns": 1323457,
+            "server_system_ns": 493346,
+            "child_user_ns": 23410510,
+            "child_system_ns": 21093159
+          }
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 32.4385,
+          "cache_wait_after_status_ms": null,
+          "ms": 1804.318667,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 7342,
+            "write_bytes": 8134656,
+            "write_ops": 524
+          },
+          "cpu": {
+            "server_user_ns": 749840,
+            "server_system_ns": 279804,
+            "child_user_ns": 17426048,
+            "child_system_ns": 14278534
+          }
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 34.555875,
+          "cache_wait_after_status_ms": null,
+          "ms": 1837.697041,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 7431,
+            "write_bytes": 8228864,
+            "write_ops": 509
+          },
+          "cpu": {
+            "server_user_ns": 765548,
+            "server_system_ns": 274084,
+            "child_user_ns": 17594817,
+            "child_system_ns": 14555279
+          }
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 32.076208,
+          "cache_wait_after_status_ms": null,
+          "ms": 1820.630167,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 7473,
+            "write_bytes": 8077312,
+            "write_ops": 549
+          },
+          "cpu": {
+            "server_user_ns": 711667,
+            "server_system_ns": 250224,
+            "child_user_ns": 17449961,
+            "child_system_ns": 14415872
+          }
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 1109.985042,
+      "warm_command_output": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "edit_control": {
+        "branch": "bench-3",
+        "file": "apps/server/src/assets/AssetAccess.test.ts",
+        "peers_unchanged": 4,
+        "same_size": true,
+        "exact_mtime_restored": true,
+        "status_detected": true,
+        "file_mtime_age_ms": 3144.19,
+        "same_second_as_file_mtime": false,
+        "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+      },
+      "advice": [],
+      "counter_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "traced": false,
+      "block": 1
+    },
+    {
+      "arm": "anton",
+      "profile": "fresh private APFS",
+      "default_setting": false,
+      "readback_setting": false,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261129.5452",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 37.445334,
+          "cache_wait_after_status_ms": 1039.47975,
+          "ms": 2093.684459,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 128409600,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": false,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 295362560,
+            "write_ops": 13576
+          },
+          "cpu": {
+            "server_user_ns": 1603775,
+            "server_system_ns": 796018,
+            "child_user_ns": 52146488,
+            "child_system_ns": 35493511
+          }
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 32.115375,
+          "cache_wait_after_status_ms": null,
+          "ms": 1900.016375,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 7769,
+            "write_bytes": 8380416,
+            "write_ops": 623
+          },
+          "cpu": {
+            "server_user_ns": 1089186,
+            "server_system_ns": 353080,
+            "child_user_ns": 18454059,
+            "child_system_ns": 15675419
+          }
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 30.225,
+          "cache_wait_after_status_ms": null,
+          "ms": 2110.490458,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 7575,
+            "write_bytes": 8036352,
+            "write_ops": 673
+          },
+          "cpu": {
+            "server_user_ns": 2077270,
+            "server_system_ns": 673880,
+            "child_user_ns": 70334590,
+            "child_system_ns": 35101744
+          }
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 35.499417,
+          "cache_wait_after_status_ms": null,
+          "ms": 2039.647292,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127721472,
+            "read_ops": 7633,
+            "write_bytes": 8437760,
+            "write_ops": 520
+          },
+          "cpu": {
+            "server_user_ns": 1971021,
+            "server_system_ns": 708931,
+            "child_user_ns": 68903873,
+            "child_system_ns": 32219583
+          }
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 1076.989416,
+      "warm_command_output": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "edit_control": {
+        "branch": "bench-3",
+        "file": "apps/server/src/assets/AssetAccess.test.ts",
+        "peers_unchanged": 4,
+        "same_size": true,
+        "exact_mtime_restored": true,
+        "status_detected": true,
+        "file_mtime_age_ms": 3429.822,
+        "same_second_as_file_mtime": false,
+        "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+      },
+      "trace2": [
+        {
+          "index": 0,
+          "within_rpc": true,
+          "duration_ms": 732.168,
+          "exit": 0,
+          "counters": {
+            "refresh/sum_lstat": 4930,
+            "refresh/sum_scan": 0
+          }
+        },
+        {
+          "index": 1,
+          "within_rpc": true,
+          "duration_ms": 1272.8129999999999,
+          "exit": 0,
+          "counters": {
+            "refresh/sum_lstat": 6001,
+            "refresh/sum_scan": 6001
+          }
+        },
+        {
+          "index": 2,
+          "within_rpc": true,
+          "duration_ms": 1376.7769999999998,
+          "exit": 0,
+          "counters": {
+            "refresh/sum_lstat": 6001,
+            "refresh/sum_scan": 6001
+          }
+        },
+        {
+          "index": 3,
+          "within_rpc": true,
+          "duration_ms": 1379.7269999999999,
+          "exit": 0,
+          "counters": {
+            "refresh/sum_lstat": 6001,
+            "refresh/sum_scan": 6001
+          }
+        }
+      ],
+      "advice": [],
+      "counter_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "traced": true,
+      "block": 2
+    },
+    {
+      "arm": "advice",
+      "profile": "fresh private APFS",
+      "default_setting": false,
+      "readback_setting": false,
+      "server_fast_checkout_capability": true,
+      "t3_version": "0.1.14-nightly.20261129.5452",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "fixture_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "fixture_sha256": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "regular_files": 6001,
+      "creates": [
+        {
+          "index": 0,
+          "ref": "main",
+          "branch": "bench-0",
+          "cache_entries": 1,
+          "first_status_ms": 55.15,
+          "cache_wait_after_status_ms": 1769.729958,
+          "ms": 2467.171125,
+          "seed_hits": 0,
+          "cache_published_before": false,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 128409600,
+            "cache_payload_shared_by_checkout": [
+              0
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": false,
+          "device_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 281063424,
+            "write_ops": 12130
+          },
+          "cpu": {
+            "server_user_ns": 1755297,
+            "server_system_ns": 719492,
+            "child_user_ns": 72423136,
+            "child_system_ns": 44143502
+          }
+        },
+        {
+          "index": 1,
+          "ref": "main",
+          "branch": "bench-1",
+          "cache_entries": 1,
+          "first_status_ms": 35.125083,
+          "cache_wait_after_status_ms": null,
+          "ms": 1753.221167,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 6006,
+            "write_bytes": 7852032,
+            "write_ops": 448
+          },
+          "cpu": {
+            "server_user_ns": 786247,
+            "server_system_ns": 281850,
+            "child_user_ns": 17143441,
+            "child_system_ns": 17570163
+          }
+        },
+        {
+          "index": 2,
+          "ref": "main",
+          "branch": "bench-2",
+          "cache_entries": 1,
+          "first_status_ms": 29.866375,
+          "cache_wait_after_status_ms": null,
+          "ms": 1861.75725,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 6006,
+            "write_bytes": 8474624,
+            "write_ops": 515
+          },
+          "cpu": {
+            "server_user_ns": 1730065,
+            "server_system_ns": 561982,
+            "child_user_ns": 36059661,
+            "child_system_ns": 23525889
+          }
+        },
+        {
+          "index": 3,
+          "ref": "main",
+          "branch": "bench-3",
+          "cache_entries": 1,
+          "first_status_ms": 30.400458,
+          "cache_wait_after_status_ms": null,
+          "ms": 1757.276084,
+          "seed_hits": 1,
+          "cache_published_before": true,
+          "cache_published_after": true,
+          "storage": {
+            "cache_regular_files": 6005,
+            "cache_allocated_bytes": 128409600,
+            "cache_private_file_bytes": 741376,
+            "cache_payload_shared_by_checkout": [
+              0,
+              6001,
+              6001,
+              6001
+            ],
+            "unique_file_data_bytes": 383746048,
+            "tracked_regular_files": 6001
+          },
+          "status": "",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "observed_cache_hit": true,
+          "device_io": {
+            "read_bytes": 127668224,
+            "read_ops": 6006,
+            "write_bytes": 8544256,
+            "write_ops": 516
+          },
+          "cpu": {
+            "server_user_ns": 1185442,
+            "server_system_ns": 385907,
+            "child_user_ns": 65967019,
+            "child_system_ns": 32433944
+          }
+        }
+      ],
+      "after_first_response_to_cache_observed_ms": 1824.960125,
+      "warm_command_output": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "variants": {
+        "main": {
+          "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+          "checksum": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+          "changed": []
+        }
+      },
+      "whole_volume": null,
+      "warm": [],
+      "cold": [],
+      "edit_control": {
+        "branch": "bench-3",
+        "file": "apps/server/src/assets/AssetAccess.test.ts",
+        "peers_unchanged": 4,
+        "same_size": true,
+        "exact_mtime_restored": true,
+        "status_detected": true,
+        "file_mtime_age_ms": 3145.53,
+        "same_second_as_file_mtime": false,
+        "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+      },
+      "trace2": [
+        {
+          "index": 0,
+          "within_rpc": true,
+          "duration_ms": 1174.5449999999998,
+          "exit": 0,
+          "counters": {
+            "refresh/sum_lstat": 6001,
+            "refresh/sum_scan": 0
+          }
+        },
+        {
+          "index": 1,
+          "within_rpc": true,
+          "duration_ms": 779.115,
+          "exit": 0,
+          "counters": {
+            "refresh/sum_lstat": 6001,
+            "refresh/sum_scan": 6001
+          }
+        },
+        {
+          "index": 2,
+          "within_rpc": true,
+          "duration_ms": 847.843,
+          "exit": 0,
+          "counters": {
+            "refresh/sum_lstat": 6001,
+            "refresh/sum_scan": 6001
+          }
+        },
+        {
+          "index": 3,
+          "within_rpc": true,
+          "duration_ms": 812.041,
+          "exit": 0,
+          "counters": {
+            "refresh/sum_lstat": 6001,
+            "refresh/sum_scan": 6001
+          }
+        }
+      ],
+      "advice": [
+        {
+          "files": 6001,
+          "accepted_hint_bytes": 114354961,
+          "stamp_and_dispatch_ms": 592.984417
+        },
+        {
+          "files": 6001,
+          "accepted_hint_bytes": 114354961,
+          "stamp_and_dispatch_ms": 624.336834
+        },
+        {
+          "files": 6001,
+          "accepted_hint_bytes": 114354961,
+          "stamp_and_dispatch_ms": 553.982667
+        }
+      ],
+      "counter_control": {
+        "read_bytes": 1048576,
+        "read_ops": 1,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "traced": true,
+      "block": 2
+    }
+  ],
+  "model": "Macmini9,1",
+  "macOS": "27.0.1",
+  "git": "git version 2.52.0",
+  "node": "v25.4.0"
+}

@@ -14,3 +14,5 @@ The harness uses independent temporary fixtures on home Btrfs. Pass `--fixture-p
 - **Additional guards.** `guards.json` records equal results using the neighboring [guard harness](../../single-open/guard-parity.py) for Btrfs, group-writable, search-denied, symlink, persisted non-directory, and persisted FIFO fixtures.
 
 `result.json` records qualifying Git probe paths relative to the fixture, stack depths, exact enrollments, and reduced command output for each pass. Timings include Git and maintenance work.
+
+The downloaded RC5 also shared a 256 KiB file while its original descriptor and read-only shared memory mapping were open. A subsequent write through a new hardlink appeared in both immediately. A hardlink created before maintenance also retained its inode and independent edits, and the source checkout stayed clean. [Native mapping result](mapping.json) · [Reproducer](mapping.py)
