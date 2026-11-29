@@ -1,0 +1,286 @@
+{
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "sccache": "sccache 0.20.1",
+  "sccache_sha256": "95a676b5cc0370237c747e6200d0b671c36d812e1b5dd1fdca171ece9398ac74",
+  "relocation_sha256": "9441b35862016179e01ed915f60e20db99717201fc0bc60b88e67bb66ff7d375",
+  "runs": [
+    {
+      "policy": "stock",
+      "initial_stats": null,
+      "checkouts": [
+        {
+          "tree": "a",
+          "reported": "<fixture>/a/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+          "expected_cargo_out_dir": "<fixture>/a/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+          "passed": true,
+          "units": [
+            {
+              "target": "build-script-build",
+              "kind": [
+                "custom-build"
+              ],
+              "fresh": false
+            },
+            {
+              "target": "siteprobe",
+              "kind": [
+                "lib"
+              ],
+              "fresh": false
+            },
+            {
+              "target": "consumer",
+              "kind": [
+                "bin"
+              ],
+              "fresh": false
+            }
+          ],
+          "stats": null
+        },
+        {
+          "tree": "b",
+          "reported": "<fixture>/b/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+          "expected_cargo_out_dir": "<fixture>/b/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+          "passed": true,
+          "units": [
+            {
+              "target": "build-script-build",
+              "kind": [
+                "custom-build"
+              ],
+              "fresh": false
+            },
+            {
+              "target": "siteprobe",
+              "kind": [
+                "lib"
+              ],
+              "fresh": false
+            },
+            {
+              "target": "consumer",
+              "kind": [
+                "bin"
+              ],
+              "fresh": false
+            }
+          ],
+          "stats": null
+        }
+      ]
+    },
+    {
+      "policy": "sccache",
+      "initial_stats": {
+        "compile_requests": 1,
+        "requests_unsupported_compiler": 0,
+        "requests_not_compile": 0,
+        "requests_not_cacheable": 1,
+        "requests_executed": 0,
+        "cache_errors": {
+          "counts": {},
+          "adv_counts": {}
+        },
+        "cache_hits": {
+          "counts": {},
+          "adv_counts": {}
+        },
+        "cache_misses": {
+          "counts": {},
+          "adv_counts": {}
+        },
+        "cache_timeouts": 0,
+        "cache_read_errors": 0,
+        "non_cacheable_compilations": 0,
+        "forced_recaches": 0,
+        "cache_write_errors": 0,
+        "cache_writes": 0,
+        "cache_write_duration": {
+          "secs": 0,
+          "nanos": 0
+        },
+        "cache_read_hit_duration": {
+          "secs": 0,
+          "nanos": 0
+        },
+        "compilations": 0,
+        "compiler_write_duration": {
+          "secs": 0,
+          "nanos": 0
+        },
+        "compile_fails": 0,
+        "not_cached": {
+          "missing input": 1
+        },
+        "dist_compiles": {},
+        "dist_errors": 0,
+        "multi_level": null
+      },
+      "checkouts": [
+        {
+          "tree": "a",
+          "reported": "<fixture>/a/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+          "expected_cargo_out_dir": "<fixture>/a/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+          "passed": true,
+          "units": [
+            {
+              "target": "build-script-build",
+              "kind": [
+                "custom-build"
+              ],
+              "fresh": false
+            },
+            {
+              "target": "siteprobe",
+              "kind": [
+                "lib"
+              ],
+              "fresh": false
+            },
+            {
+              "target": "consumer",
+              "kind": [
+                "bin"
+              ],
+              "fresh": false
+            }
+          ],
+          "stats": {
+            "compile_requests": 7,
+            "requests_unsupported_compiler": 0,
+            "requests_not_compile": 0,
+            "requests_not_cacheable": 6,
+            "requests_executed": 1,
+            "cache_errors": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_hits": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_misses": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_timeouts": 0,
+            "cache_read_errors": 0,
+            "non_cacheable_compilations": 0,
+            "forced_recaches": 0,
+            "cache_write_errors": 0,
+            "cache_writes": 1,
+            "cache_write_duration": {
+              "secs": 0,
+              "nanos": 219082
+            },
+            "cache_read_hit_duration": {
+              "secs": 0,
+              "nanos": 0
+            },
+            "compilations": 1,
+            "compiler_write_duration": {
+              "secs": 0,
+              "nanos": 18425226
+            },
+            "compile_fails": 0,
+            "not_cached": {
+              "crate-type (bin)": 2,
+              "missing input": 3,
+              "-": 1
+            },
+            "dist_compiles": {},
+            "dist_errors": 0,
+            "multi_level": null
+          }
+        },
+        {
+          "tree": "b",
+          "reported": "<fixture>/b/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+          "expected_cargo_out_dir": "<fixture>/b/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+          "passed": true,
+          "units": [
+            {
+              "target": "build-script-build",
+              "kind": [
+                "custom-build"
+              ],
+              "fresh": false
+            },
+            {
+              "target": "siteprobe",
+              "kind": [
+                "lib"
+              ],
+              "fresh": false
+            },
+            {
+              "target": "consumer",
+              "kind": [
+                "bin"
+              ],
+              "fresh": false
+            }
+          ],
+          "stats": {
+            "compile_requests": 13,
+            "requests_unsupported_compiler": 0,
+            "requests_not_compile": 0,
+            "requests_not_cacheable": 11,
+            "requests_executed": 2,
+            "cache_errors": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_hits": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_misses": {
+              "counts": {
+                "Rust": 2
+              },
+              "adv_counts": {
+                "rust": 2
+              }
+            },
+            "cache_timeouts": 0,
+            "cache_read_errors": 0,
+            "non_cacheable_compilations": 0,
+            "forced_recaches": 0,
+            "cache_write_errors": 0,
+            "cache_writes": 2,
+            "cache_write_duration": {
+              "secs": 0,
+              "nanos": 414062
+            },
+            "cache_read_hit_duration": {
+              "secs": 0,
+              "nanos": 0
+            },
+            "compilations": 2,
+            "compiler_write_duration": {
+              "secs": 0,
+              "nanos": 36359181
+            },
+            "compile_fails": 0,
+            "not_cached": {
+              "crate-type (bin)": 4,
+              "missing input": 5,
+              "-": 2
+            },
+            "dist_compiles": {},
+            "dist_errors": 0,
+            "multi_level": null
+          }
+        }
+      ]
+    }
+  ],
+  "state": "complete",
+  "correct": true
+}

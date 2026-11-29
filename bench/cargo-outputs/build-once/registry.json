@@ -1,0 +1,581 @@
+{
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "runs": [
+    {
+      "policy": "stock",
+      "prep": {},
+      "clone": {},
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": true,
+        "library_inodes_distinct": true,
+        "after_concurrent_edits": [
+          "12 1",
+          "13 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "13 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "13 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 1821.08,
+        "cpu_ms": 733.54,
+        "process_output_blocks": 25984,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 645.84,
+        "cpu_ms": 672.7,
+        "process_output_blocks": 23664,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 251.53,
+          "cpu_ms": 111.93,
+          "process_output_blocks": 10104,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 174.76,
+          "cpu_ms": 109.56,
+          "process_output_blocks": 10136,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 18.59,
+        "cpu_ms": 15.09,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 22.1,
+        "cpu_ms": 14.55,
+        "process_output_blocks": 0,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      }
+    },
+    {
+      "policy": "shared",
+      "prep": {},
+      "clone": {},
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": false,
+        "library_inodes_distinct": false,
+        "after_concurrent_edits": [
+          "12 1",
+          "12 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "12 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "12 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 760.38,
+        "cpu_ms": 687.35,
+        "process_output_blocks": 25704,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 15.82,
+        "cpu_ms": 15.08,
+        "process_output_blocks": 16,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 277.38,
+          "cpu_ms": 114.15,
+          "process_output_blocks": 10144,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 282.95,
+          "cpu_ms": 15.57,
+          "process_output_blocks": 0,
+          "fresh": {
+            "leaf": true,
+            "memchr": true,
+            "app": true
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 40.95,
+        "cpu_ms": 14.36,
+        "process_output_blocks": 0,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 925.93,
+        "cpu_ms": 693.57,
+        "process_output_blocks": 23688,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      }
+    },
+    {
+      "policy": "seed",
+      "prep": {
+        "wall_ms": 497.24,
+        "cpu_ms": 550.06,
+        "process_output_blocks": 15440,
+        "fresh": {
+          "memchr": false
+        }
+      },
+      "clone": {
+        "a": {
+          "wall_ms": 20.24,
+          "cpu_ms": 2.24,
+          "process_output_blocks": 32
+        },
+        "b": {
+          "wall_ms": 5.7,
+          "cpu_ms": 1.9,
+          "process_output_blocks": 32
+        }
+      },
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": true,
+        "library_inodes_distinct": true,
+        "seed_lib_sha256": "fc8a1cafda1b5b82f0abd36e3132d8e99a651a9e19729d49de78cf6c18f2a60a",
+        "seed_and_checkout_library_hash_match": true,
+        "seed_and_checkout_library_inodes_distinct": true,
+        "after_concurrent_edits": [
+          "12 1",
+          "13 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "13 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "13 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 476.39,
+        "cpu_ms": 125.08,
+        "process_output_blocks": 10272,
+        "fresh": {
+          "memchr": true,
+          "leaf": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 111.74,
+        "cpu_ms": 125.29,
+        "process_output_blocks": 10240,
+        "fresh": {
+          "memchr": true,
+          "leaf": false,
+          "app": false
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 143.64,
+          "cpu_ms": 109.66,
+          "process_output_blocks": 10136,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 134.52,
+          "cpu_ms": 108.92,
+          "process_output_blocks": 10104,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 13.67,
+        "cpu_ms": 13.54,
+        "process_output_blocks": 0,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 13.67,
+        "cpu_ms": 13.54,
+        "process_output_blocks": 0,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      }
+    },
+    {
+      "policy": "seed",
+      "prep": {
+        "wall_ms": 457.24,
+        "cpu_ms": 531.02,
+        "process_output_blocks": 15472,
+        "fresh": {
+          "memchr": false
+        }
+      },
+      "clone": {
+        "a": {
+          "wall_ms": 80.62,
+          "cpu_ms": 2.23,
+          "process_output_blocks": 0
+        },
+        "b": {
+          "wall_ms": 1.98,
+          "cpu_ms": 1.61,
+          "process_output_blocks": 0
+        }
+      },
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": true,
+        "library_inodes_distinct": true,
+        "seed_lib_sha256": "db17b2d49d041278c98ed12229b324abefa51476b3787645db21b7c3247f4ef0",
+        "seed_and_checkout_library_hash_match": true,
+        "seed_and_checkout_library_inodes_distinct": true,
+        "after_concurrent_edits": [
+          "12 1",
+          "13 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "13 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "13 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 125.85,
+        "cpu_ms": 123.78,
+        "process_output_blocks": 10240,
+        "fresh": {
+          "memchr": true,
+          "leaf": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 175.68,
+        "cpu_ms": 123.6,
+        "process_output_blocks": 10272,
+        "fresh": {
+          "memchr": true,
+          "leaf": false,
+          "app": false
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 124.01,
+          "cpu_ms": 107.65,
+          "process_output_blocks": 10104,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 116.73,
+          "cpu_ms": 105.84,
+          "process_output_blocks": 10144,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 16.29,
+        "cpu_ms": 14.38,
+        "process_output_blocks": 8,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 17.17,
+        "cpu_ms": 14.43,
+        "process_output_blocks": 8,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      }
+    },
+    {
+      "policy": "shared",
+      "prep": {},
+      "clone": {},
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": false,
+        "library_inodes_distinct": false,
+        "after_concurrent_edits": [
+          "12 1",
+          "12 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "12 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "12 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 567.42,
+        "cpu_ms": 647.05,
+        "process_output_blocks": 25800,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 14.07,
+        "cpu_ms": 13.63,
+        "process_output_blocks": 16,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 96.36,
+          "cpu_ms": 103.99,
+          "process_output_blocks": 10136,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 97.08,
+          "cpu_ms": 14.02,
+          "process_output_blocks": 0,
+          "fresh": {
+            "memchr": true,
+            "leaf": true,
+            "app": true
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 14.07,
+        "cpu_ms": 13.67,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 523.08,
+        "cpu_ms": 629.73,
+        "process_output_blocks": 23624,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      }
+    },
+    {
+      "policy": "stock",
+      "prep": {},
+      "clone": {},
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": true,
+        "library_inodes_distinct": true,
+        "after_concurrent_edits": [
+          "12 1",
+          "13 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "13 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "13 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 847.44,
+        "cpu_ms": 656.6,
+        "process_output_blocks": 25664,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 537.58,
+        "cpu_ms": 639.9,
+        "process_output_blocks": 23664,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 122.89,
+          "cpu_ms": 103.24,
+          "process_output_blocks": 10136,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 122.17,
+          "cpu_ms": 103.59,
+          "process_output_blocks": 10104,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 14.3,
+        "cpu_ms": 13.86,
+        "process_output_blocks": 0,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 14.03,
+        "cpu_ms": 13.8,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      }
+    }
+  ]
+}

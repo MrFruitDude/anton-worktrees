@@ -1,0 +1,255 @@
+{
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "prep": {
+    "fresh": {
+      "memchr": false
+    },
+    "hashes": {
+      ".rlib": "3559685f653ab0c0b48e2091c92ac6f8e3699abacbd18198258ccd6ca41cd26d",
+      ".rmeta": "50f1d17e11594926dddb446320a293ab351a66f0dcc4d6dfbd6cfcd5a4210a5d"
+    }
+  },
+  "runs": [
+    {
+      "policy": "stock",
+      "rows": [
+        {
+          "case": "first",
+          "value": "1 false",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "3559685f653ab0c0b48e2091c92ac6f8e3699abacbd18198258ccd6ca41cd26d",
+            ".rmeta": "50f1d17e11594926dddb446320a293ab351a66f0dcc4d6dfbd6cfcd5a4210a5d",
+            "executable": "4ab3a644b5456a5979556438d48211d0995e7e97e6a437267ca6008f51079a9d"
+          },
+          "byte_repeat": true
+        },
+        {
+          "case": "repeat",
+          "value": "1 false",
+          "fresh": {
+            "memchr": true,
+            "app": true
+          },
+          "hashes": {
+            ".rlib": "3559685f653ab0c0b48e2091c92ac6f8e3699abacbd18198258ccd6ca41cd26d",
+            ".rmeta": "50f1d17e11594926dddb446320a293ab351a66f0dcc4d6dfbd6cfcd5a4210a5d",
+            "executable": "4ab3a644b5456a5979556438d48211d0995e7e97e6a437267ca6008f51079a9d"
+          },
+          "byte_repeat": true
+        },
+        {
+          "case": "changed_features",
+          "value": "1 false",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "3fb6e168c8e73dc069f44495a3554e08bdb363d681ae48f1da3f746ff2da6172",
+            ".rmeta": "da288027722cf2be21d65726d20a53dd3c5f0394c2608ccb4c1daa1ecfdbd941",
+            "executable": "8bd18c8b54336828457951c1276249362b090daa7be2dd202f346d33af121a78"
+          },
+          "byte_repeat": true
+        },
+        {
+          "case": "changed_rustflags",
+          "value": "1 true",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "fdb73244b30269e096b3cd72a0a0a7b50d383a2ad17995d116b0c898d98b2862",
+            ".rmeta": "5811da437399879498e529480e894097ae7d727f1dbd9372fbef1ee6b8b53192",
+            "executable": "a85abd3aa19dc12c3e147c81a7d1cb4b9ce373db8fffd864661e846c524bcdc6"
+          },
+          "byte_repeat": true
+        },
+        {
+          "case": "registry_replaced",
+          "value": "77 false",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "ddc74157e12b9ff02e34b2f0e33c2c323a08d32431e801ec75131f85000cd60b",
+            ".rmeta": "acc34d02c3b2ad685de14b7d229b39d10c4f12d963eae1fa3a821064a6c3cdb7",
+            "executable": "2fccb3577a56defa33408912a6adf26fa0a745704c357855352587b7f66a78a9"
+          },
+          "byte_repeat": false
+        }
+      ]
+    },
+    {
+      "policy": "stock",
+      "rows": [
+        {
+          "case": "first",
+          "value": "1 false",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "3559685f653ab0c0b48e2091c92ac6f8e3699abacbd18198258ccd6ca41cd26d",
+            ".rmeta": "50f1d17e11594926dddb446320a293ab351a66f0dcc4d6dfbd6cfcd5a4210a5d",
+            "executable": "4ab3a644b5456a5979556438d48211d0995e7e97e6a437267ca6008f51079a9d"
+          }
+        },
+        {
+          "case": "repeat",
+          "value": "1 false",
+          "fresh": {
+            "memchr": true,
+            "app": true
+          },
+          "hashes": {
+            ".rlib": "3559685f653ab0c0b48e2091c92ac6f8e3699abacbd18198258ccd6ca41cd26d",
+            ".rmeta": "50f1d17e11594926dddb446320a293ab351a66f0dcc4d6dfbd6cfcd5a4210a5d",
+            "executable": "4ab3a644b5456a5979556438d48211d0995e7e97e6a437267ca6008f51079a9d"
+          }
+        },
+        {
+          "case": "changed_features",
+          "value": "1 false",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "3fb6e168c8e73dc069f44495a3554e08bdb363d681ae48f1da3f746ff2da6172",
+            ".rmeta": "da288027722cf2be21d65726d20a53dd3c5f0394c2608ccb4c1daa1ecfdbd941",
+            "executable": "8bd18c8b54336828457951c1276249362b090daa7be2dd202f346d33af121a78"
+          }
+        },
+        {
+          "case": "changed_rustflags",
+          "value": "1 true",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "fdb73244b30269e096b3cd72a0a0a7b50d383a2ad17995d116b0c898d98b2862",
+            ".rmeta": "5811da437399879498e529480e894097ae7d727f1dbd9372fbef1ee6b8b53192",
+            "executable": "a85abd3aa19dc12c3e147c81a7d1cb4b9ce373db8fffd864661e846c524bcdc6"
+          }
+        },
+        {
+          "case": "registry_replaced",
+          "value": "77 false",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "4819d06621b4da2d79ad85f7d343b234f144e302963978cc79c468d1037f7dc1",
+            ".rmeta": "acc34d02c3b2ad685de14b7d229b39d10c4f12d963eae1fa3a821064a6c3cdb7",
+            "executable": "2fccb3577a56defa33408912a6adf26fa0a745704c357855352587b7f66a78a9"
+          }
+        }
+      ]
+    },
+    {
+      "policy": "seed",
+      "rows": [
+        {
+          "case": "first",
+          "value": "1 false",
+          "fresh": {
+            "memchr": true,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "3559685f653ab0c0b48e2091c92ac6f8e3699abacbd18198258ccd6ca41cd26d",
+            ".rmeta": "50f1d17e11594926dddb446320a293ab351a66f0dcc4d6dfbd6cfcd5a4210a5d",
+            "executable": "4ab3a644b5456a5979556438d48211d0995e7e97e6a437267ca6008f51079a9d"
+          },
+          "matches_second_stock": {
+            ".rlib": true,
+            ".rmeta": true,
+            "executable": true
+          }
+        },
+        {
+          "case": "repeat",
+          "value": "1 false",
+          "fresh": {
+            "memchr": true,
+            "app": true
+          },
+          "hashes": {
+            ".rlib": "3559685f653ab0c0b48e2091c92ac6f8e3699abacbd18198258ccd6ca41cd26d",
+            ".rmeta": "50f1d17e11594926dddb446320a293ab351a66f0dcc4d6dfbd6cfcd5a4210a5d",
+            "executable": "4ab3a644b5456a5979556438d48211d0995e7e97e6a437267ca6008f51079a9d"
+          },
+          "matches_second_stock": {
+            ".rlib": true,
+            ".rmeta": true,
+            "executable": true
+          }
+        },
+        {
+          "case": "changed_features",
+          "value": "1 false",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "3fb6e168c8e73dc069f44495a3554e08bdb363d681ae48f1da3f746ff2da6172",
+            ".rmeta": "da288027722cf2be21d65726d20a53dd3c5f0394c2608ccb4c1daa1ecfdbd941",
+            "executable": "8bd18c8b54336828457951c1276249362b090daa7be2dd202f346d33af121a78"
+          },
+          "matches_second_stock": {
+            ".rlib": true,
+            ".rmeta": true,
+            "executable": true
+          }
+        },
+        {
+          "case": "changed_rustflags",
+          "value": "1 true",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "fdb73244b30269e096b3cd72a0a0a7b50d383a2ad17995d116b0c898d98b2862",
+            ".rmeta": "5811da437399879498e529480e894097ae7d727f1dbd9372fbef1ee6b8b53192",
+            "executable": "a85abd3aa19dc12c3e147c81a7d1cb4b9ce373db8fffd864661e846c524bcdc6"
+          },
+          "matches_second_stock": {
+            ".rlib": true,
+            ".rmeta": true,
+            "executable": true
+          }
+        },
+        {
+          "case": "registry_replaced",
+          "value": "77 false",
+          "fresh": {
+            "memchr": false,
+            "app": false
+          },
+          "hashes": {
+            ".rlib": "819f2e363d149b34d94ae17f92754682b4b5e434f6ed6442fc7241ae68bed442",
+            ".rmeta": "acc34d02c3b2ad685de14b7d229b39d10c4f12d963eae1fa3a821064a6c3cdb7",
+            "executable": "2fccb3577a56defa33408912a6adf26fa0a745704c357855352587b7f66a78a9"
+          },
+          "matches_second_stock": {
+            ".rlib": false,
+            ".rmeta": true,
+            "executable": true
+          }
+        }
+      ]
+    }
+  ]
+}

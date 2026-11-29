@@ -1,0 +1,109 @@
+{
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "custom_build": true,
+  "prep": [
+    {
+      "name": "build-script-build",
+      "kind": [
+        "custom-build"
+      ],
+      "fresh": false
+    },
+    {
+      "name": "siteprobe",
+      "kind": [
+        "lib"
+      ],
+      "fresh": false
+    }
+  ],
+  "results": [
+    {
+      "arm": "baseline",
+      "store_is_private_target": true,
+      "store_is_seed": false,
+      "embedded_output": "<fixture>/baseline/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+      "units": [
+        {
+          "name": "build-script-build",
+          "kind": [
+            "custom-build"
+          ],
+          "fresh": false
+        },
+        {
+          "name": "siteprobe",
+          "kind": [
+            "lib"
+          ],
+          "fresh": false
+        },
+        {
+          "name": "consumer",
+          "kind": [
+            "bin"
+          ],
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "store_is_private_target": false,
+      "store_is_seed": true,
+      "embedded_output": "<fixture>/seed/debug/build/siteprobe/2f555e31a787e6cc/out",
+      "units": [
+        {
+          "name": "build-script-build",
+          "kind": [
+            "custom-build"
+          ],
+          "fresh": true
+        },
+        {
+          "name": "siteprobe",
+          "kind": [
+            "lib"
+          ],
+          "fresh": true
+        },
+        {
+          "name": "consumer",
+          "kind": [
+            "bin"
+          ],
+          "fresh": false
+        }
+      ]
+    },
+    {
+      "arm": "fallback",
+      "store_is_private_target": true,
+      "store_is_seed": false,
+      "embedded_output": "<fixture>/fallback/target/debug/build/siteprobe/2f555e31a787e6cc/out",
+      "units": [
+        {
+          "name": "build-script-build",
+          "kind": [
+            "custom-build"
+          ],
+          "fresh": false
+        },
+        {
+          "name": "siteprobe",
+          "kind": [
+            "lib"
+          ],
+          "fresh": false
+        },
+        {
+          "name": "consumer",
+          "kind": [
+            "bin"
+          ],
+          "fresh": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2945 @@
+{
+  "state": "COMPLETE",
+  "runs": [
+    {
+      "pair": 0,
+      "policy": "stock",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "both_targets": {
+          "data": 19423232,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "end": {
+          "data": 10153984,
+          "metadata": 655360,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "source_open": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 655360,
+            "write_ops": 52
+          },
+          "wall_ms": 124.81
+        },
+        "seed_prep": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "clone_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5480448,
+            "write_ops": 81
+          },
+          "wall_ms": 1223.58
+        },
+        "clone_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 666.58
+        },
+        "launch_initial": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 2.28
+        },
+        "edits_and_rebuilds": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 14106624,
+            "write_ops": 24
+          },
+          "wall_ms": 153.48
+        },
+        "recheck_and_status": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 14.72
+        },
+        "flush_before_clean": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11640832,
+            "write_ops": 96
+          },
+          "wall_ms": 39.95
+        },
+        "artifact_proof": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 12.93
+        },
+        "clean_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 9.34
+        },
+        "after_clean_rebuild": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 15.66
+        },
+        "flush_end": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 499712,
+            "write_ops": 33
+          },
+          "wall_ms": 12.49
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "total_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 32382976,
+        "write_ops": 286
+      },
+      "proof_only_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "full_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 32382976,
+        "write_ops": 286
+      },
+      "wall_ms": 2265.36,
+      "seed_prep": null,
+      "initial": {
+        "a": {
+          "wall_ms": 1222.78,
+          "cpu_ms": 1385.06,
+          "process_output_blocks": 25472,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 666.31,
+          "cpu_ms": 767.54,
+          "process_output_blocks": 23536,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        }
+      },
+      "clones": {},
+      "edits": {
+        "a": {
+          "wall_ms": 137.26,
+          "cpu_ms": 110.43,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 143.91,
+          "cpu_ms": 111.73,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "recheck": {
+        "wall_ms": 8.07,
+        "cpu_ms": 7.95,
+        "process_output_blocks": 16,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "post_clean": {
+        "wall_ms": 9.84,
+        "cpu_ms": 8.64,
+        "process_output_blocks": 16,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "artifacts": {
+        "a": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 522,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              1
+            ]
+          ]
+        },
+        "b": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 609,
+          "extents": [
+            [
+              0,
+              94523392,
+              2654208,
+              1
+            ]
+          ]
+        }
+      },
+      "initial_values": [
+        "11 1",
+        "11 1"
+      ],
+      "edited_values": [
+        "12 1",
+        "13 1"
+      ],
+      "status": [
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs"
+      ],
+      "trees": 2,
+      "boot_disk_io": {
+        "read_bytes": 243212288,
+        "read_ops": 508,
+        "write_bytes": 0,
+        "write_ops": 0
+      }
+    },
+    {
+      "pair": 0,
+      "policy": "seed",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "both_targets": {
+          "data": 15310848,
+          "metadata": 884736,
+          "system": 32768
+        },
+        "end": {
+          "data": 10153984,
+          "metadata": 786432,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "source_open": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 655360,
+            "write_ops": 52
+          },
+          "wall_ms": 113.46
+        },
+        "seed_prep": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 602112,
+            "write_ops": 38
+          },
+          "wall_ms": 1334.98
+        },
+        "clone_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4112384,
+            "write_ops": 3
+          },
+          "wall_ms": 18.87
+        },
+        "build_a": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 1,
+            "write_bytes": 749568,
+            "write_ops": 38
+          },
+          "wall_ms": 166.28
+        },
+        "clone_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.67
+        },
+        "build_b": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 4,
+            "write_bytes": 4894720,
+            "write_ops": 2
+          },
+          "wall_ms": 194.91
+        },
+        "launch_initial": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.83
+        },
+        "edits_and_rebuilds": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 266.5
+        },
+        "recheck_and_status": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 14.14
+        },
+        "flush_before_clean": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11538432,
+            "write_ops": 86
+          },
+          "wall_ms": 36.72
+        },
+        "artifact_proof": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 18.64
+        },
+        "clean_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 8.85
+        },
+        "after_clean_rebuild": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 10.11
+        },
+        "flush_end": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 499712,
+            "write_ops": 33
+          },
+          "wall_ms": 7.21
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "total_btrfs_io": {
+        "read_bytes": 5308416,
+        "read_ops": 5,
+        "write_bytes": 23064576,
+        "write_ops": 253
+      },
+      "proof_only_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "full_btrfs_io": {
+        "read_bytes": 5308416,
+        "read_ops": 5,
+        "write_bytes": 23064576,
+        "write_ops": 253
+      },
+      "wall_ms": 2178.52,
+      "seed_prep": {
+        "wall_ms": 1334.27,
+        "cpu_ms": 1392.38,
+        "process_output_blocks": 15224,
+        "fresh": {
+          "memchr": false
+        }
+      },
+      "initial": {
+        "a": {
+          "wall_ms": 166.03,
+          "cpu_ms": 151.66,
+          "process_output_blocks": 10216,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 194.67,
+          "cpu_ms": 197.34,
+          "process_output_blocks": 10216,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "clones": {
+        "a": {
+          "wall_ms": 18.73,
+          "cpu_ms": 2.64,
+          "process_output_blocks": 96
+        },
+        "b": {
+          "wall_ms": 1.56,
+          "cpu_ms": 1.38,
+          "process_output_blocks": 32
+        }
+      },
+      "edits": {
+        "a": {
+          "wall_ms": 235.88,
+          "cpu_ms": 226.58,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 258.57,
+          "cpu_ms": 238.19,
+          "process_output_blocks": 10152,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "recheck": {
+        "wall_ms": 8.06,
+        "cpu_ms": 8.02,
+        "process_output_blocks": 16,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "post_clean": {
+        "wall_ms": 8.02,
+        "cpu_ms": 7.94,
+        "process_output_blocks": 16,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "artifacts": {
+        "a": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 514,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "b": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 593,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "seed": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 497,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        }
+      },
+      "initial_values": [
+        "11 1",
+        "11 1"
+      ],
+      "edited_values": [
+        "12 1",
+        "13 1"
+      ],
+      "status": [
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs"
+      ],
+      "trees": 2,
+      "boot_disk_io": {
+        "read_bytes": 239632384,
+        "read_ops": 258,
+        "write_bytes": 0,
+        "write_ops": 0
+      }
+    },
+    {
+      "pair": 1,
+      "policy": "seed",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "both_targets": {
+          "data": 15310848,
+          "metadata": 884736,
+          "system": 32768
+        },
+        "end": {
+          "data": 10153984,
+          "metadata": 655360,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "source_open": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 655360,
+            "write_ops": 52
+          },
+          "wall_ms": 89.85
+        },
+        "seed_prep": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 602112,
+            "write_ops": 38
+          },
+          "wall_ms": 1119.42
+        },
+        "clone_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4112384,
+            "write_ops": 3
+          },
+          "wall_ms": 18.83
+        },
+        "build_a": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 1,
+            "write_bytes": 741376,
+            "write_ops": 37
+          },
+          "wall_ms": 286.86
+        },
+        "clone_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.58
+        },
+        "build_b": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 1,
+            "write_bytes": 4919296,
+            "write_ops": 5
+          },
+          "wall_ms": 125.04
+        },
+        "launch_initial": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.91
+        },
+        "edits_and_rebuilds": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 174.66
+        },
+        "recheck_and_status": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 14.56
+        },
+        "flush_before_clean": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11636736,
+            "write_ops": 92
+          },
+          "wall_ms": 57.75
+        },
+        "artifact_proof": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 18.83
+        },
+        "clean_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 8.94
+        },
+        "after_clean_rebuild": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 10.11
+        },
+        "flush_end": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 434176,
+            "write_ops": 29
+          },
+          "wall_ms": 7.24
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "total_btrfs_io": {
+        "read_bytes": 5308416,
+        "read_ops": 2,
+        "write_bytes": 23101440,
+        "write_ops": 256
+      },
+      "proof_only_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "full_btrfs_io": {
+        "read_bytes": 5308416,
+        "read_ops": 2,
+        "write_bytes": 23101440,
+        "write_ops": 256
+      },
+      "wall_ms": 1919.25,
+      "seed_prep": {
+        "wall_ms": 1118.56,
+        "cpu_ms": 1139.41,
+        "process_output_blocks": 15192,
+        "fresh": {
+          "memchr": false
+        }
+      },
+      "initial": {
+        "a": {
+          "wall_ms": 286.59,
+          "cpu_ms": 276.51,
+          "process_output_blocks": 10248,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 124.8,
+          "cpu_ms": 124.83,
+          "process_output_blocks": 10248,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "clones": {
+        "a": {
+          "wall_ms": 18.68,
+          "cpu_ms": 2.69,
+          "process_output_blocks": 128
+        },
+        "b": {
+          "wall_ms": 1.47,
+          "cpu_ms": 1.35,
+          "process_output_blocks": 32
+        }
+      },
+      "edits": {
+        "a": {
+          "wall_ms": 166.32,
+          "cpu_ms": 155.05,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 145.61,
+          "cpu_ms": 138.01,
+          "process_output_blocks": 10152,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "recheck": {
+        "wall_ms": 8.39,
+        "cpu_ms": 8.3,
+        "process_output_blocks": 16,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "post_clean": {
+        "wall_ms": 8.02,
+        "cpu_ms": 7.94,
+        "process_output_blocks": 16,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "artifacts": {
+        "a": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 514,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "b": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 593,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "seed": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 497,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        }
+      },
+      "initial_values": [
+        "11 1",
+        "11 1"
+      ],
+      "edited_values": [
+        "12 1",
+        "13 1"
+      ],
+      "status": [
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs"
+      ],
+      "trees": 2,
+      "boot_disk_io": {
+        "read_bytes": 239624192,
+        "read_ops": 281,
+        "write_bytes": 0,
+        "write_ops": 0
+      }
+    },
+    {
+      "pair": 1,
+      "policy": "stock",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "both_targets": {
+          "data": 19423232,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "end": {
+          "data": 10153984,
+          "metadata": 688128,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "source_open": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 655360,
+            "write_ops": 52
+          },
+          "wall_ms": 139.7
+        },
+        "seed_prep": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "clone_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5464064,
+            "write_ops": 79
+          },
+          "wall_ms": 1035.99
+        },
+        "clone_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 559.66
+        },
+        "launch_initial": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.72
+        },
+        "edits_and_rebuilds": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 110.26
+        },
+        "recheck_and_status": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 13.66
+        },
+        "flush_before_clean": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 15650816,
+            "write_ops": 88
+          },
+          "wall_ms": 65.93
+        },
+        "artifact_proof": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 11.65
+        },
+        "clean_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 8.48
+        },
+        "after_clean_rebuild": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 9.88
+        },
+        "flush_end": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 466944,
+            "write_ops": 31
+          },
+          "wall_ms": 10.06
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "total_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 22237184,
+        "write_ops": 250
+      },
+      "proof_only_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "full_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 22237184,
+        "write_ops": 250
+      },
+      "wall_ms": 1957.68,
+      "seed_prep": null,
+      "initial": {
+        "a": {
+          "wall_ms": 1035.07,
+          "cpu_ms": 1270.85,
+          "process_output_blocks": 25504,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 559.41,
+          "cpu_ms": 659.86,
+          "process_output_blocks": 23536,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        }
+      },
+      "clones": {},
+      "edits": {
+        "a": {
+          "wall_ms": 102.38,
+          "cpu_ms": 93.96,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 100.86,
+          "cpu_ms": 94.51,
+          "process_output_blocks": 10152,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "recheck": {
+        "wall_ms": 7.75,
+        "cpu_ms": 7.61,
+        "process_output_blocks": 16,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "post_clean": {
+        "wall_ms": 7.92,
+        "cpu_ms": 7.77,
+        "process_output_blocks": 16,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "artifacts": {
+        "a": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 522,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              1
+            ]
+          ]
+        },
+        "b": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 609,
+          "extents": [
+            [
+              0,
+              89628672,
+              2654208,
+              1
+            ]
+          ]
+        }
+      },
+      "initial_values": [
+        "11 1",
+        "11 1"
+      ],
+      "edited_values": [
+        "12 1",
+        "13 1"
+      ],
+      "status": [
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs"
+      ],
+      "trees": 2,
+      "boot_disk_io": {
+        "read_bytes": 243220480,
+        "read_ops": 1015,
+        "write_bytes": 0,
+        "write_ops": 0
+      }
+    },
+    {
+      "pair": 0,
+      "policy": "stock",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "all_targets": {
+          "data": 37965824,
+          "metadata": 1114112,
+          "system": 32768
+        },
+        "end": {
+          "data": 28692480,
+          "metadata": 983040,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "source_open": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 655360,
+            "write_ops": 52
+          },
+          "wall_ms": 144.54
+        },
+        "seed_prep": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "clone_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 1122304,
+            "write_ops": 64
+          },
+          "wall_ms": 1065.98
+        },
+        "clone_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 13606912,
+            "write_ops": 40
+          },
+          "wall_ms": 559.12
+        },
+        "clone_c": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_c": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 479.74
+        },
+        "clone_d": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_d": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 14147584,
+            "write_ops": 28
+          },
+          "wall_ms": 588.9
+        },
+        "launch_initial": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 3.28
+        },
+        "edits_and_rebuilds": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 9482240,
+            "write_ops": 43
+          },
+          "wall_ms": 426.37
+        },
+        "recheck_and_status": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 18.35
+        },
+        "flush_before_clean": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 22290432,
+            "write_ops": 142
+          },
+          "wall_ms": 306.34
+        },
+        "artifact_proof": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 23.06
+        },
+        "clean_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 8.62
+        },
+        "after_clean_rebuild": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 9.41
+        },
+        "flush_end": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 466944,
+            "write_ops": 31
+          },
+          "wall_ms": 12.12
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "total_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 61771776,
+        "write_ops": 400
+      },
+      "proof_only_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "full_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 61771776,
+        "write_ops": 400
+      },
+      "wall_ms": 3625.23,
+      "seed_prep": null,
+      "initial": {
+        "a": {
+          "wall_ms": 1065.24,
+          "cpu_ms": 1273.56,
+          "process_output_blocks": 25376,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 558.86,
+          "cpu_ms": 668.18,
+          "process_output_blocks": 23472,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "c": {
+          "wall_ms": 479.54,
+          "cpu_ms": 553.98,
+          "process_output_blocks": 23504,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "d": {
+          "wall_ms": 588.7,
+          "cpu_ms": 659.6,
+          "process_output_blocks": 23568,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        }
+      },
+      "clones": {},
+      "edits": {
+        "a": {
+          "wall_ms": 417.61,
+          "cpu_ms": 119.78,
+          "process_output_blocks": 10128,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 263.77,
+          "cpu_ms": 134.11,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "c": {
+          "wall_ms": 230.87,
+          "cpu_ms": 150.59,
+          "process_output_blocks": 10160,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "d": {
+          "wall_ms": 243.99,
+          "cpu_ms": 131.46,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "recheck": {
+        "wall_ms": 7.55,
+        "cpu_ms": 7.5,
+        "process_output_blocks": 16,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "post_clean": {
+        "wall_ms": 7.48,
+        "cpu_ms": 7.41,
+        "process_output_blocks": 16,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "artifacts": {
+        "a": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 574,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              1
+            ]
+          ]
+        },
+        "b": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 661,
+          "extents": [
+            [
+              0,
+              94523392,
+              2654208,
+              1
+            ]
+          ]
+        },
+        "c": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 748,
+          "extents": [
+            [
+              0,
+              103518208,
+              2654208,
+              1
+            ]
+          ]
+        },
+        "d": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 835,
+          "extents": [
+            [
+              0,
+              112513024,
+              2654208,
+              1
+            ]
+          ]
+        }
+      },
+      "initial_values": [
+        "11 1",
+        "11 1",
+        "11 1",
+        "11 1"
+      ],
+      "edited_values": [
+        "12 1",
+        "13 1",
+        "14 1",
+        "15 1"
+      ],
+      "status": [
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs"
+      ],
+      "trees": 4,
+      "boot_disk_io": {
+        "read_bytes": 243220480,
+        "read_ops": 873,
+        "write_bytes": 0,
+        "write_ops": 0
+      }
+    },
+    {
+      "pair": 0,
+      "policy": "seed",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 2,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "all_targets": {
+          "data": 25624576,
+          "metadata": 1146880,
+          "system": 32768
+        },
+        "end": {
+          "data": 20467712,
+          "metadata": 1048576,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "source_open": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 790528,
+            "write_ops": 54
+          },
+          "wall_ms": 121.62
+        },
+        "seed_prep": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 2441216,
+            "write_ops": 63
+          },
+          "wall_ms": 1110.24
+        },
+        "clone_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 2654208,
+            "write_ops": 1
+          },
+          "wall_ms": 15.62
+        },
+        "build_a": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 1,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 281.52
+        },
+        "clone_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.65
+        },
+        "build_b": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 4,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 341.78
+        },
+        "clone_c": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.86
+        },
+        "build_c": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 2,
+            "write_bytes": 10280960,
+            "write_ops": 32
+          },
+          "wall_ms": 415.97
+        },
+        "clone_d": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.71
+        },
+        "build_d": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 4,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 243.52
+        },
+        "launch_initial": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 3.29
+        },
+        "edits_and_rebuilds": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 10399744,
+            "write_ops": 44
+          },
+          "wall_ms": 443.36
+        },
+        "recheck_and_status": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 19.05
+        },
+        "flush_before_clean": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 22028288,
+            "write_ops": 129
+          },
+          "wall_ms": 91.37
+        },
+        "artifact_proof": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 30.32
+        },
+        "clean_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 8.54
+        },
+        "after_clean_rebuild": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 9.82
+        },
+        "flush_end": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 565248,
+            "write_ops": 37
+          },
+          "wall_ms": 20.44
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "total_btrfs_io": {
+        "read_bytes": 10616832,
+        "read_ops": 11,
+        "write_bytes": 49160192,
+        "write_ops": 360
+      },
+      "proof_only_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "full_btrfs_io": {
+        "read_bytes": 10616832,
+        "read_ops": 11,
+        "write_bytes": 49160192,
+        "write_ops": 360
+      },
+      "wall_ms": 3134.24,
+      "seed_prep": {
+        "wall_ms": 1109.57,
+        "cpu_ms": 1099.19,
+        "process_output_blocks": 15192,
+        "fresh": {
+          "memchr": false
+        }
+      },
+      "initial": {
+        "a": {
+          "wall_ms": 281.29,
+          "cpu_ms": 263.56,
+          "process_output_blocks": 10248,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 341.56,
+          "cpu_ms": 334.32,
+          "process_output_blocks": 10248,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "c": {
+          "wall_ms": 415.77,
+          "cpu_ms": 426.16,
+          "process_output_blocks": 10248,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "d": {
+          "wall_ms": 243.31,
+          "cpu_ms": 237.07,
+          "process_output_blocks": 10248,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "clones": {
+        "a": {
+          "wall_ms": 15.48,
+          "cpu_ms": 2.78,
+          "process_output_blocks": 32
+        },
+        "b": {
+          "wall_ms": 1.55,
+          "cpu_ms": 1.3,
+          "process_output_blocks": 32
+        },
+        "c": {
+          "wall_ms": 1.75,
+          "cpu_ms": 1.35,
+          "process_output_blocks": 0
+        },
+        "d": {
+          "wall_ms": 1.61,
+          "cpu_ms": 1.33,
+          "process_output_blocks": 0
+        }
+      },
+      "edits": {
+        "a": {
+          "wall_ms": 420.13,
+          "cpu_ms": 217.91,
+          "process_output_blocks": 10152,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 401.9,
+          "cpu_ms": 209.07,
+          "process_output_blocks": 10152,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "c": {
+          "wall_ms": 432.62,
+          "cpu_ms": 205.35,
+          "process_output_blocks": 10160,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "d": {
+          "wall_ms": 412.4,
+          "cpu_ms": 201.53,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "recheck": {
+        "wall_ms": 7.65,
+        "cpu_ms": 7.63,
+        "process_output_blocks": 16,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "post_clean": {
+        "wall_ms": 7.77,
+        "cpu_ms": 7.69,
+        "process_output_blocks": 16,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "artifacts": {
+        "a": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 566,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "b": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 645,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "c": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 724,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "d": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 803,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "seed": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 549,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        }
+      },
+      "initial_values": [
+        "11 1",
+        "11 1",
+        "11 1",
+        "11 1"
+      ],
+      "edited_values": [
+        "12 1",
+        "13 1",
+        "14 1",
+        "15 1"
+      ],
+      "status": [
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs"
+      ],
+      "trees": 4,
+      "boot_disk_io": {
+        "read_bytes": 239624192,
+        "read_ops": 272,
+        "write_bytes": 0,
+        "write_ops": 0
+      }
+    },
+    {
+      "pair": 1,
+      "policy": "seed",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "all_targets": {
+          "data": 25624576,
+          "metadata": 1146880,
+          "system": 32768
+        },
+        "end": {
+          "data": 20467712,
+          "metadata": 1015808,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "source_open": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 655360,
+            "write_ops": 52
+          },
+          "wall_ms": 148.91
+        },
+        "seed_prep": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 2576384,
+            "write_ops": 65
+          },
+          "wall_ms": 1165.11
+        },
+        "clone_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 2654208,
+            "write_ops": 1
+          },
+          "wall_ms": 14.81
+        },
+        "build_a": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 1,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 276.27
+        },
+        "clone_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.74
+        },
+        "build_b": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 2,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 131.78
+        },
+        "clone_c": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.72
+        },
+        "build_c": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 2,
+            "write_bytes": 10280960,
+            "write_ops": 32
+          },
+          "wall_ms": 233.64
+        },
+        "clone_d": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 1.73
+        },
+        "build_d": {
+          "io": {
+            "read_bytes": 2654208,
+            "read_ops": 2,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 121.42
+        },
+        "launch_initial": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 3.36
+        },
+        "edits_and_rebuilds": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 10366976,
+            "write_ops": 41
+          },
+          "wall_ms": 367.37
+        },
+        "recheck_and_status": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 20.35
+        },
+        "flush_before_clean": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 22126592,
+            "write_ops": 142
+          },
+          "wall_ms": 526.15
+        },
+        "artifact_proof": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 31.86
+        },
+        "clean_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 9.08
+        },
+        "after_clean_rebuild": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 9.73
+        },
+        "flush_end": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 499712,
+            "write_ops": 33
+          },
+          "wall_ms": 9.31
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "total_btrfs_io": {
+        "read_bytes": 10616832,
+        "read_ops": 7,
+        "write_bytes": 49160192,
+        "write_ops": 366
+      },
+      "proof_only_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "full_btrfs_io": {
+        "read_bytes": 10616832,
+        "read_ops": 7,
+        "write_bytes": 49160192,
+        "write_ops": 366
+      },
+      "wall_ms": 3045.36,
+      "seed_prep": {
+        "wall_ms": 1164.4,
+        "cpu_ms": 1185.67,
+        "process_output_blocks": 15192,
+        "fresh": {
+          "memchr": false
+        }
+      },
+      "initial": {
+        "a": {
+          "wall_ms": 276.04,
+          "cpu_ms": 257.2,
+          "process_output_blocks": 10216,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 131.54,
+          "cpu_ms": 119.61,
+          "process_output_blocks": 10216,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "c": {
+          "wall_ms": 233.44,
+          "cpu_ms": 113.41,
+          "process_output_blocks": 10280,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "d": {
+          "wall_ms": 121.2,
+          "cpu_ms": 118.71,
+          "process_output_blocks": 10216,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "clones": {
+        "a": {
+          "wall_ms": 14.69,
+          "cpu_ms": 2.07,
+          "process_output_blocks": 32
+        },
+        "b": {
+          "wall_ms": 1.63,
+          "cpu_ms": 1.45,
+          "process_output_blocks": 32
+        },
+        "c": {
+          "wall_ms": 1.63,
+          "cpu_ms": 1.36,
+          "process_output_blocks": 32
+        },
+        "d": {
+          "wall_ms": 1.64,
+          "cpu_ms": 1.38,
+          "process_output_blocks": 32
+        }
+      },
+      "edits": {
+        "a": {
+          "wall_ms": 357.69,
+          "cpu_ms": 204.4,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 331.26,
+          "cpu_ms": 154.46,
+          "process_output_blocks": 10152,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "c": {
+          "wall_ms": 290.26,
+          "cpu_ms": 126.68,
+          "process_output_blocks": 10128,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "d": {
+          "wall_ms": 324.0,
+          "cpu_ms": 179.71,
+          "process_output_blocks": 10152,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "recheck": {
+        "wall_ms": 8.48,
+        "cpu_ms": 8.36,
+        "process_output_blocks": 16,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "post_clean": {
+        "wall_ms": 7.71,
+        "cpu_ms": 7.64,
+        "process_output_blocks": 16,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "artifacts": {
+        "a": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 566,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "b": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 645,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "c": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 724,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "d": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 803,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "seed": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 549,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        }
+      },
+      "initial_values": [
+        "11 1",
+        "11 1",
+        "11 1",
+        "11 1"
+      ],
+      "edited_values": [
+        "12 1",
+        "13 1",
+        "14 1",
+        "15 1"
+      ],
+      "status": [
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs"
+      ],
+      "trees": 4,
+      "boot_disk_io": {
+        "read_bytes": 239632384,
+        "read_ops": 271,
+        "write_bytes": 0,
+        "write_ops": 0
+      }
+    },
+    {
+      "pair": 1,
+      "policy": "stock",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 2,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "all_targets": {
+          "data": 37961728,
+          "metadata": 1212416,
+          "system": 32768
+        },
+        "end": {
+          "data": 28692480,
+          "metadata": 1048576,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "source_open": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 790528,
+            "write_ops": 54
+          },
+          "wall_ms": 140.47
+        },
+        "seed_prep": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "clone_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 987136,
+            "write_ops": 62
+          },
+          "wall_ms": 1043.99
+        },
+        "clone_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_b": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 13611008,
+            "write_ops": 36
+          },
+          "wall_ms": 624.36
+        },
+        "clone_c": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_c": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 559.96
+        },
+        "clone_d": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 0.0
+        },
+        "build_d": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 14147584,
+            "write_ops": 34
+          },
+          "wall_ms": 502.28
+        },
+        "launch_initial": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 3.22
+        },
+        "edits_and_rebuilds": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 307.63
+        },
+        "recheck_and_status": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 19.43
+        },
+        "flush_before_clean": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 31592448,
+            "write_ops": 194
+          },
+          "wall_ms": 746.06
+        },
+        "artifact_proof": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 23.33
+        },
+        "clean_a": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 8.46
+        },
+        "after_clean_rebuild": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          },
+          "wall_ms": 9.86
+        },
+        "flush_end": {
+          "io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 532480,
+            "write_ops": 35
+          },
+          "wall_ms": 16.46
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "total_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 61661184,
+        "write_ops": 415
+      },
+      "proof_only_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "full_btrfs_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 61661184,
+        "write_ops": 415
+      },
+      "wall_ms": 3984.61,
+      "seed_prep": null,
+      "initial": {
+        "a": {
+          "wall_ms": 1043.21,
+          "cpu_ms": 1347.56,
+          "process_output_blocks": 25408,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 624.14,
+          "cpu_ms": 706.78,
+          "process_output_blocks": 23536,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "c": {
+          "wall_ms": 559.75,
+          "cpu_ms": 658.43,
+          "process_output_blocks": 23504,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "d": {
+          "wall_ms": 502.07,
+          "cpu_ms": 575.39,
+          "process_output_blocks": 23536,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        }
+      },
+      "clones": {},
+      "edits": {
+        "a": {
+          "wall_ms": 285.94,
+          "cpu_ms": 109.7,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 279.53,
+          "cpu_ms": 144.63,
+          "process_output_blocks": 10152,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "c": {
+          "wall_ms": 296.77,
+          "cpu_ms": 183.98,
+          "process_output_blocks": 10128,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "d": {
+          "wall_ms": 204.61,
+          "cpu_ms": 128.36,
+          "process_output_blocks": 10120,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "recheck": {
+        "wall_ms": 7.76,
+        "cpu_ms": 7.65,
+        "process_output_blocks": 16,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "post_clean": {
+        "wall_ms": 7.86,
+        "cpu_ms": 7.73,
+        "process_output_blocks": 16,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "artifacts": {
+        "a": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 574,
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              1
+            ]
+          ]
+        },
+        "b": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 661,
+          "extents": [
+            [
+              0,
+              94523392,
+              2654208,
+              1
+            ]
+          ]
+        },
+        "c": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 748,
+          "extents": [
+            [
+              0,
+              103518208,
+              2654208,
+              1
+            ]
+          ]
+        },
+        "d": {
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "inode": 835,
+          "extents": [
+            [
+              0,
+              112513024,
+              2654208,
+              1
+            ]
+          ]
+        }
+      },
+      "initial_values": [
+        "11 1",
+        "11 1",
+        "11 1",
+        "11 1"
+      ],
+      "edited_values": [
+        "12 1",
+        "13 1",
+        "14 1",
+        "15 1"
+      ],
+      "status": [
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs",
+        "M leaf/src/lib.rs"
+      ],
+      "trees": 4,
+      "boot_disk_io": {
+        "read_bytes": 243220480,
+        "read_ops": 1020,
+        "write_bytes": 249856,
+        "write_ops": 3
+      }
+    }
+  ],
+  "method": "networkless KVM; fresh Btrfs vdb per arm; /sys/block/vdb/stat, 512-byte sectors, syncfs; compiler, tools and offline registry input on ext4 vda",
+  "scope": "guest virtual-device traffic with natural cache state",
+  "cargo_sha256": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f",
+  "rustc_sha256": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df",
+  "kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "runner_sha256": "c8f5d134b8e570123ce421d7c1aaee3bf3d47114f22767c522a17e6c153bd5f4",
+  "workflow_sha256": "b621e6647d0ae37e715297e74bda6564591de52d593a7abc558c2ad0aae87f5a",
+  "fixture_runner_sha256": "0458d7b2a8f7c424c78edee85dce72a82b8100ada9da3155999c14b0a497327f"
+}

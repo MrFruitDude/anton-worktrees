@@ -1,0 +1,854 @@
+{
+  "state": "COMPLETE",
+  "runs": [
+    {
+      "pair": 0,
+      "policy": "stock",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "pre_clean": {
+          "data": 19423232,
+          "metadata": 786432,
+          "system": 32768
+        },
+        "post_clean": {
+          "data": 10153984,
+          "metadata": 753664,
+          "system": 32768
+        },
+        "end": {
+          "data": 10153984,
+          "metadata": 753664,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "pre_clean": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 21803008,
+          "write_ops": 220
+        },
+        "post_clean": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 22532096,
+          "write_ops": 267
+        },
+        "end": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 22532096,
+          "write_ops": 267
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "artifacts": {
+        "a": {
+          "inode": 522,
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              1
+            ]
+          ]
+        },
+        "b": {
+          "inode": 609,
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "extents": [
+            [
+              0,
+              89628672,
+              2654208,
+              1
+            ]
+          ]
+        }
+      },
+      "trial": {
+        "policy": "stock",
+        "prep": {},
+        "clone": {},
+        "checks": {
+          "initial_values": [
+            "11 1",
+            "11 1"
+          ],
+          "initial_executable_inodes_distinct": true,
+          "library_inodes_distinct": true,
+          "after_concurrent_edits": [
+            "12 1",
+            "13 1"
+          ],
+          "after_b_recheck": [
+            "12 1",
+            "13 1"
+          ],
+          "status": [
+            "M leaf/src/lib.rs",
+            "M leaf/src/lib.rs"
+          ],
+          "b_runs_after_a_clean": "13 1",
+          "b_after_rebuild": "13 1"
+        },
+        "a": {
+          "wall_ms": 1351.08,
+          "cpu_ms": 1221.85,
+          "process_output_blocks": 25376,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 744.07,
+          "cpu_ms": 838.05,
+          "process_output_blocks": 23536,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "concurrent_builds": {
+          "a": {
+            "wall_ms": 114.93,
+            "cpu_ms": 103.36,
+            "process_output_blocks": 10120,
+            "fresh": {
+              "memchr": true,
+              "leaf": false,
+              "app": false
+            }
+          },
+          "b": {
+            "wall_ms": 141.24,
+            "cpu_ms": 108.32,
+            "process_output_blocks": 10152,
+            "fresh": {
+              "memchr": true,
+              "leaf": false,
+              "app": false
+            }
+          }
+        },
+        "b_recheck": {
+          "wall_ms": 10.56,
+          "cpu_ms": 9.71,
+          "process_output_blocks": 16,
+          "fresh": {
+            "memchr": true,
+            "leaf": true,
+            "app": true
+          }
+        },
+        "b_after_clean": {
+          "wall_ms": 8.79,
+          "cpu_ms": 8.55,
+          "process_output_blocks": 16,
+          "fresh": {
+            "leaf": true,
+            "memchr": true,
+            "app": true
+          }
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 22532096,
+        "write_ops": 267
+      },
+      "boot_disk_io": {
+        "read_bytes": 243220480,
+        "read_ops": 598,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "sync_inclusive_wall_ms": 3264.93
+    },
+    {
+      "pair": 0,
+      "policy": "seed",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "pre_clean": {
+          "data": 15310848,
+          "metadata": 851968,
+          "system": 32768
+        },
+        "post_clean": {
+          "data": 10153984,
+          "metadata": 720896,
+          "system": 32768
+        },
+        "end": {
+          "data": 10153984,
+          "metadata": 720896,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "pre_clean": {
+          "read_bytes": 5308416,
+          "read_ops": 5,
+          "write_bytes": 22601728,
+          "write_ops": 223
+        },
+        "post_clean": {
+          "read_bytes": 5308416,
+          "read_ops": 5,
+          "write_bytes": 23166976,
+          "write_ops": 260
+        },
+        "end": {
+          "read_bytes": 5308416,
+          "read_ops": 5,
+          "write_bytes": 23166976,
+          "write_ops": 260
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "seed_prep_io_before_final_flush": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 602112,
+        "write_ops": 38
+      },
+      "artifacts": {
+        "seed": {
+          "inode": 497,
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "a": {
+          "inode": 514,
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "b": {
+          "inode": 593,
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        }
+      },
+      "trial": {
+        "policy": "seed",
+        "prep": {
+          "wall_ms": 1045.12,
+          "cpu_ms": 921.74,
+          "process_output_blocks": 15224,
+          "fresh": {
+            "memchr": false
+          }
+        },
+        "clone": {
+          "a": {
+            "wall_ms": 22.1,
+            "cpu_ms": 3.03,
+            "process_output_blocks": 128
+          },
+          "b": {
+            "wall_ms": 3.1,
+            "cpu_ms": 1.48,
+            "process_output_blocks": 32
+          }
+        },
+        "checks": {
+          "initial_values": [
+            "11 1",
+            "11 1"
+          ],
+          "initial_executable_inodes_distinct": true,
+          "library_inodes_distinct": true,
+          "seed_lib_sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "seed_and_checkout_library_hash_match": true,
+          "seed_and_checkout_library_inodes_distinct": true,
+          "after_concurrent_edits": [
+            "12 1",
+            "13 1"
+          ],
+          "after_b_recheck": [
+            "12 1",
+            "13 1"
+          ],
+          "status": [
+            "M leaf/src/lib.rs",
+            "M leaf/src/lib.rs"
+          ],
+          "b_runs_after_a_clean": "13 1",
+          "b_after_rebuild": "13 1"
+        },
+        "a": {
+          "wall_ms": 307.44,
+          "cpu_ms": 223.1,
+          "process_output_blocks": 10248,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 234.25,
+          "cpu_ms": 127.27,
+          "process_output_blocks": 10280,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "concurrent_builds": {
+          "a": {
+            "wall_ms": 161.26,
+            "cpu_ms": 149.74,
+            "process_output_blocks": 10120,
+            "fresh": {
+              "memchr": true,
+              "leaf": false,
+              "app": false
+            }
+          },
+          "b": {
+            "wall_ms": 180.31,
+            "cpu_ms": 169.62,
+            "process_output_blocks": 10152,
+            "fresh": {
+              "memchr": true,
+              "leaf": false,
+              "app": false
+            }
+          }
+        },
+        "b_recheck": {
+          "wall_ms": 12.12,
+          "cpu_ms": 8.48,
+          "process_output_blocks": 16,
+          "fresh": {
+            "leaf": true,
+            "memchr": true,
+            "app": true
+          }
+        },
+        "b_after_clean": {
+          "wall_ms": 10.29,
+          "cpu_ms": 9.16,
+          "process_output_blocks": 16,
+          "fresh": {
+            "memchr": true,
+            "leaf": true,
+            "app": true
+          }
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 5308416,
+        "read_ops": 5,
+        "write_bytes": 23166976,
+        "write_ops": 260
+      },
+      "boot_disk_io": {
+        "read_bytes": 239632384,
+        "read_ops": 269,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "sync_inclusive_wall_ms": 2183.95
+    },
+    {
+      "pair": 1,
+      "policy": "seed",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 2,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "pre_clean": {
+          "data": 15310848,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "post_clean": {
+          "data": 10153984,
+          "metadata": 720896,
+          "system": 32768
+        },
+        "end": {
+          "data": 10153984,
+          "metadata": 720896,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "pre_clean": {
+          "read_bytes": 5308416,
+          "read_ops": 5,
+          "write_bytes": 22634496,
+          "write_ops": 232
+        },
+        "post_clean": {
+          "read_bytes": 5308416,
+          "read_ops": 5,
+          "write_bytes": 23199744,
+          "write_ops": 269
+        },
+        "end": {
+          "read_bytes": 5308416,
+          "read_ops": 5,
+          "write_bytes": 23199744,
+          "write_ops": 269
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "seed_prep_io_before_final_flush": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 602112,
+        "write_ops": 38
+      },
+      "artifacts": {
+        "seed": {
+          "inode": 497,
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "a": {
+          "inode": 514,
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        },
+        "b": {
+          "inode": 593,
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              8193
+            ]
+          ]
+        }
+      },
+      "trial": {
+        "policy": "seed",
+        "prep": {
+          "wall_ms": 1119.4,
+          "cpu_ms": 999.48,
+          "process_output_blocks": 15224,
+          "fresh": {
+            "memchr": false
+          }
+        },
+        "clone": {
+          "a": {
+            "wall_ms": 18.94,
+            "cpu_ms": 3.03,
+            "process_output_blocks": 128
+          },
+          "b": {
+            "wall_ms": 2.24,
+            "cpu_ms": 1.45,
+            "process_output_blocks": 0
+          }
+        },
+        "checks": {
+          "initial_values": [
+            "11 1",
+            "11 1"
+          ],
+          "initial_executable_inodes_distinct": true,
+          "library_inodes_distinct": true,
+          "seed_lib_sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "seed_and_checkout_library_hash_match": true,
+          "seed_and_checkout_library_inodes_distinct": true,
+          "after_concurrent_edits": [
+            "12 1",
+            "13 1"
+          ],
+          "after_b_recheck": [
+            "12 1",
+            "13 1"
+          ],
+          "status": [
+            "M leaf/src/lib.rs",
+            "M leaf/src/lib.rs"
+          ],
+          "b_runs_after_a_clean": "13 1",
+          "b_after_rebuild": "13 1"
+        },
+        "a": {
+          "wall_ms": 273.76,
+          "cpu_ms": 222.58,
+          "process_output_blocks": 10216,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 172.9,
+          "cpu_ms": 158.93,
+          "process_output_blocks": 10248,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "concurrent_builds": {
+          "a": {
+            "wall_ms": 155.94,
+            "cpu_ms": 138.33,
+            "process_output_blocks": 10120,
+            "fresh": {
+              "memchr": true,
+              "leaf": false,
+              "app": false
+            }
+          },
+          "b": {
+            "wall_ms": 157.24,
+            "cpu_ms": 142.26,
+            "process_output_blocks": 10152,
+            "fresh": {
+              "memchr": true,
+              "leaf": false,
+              "app": false
+            }
+          }
+        },
+        "b_recheck": {
+          "wall_ms": 9.04,
+          "cpu_ms": 8.87,
+          "process_output_blocks": 16,
+          "fresh": {
+            "memchr": true,
+            "leaf": true,
+            "app": true
+          }
+        },
+        "b_after_clean": {
+          "wall_ms": 9.48,
+          "cpu_ms": 8.71,
+          "process_output_blocks": 16,
+          "fresh": {
+            "leaf": true,
+            "memchr": true,
+            "app": true
+          }
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 5308416,
+        "read_ops": 5,
+        "write_bytes": 23199744,
+        "write_ops": 269
+      },
+      "boot_disk_io": {
+        "read_bytes": 239632384,
+        "read_ops": 262,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "sync_inclusive_wall_ms": 2176.21
+    },
+    {
+      "pair": 1,
+      "policy": "stock",
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "allocation": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "pre_clean": {
+          "data": 19423232,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "post_clean": {
+          "data": 10153984,
+          "metadata": 720896,
+          "system": 32768
+        },
+        "end": {
+          "data": 10153984,
+          "metadata": 720896,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "pre_clean": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 21819392,
+          "write_ops": 223
+        },
+        "post_clean": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 22450176,
+          "write_ops": 264
+        },
+        "end": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 22450176,
+          "write_ops": 264
+        }
+      },
+      "mount": "30 25 0:25 / /fixture rw,relatime - btrfs /dev/vdb rw,discard=async,space_cache=v2,subvolid=5,subvol=/",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "artifacts": {
+        "a": {
+          "inode": 522,
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "extents": [
+            [
+              0,
+              85528576,
+              2654208,
+              1
+            ]
+          ]
+        },
+        "b": {
+          "inode": 609,
+          "sha256": "d5b53fdedcb4fcb9b54a02763b9c8b54bf66cc7a902e83c8bfa5b2334195f5d3",
+          "extents": [
+            [
+              0,
+              89628672,
+              2654208,
+              1
+            ]
+          ]
+        }
+      },
+      "trial": {
+        "policy": "stock",
+        "prep": {},
+        "clone": {},
+        "checks": {
+          "initial_values": [
+            "11 1",
+            "11 1"
+          ],
+          "initial_executable_inodes_distinct": true,
+          "library_inodes_distinct": true,
+          "after_concurrent_edits": [
+            "12 1",
+            "13 1"
+          ],
+          "after_b_recheck": [
+            "12 1",
+            "13 1"
+          ],
+          "status": [
+            "M leaf/src/lib.rs",
+            "M leaf/src/lib.rs"
+          ],
+          "b_runs_after_a_clean": "13 1",
+          "b_after_rebuild": "13 1"
+        },
+        "a": {
+          "wall_ms": 1223.3,
+          "cpu_ms": 1541.6,
+          "process_output_blocks": 25440,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 594.41,
+          "cpu_ms": 709.76,
+          "process_output_blocks": 23536,
+          "fresh": {
+            "leaf": false,
+            "memchr": false,
+            "app": false
+          }
+        },
+        "concurrent_builds": {
+          "a": {
+            "wall_ms": 133.3,
+            "cpu_ms": 117.35,
+            "process_output_blocks": 10120,
+            "fresh": {
+              "memchr": true,
+              "leaf": false,
+              "app": false
+            }
+          },
+          "b": {
+            "wall_ms": 127.13,
+            "cpu_ms": 110.67,
+            "process_output_blocks": 10152,
+            "fresh": {
+              "memchr": true,
+              "leaf": false,
+              "app": false
+            }
+          }
+        },
+        "b_recheck": {
+          "wall_ms": 8.32,
+          "cpu_ms": 8.22,
+          "process_output_blocks": 16,
+          "fresh": {
+            "leaf": true,
+            "memchr": true,
+            "app": true
+          }
+        },
+        "b_after_clean": {
+          "wall_ms": 8.03,
+          "cpu_ms": 7.97,
+          "process_output_blocks": 16,
+          "fresh": {
+            "memchr": true,
+            "leaf": true,
+            "app": true
+          }
+        }
+      },
+      "total_block_io": {
+        "read_bytes": 0,
+        "read_ops": 0,
+        "write_bytes": 22450176,
+        "write_ops": 264
+      },
+      "boot_disk_io": {
+        "read_bytes": 243220480,
+        "read_ops": 1622,
+        "write_bytes": 0,
+        "write_ops": 0
+      },
+      "sync_inclusive_wall_ms": 2274.93
+    }
+  ],
+  "method": "networkless KVM; fresh Btrfs vdb per arm; /sys/block/vdb/stat, 512-byte sectors, syncfs; compiler, tools and offline registry input on ext4 vda",
+  "scope": "guest virtual-device traffic with natural cache state",
+  "cargo_sha256": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f",
+  "rustc_sha256": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df",
+  "kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "runner_sha256": "7985138fe35cea7b813438c0ca93275d23455e57f2cee078ef2b72611321dd75",
+  "fixture_runner_sha256": "0458d7b2a8f7c424c78edee85dce72a82b8100ada9da3155999c14b0a497327f"
+}

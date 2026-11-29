@@ -1,0 +1,1250 @@
+{
+  "state": "complete",
+  "sccache_binary_sha256": "95a676b5cc0370237c747e6200d0b671c36d812e1b5dd1fdca171ece9398ac74",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "fixture_sha256": "0458d7b2a8f7c424c78edee85dce72a82b8100ada9da3155999c14b0a497327f",
+  "runner_sha256": "2ae9a1e299ea9c630f1b4b8a930e73145fb7e71e1cf394841c429bc313616932",
+  "sccache_control_sha256": "fa22d80314ba2abdc08f0252fa4533f7ba57a35f3df63a55c66849f8c257b6f3",
+  "orders": [
+    [
+      "stock",
+      "sccache",
+      "harvest"
+    ],
+    [
+      "harvest",
+      "sccache",
+      "stock"
+    ]
+  ],
+  "runs": [
+    {
+      "policy": "stock",
+      "prep": {},
+      "clone": {},
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": true,
+        "library_inodes_distinct": true,
+        "after_concurrent_edits": [
+          "12 1",
+          "13 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "13 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "13 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 502.6,
+        "cpu_ms": 594.19,
+        "process_output_blocks": 25792,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 513.14,
+        "cpu_ms": 616.98,
+        "process_output_blocks": 23664,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 116.17,
+          "cpu_ms": 103.49,
+          "process_output_blocks": 10104,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 115.7,
+          "cpu_ms": 105.56,
+          "process_output_blocks": 10112,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 13.1,
+        "cpu_ms": 13.02,
+        "process_output_blocks": 8,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 13.02,
+        "cpu_ms": 12.93,
+        "process_output_blocks": 8,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "block": 1,
+      "measured_total_ms": 1015.74
+    },
+    {
+      "policy": "sccache",
+      "prep": {},
+      "clone": {},
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": true,
+        "library_inodes_distinct": true,
+        "after_concurrent_edits": [
+          "12 1",
+          "13 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "13 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "13 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 920.78,
+        "cpu_ms": 164.82,
+        "process_output_blocks": 12392,
+        "daemon": {
+          "cpu_ms_including_waited_children": 650.0,
+          "write_bytes": 7974912
+        },
+        "sccache_stats_after": {
+          "stats": {
+            "compile_requests": 6,
+            "requests_unsupported_compiler": 0,
+            "requests_not_compile": 0,
+            "requests_not_cacheable": 5,
+            "requests_executed": 1,
+            "cache_errors": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_hits": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_misses": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_timeouts": 0,
+            "cache_read_errors": 0,
+            "non_cacheable_compilations": 0,
+            "forced_recaches": 0,
+            "cache_write_errors": 0,
+            "cache_writes": 1,
+            "cache_write_duration": {
+              "secs": 0,
+              "nanos": 407339
+            },
+            "cache_read_hit_duration": {
+              "secs": 0,
+              "nanos": 0
+            },
+            "compilations": 1,
+            "compiler_write_duration": {
+              "secs": 0,
+              "nanos": 358484515
+            },
+            "compile_fails": 0,
+            "not_cached": {
+              "-": 1,
+              "incremental": 1,
+              "crate-type (bin)": 1,
+              "missing input": 2
+            },
+            "dist_compiles": {},
+            "dist_errors": 0,
+            "multi_level": null
+          },
+          "cache_location": "Local disk: <disposable cache>",
+          "cache_size": 1110259,
+          "max_cache_size": 10737418240,
+          "use_preprocessor_cache_mode": true,
+          "version": "0.20.1",
+          "basedirs": [],
+          "effective_cache_mode": "ReadWrite"
+        },
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 184.95,
+        "cpu_ms": 156.76,
+        "process_output_blocks": 10328,
+        "daemon": {
+          "cpu_ms_including_waited_children": 80.0,
+          "write_bytes": 4153344
+        },
+        "sccache_stats_after": {
+          "stats": {
+            "compile_requests": 12,
+            "requests_unsupported_compiler": 0,
+            "requests_not_compile": 0,
+            "requests_not_cacheable": 10,
+            "requests_executed": 2,
+            "cache_errors": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_hits": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_misses": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_timeouts": 0,
+            "cache_read_errors": 0,
+            "non_cacheable_compilations": 0,
+            "forced_recaches": 0,
+            "cache_write_errors": 0,
+            "cache_writes": 1,
+            "cache_write_duration": {
+              "secs": 0,
+              "nanos": 407339
+            },
+            "cache_read_hit_duration": {
+              "secs": 0,
+              "nanos": 82485
+            },
+            "compilations": 1,
+            "compiler_write_duration": {
+              "secs": 0,
+              "nanos": 358484515
+            },
+            "compile_fails": 0,
+            "not_cached": {
+              "-": 2,
+              "incremental": 2,
+              "missing input": 4,
+              "crate-type (bin)": 2
+            },
+            "dist_compiles": {},
+            "dist_errors": 0,
+            "multi_level": null
+          },
+          "cache_location": "Local disk: <disposable cache>",
+          "cache_size": 1110259,
+          "max_cache_size": 10737418240,
+          "use_preprocessor_cache_mode": true,
+          "version": "0.20.1",
+          "basedirs": [],
+          "effective_cache_mode": "ReadWrite"
+        },
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 103.65,
+          "cpu_ms": 105.38,
+          "process_output_blocks": 10112,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 101.74,
+          "cpu_ms": 105.09,
+          "process_output_blocks": 10104,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 13.38,
+        "cpu_ms": 13.26,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 13.14,
+        "cpu_ms": 13.03,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "sccache": {
+        "socket_type": "private abstract Unix socket",
+        "startup": "sccache: Starting the server...\nsccache: Listening on address \\x00anton-sccache-3ada5377248f4c6c959ce45ce95faf72",
+        "tuning": "defaults",
+        "initial_stats": {
+          "stats": {
+            "compile_requests": 0,
+            "requests_unsupported_compiler": 0,
+            "requests_not_compile": 0,
+            "requests_not_cacheable": 0,
+            "requests_executed": 0,
+            "cache_errors": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_hits": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_misses": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_timeouts": 0,
+            "cache_read_errors": 0,
+            "non_cacheable_compilations": 0,
+            "forced_recaches": 0,
+            "cache_write_errors": 0,
+            "cache_writes": 0,
+            "cache_write_duration": {
+              "secs": 0,
+              "nanos": 0
+            },
+            "cache_read_hit_duration": {
+              "secs": 0,
+              "nanos": 0
+            },
+            "compilations": 0,
+            "compiler_write_duration": {
+              "secs": 0,
+              "nanos": 0
+            },
+            "compile_fails": 0,
+            "not_cached": {},
+            "dist_compiles": {},
+            "dist_errors": 0,
+            "multi_level": null
+          },
+          "cache_location": "Local disk: <disposable cache>",
+          "cache_size": null,
+          "max_cache_size": 10737418240,
+          "use_preprocessor_cache_mode": true,
+          "version": "0.20.1",
+          "basedirs": [],
+          "effective_cache_mode": "ReadWrite"
+        },
+        "final_stats": {
+          "stats": {
+            "compile_requests": 16,
+            "requests_unsupported_compiler": 0,
+            "requests_not_compile": 0,
+            "requests_not_cacheable": 14,
+            "requests_executed": 2,
+            "cache_errors": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_hits": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_misses": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_timeouts": 0,
+            "cache_read_errors": 0,
+            "non_cacheable_compilations": 0,
+            "forced_recaches": 0,
+            "cache_write_errors": 0,
+            "cache_writes": 1,
+            "cache_write_duration": {
+              "secs": 0,
+              "nanos": 407339
+            },
+            "cache_read_hit_duration": {
+              "secs": 0,
+              "nanos": 82485
+            },
+            "compilations": 1,
+            "compiler_write_duration": {
+              "secs": 0,
+              "nanos": 358484515
+            },
+            "compile_fails": 0,
+            "not_cached": {
+              "incremental": 4,
+              "crate-type (bin)": 4,
+              "-": 2,
+              "missing input": 4
+            },
+            "dist_compiles": {},
+            "dist_errors": 0,
+            "multi_level": null
+          },
+          "cache_location": "Local disk: <disposable cache>",
+          "cache_size": 1110259,
+          "max_cache_size": 10737418240,
+          "use_preprocessor_cache_mode": true,
+          "version": "0.20.1",
+          "basedirs": [],
+          "effective_cache_mode": "ReadWrite"
+        },
+        "whole_fixture_daemon": {
+          "cpu_ms_including_waited_children": 740.0,
+          "write_bytes": 12128256
+        },
+        "ordered_build_calls": [
+          "a",
+          "b",
+          "a",
+          "b",
+          "b",
+          "b"
+        ]
+      },
+      "block": 1,
+      "measured_total_ms": 1105.73
+    },
+    {
+      "policy": "harvest",
+      "prep": {},
+      "clone": {},
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": true,
+        "library_inodes_distinct": true,
+        "after_concurrent_edits": [
+          "12 1",
+          "13 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "13 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "13 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 510.3,
+        "cpu_ms": 592.48,
+        "process_output_blocks": 25696,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 117.11,
+        "cpu_ms": 142.85,
+        "process_output_blocks": 10256,
+        "fresh": {
+          "memchr": true,
+          "leaf": false,
+          "app": false
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 92.43,
+          "cpu_ms": 101.98,
+          "process_output_blocks": 10112,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 92.97,
+          "cpu_ms": 98.42,
+          "process_output_blocks": 10104,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 13.06,
+        "cpu_ms": 12.95,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 12.97,
+        "cpu_ms": 12.82,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "harvest": {
+        "wall_ms": 92.487256,
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.3",
+        "files": [
+          {
+            "relative": "debug/build/memchr/81c78713de1a1340/out/libmemchr-81c78713de1a1340.rlib",
+            "bytes": 2665160,
+            "sha256": "f697ab8929a4d2686c8fb2ad3a7eb44d0f1051167f2b59452ec9c03de254e0eb",
+            "inodes": [
+              126700173,
+              126700213
+            ]
+          },
+          {
+            "relative": "debug/build/memchr/81c78713de1a1340/out/libmemchr-81c78713de1a1340.rmeta",
+            "bytes": 1455995,
+            "sha256": "3e5f05c3ff1960a8b6230acbe5a1b4c5a944e61e64748bc7d67079f57545585d",
+            "inodes": [
+              126700165,
+              126700214
+            ]
+          },
+          {
+            "relative": "debug/build/memchr/81c78713de1a1340/fingerprint/dep-lib-memchr",
+            "bytes": 14,
+            "sha256": "93a4afc37518a1bf7830744017176e1d1946e5df993e47159069839f61fe49ab",
+            "inodes": [
+              126700174,
+              126700216
+            ]
+          },
+          {
+            "relative": "debug/build/memchr/81c78713de1a1340/fingerprint/lib-memchr",
+            "bytes": 16,
+            "sha256": "890082a7db944b391672a898b9b2631557dbc3a478928395df9c7fb8590d36d7",
+            "inodes": [
+              126700175,
+              126700217
+            ]
+          }
+        ],
+        "library": "debug/build/memchr/81c78713de1a1340/out/libmemchr-81c78713de1a1340.rlib"
+      },
+      "block": 1,
+      "measured_total_ms": 719.9
+    },
+    {
+      "policy": "harvest",
+      "prep": {},
+      "clone": {},
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": true,
+        "library_inodes_distinct": true,
+        "after_concurrent_edits": [
+          "12 1",
+          "13 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "13 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "13 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 557.38,
+        "cpu_ms": 588.38,
+        "process_output_blocks": 25696,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 117.89,
+        "cpu_ms": 144.16,
+        "process_output_blocks": 10288,
+        "fresh": {
+          "memchr": true,
+          "leaf": false,
+          "app": false
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 91.21,
+          "cpu_ms": 101.02,
+          "process_output_blocks": 10136,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 95.92,
+          "cpu_ms": 99.43,
+          "process_output_blocks": 10104,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 14.59,
+        "cpu_ms": 13.82,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 13.33,
+        "cpu_ms": 13.15,
+        "process_output_blocks": 0,
+        "fresh": {
+          "leaf": true,
+          "memchr": true,
+          "app": true
+        }
+      },
+      "harvest": {
+        "wall_ms": 92.564341,
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.3",
+        "files": [
+          {
+            "relative": "debug/build/memchr/81c78713de1a1340/out/libmemchr-81c78713de1a1340.rlib",
+            "bytes": 2665160,
+            "sha256": "a741ea72126738d1e8b7c6418b10d92942825c0a87a91445990a200f172ee4f1",
+            "inodes": [
+              126700626,
+              126700666
+            ]
+          },
+          {
+            "relative": "debug/build/memchr/81c78713de1a1340/out/libmemchr-81c78713de1a1340.rmeta",
+            "bytes": 1455995,
+            "sha256": "cb23e8d4610d2e8d99fd9a7b5d96cee4ba4604a96eec6f2913f519f58945d5d0",
+            "inodes": [
+              126700618,
+              126700667
+            ]
+          },
+          {
+            "relative": "debug/build/memchr/81c78713de1a1340/fingerprint/dep-lib-memchr",
+            "bytes": 14,
+            "sha256": "93a4afc37518a1bf7830744017176e1d1946e5df993e47159069839f61fe49ab",
+            "inodes": [
+              126700627,
+              126700669
+            ]
+          },
+          {
+            "relative": "debug/build/memchr/81c78713de1a1340/fingerprint/lib-memchr",
+            "bytes": 16,
+            "sha256": "f0537a51eba4dcf5e7e2385170654b59cb1a7bc019a0809a27a8de442704a507",
+            "inodes": [
+              126700628,
+              126700670
+            ]
+          }
+        ],
+        "library": "debug/build/memchr/81c78713de1a1340/out/libmemchr-81c78713de1a1340.rlib"
+      },
+      "block": 2,
+      "measured_total_ms": 767.83
+    },
+    {
+      "policy": "sccache",
+      "prep": {},
+      "clone": {},
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": true,
+        "library_inodes_distinct": true,
+        "after_concurrent_edits": [
+          "12 1",
+          "13 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "13 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "13 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 734.22,
+        "cpu_ms": 165.64,
+        "process_output_blocks": 12360,
+        "daemon": {
+          "cpu_ms_including_waited_children": 630.0,
+          "write_bytes": 7958528
+        },
+        "sccache_stats_after": {
+          "stats": {
+            "compile_requests": 6,
+            "requests_unsupported_compiler": 0,
+            "requests_not_compile": 0,
+            "requests_not_cacheable": 5,
+            "requests_executed": 1,
+            "cache_errors": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_hits": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_misses": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_timeouts": 0,
+            "cache_read_errors": 0,
+            "non_cacheable_compilations": 0,
+            "forced_recaches": 0,
+            "cache_write_errors": 0,
+            "cache_writes": 1,
+            "cache_write_duration": {
+              "secs": 0,
+              "nanos": 390962
+            },
+            "cache_read_hit_duration": {
+              "secs": 0,
+              "nanos": 0
+            },
+            "compilations": 1,
+            "compiler_write_duration": {
+              "secs": 0,
+              "nanos": 344430294
+            },
+            "compile_fails": 0,
+            "not_cached": {
+              "incremental": 1,
+              "-": 1,
+              "missing input": 2,
+              "crate-type (bin)": 1
+            },
+            "dist_compiles": {},
+            "dist_errors": 0,
+            "multi_level": null
+          },
+          "cache_location": "Local disk: <disposable cache>",
+          "cache_size": 1110315,
+          "max_cache_size": 10737418240,
+          "use_preprocessor_cache_mode": true,
+          "version": "0.20.1",
+          "basedirs": [],
+          "effective_cache_mode": "ReadWrite"
+        },
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 188.48,
+        "cpu_ms": 155.92,
+        "process_output_blocks": 10360,
+        "daemon": {
+          "cpu_ms_including_waited_children": 80.0,
+          "write_bytes": 4153344
+        },
+        "sccache_stats_after": {
+          "stats": {
+            "compile_requests": 12,
+            "requests_unsupported_compiler": 0,
+            "requests_not_compile": 0,
+            "requests_not_cacheable": 10,
+            "requests_executed": 2,
+            "cache_errors": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_hits": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_misses": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_timeouts": 0,
+            "cache_read_errors": 0,
+            "non_cacheable_compilations": 0,
+            "forced_recaches": 0,
+            "cache_write_errors": 0,
+            "cache_writes": 1,
+            "cache_write_duration": {
+              "secs": 0,
+              "nanos": 390962
+            },
+            "cache_read_hit_duration": {
+              "secs": 0,
+              "nanos": 85234
+            },
+            "compilations": 1,
+            "compiler_write_duration": {
+              "secs": 0,
+              "nanos": 344430294
+            },
+            "compile_fails": 0,
+            "not_cached": {
+              "-": 2,
+              "crate-type (bin)": 2,
+              "incremental": 2,
+              "missing input": 4
+            },
+            "dist_compiles": {},
+            "dist_errors": 0,
+            "multi_level": null
+          },
+          "cache_location": "Local disk: <disposable cache>",
+          "cache_size": 1110315,
+          "max_cache_size": 10737418240,
+          "use_preprocessor_cache_mode": true,
+          "version": "0.20.1",
+          "basedirs": [],
+          "effective_cache_mode": "ReadWrite"
+        },
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 115.73,
+          "cpu_ms": 109.85,
+          "process_output_blocks": 10136,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 115.15,
+          "cpu_ms": 108.61,
+          "process_output_blocks": 10104,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 13.9,
+        "cpu_ms": 13.73,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 13.43,
+        "cpu_ms": 13.29,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "sccache": {
+        "socket_type": "private abstract Unix socket",
+        "startup": "sccache: Starting the server...\nsccache: Listening on address \\x00anton-sccache-f3ad61e697664d0b8e37bc8f6f8141be",
+        "tuning": "defaults",
+        "initial_stats": {
+          "stats": {
+            "compile_requests": 0,
+            "requests_unsupported_compiler": 0,
+            "requests_not_compile": 0,
+            "requests_not_cacheable": 0,
+            "requests_executed": 0,
+            "cache_errors": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_hits": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_misses": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_timeouts": 0,
+            "cache_read_errors": 0,
+            "non_cacheable_compilations": 0,
+            "forced_recaches": 0,
+            "cache_write_errors": 0,
+            "cache_writes": 0,
+            "cache_write_duration": {
+              "secs": 0,
+              "nanos": 0
+            },
+            "cache_read_hit_duration": {
+              "secs": 0,
+              "nanos": 0
+            },
+            "compilations": 0,
+            "compiler_write_duration": {
+              "secs": 0,
+              "nanos": 0
+            },
+            "compile_fails": 0,
+            "not_cached": {},
+            "dist_compiles": {},
+            "dist_errors": 0,
+            "multi_level": null
+          },
+          "cache_location": "Local disk: <disposable cache>",
+          "cache_size": null,
+          "max_cache_size": 10737418240,
+          "use_preprocessor_cache_mode": true,
+          "version": "0.20.1",
+          "basedirs": [],
+          "effective_cache_mode": "ReadWrite"
+        },
+        "final_stats": {
+          "stats": {
+            "compile_requests": 16,
+            "requests_unsupported_compiler": 0,
+            "requests_not_compile": 0,
+            "requests_not_cacheable": 14,
+            "requests_executed": 2,
+            "cache_errors": {
+              "counts": {},
+              "adv_counts": {}
+            },
+            "cache_hits": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_misses": {
+              "counts": {
+                "Rust": 1
+              },
+              "adv_counts": {
+                "rust": 1
+              }
+            },
+            "cache_timeouts": 0,
+            "cache_read_errors": 0,
+            "non_cacheable_compilations": 0,
+            "forced_recaches": 0,
+            "cache_write_errors": 0,
+            "cache_writes": 1,
+            "cache_write_duration": {
+              "secs": 0,
+              "nanos": 390962
+            },
+            "cache_read_hit_duration": {
+              "secs": 0,
+              "nanos": 85234
+            },
+            "compilations": 1,
+            "compiler_write_duration": {
+              "secs": 0,
+              "nanos": 344430294
+            },
+            "compile_fails": 0,
+            "not_cached": {
+              "-": 2,
+              "incremental": 4,
+              "missing input": 4,
+              "crate-type (bin)": 4
+            },
+            "dist_compiles": {},
+            "dist_errors": 0,
+            "multi_level": null
+          },
+          "cache_location": "Local disk: <disposable cache>",
+          "cache_size": 1110315,
+          "max_cache_size": 10737418240,
+          "use_preprocessor_cache_mode": true,
+          "version": "0.20.1",
+          "basedirs": [],
+          "effective_cache_mode": "ReadWrite"
+        },
+        "whole_fixture_daemon": {
+          "cpu_ms_including_waited_children": 710.0,
+          "write_bytes": 12111872
+        },
+        "ordered_build_calls": [
+          "a",
+          "b",
+          "a",
+          "b",
+          "b",
+          "b"
+        ]
+      },
+      "block": 2,
+      "measured_total_ms": 922.7
+    },
+    {
+      "policy": "stock",
+      "prep": {},
+      "clone": {},
+      "checks": {
+        "initial_values": [
+          "11 1",
+          "11 1"
+        ],
+        "initial_executable_inodes_distinct": true,
+        "library_inodes_distinct": true,
+        "after_concurrent_edits": [
+          "12 1",
+          "13 1"
+        ],
+        "after_b_recheck": [
+          "12 1",
+          "13 1"
+        ],
+        "status": [
+          "M leaf/src/lib.rs",
+          "M leaf/src/lib.rs"
+        ],
+        "b_runs_after_a_clean": "13 1",
+        "b_after_rebuild": "13 1"
+      },
+      "a": {
+        "wall_ms": 456.01,
+        "cpu_ms": 583.33,
+        "process_output_blocks": 25760,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "b": {
+        "wall_ms": 461.96,
+        "cpu_ms": 588.99,
+        "process_output_blocks": 23632,
+        "fresh": {
+          "leaf": false,
+          "memchr": false,
+          "app": false
+        }
+      },
+      "concurrent_builds": {
+        "a": {
+          "wall_ms": 95.54,
+          "cpu_ms": 101.57,
+          "process_output_blocks": 10112,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        },
+        "b": {
+          "wall_ms": 97.15,
+          "cpu_ms": 101.59,
+          "process_output_blocks": 10136,
+          "fresh": {
+            "memchr": true,
+            "leaf": false,
+            "app": false
+          }
+        }
+      },
+      "b_recheck": {
+        "wall_ms": 13.79,
+        "cpu_ms": 13.51,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "b_after_clean": {
+        "wall_ms": 13.03,
+        "cpu_ms": 12.85,
+        "process_output_blocks": 0,
+        "fresh": {
+          "memchr": true,
+          "leaf": true,
+          "app": true
+        }
+      },
+      "block": 2,
+      "measured_total_ms": 917.97
+    }
+  ],
+  "corruption": {
+    "corruption": {
+      "before_sha256": "7077c9fc8d317981f95d0ca6b1383d6d7a72270871caf152b799fa5b331012f9",
+      "after_sha256": "104e17188d3b2626ed5f4a28a73c64a9a86c86df3126eda9a14d53ca400b2967",
+      "mtime_changed": true
+    },
+    "harvest": {
+      "wall_ms": 27.047388,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.3",
+      "files": [
+        {
+          "relative": "debug/build/memchr/81c78713de1a1340/out/libmemchr-81c78713de1a1340.rlib",
+          "bytes": 2665056,
+          "sha256": "104e17188d3b2626ed5f4a28a73c64a9a86c86df3126eda9a14d53ca400b2967",
+          "inodes": [
+            126702004,
+            126702044
+          ]
+        },
+        {
+          "relative": "debug/build/memchr/81c78713de1a1340/out/libmemchr-81c78713de1a1340.rmeta",
+          "bytes": 1455914,
+          "sha256": "4053e491045bd00ac390930bd4d6c36216d0b2cbb1738c6959b23d45af0156dd",
+          "inodes": [
+            126701996,
+            126702045
+          ]
+        },
+        {
+          "relative": "debug/build/memchr/81c78713de1a1340/fingerprint/dep-lib-memchr",
+          "bytes": 14,
+          "sha256": "93a4afc37518a1bf7830744017176e1d1946e5df993e47159069839f61fe49ab",
+          "inodes": [
+            126702005,
+            126702047
+          ]
+        },
+        {
+          "relative": "debug/build/memchr/81c78713de1a1340/fingerprint/lib-memchr",
+          "bytes": 16,
+          "sha256": "a1d094890fc6a4aa4a7b477a12054440f8b51aa1167580d5357fa7254f23c5bc",
+          "inodes": [
+            126702006,
+            126702048
+          ]
+        }
+      ],
+      "library": "debug/build/memchr/81c78713de1a1340/out/libmemchr-81c78713de1a1340.rlib"
+    },
+    "cargo_result": {
+      "status": 101,
+      "memchr_fresh": true,
+      "diagnostics": [
+        "found invalid metadata files for crate `memchr`",
+        "For more information about this error, try `rustc --explain E0786`."
+      ],
+      "stderr": "   Compiling leaf v0.1.0 (<scratch>/after-build/tamper-3d1_ifek/b/leaf)\n   Compiling app v0.1.0 (<scratch>/after-build/tamper-3d1_ifek/b)\nerror: could not compile `app` (bin \"app\") due to 1 previous error\n",
+      "output_exists": false
+    }
+  }
+}
