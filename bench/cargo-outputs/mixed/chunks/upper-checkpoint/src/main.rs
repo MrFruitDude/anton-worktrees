@@ -11,6 +11,7 @@ use std::path::{Component, Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime};
 
 mod archive;
+mod base_capture;
 mod recipe;
 #[cfg(test)]
 mod tests;
@@ -970,7 +971,8 @@ fn main() -> Result<()> {
         Some("verify-restore") if a.len()==7 => verified(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(),a[5].as_ref(),a[6].as_ref()),
         Some("restore") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(), false),
         Some("restore-all") if a.len()==5 => restore(a[2].as_ref(),a[3].as_ref(),a[4].as_ref(), true),
+        Some("capture-base-metadata") if a.len()>=5 => base_capture::run(a[2].as_ref(), a[3].as_ref(), &a[4..]),
         Some("verify-base") if a.len()==3 => verify_base(a[2].as_ref()),
-        _ => bail!("expected pack[-v2|-v4|-metadata] BASE LAYERS EXPECTED NEW_SIDECAR, verify-restore BASE SIDECAR LAYERS EXPECTED NEW_STAGING, restore[-all] BASE SIDECAR NEW_STAGING, or verify-base BASE"),
+        _ => bail!("expected pack[-v2|-v4|-metadata] BASE LAYERS EXPECTED NEW_SIDECAR, verify-restore BASE SIDECAR LAYERS EXPECTED NEW_STAGING, restore[-all] BASE SIDECAR NEW_STAGING, verify-base BASE, or capture-base-metadata BASE NEW_METADATA TREE [TREE ...]"),
     }
 }

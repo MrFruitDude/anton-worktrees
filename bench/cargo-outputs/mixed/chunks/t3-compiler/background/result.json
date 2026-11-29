@@ -1,0 +1,353 @@
+{
+  "state": "complete",
+  "kit_commit": "f758d7b3c56d4123877121753f2cacf9d8931fc2",
+  "t3": "t3 v0.1.14-nightly.20261127.5345",
+  "systemd": "systemd 262 (262.1-1-arch)",
+  "loopback_only": true,
+  "kit_sha256": {
+    "anton-checkpoint": "a7a8dbe28c1b5bc86727015e7032070fac13f32cff4c1fa921afe58b6dc4f7b8",
+    "anton-checkpoint-mount": "d75dca4c27bfabad82e3aa2f937fc425f1317c481e2be088378c2ab5a3ca5a0d",
+    "anton-pin": "6da7e18e8b265fcb6845cbbd24deb0921e0637ccc327015e03cc0a922f97c049",
+    "anton-read-session": "aac79ede65c8db96a602de895cdf7fa671b9d4622db5352525c1ad2a271ed292",
+    "anton-working-set-study": "263d132b6b880e80e7dac21f9e9b64f1a68bd440d4e08ed040f48812b51377d8"
+  },
+  "archive_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "selected_artifact": {
+    "bytes": 15778882,
+    "sha256": "289de6d3c59af546664ff84c12f05e6f13d21fefd8b6b0f3b5c2af53d7a62be3"
+  },
+  "runs": [
+    {
+      "arm": "training",
+      "t3": {
+        "t3_version": "0.1.14-nightly.20261127.5345",
+        "profile_reopen_ms": 3698.765855997801,
+        "t3_worktree_create_ms": [
+          599.1248999834061,
+          455.2099800109863,
+          517.9736849963665,
+          363.76842999458313
+        ]
+      },
+      "fuse_start_ms": 367.21259501064196,
+      "initial_pages": 0,
+      "terminal": {
+        "terminal_open_ms": 52.524288,
+        "terminal_attach_ms": 8.855492999999996,
+        "shell_ready_ms": 9.32991899999999,
+        "samples": [
+          {
+            "stdout": "98\n",
+            "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+            "started_ns": 1795987268089643300,
+            "ended_ns": 1795987268200528400,
+            "command_to_marker_ms": 156.149228,
+            "compiler_shell_ms": 110.8851
+          }
+        ]
+      },
+      "terminal_and_overlapping_worker_fuse_delta": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 51
+      },
+      "learned": {
+        "files_examined": 205,
+        "files_with_pages": 1,
+        "spans": 32,
+        "pages": 1440,
+        "bytes": 5895234,
+        "selected_artifact_pages": 1440,
+        "limit_reached": false,
+        "cost": {
+          "wall_ms": 14.15021,
+          "child_rusage": {
+            "utime": 0.0010350000000016735,
+            "stime": 0.008144999999999847,
+            "minflt": 91,
+            "majflt": 0,
+            "inblock": 0,
+            "oublock": 0
+          },
+          "fuse_delta": {
+            "bytes": 0,
+            "decode_errors": 0,
+            "opens": 0,
+            "reads": 0
+          }
+        }
+      },
+      "verified_artifact_hashes": 501,
+      "clean_worktrees": 4
+    },
+    {
+      "arm": "ahead",
+      "t3": {
+        "t3_version": "0.1.14-nightly.20261127.5345",
+        "profile_reopen_ms": 1872.350024998188,
+        "t3_worktree_create_ms": [
+          195.17666399478912,
+          205.35503301024437,
+          297.0054389834404,
+          274.1631949841976
+        ]
+      },
+      "fuse_start_ms": 367.5822670047637,
+      "initial_pages": 0,
+      "caller_queue_ms": 0.279818,
+      "background_fuse_delta": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 49
+      },
+      "terminal": {
+        "terminal_open_ms": 38.83400399999999,
+        "terminal_attach_ms": 8.250113999999996,
+        "shell_ready_ms": 6.763753000000008,
+        "samples": [
+          {
+            "stdout": "98\n",
+            "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+            "started_ns": 1795987283131456500,
+            "ended_ns": 1795987283186440000,
+            "command_to_marker_ms": 95.79973600000002,
+            "compiler_shell_ms": 54.9835
+          }
+        ]
+      },
+      "background": {
+        "state": "success",
+        "dispatch_ms": 4.914004,
+        "service": {
+          "outside_mount_namespace": true,
+          "lower_is_mount": false,
+          "nice": 19,
+          "io": "idle"
+        },
+        "worker": {
+          "started_ns": 1795987282874070217,
+          "ended_ns": 1795987282904305835,
+          "wall_ms": 30.235618,
+          "idle_io": "idle",
+          "nice": 19,
+          "exit_code": 0,
+          "helper_cpu_s": 0.0027329999999999998,
+          "helper_inblock": 0,
+          "requested_bytes": 5895234
+        }
+      },
+      "transient_unit_collected": true,
+      "private_socket_removed": true,
+      "profile_unchanged": true,
+      "terminal_and_overlapping_worker_fuse_delta": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "verified_artifact_hashes": 501,
+      "clean_worktrees": 4
+    },
+    {
+      "arm": "stale",
+      "t3": {
+        "t3_version": "0.1.14-nightly.20261127.5345",
+        "profile_reopen_ms": 1746.260517001152,
+        "t3_worktree_create_ms": [
+          185.30075898766518,
+          198.5415590107441,
+          187.91115999221802,
+          186.03502598404884
+        ]
+      },
+      "fuse_start_ms": 431.8735260167159,
+      "initial_pages": 0,
+      "caller_queue_ms": 0.263931,
+      "background_fuse_delta": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "terminal": {
+        "terminal_open_ms": 37.34839099999999,
+        "terminal_attach_ms": 8.176265999999998,
+        "shell_ready_ms": 6.954658000000023,
+        "samples": [
+          {
+            "stdout": "98\n",
+            "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+            "started_ns": 1795987295225611300,
+            "ended_ns": 1795987295301291500,
+            "command_to_marker_ms": 116.24690099999998,
+            "compiler_shell_ms": 75.6802
+          }
+        ]
+      },
+      "background": {
+        "state": "bypass",
+        "dispatch_ms": 5.209742,
+        "service": {
+          "outside_mount_namespace": true,
+          "lower_is_mount": false,
+          "nice": 19,
+          "io": "idle"
+        },
+        "worker": {
+          "started_ns": 1795987295034839586,
+          "ended_ns": 1795987295035653678,
+          "wall_ms": 0.814092,
+          "idle_io": "idle",
+          "nice": 19,
+          "exit_code": 1,
+          "helper_cpu_s": 0.000618,
+          "helper_inblock": 0,
+          "reason": "generation_mismatch"
+        }
+      },
+      "transient_unit_collected": true,
+      "private_socket_removed": true,
+      "profile_unchanged": true,
+      "terminal_and_overlapping_worker_fuse_delta": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 51
+      },
+      "verified_artifact_hashes": 501,
+      "clean_worktrees": 4
+    },
+    {
+      "arm": "race1",
+      "t3": {
+        "t3_version": "0.1.14-nightly.20261127.5345",
+        "profile_reopen_ms": 1730.654489994049,
+        "t3_worktree_create_ms": [
+          217.56655901670456,
+          187.13234901428223,
+          176.76023998856544,
+          174.81185400485992
+        ]
+      },
+      "fuse_start_ms": 362.28510198998265,
+      "initial_pages": 0,
+      "caller_queue_ms": 0.292208,
+      "terminal": {
+        "terminal_open_ms": 38.009551,
+        "terminal_attach_ms": 8.04419999999999,
+        "shell_ready_ms": 6.836663999999985,
+        "samples": [
+          {
+            "stdout": "98\n",
+            "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+            "started_ns": 1795987306940719400,
+            "ended_ns": 1795987307019201800,
+            "command_to_marker_ms": 119.18626400000002,
+            "compiler_shell_ms": 78.4824
+          }
+        ]
+      },
+      "background": {
+        "state": "success",
+        "dispatch_ms": 4.66471,
+        "service": {
+          "outside_mount_namespace": true,
+          "lower_is_mount": false,
+          "nice": 19,
+          "io": "idle"
+        },
+        "worker": {
+          "started_ns": 1795987306974299238,
+          "ended_ns": 1795987306982723225,
+          "wall_ms": 8.423987,
+          "idle_io": "idle",
+          "nice": 19,
+          "exit_code": 0,
+          "helper_cpu_s": 0.002045,
+          "helper_inblock": 0,
+          "requested_bytes": 5895234
+        }
+      },
+      "transient_unit_collected": true,
+      "private_socket_removed": true,
+      "profile_unchanged": true,
+      "terminal_and_overlapping_worker_fuse_delta": {
+        "bytes": 8217666,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 79
+      },
+      "compiler_worker_overlap_ms": 8.423987,
+      "verified_artifact_hashes": 501,
+      "clean_worktrees": 4
+    },
+    {
+      "arm": "race2",
+      "t3": {
+        "t3_version": "0.1.14-nightly.20261127.5345",
+        "profile_reopen_ms": 1700.9954859912395,
+        "t3_worktree_create_ms": [
+          201.02771797776222,
+          183.56033998727798,
+          181.79877898097038,
+          182.42956599593163
+        ]
+      },
+      "fuse_start_ms": 362.5655460054986,
+      "initial_pages": 0,
+      "caller_queue_ms": 0.312477,
+      "terminal": {
+        "terminal_open_ms": 38.60453000000001,
+        "terminal_attach_ms": 7.969042999999999,
+        "shell_ready_ms": 7.428484999999995,
+        "samples": [
+          {
+            "stdout": "98\n",
+            "executable_sha256": "0d82d25bb728109ed6191967969a408feac68d9c16be759bee28e456f714edf2",
+            "started_ns": 1795987318737398000,
+            "ended_ns": 1795987318815760600,
+            "command_to_marker_ms": 118.860971,
+            "compiler_shell_ms": 78.3626
+          }
+        ]
+      },
+      "background": {
+        "state": "success",
+        "dispatch_ms": 6.448906,
+        "service": {
+          "outside_mount_namespace": true,
+          "lower_is_mount": false,
+          "nice": 19,
+          "io": "idle"
+        },
+        "worker": {
+          "started_ns": 1795987318770476338,
+          "ended_ns": 1795987318779128379,
+          "wall_ms": 8.652041,
+          "idle_io": "idle",
+          "nice": 19,
+          "exit_code": 0,
+          "helper_cpu_s": 0.002058,
+          "helper_inblock": 0,
+          "requested_bytes": 5895234
+        }
+      },
+      "transient_unit_collected": true,
+      "private_socket_removed": true,
+      "profile_unchanged": true,
+      "terminal_and_overlapping_worker_fuse_delta": {
+        "bytes": 8217666,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 79
+      },
+      "compiler_worker_overlap_ms": 8.652041,
+      "verified_artifact_hashes": 501,
+      "clean_worktrees": 4
+    }
+  ],
+  "scratch_removed": true
+}

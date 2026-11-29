@@ -1,0 +1,1794 @@
+{
+  "archive_sha256": "07801e12e399743185cdf9e8e3e46505b8b084776e87b05d023cd601b15e3853",
+  "inventory_sha256": "77ff6817be274409d985f1372d412deef408e8f960b25eb5636422a833f99c97",
+  "kernel": "7.2.15-1-omarchy",
+  "rustc": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "binary: rustc",
+    "commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67",
+    "commit-date: 2026-10-13",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.99.1",
+    "LLVM version: 23.1.1"
+  ],
+  "host_fs": "ext4",
+  "runner_sha256": "f2633a3699ae6f9cc3cfcc1c085d05382a450714834427f20703715059f3f8eb",
+  "io_probe_sha256": "137b0dd392b372266bc327d0f3fd9534a84c2cdc1275e652d32735607e1e2691",
+  "helper_verbs": [
+    "warm-exact",
+    "warm-missing"
+  ],
+  "helper_source_sha256": "1367e76a1258a753aad9f0c2457499b38e9d440b431ade264cbbcb699d96ca5d",
+  "binaries": {
+    "study": "dc4e09c42bcb37dd7e6620876d193e0e843871e52f2f440363fba7ecc2b8184d",
+    "rustc": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853",
+    "tool": "8a3a86bd003425d87da731ee6d433e9193eedbd24b0e6612611db01f93c5cffc",
+    "mount_binary": "db18217a7251d57b45a6ce4c22a5973f631b608d9d387221e023255b0c7f3745"
+  },
+  "scenarios": {
+    "cold": {
+      "pairs": [
+        [
+          {
+            "arm": "baseline",
+            "initial_pages": 0,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 49
+              },
+              "wall_ms": 31.10988,
+              "child_cpu_ms": 4.5680000000000165,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 5895234,
+            "compiler": {
+              "wall_ms": 164.123203,
+              "child_rusage": {
+                "utime": 0.037924999999999986,
+                "stime": 0.040334000000000036,
+                "minflt": 9800,
+                "majflt": 10,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 195.233083,
+            "warm_plus_compile_fuse_bytes": 5895234,
+            "warm_plus_compile_fuse_reads": 49,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "skip-resident",
+            "initial_pages": 0,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 49
+              },
+              "wall_ms": 34.718291,
+              "child_cpu_ms": 4.2680000000000495,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 5895234,
+            "compiler": {
+              "wall_ms": 195.884985,
+              "child_rusage": {
+                "utime": 0.03373300000000001,
+                "stime": 0.043848,
+                "minflt": 9728,
+                "majflt": 11,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 230.603276,
+            "warm_plus_compile_fuse_bytes": 5895234,
+            "warm_plus_compile_fuse_reads": 49,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": {
+              "process_pread_calls": 0,
+              "process_pread_bytes": 0,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "wall_ms": 2.504518,
+              "child_cpu_ms": 0.9209999999999496,
+              "exit_code": 1,
+              "reported_profile_bytes": 0
+            }
+          }
+        ],
+        [
+          {
+            "arm": "skip-resident",
+            "initial_pages": 0,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 49
+              },
+              "wall_ms": 29.0629,
+              "child_cpu_ms": 4.7760000000000025,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 5895234,
+            "compiler": {
+              "wall_ms": 100.242544,
+              "child_rusage": {
+                "utime": 0.029601999999999906,
+                "stime": 0.05119399999999996,
+                "minflt": 9612,
+                "majflt": 18,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 129.305444,
+            "warm_plus_compile_fuse_bytes": 5895234,
+            "warm_plus_compile_fuse_reads": 49,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "baseline",
+            "initial_pages": 0,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 49
+              },
+              "wall_ms": 25.926254,
+              "child_cpu_ms": 3.7930000000000463,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 5895234,
+            "compiler": {
+              "wall_ms": 86.942972,
+              "child_rusage": {
+                "utime": 0.033891000000000115,
+                "stime": 0.040087000000000095,
+                "minflt": 9639,
+                "majflt": 22,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 112.869226,
+            "warm_plus_compile_fuse_bytes": 5895234,
+            "warm_plus_compile_fuse_reads": 49,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ],
+        [
+          {
+            "arm": "skip-resident",
+            "initial_pages": 0,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 49
+              },
+              "wall_ms": 23.494693,
+              "child_cpu_ms": 3.4330000000000194,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 5895234,
+            "compiler": {
+              "wall_ms": 94.542648,
+              "child_rusage": {
+                "utime": 0.03493600000000008,
+                "stime": 0.047606999999999955,
+                "minflt": 9747,
+                "majflt": 10,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 118.037341,
+            "warm_plus_compile_fuse_bytes": 5895234,
+            "warm_plus_compile_fuse_reads": 49,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "baseline",
+            "initial_pages": 0,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 49
+              },
+              "wall_ms": 23.791804,
+              "child_cpu_ms": 3.3410000000002604,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 5895234,
+            "compiler": {
+              "wall_ms": 91.229999,
+              "child_rusage": {
+                "utime": 0.03582200000000002,
+                "stime": 0.03918299999999997,
+                "minflt": 9655,
+                "majflt": 15,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 115.021803,
+            "warm_plus_compile_fuse_bytes": 5895234,
+            "warm_plus_compile_fuse_reads": 49,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ],
+        [
+          {
+            "arm": "baseline",
+            "initial_pages": 0,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 49
+              },
+              "wall_ms": 21.201449,
+              "child_cpu_ms": 2.802999999999889,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 5895234,
+            "compiler": {
+              "wall_ms": 85.060543,
+              "child_rusage": {
+                "utime": 0.035376000000000296,
+                "stime": 0.04173699999999991,
+                "minflt": 9849,
+                "majflt": 15,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 106.26199199999999,
+            "warm_plus_compile_fuse_bytes": 5895234,
+            "warm_plus_compile_fuse_reads": 49,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "skip-resident",
+            "initial_pages": 0,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 5895234,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 49
+              },
+              "wall_ms": 23.778559,
+              "child_cpu_ms": 3.2449999999999424,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 5895234,
+            "compiler": {
+              "wall_ms": 71.828388,
+              "child_rusage": {
+                "utime": 0.023545999999999623,
+                "stime": 0.04809300000000016,
+                "minflt": 9706,
+                "majflt": 20,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 95.606947,
+            "warm_plus_compile_fuse_bytes": 5895234,
+            "warm_plus_compile_fuse_reads": 49,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ]
+      ],
+      "summary": {
+        "warm.wall_ms": {
+          "baseline_median": 24.859029,
+          "candidate_median": 26.4207295,
+          "paired_deltas": [
+            3.6084110000000003,
+            3.136645999999999,
+            -0.29711099999999746,
+            2.577110000000001
+          ],
+          "paired_median_delta": 2.856878
+        },
+        "warm.child_cpu_ms": {
+          "baseline_median": 3.5670000000001534,
+          "candidate_median": 3.8505000000000345,
+          "paired_deltas": [
+            -0.29999999999996696,
+            0.9829999999999561,
+            0.09199999999975894,
+            0.44200000000005346
+          ],
+          "paired_median_delta": 0.2669999999999062
+        },
+        "warm.process_pread_calls": {
+          "baseline_median": 49.0,
+          "candidate_median": 49.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm.process_pread_bytes": {
+          "baseline_median": 5895234.0,
+          "candidate_median": 5895234.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm.fuse_delta.reads": {
+          "baseline_median": 49.0,
+          "candidate_median": 49.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm.fuse_delta.bytes": {
+          "baseline_median": 5895234.0,
+          "candidate_median": 5895234.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "compiler.wall_ms": {
+          "baseline_median": 89.08648550000001,
+          "candidate_median": 97.392596,
+          "paired_deltas": [
+            31.76178200000001,
+            13.299571999999998,
+            3.3126489999999933,
+            -13.232154999999992
+          ],
+          "paired_median_delta": 8.306110499999996
+        },
+        "compiler.fuse_delta.bytes": {
+          "baseline_median": 0.0,
+          "candidate_median": 0.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm_plus_compile_ms": {
+          "baseline_median": 113.9455145,
+          "candidate_median": 123.6713925,
+          "paired_deltas": [
+            35.370193,
+            16.436217999999997,
+            3.0155379999999923,
+            -10.655044999999987
+          ],
+          "paired_median_delta": 9.725877999999994
+        },
+        "warm_plus_compile_fuse_bytes": {
+          "baseline_median": 5895234.0,
+          "candidate_median": 5895234.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm_plus_compile_fuse_reads": {
+          "baseline_median": 49.0,
+          "candidate_median": 49.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        }
+      },
+      "excluded_before_timing": []
+    },
+    "partially-resident": {
+      "pairs": [
+        [
+          {
+            "arm": "baseline",
+            "initial_pages": 720,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 2946114,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 25
+              },
+              "wall_ms": 13.456363,
+              "child_cpu_ms": 2.507000000000037,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 2946114,
+            "compiler": {
+              "wall_ms": 83.545619,
+              "child_rusage": {
+                "utime": 0.03466099999999983,
+                "stime": 0.04359000000000002,
+                "minflt": 9797,
+                "majflt": 15,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 97.001982,
+            "warm_plus_compile_fuse_bytes": 2946114,
+            "warm_plus_compile_fuse_reads": 25,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "skip-resident",
+            "initial_pages": 720,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 25,
+              "process_pread_bytes": 2946114,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 2946114,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 25
+              },
+              "wall_ms": 12.438864,
+              "child_cpu_ms": 2.2119999999992146,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 2946114,
+            "compiler": {
+              "wall_ms": 105.47665,
+              "child_rusage": {
+                "utime": 0.033827000000000496,
+                "stime": 0.04855000000000009,
+                "minflt": 9645,
+                "majflt": 13,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 117.915514,
+            "warm_plus_compile_fuse_bytes": 2946114,
+            "warm_plus_compile_fuse_reads": 25,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ],
+        [
+          {
+            "arm": "skip-resident",
+            "initial_pages": 720,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 25,
+              "process_pread_bytes": 2946114,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 2946114,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 25
+              },
+              "wall_ms": 29.803367,
+              "child_cpu_ms": 2.670999999999868,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 2946114,
+            "compiler": {
+              "wall_ms": 109.741512,
+              "child_rusage": {
+                "utime": 0.035951999999999984,
+                "stime": 0.038429999999999964,
+                "minflt": 9810,
+                "majflt": 12,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 139.544879,
+            "warm_plus_compile_fuse_bytes": 2946114,
+            "warm_plus_compile_fuse_reads": 25,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "baseline",
+            "initial_pages": 720,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 2946114,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 25
+              },
+              "wall_ms": 14.870003,
+              "child_cpu_ms": 2.494999999999692,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 2946114,
+            "compiler": {
+              "wall_ms": 138.368288,
+              "child_rusage": {
+                "utime": 0.038736999999999355,
+                "stime": 0.04028799999999988,
+                "minflt": 9840,
+                "majflt": 9,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 153.238291,
+            "warm_plus_compile_fuse_bytes": 2946114,
+            "warm_plus_compile_fuse_reads": 25,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ],
+        [
+          {
+            "arm": "skip-resident",
+            "initial_pages": 720,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 25,
+              "process_pread_bytes": 2946114,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 2946114,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 26
+              },
+              "wall_ms": 19.417825,
+              "child_cpu_ms": 3.045999999999882,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 2946114,
+            "compiler": {
+              "wall_ms": 118.87176,
+              "child_rusage": {
+                "utime": 0.03371899999999961,
+                "stime": 0.0539909999999999,
+                "minflt": 9822,
+                "majflt": 16,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 138.289585,
+            "warm_plus_compile_fuse_bytes": 2946114,
+            "warm_plus_compile_fuse_reads": 26,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "baseline",
+            "initial_pages": 720,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 2946114,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 25
+              },
+              "wall_ms": 11.258923,
+              "child_cpu_ms": 2.4640000000002438,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 2946114,
+            "compiler": {
+              "wall_ms": 70.545944,
+              "child_rusage": {
+                "utime": 0.03158200000000022,
+                "stime": 0.03888400000000036,
+                "minflt": 9635,
+                "majflt": 21,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 81.804867,
+            "warm_plus_compile_fuse_bytes": 2946114,
+            "warm_plus_compile_fuse_reads": 25,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ],
+        [
+          {
+            "arm": "baseline",
+            "initial_pages": 720,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 2946114,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 25
+              },
+              "wall_ms": 7.787172,
+              "child_cpu_ms": 2.0690000000000985,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 2946114,
+            "compiler": {
+              "wall_ms": 60.121864,
+              "child_rusage": {
+                "utime": 0.024195999999999884,
+                "stime": 0.039750000000000174,
+                "minflt": 9677,
+                "majflt": 20,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 67.909036,
+            "warm_plus_compile_fuse_bytes": 2946114,
+            "warm_plus_compile_fuse_reads": 25,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "skip-resident",
+            "initial_pages": 720,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 25,
+              "process_pread_bytes": 2946114,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 2946114,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 25
+              },
+              "wall_ms": 8.997522,
+              "child_cpu_ms": 2.3140000000001493,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 2946114,
+            "compiler": {
+              "wall_ms": 66.37796,
+              "child_rusage": {
+                "utime": 0.03107299999999924,
+                "stime": 0.034121999999999986,
+                "minflt": 9637,
+                "majflt": 20,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 75.375482,
+            "warm_plus_compile_fuse_bytes": 2946114,
+            "warm_plus_compile_fuse_reads": 25,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ]
+      ],
+      "summary": {
+        "warm.wall_ms": {
+          "baseline_median": 12.357643,
+          "candidate_median": 15.928344500000001,
+          "paired_deltas": [
+            -1.017498999999999,
+            14.933364000000001,
+            8.158902000000001,
+            1.21035
+          ],
+          "paired_median_delta": 4.684626000000001
+        },
+        "warm.child_cpu_ms": {
+          "baseline_median": 2.479499999999968,
+          "candidate_median": 2.4925000000000086,
+          "paired_deltas": [
+            -0.2950000000008224,
+            0.17600000000017602,
+            0.5819999999996384,
+            0.24500000000005073
+          ],
+          "paired_median_delta": 0.21050000000011337
+        },
+        "warm.process_pread_calls": {
+          "baseline_median": 49.0,
+          "candidate_median": 25.0,
+          "paired_deltas": [
+            -24,
+            -24,
+            -24,
+            -24
+          ],
+          "paired_median_delta": -24.0
+        },
+        "warm.process_pread_bytes": {
+          "baseline_median": 5895234.0,
+          "candidate_median": 2946114.0,
+          "paired_deltas": [
+            -2949120,
+            -2949120,
+            -2949120,
+            -2949120
+          ],
+          "paired_median_delta": -2949120.0
+        },
+        "warm.fuse_delta.reads": {
+          "baseline_median": 25.0,
+          "candidate_median": 25.0,
+          "paired_deltas": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm.fuse_delta.bytes": {
+          "baseline_median": 2946114.0,
+          "candidate_median": 2946114.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "compiler.wall_ms": {
+          "baseline_median": 77.0457815,
+          "candidate_median": 107.609081,
+          "paired_deltas": [
+            21.931031000000004,
+            -28.626776000000007,
+            48.32581599999999,
+            6.256095999999999
+          ],
+          "paired_median_delta": 14.093563500000002
+        },
+        "compiler.fuse_delta.bytes": {
+          "baseline_median": 0.0,
+          "candidate_median": 0.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm_plus_compile_ms": {
+          "baseline_median": 89.4034245,
+          "candidate_median": 128.1025495,
+          "paired_deltas": [
+            20.913532000000004,
+            -13.693411999999995,
+            56.48471799999999,
+            7.466446000000005
+          ],
+          "paired_median_delta": 14.189989000000004
+        },
+        "warm_plus_compile_fuse_bytes": {
+          "baseline_median": 2946114.0,
+          "candidate_median": 2946114.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm_plus_compile_fuse_reads": {
+          "baseline_median": 25.0,
+          "candidate_median": 25.0,
+          "paired_deltas": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "paired_median_delta": 0.0
+        }
+      },
+      "excluded_before_timing": []
+    },
+    "fully-resident": {
+      "pairs": [
+        [
+          {
+            "arm": "baseline",
+            "initial_pages": 1440,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "wall_ms": 2.049459,
+              "child_cpu_ms": 1.625999999998573,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 0,
+            "compiler": {
+              "wall_ms": 60.987926,
+              "child_rusage": {
+                "utime": 0.030618000000000478,
+                "stime": 0.033336000000000254,
+                "minflt": 9639,
+                "majflt": 21,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 63.037385,
+            "warm_plus_compile_fuse_bytes": 0,
+            "warm_plus_compile_fuse_reads": 0,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "skip-resident",
+            "initial_pages": 1440,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 0,
+              "process_pread_bytes": 0,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "wall_ms": 1.15612,
+              "child_cpu_ms": 0.9219999999992012,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 0,
+            "compiler": {
+              "wall_ms": 58.704904,
+              "child_rusage": {
+                "utime": 0.02724900000000119,
+                "stime": 0.036351000000000244,
+                "minflt": 9805,
+                "majflt": 30,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 59.861024,
+            "warm_plus_compile_fuse_bytes": 0,
+            "warm_plus_compile_fuse_reads": 0,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ],
+        [
+          {
+            "arm": "skip-resident",
+            "initial_pages": 1440,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 0,
+              "process_pread_bytes": 0,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "wall_ms": 1.294497,
+              "child_cpu_ms": 0.9920000000001039,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 0,
+            "compiler": {
+              "wall_ms": 70.33174,
+              "child_rusage": {
+                "utime": 0.03140900000000002,
+                "stime": 0.03401200000000015,
+                "minflt": 9579,
+                "majflt": 14,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 71.626237,
+            "warm_plus_compile_fuse_bytes": 0,
+            "warm_plus_compile_fuse_reads": 0,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "baseline",
+            "initial_pages": 1440,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "wall_ms": 7.600384,
+              "child_cpu_ms": 1.6289999999998805,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 0,
+            "compiler": {
+              "wall_ms": 90.784146,
+              "child_rusage": {
+                "utime": 0.030834999999999724,
+                "stime": 0.033425999999999956,
+                "minflt": 9670,
+                "majflt": 20,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 98.38453000000001,
+            "warm_plus_compile_fuse_bytes": 0,
+            "warm_plus_compile_fuse_reads": 0,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ],
+        [
+          {
+            "arm": "skip-resident",
+            "initial_pages": 1440,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 0,
+              "process_pread_bytes": 0,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "wall_ms": 1.467238,
+              "child_cpu_ms": 1.0490000000000776,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 0,
+            "compiler": {
+              "wall_ms": 61.63829,
+              "child_rusage": {
+                "utime": 0.03639399999999959,
+                "stime": 0.028092000000000006,
+                "minflt": 9681,
+                "majflt": 19,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 63.105528,
+            "warm_plus_compile_fuse_bytes": 0,
+            "warm_plus_compile_fuse_reads": 0,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "baseline",
+            "initial_pages": 1440,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "wall_ms": 2.076469,
+              "child_cpu_ms": 1.7040000000001498,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 0,
+            "compiler": {
+              "wall_ms": 62.562679,
+              "child_rusage": {
+                "utime": 0.027755999999998338,
+                "stime": 0.036599999999999966,
+                "minflt": 9681,
+                "majflt": 24,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 64.639148,
+            "warm_plus_compile_fuse_bytes": 0,
+            "warm_plus_compile_fuse_reads": 0,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ],
+        [
+          {
+            "arm": "baseline",
+            "initial_pages": 1440,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 49,
+              "process_pread_bytes": 5895234,
+              "mincore_calls": 0,
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "wall_ms": 2.017451,
+              "child_cpu_ms": 1.6030000000020195,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 0,
+            "compiler": {
+              "wall_ms": 60.826738,
+              "child_rusage": {
+                "utime": 0.03139299999999956,
+                "stime": 0.03217400000000037,
+                "minflt": 9810,
+                "majflt": 25,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 62.844189,
+            "warm_plus_compile_fuse_bytes": 0,
+            "warm_plus_compile_fuse_reads": 0,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          },
+          {
+            "arm": "skip-resident",
+            "initial_pages": 1440,
+            "final_pages": 1440,
+            "retained_exact_profile": true,
+            "missing_after_warm": 0,
+            "extra_after_warm": 0,
+            "warm": {
+              "process_pread_calls": 0,
+              "process_pread_bytes": 0,
+              "mincore_calls": 1,
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              },
+              "wall_ms": 2.575233,
+              "child_cpu_ms": 1.050999999999469,
+              "exit_code": 0,
+              "reported_profile_bytes": 5895234
+            },
+            "warm_expected_missing_bytes": 0,
+            "compiler": {
+              "wall_ms": 53.975895,
+              "child_rusage": {
+                "utime": 0.03165699999999916,
+                "stime": 0.03061199999999964,
+                "minflt": 9721,
+                "majflt": 26,
+                "inblock": 0,
+                "oublock": 8896
+              },
+              "fuse_delta": {
+                "bytes": 0,
+                "decode_errors": 0,
+                "opens": 0,
+                "reads": 0
+              }
+            },
+            "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+            "warm_plus_compile_ms": 56.551128,
+            "warm_plus_compile_fuse_bytes": 0,
+            "warm_plus_compile_fuse_reads": 0,
+            "artifact_hash_verified": true,
+            "clean_unmount_no_upper_files": true,
+            "wrong_generation": null
+          }
+        ]
+      ],
+      "summary": {
+        "warm.wall_ms": {
+          "baseline_median": 2.062964,
+          "candidate_median": 1.3808675,
+          "paired_deltas": [
+            -0.8933390000000001,
+            -6.305887,
+            -0.6092309999999999,
+            0.557782
+          ],
+          "paired_median_delta": -0.751285
+        },
+        "warm.child_cpu_ms": {
+          "baseline_median": 1.6274999999992268,
+          "candidate_median": 1.0205000000000908,
+          "paired_deltas": [
+            -0.7039999999993718,
+            -0.6369999999997766,
+            -0.6550000000000722,
+            -0.5520000000025505
+          ],
+          "paired_median_delta": -0.6459999999999244
+        },
+        "warm.process_pread_calls": {
+          "baseline_median": 49.0,
+          "candidate_median": 0.0,
+          "paired_deltas": [
+            -49,
+            -49,
+            -49,
+            -49
+          ],
+          "paired_median_delta": -49.0
+        },
+        "warm.process_pread_bytes": {
+          "baseline_median": 5895234.0,
+          "candidate_median": 0.0,
+          "paired_deltas": [
+            -5895234,
+            -5895234,
+            -5895234,
+            -5895234
+          ],
+          "paired_median_delta": -5895234.0
+        },
+        "warm.fuse_delta.reads": {
+          "baseline_median": 0.0,
+          "candidate_median": 0.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm.fuse_delta.bytes": {
+          "baseline_median": 0.0,
+          "candidate_median": 0.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "compiler.wall_ms": {
+          "baseline_median": 61.7753025,
+          "candidate_median": 60.171597,
+          "paired_deltas": [
+            -2.2830220000000025,
+            -20.45240600000001,
+            -0.924389000000005,
+            -6.850842999999998
+          ],
+          "paired_median_delta": -4.5669325
+        },
+        "compiler.fuse_delta.bytes": {
+          "baseline_median": 0.0,
+          "candidate_median": 0.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm_plus_compile_ms": {
+          "baseline_median": 63.8382665,
+          "candidate_median": 61.483276000000004,
+          "paired_deltas": [
+            -3.176361,
+            -26.75829300000001,
+            -1.5336200000000062,
+            -6.293061000000002
+          ],
+          "paired_median_delta": -4.734711000000001
+        },
+        "warm_plus_compile_fuse_bytes": {
+          "baseline_median": 0.0,
+          "candidate_median": 0.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        },
+        "warm_plus_compile_fuse_reads": {
+          "baseline_median": 0.0,
+          "candidate_median": 0.0,
+          "paired_deltas": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "paired_median_delta": 0.0
+        }
+      },
+      "excluded_before_timing": []
+    }
+  },
+  "training": {
+    "fuse_ready_ms": 677.6062150020152,
+    "fresh_scan": {
+      "files_examined": 205,
+      "files_with_pages": 0,
+      "spans": 0,
+      "pages": 0,
+      "bytes": 0,
+      "selected_artifact_pages": 0,
+      "limit_reached": false,
+      "cost": {
+        "wall_ms": 21.730159,
+        "child_rusage": {
+          "utime": 0.002599000000000018,
+          "stime": 0.008643999999999999,
+          "minflt": 91,
+          "majflt": 0,
+          "inblock": 0,
+          "oublock": 0
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 1,
+          "reads": 0
+        }
+      }
+    },
+    "compiler": {
+      "compiler": {
+        "wall_ms": 116.106336,
+        "child_rusage": {
+          "utime": 0.03957799999999995,
+          "stime": 0.031734,
+          "minflt": 9713,
+          "majflt": 76,
+          "inblock": 0,
+          "oublock": 8896
+        },
+        "fuse_delta": {
+          "bytes": 5895234,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 51
+        }
+      },
+      "execution": {
+        "wall_ms": 2.388863,
+        "child_rusage": {
+          "utime": 0.0008200000000000429,
+          "stime": 0.0,
+          "minflt": 79,
+          "majflt": 0,
+          "inblock": 0,
+          "oublock": 0
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 0
+        }
+      },
+      "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+      "output": "98\n",
+      "executable_removed": true
+    },
+    "learned_scan": {
+      "files_examined": 205,
+      "files_with_pages": 1,
+      "spans": 32,
+      "pages": 1440,
+      "bytes": 5895234,
+      "selected_artifact_pages": 1440,
+      "limit_reached": false,
+      "cost": {
+        "wall_ms": 18.596291,
+        "child_rusage": {
+          "utime": 0.0011039999999999939,
+          "stime": 0.008890000000000009,
+          "minflt": 92,
+          "majflt": 0,
+          "inblock": 0,
+          "oublock": 0
+        },
+        "fuse_delta": {
+          "bytes": 0,
+          "decode_errors": 0,
+          "opens": 0,
+          "reads": 0
+        }
+      }
+    },
+    "profile_logical_bytes": 762,
+    "scan_payload_bytes": 0,
+    "valid": true,
+    "failed_scan_control": null
+  },
+  "injected_mincore_failure": {
+    "arm": "skip-resident",
+    "initial_pages": 1440,
+    "final_pages": 1440,
+    "retained_exact_profile": true,
+    "missing_after_warm": 0,
+    "extra_after_warm": 0,
+    "warm": {
+      "process_pread_calls": 49,
+      "process_pread_bytes": 5895234,
+      "mincore_calls": 1,
+      "fuse_delta": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      },
+      "wall_ms": 3.307871,
+      "child_cpu_ms": 1.6870000000004381,
+      "exit_code": 0,
+      "reported_profile_bytes": 5895234
+    },
+    "warm_expected_missing_bytes": 0,
+    "compiler": {
+      "wall_ms": 72.181667,
+      "child_rusage": {
+        "utime": 0.03081900000000104,
+        "stime": 0.03353799999999918,
+        "minflt": 9546,
+        "majflt": 14,
+        "inblock": 0,
+        "oublock": 8896
+      },
+      "fuse_delta": {
+        "bytes": 0,
+        "decode_errors": 0,
+        "opens": 0,
+        "reads": 0
+      }
+    },
+    "executable_sha256": "cb7a8c80df7d92a804392445c49d861baeace9e45a38b269756b2dbda7ef9bd6",
+    "warm_plus_compile_ms": 75.48953800000001,
+    "warm_plus_compile_fuse_bytes": 0,
+    "warm_plus_compile_fuse_reads": 0,
+    "artifact_hash_verified": true,
+    "clean_unmount_no_upper_files": true,
+    "wrong_generation": null
+  },
+  "native_non_fuse": {
+    "process_pread_calls": 49,
+    "process_pread_bytes": 5895234,
+    "mincore_calls": 0,
+    "wall_ms": 1.590463,
+    "child_cpu_ms": 1.350999999999658,
+    "exit_code": 0,
+    "reported_profile_bytes": 5895234
+  },
+  "existing_verbs": {
+    "warm": {
+      "process_pread_calls": 49,
+      "process_pread_bytes": 5895234,
+      "mincore_calls": 0,
+      "fuse_delta": {
+        "bytes": 7103554,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 55
+      },
+      "wall_ms": 25.179755,
+      "child_cpu_ms": 2.905999999999409,
+      "exit_code": 0,
+      "reported_profile_bytes": 5895234
+    },
+    "warm-exact": {
+      "process_pread_calls": 49,
+      "process_pread_bytes": 5895234,
+      "mincore_calls": 0,
+      "fuse_delta": {
+        "bytes": 5895234,
+        "decode_errors": 0,
+        "opens": 1,
+        "reads": 49
+      },
+      "wall_ms": 20.818912,
+      "child_cpu_ms": 2.674999999999983,
+      "exit_code": 0,
+      "reported_profile_bytes": 5895234
+    }
+  },
+  "state": "complete",
+  "scratch_removed": true,
+  "archive_unchanged": true
+}

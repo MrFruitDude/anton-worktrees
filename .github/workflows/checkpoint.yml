@@ -5,6 +5,7 @@ on:
     tags: ['checkpoint-v*']
     paths:
       - 'crates/anton-checkpoint-tools/**'
+      - 'crates/anton-archive/**'
       - 'bench/cargo-outputs/mixed/chunks/upper-checkpoint/**'
       - 'bench/cargo-outputs/mixed/chunks/demo/**'
       - 'bench/cargo-outputs/mixed/chunks/portable/**'
@@ -15,13 +16,16 @@ on:
       - 'bench/cargo-outputs/mixed/chunks/working-set/Cargo.*'
       - 'bench/cargo-outputs/mixed/chunks/working-set/session/src/**'
       - 'bench/cargo-outputs/mixed/chunks/hot-capacity/pin/src/**'
+      - 'bench/results/checkpoint-tools/bundled/verify.py'
       - 'docs/checkpoint-tools.md'
       - 'bench/cargo-outputs/mixed/chunks/capacity/compare.py'
       - '.github/workflows/checkpoint.yml'
   pull_request:
     paths:
       - 'crates/anton-checkpoint-tools/**'
+      - 'crates/anton-archive/**'
       - 'bench/cargo-outputs/mixed/chunks/**'
+      - 'bench/results/checkpoint-tools/bundled/verify.py'
       - 'docs/checkpoint-tools.md'
       - '.github/workflows/checkpoint.yml'
   workflow_dispatch:
@@ -62,15 +66,30 @@ jobs:
           export CARGO_TARGET_DIR="$RUNNER_TEMP/checkpoint-build"
           cargo test --release --locked --manifest-path "$manifest"
           cargo install --locked --path crates/anton-checkpoint-tools --root "$RUNNER_TEMP/kit"
+          cargo install --locked --path crates/anton-archive --root "$RUNNER_TEMP/kit"
           bins="$RUNNER_TEMP/kit/bin"
-          for bin in anton-checkpoint anton-checkpoint-mount anton-pin anton-working-set-study anton-read-session; do
+          for bin in anton-archive anton-checkpoint anton-checkpoint-mount anton-pin anton-working-set-study anton-read-session; do
             test -x "$bins/$bin"
           done
           test "$("$bins/anton-read-session" "$RUNNER_TEMP/profile" demo "$RUNNER_TEMP" -- printf ok)" = ok
           mkdir dist
           archive="anton-checkpoint-tools-$TARGET.tar.gz"
-          tar czf "dist/$archive" -C "$bins" anton-checkpoint anton-checkpoint-mount anton-pin anton-working-set-study anton-read-session -C "$GITHUB_WORKSPACE" LICENSE -C "$GITHUB_WORKSPACE/docs" checkpoint-tools.md
+          tar czf "dist/$archive" -C "$bins" anton-archive anton-checkpoint anton-checkpoint-mount anton-pin anton-working-set-study anton-read-session -C "$GITHUB_WORKSPACE" LICENSE -C "$GITHUB_WORKSPACE/docs" checkpoint-tools.md
           (cd dist && sha256sum "$archive" > "$archive.sha256")
+      - uses: actions/setup-python@v5
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        with:
+          python-version: '3.12'
+      - name: Reopen native Git worktrees using the packaged binaries
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: |
+          command -v fusermount3 >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y fuse3; }
+          test -c /dev/fuse || sudo modprobe fuse
+          archive="anton-checkpoint-tools-$TARGET.tar.gz"
+          (cd dist && sha256sum -c "$archive.sha256")
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xzf "dist/$archive" -C "$RUNNER_TEMP/unpacked"
+          python3 -B bench/results/checkpoint-tools/bundled/verify.py --bin-dir "$RUNNER_TEMP/unpacked" --scratch "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v4
         with:
           name: checkpoint-${{ matrix.target }}
@@ -94,4 +113,4 @@ jobs:
         run: |
           cd dist
           for checksum in *.sha256; do sha256sum -c "$checksum"; done
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Anton Checkpoint Tools ${TAG#checkpoint-v}" --notes "Linux research kit for writable Cargo artifact checkpoints. Includes the FUSE mount, native file pinning and learned page profiles. Installation does not enable a service. See docs/checkpoint-tools.md in this tag for the demo and scope." ./*.tar.gz ./*.sha256
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Anton Checkpoint Tools ${TAG#checkpoint-v}" --notes "Linux research kit for writable Cargo artifact checkpoints. Includes the portable archive writer, native metadata capture, writable mounts, file pinning and learned page profiles. Setup is opt-in. See docs/checkpoint-tools.md in this tag for the demo and scope." ./*.tar.gz ./*.sha256

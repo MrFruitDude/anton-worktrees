@@ -4,7 +4,7 @@ This research kit lets a Linux application reopen selected Cargo build artifacts
 
 ## Install
 
-Download the archive for your Linux architecture and its adjacent SHA-256 file. From the download directory, run the following with your archive name. The tools can run from that directory. Keep the five executables together. [Checkpoint kit release](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.1)
+Download the archive for your Linux architecture and its adjacent SHA-256 file. From the download directory, run the following with your archive name. The tools can run from that directory. Keep all six executables together. [Checkpoint kit release](https://github.com/MrFruitDude/anton-worktrees/releases/tag/checkpoint-v0.1.0-alpha.2)
 
 ```sh
 file=anton-checkpoint-tools-x86_64-unknown-linux-gnu.tar.gz
@@ -17,6 +17,7 @@ Building from a source checkout requires a Rust toolchain and a C compiler.
 
 ```sh
 cargo install --locked --path crates/anton-checkpoint-tools
+cargo install --locked --path crates/anton-archive
 ```
 
 ## Try it on two worktrees
@@ -24,14 +25,17 @@ cargo install --locked --path crates/anton-checkpoint-tools
 From the repository checkout, run the command below. The demo uses a temporary archive, two native Git worktrees and a real Rust compiler. It requires Linux FUSE, OverlayFS and unprivileged user and mount namespaces. It checks independently writable files, restored modes and modification times, and whether a repeat compiler invocation needs any payload from FUSE. [Demo and requirements](../bench/cargo-outputs/mixed/chunks/demo/README.md)
 
 ```sh
-sh bench/cargo-outputs/mixed/chunks/demo/run.sh
+ANTON_CHECKPOINT_BIN="$PWD/anton-checkpoint-tools" sh bench/cargo-outputs/mixed/chunks/demo/run.sh
 ```
+
+Use the repository checkout at the matching release tag. The downloaded bundle supplies the archive writer as well as the checkpoint tools. With a Cargo source installation, set `ANTON_CHECKPOINT_BIN` to the installation’s `bin` directory. The demo also supports a source-only run with this variable unset.
 
 ## Integration
 
 | Command | Role |
 |---|---|
-| `anton-checkpoint` | Verify a base archive, capture selected changes from detached writable layers, or restore file contents into a fresh directory. |
+| `anton-archive` | Create and verify the read-only base archive from a selected Cargo inventory. |
+| `anton-checkpoint` | Capture original modes and modification times, verify a base archive, capture selected changes from detached writable layers, or restore file contents into a fresh directory. |
 | `anton-checkpoint-mount` | Mount an immutable archive plus checkpoint. An optional base metadata file supplies modes and modification times for unchanged entries. |
 | `anton-pin` | Prepare a new set of private writable layers with selected, verified files kept native. Identical pins can share Btrfs extents while remaining independently writable. |
 | `anton-read-session` | Run a command in the current worktree, learn resident pages after a successful first run and prime them on a repeat of that immutable generation. |
@@ -40,3 +44,10 @@ sh bench/cargo-outputs/mixed/chunks/demo/run.sh
 The calling application supplies a generation identifier tied to the immutable inputs, the matching mounted target directory and a private profile directory. A profile records page ranges; its contents can reveal file names. Warm pages use memory and can be evicted. On unsupported mounts the session runs the command normally. [Session contract and example](../bench/cargo-outputs/mixed/chunks/working-set/session/README.md) · [Pin manifest and limits](../bench/cargo-outputs/mixed/chunks/hot-capacity/pin/README.md)
 
 The supported file projection consists of caller-owned regular build artifacts with ordinary modes and empty xattr lists. Preserve native layers for other metadata and namespace changes. The Linux kernel, the mounted filesystem and the receiving application determine the observable behavior of open descriptors, mappings and directory metadata. [Measured compatibility](../bench/cargo-outputs/mixed/chunks/base-edit-metadata/README.md) · [Handoff tests](../bench/cargo-outputs/mixed/chunks/handoff/README.md)
+
+
+## Prepare a base with the bundle
+
+Use `anton-archive create-indexed` with the worktree roots and selected `target/…` paths. That preserves the path the compiler will open. With the source trees quiescent, run `anton-checkpoint capture-base-metadata BASE NEW_METADATA TREE [TREE ...]` in the source account, in the same tree order as the inventory. It verifies file bytes against the archive, rejects unsupported attributes and writes a new sidecar outside the source roots. For an empty starting checkpoint, use `pack-metadata` with an empty layer directory and an empty JSON array. [Copyable bundle-only recipe](../bench/results/checkpoint-tools/bundled/README.md)
+
+Use `warm-missing` when repeated consumers are expected to have populated the kernel page cache. On the measured fully resident workload it skipped 49 userspace reads. The cold and partly resident workload took longer to prime with that option. A service running in the mount owner's namespace can prime independently, though racing a compiler increased FUSE traffic in both measured runs. [Working-set measurements](../bench/cargo-outputs/mixed/chunks/working-set/resident/README.md) · [Systemd integration experiment](../bench/cargo-outputs/mixed/chunks/t3-compiler/background/README.md)

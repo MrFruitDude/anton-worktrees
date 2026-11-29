@@ -41,6 +41,16 @@ Each on-demand compile reproduced the learned page set. Each prewarmed compile n
 
 The profile describes cache residency and can include pages brought in by readahead. The study covers one repeatable compiler invocation on one Linux host, with a fresh FUSE page cache for each trial. The archive backing-device cache was not flushed. The timings exclude the training pass, mount setup, scans and executable launch. CPU counts cover the client processes, including the rustc child processes, and exclude the FUSE daemon. The measurements do not establish reuse across different compiler inputs or longer idle windows with cache eviction.
 
+## Skip ranges already in the cache
+
+Use `warm-missing` on an already-mounted caller-owned read-only FUSE tree when some profiled pages may still be resident.
+
+```sh
+anton-working-set-study warm-missing "$LOWER_TREE_TARGET" "$GENERATION" "$PROFILE_FILE"
+```
+
+The command suppresses readahead and uses `mincore` to skip userspace reads of pages already in cache. On unsupported filesystems or a failed residency query, it issues the same reads as `warm-exact`. Its reported byte count is the logical profile size. The supervisor continues to use `warm-exact`. [Resident-page qualification](resident/README.md)
+
 ## Reproduce
 
 Build the sibling checkpoint packer and FUSE mount, plus this crate's `anton-working-set-study`. Use the pinned private inventory and matching actual Cargo archive. The runner needs Linux FUSE, OverlayFS, unshare, Git and the matching toolchain.

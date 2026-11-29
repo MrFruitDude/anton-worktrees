@@ -95,14 +95,14 @@ def verify_depth(archive):
     with archive.open("rb") as handle:
         handle.seek(-24, os.SEEK_END)
         index_at, _, magic = struct.unpack("<QQ8s", handle.read(24))
-        assert magic == b"ANTLAB05"
+        assert magic in (b"ANTLAB03", b"ANTLAB05")
         handle.seek(index_at)
         index = json.loads(handle.read(archive.stat().st_size - index_at - 24))
     depths = []
     for chunk in index["chunks"]:
         donor = chunk.get("b")
         depths.append(0 if donor is None else depths[donor] + 1)
-    assert max(depths) == 2
+    assert max(depths) <= 2 and (magic == b"ANTLAB05") == (max(depths) == 2)
     return depths.count(2)
 
 
@@ -123,13 +123,22 @@ def compile_and_run(project, tree):
 def prepare(root, binaries):
     manifest, groups, _, _ = fixture(root)
     archive = root / "base.anton"
-    encoded = json.loads(compare.command(binaries / "pack-base", "pack", manifest, archive,
-                                         "fixed", "4096", "12", "0", "true"))
-    assert encoded["second_hop_chunks"] == verify_depth(archive) >= 1
+    if (binaries / "anton-archive").is_file():
+        encoded = json.loads(compare.command(binaries / "anton-archive", "create-indexed", manifest, archive))
+        assert encoded["second_hop_chunks"] == verify_depth(archive)
+    else:
+        encoded = json.loads(compare.command(binaries / "pack-base", "pack", manifest, archive,
+                                             "fixed", "4096", "12", "0", "true"))
+        assert encoded["second_hop_chunks"] == verify_depth(archive) >= 1
     inventory = {"groups": groups}
     dirs, files, coverage = capture.capture(inventory, verify_content=True)
     assert coverage["captured_files"] == 7 and coverage["rejected_file_paths"] == {}
-    capture.emit(root / "base-metadata", capture.bind_archive(archive, inventory), dirs, files)
+    reference = root / "python-metadata"
+    capture.emit(reference, capture.bind_archive(archive, inventory), dirs, files)
+    roots = [group["root"] for group in groups]
+    sidecar = root / "base-metadata"
+    compare.command(binaries / "checkpoint", "capture-base-metadata", archive, sidecar, *roots)
+    assert sidecar.read_bytes() == reference.read_bytes()
 
 
 def demo(root, binaries, original_namespace):
@@ -254,7 +263,7 @@ def demo(root, binaries, original_namespace):
             assert compare.digest(lower / "tree-01" / RELATIVE) == digest(contents)
     quiescent(lower, trees)
     assert compare.digest(archive) == before_archive
-    print("PASS: V5 depth-two archive, existing peer and novel resize checkpoint, two remounted Git worktrees")
+    print("PASS: verified archive, existing peer and novel resize checkpoint, two remounted Git worktrees")
     print("PASS: private edit, hashes, base and edited file attributes and projected directory mtimes verified")
     print("PASS: a real rustc recompile used learned pages, issued zero new FUSE reads and ran the same executable")
 

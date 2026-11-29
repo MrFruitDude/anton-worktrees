@@ -1,0 +1,9 @@
+# Capture Cargo base metadata in Rust
+
+`anton-checkpoint capture-base-metadata BASE NEW_METADATA TREE [TREE ...]` reads an immutable archive and its original, quiescent worktrees in archive order. It opens each projected directory once by descriptor, verifies the archived size and SHA-256 of each file, and writes a private sidecar using an exclusive publish. Keep the destination outside the source trees. It accepts the ordinary Cargo layout and ownership covered by the [mounted metadata tests](../../../cargo-outputs/mixed/chunks/base-edit-metadata/README.md).
+
+In two reversed pairs, the initial Rust implementation and the independent Python format writer emitted identical metadata for all 1,480 files and 56 directories. The sidecar was 15,448 bytes with SHA-256 `414ba520fc022d72d877d8353c5879e1051e622261c19b82510ebcfe24cf34b5`. The output collision control preserved existing contents. The final Rust version uses a reused 256 KiB read buffer and still produces the same bytes. Across two separate pairs, it made 20,801 process read calls versus 337,070 with the original buffer; both read about 2.74 GB. All runs measured zero device read bytes in the process counters. Wall time varied by order. [Original comparison](full-linux.json) · [Buffer ablation](buffering/README.md)
+
+The code also tests a changed file, a hard-linked file, a symlinked directory, duplicate archive paths, unsafe names and an existing destination. Unsupported inputs fail before a sidecar is published. The command represents ordinary permissions and nanosecond modification times, checks effective ownership and requires empty extended attributes.
+
+Run the comparison with `python3 verify.py --binary "$CHECKPOINT" --archive "$ARCHIVE" --inventory "$INVENTORY" --scratch "$SCRATCH" --output result.json`. It reads the full projection several times.

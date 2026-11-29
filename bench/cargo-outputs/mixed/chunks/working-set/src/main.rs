@@ -6,7 +6,7 @@ use std::{
     fs::{self, File},
     io::{self, Read},
     os::fd::AsRawFd,
-    os::unix::fs::FileExt,
+    os::unix::fs::{FileExt, MetadataExt},
     path::{Component, Path, PathBuf},
 };
 
@@ -142,7 +142,58 @@ fn scan(root: &Path, generation: String) -> Result<Profile> {
     Ok(result)
 }
 
-fn warm(root: &Path, generation: &str, path: &Path, disable_readahead: bool) -> Result<usize> {
+fn known_resident(file: &File, meta: &fs::Metadata, page: usize) -> Option<Vec<u8>> {
+    // Linux can report every page resident to callers who don't own the inode.
+    // Only trust the result on the caller-owned, read-only FUSE projection.
+    if meta.uid() != unsafe { libc::geteuid() }
+        || rustix::fs::fstatfs(file).ok()?.f_type != 0x6573_5546
+        || !rustix::fs::fstatvfs(file)
+            .ok()?
+            .f_flag
+            .contains(rustix::fs::StatVfsMountFlags::RDONLY)
+    {
+        return None;
+    }
+    mapped_pages(file, meta.len() as usize, page).ok()
+}
+
+fn read_range(file: &File, mut start: usize, end: usize, buffer: &mut [u8]) -> io::Result<()> {
+    while start < end {
+        let bytes = (end - start).min(buffer.len());
+        file.read_exact_at(&mut buffer[..bytes], start as u64)?;
+        start += bytes;
+    }
+    Ok(())
+}
+
+fn read_missing(
+    file: &File,
+    mut start: usize,
+    end: usize,
+    resident: &[u8],
+    page: usize,
+    buffer: &mut [u8],
+) -> io::Result<()> {
+    let first = start / page;
+    let last = (end - 1) / page;
+    for (offset, flag) in resident[first..=last].iter().enumerate() {
+        if flag & 1 != 0 {
+            let cached = (first + offset) * page;
+            read_range(file, start, cached, buffer)?;
+            start = (cached + page).min(end);
+        }
+    }
+    read_range(file, start, end, buffer)
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum WarmMode {
+    Buffered,
+    Exact,
+    Missing,
+}
+
+fn warm(root: &Path, generation: &str, path: &Path, mode: WarmMode) -> Result<usize> {
     let mut encoded = Vec::new();
     File::open(path)?
         .take(PROFILE_LIMIT + 1)
@@ -158,14 +209,16 @@ fn warm(root: &Path, generation: &str, path: &Path, disable_readahead: bool) -> 
     let mut buffer = vec![0; 128 << 10];
     for selection in profile.files {
         let file = artifact(root, &selection.path)?;
-        if disable_readahead {
+        if mode != WarmMode::Buffered {
             // The learned profile already includes the pages the kernel read ahead
             // for the compiler. A second round of speculative reads can exceed it.
             rustix::fs::fadvise(&file, 0, None, rustix::fs::Advice::Random)?;
         }
-        ensure!(
-            selection.size <= FILE_SIZE_LIMIT && file.metadata()?.len() == selection.size as u64
-        );
+        let meta = file.metadata()?;
+        ensure!(selection.size <= FILE_SIZE_LIMIT && meta.len() == selection.size as u64);
+        let resident = (mode == WarmMode::Missing)
+            .then(|| known_resident(&file, &meta, profile.page_size))
+            .flatten();
         let mut last_end = 0;
         for (start, len) in selection.spans {
             let end = start.checked_add(len).context("range overflow")?;
@@ -174,11 +227,10 @@ fn warm(root: &Path, generation: &str, path: &Path, disable_readahead: bool) -> 
                 "invalid range"
             );
             ensure!(len <= BYTE_BUDGET - copied, "profile exceeds budget");
-            let mut pos = start;
-            while pos < end {
-                let read = (end - pos).min(buffer.len());
-                file.read_exact_at(&mut buffer[..read], pos as u64)?;
-                pos += read;
+            if let Some(resident) = resident.as_deref() {
+                read_missing(&file, start, end, resident, profile.page_size, &mut buffer)?;
+            } else {
+                read_range(&file, start, end, &mut buffer)?;
             }
             copied += len;
             last_end = end;
@@ -191,7 +243,7 @@ fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().collect();
     ensure!(
         args.len() >= 4,
-        "use scan ROOT GENERATION or warm[-exact] ROOT GENERATION PROFILE"
+        "use scan ROOT GENERATION or warm|warm-exact|warm-missing ROOT GENERATION PROFILE"
     );
     let root = Path::new(&args[2]);
     let generation = args[3].to_str().context("invalid generation")?;
@@ -199,16 +251,13 @@ fn main() -> Result<()> {
         (Some("scan"), 4) => {
             serde_json::to_writer(io::stdout().lock(), &scan(root, generation.to_string())?)?
         }
-        (Some(command @ ("warm" | "warm-exact")), 5) => {
-            println!(
-                "{}",
-                warm(
-                    root,
-                    generation,
-                    Path::new(&args[4]),
-                    command == "warm-exact"
-                )?
-            )
+        (Some(command @ ("warm" | "warm-exact" | "warm-missing")), 5) => {
+            let mode = match command {
+                "warm-missing" => WarmMode::Missing,
+                "warm-exact" => WarmMode::Exact,
+                _ => WarmMode::Buffered,
+            };
+            println!("{}", warm(root, generation, Path::new(&args[4]), mode)?)
         }
         _ => bail!("invalid arguments"),
     }
