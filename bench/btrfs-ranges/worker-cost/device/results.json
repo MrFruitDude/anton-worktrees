@@ -1,0 +1,1389 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Fresh networkless QEMU/KVM Btrfs disk per arm; /sys/block/vdb/stat (512-byte sectors); fixture syncfs",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": {
+    "rc5": "096961d248a573a9ab6699cb38dd27043f178567911aa56dbf6152a48af43725",
+    "candidate": "a87a0be6bc571142f930d7ec5b08c02ba56910fcbf7f5ad63015d08f0e990b82"
+  },
+  "source_sha256": null,
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 384,
+    "bytes": 65536,
+    "worktrees": 3,
+    "pairs": 4,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "pair": 0,
+      "arm": "git",
+      "binary_sha256": "096961d248a573a9ab6699cb38dd27043f178567911aa56dbf6152a48af43725",
+      "initial_layout": "independent",
+      "checkout_sha256": [
+        "5be942a989a9665c5c9c0e6ef2cf06f37ca5c0bf5fa55d319f2a5f9ea667695a",
+        "17c235a4a1659f6d28cce5f1fc9a1980413edb238995550883e70b87bb50c1ed",
+        "7f29011d51cb741f1bd5e5fb224196902d99715bd13326e4b1af65c47eafc941",
+        "45800fb1864a0e448343bc197b323f7feafd2227210c52f9ed971531610c90b6"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1515520,
+          "write_ops": 32
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "before_sample_extent": [
+        [
+          154468352,
+          false
+        ],
+        [
+          206442496,
+          false
+        ],
+        [
+          231641088,
+          false
+        ],
+        [
+          256843776,
+          false
+        ]
+      ],
+      "after_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 25100288,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 25165824,
+            "files_checked": 384,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 4
+          },
+          "wall_ns": 176657555,
+          "child_user_seconds": 0.00985400000000003,
+          "child_system_seconds": 0.041441000000000006,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 138715136,
+            "write_ops": 2576
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 141848576,
+            "write_ops": 2807
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 3133440,
+            "write_ops": 231
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 50200576,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 50528256,
+            "files_checked": 768,
+            "limited": false,
+            "reindexed_worktrees": 2,
+            "status": "complete",
+            "worktrees": 4
+          },
+          "wall_ns": 132653841,
+          "child_user_seconds": 0.02264299999999997,
+          "child_system_seconds": 0.085781,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 141848576,
+            "write_ops": 2807
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143859712,
+            "write_ops": 2920
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 2011136,
+            "write_ops": 113
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 4
+          },
+          "wall_ns": 5280852,
+          "child_user_seconds": 0.0013579999999999703,
+          "child_system_seconds": 0.003705999999999987,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143859712,
+            "write_ops": 2920
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143859712,
+            "write_ops": 2920
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "edits": [
+        "file-0000",
+        "file-0001",
+        "file-0002"
+      ]
+    },
+    {
+      "pair": 0,
+      "arm": "strata",
+      "binary_sha256": "a87a0be6bc571142f930d7ec5b08c02ba56910fcbf7f5ad63015d08f0e990b82",
+      "initial_layout": "independent",
+      "checkout_sha256": [
+        "5be942a989a9665c5c9c0e6ef2cf06f37ca5c0bf5fa55d319f2a5f9ea667695a",
+        "17c235a4a1659f6d28cce5f1fc9a1980413edb238995550883e70b87bb50c1ed",
+        "7f29011d51cb741f1bd5e5fb224196902d99715bd13326e4b1af65c47eafc941",
+        "45800fb1864a0e448343bc197b323f7feafd2227210c52f9ed971531610c90b6"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1515520,
+          "write_ops": 32
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "before_sample_extent": [
+        [
+          154468352,
+          false
+        ],
+        [
+          206442496,
+          false
+        ],
+        [
+          231641088,
+          false
+        ],
+        [
+          256843776,
+          false
+        ]
+      ],
+      "after_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 25100288,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 25165824,
+            "files_checked": 384,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 4
+          },
+          "wall_ns": 190044754,
+          "child_user_seconds": 0.013996000000000008,
+          "child_system_seconds": 0.031331,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 138452992,
+            "write_ops": 2561
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 141651968,
+            "write_ops": 2796
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 3198976,
+            "write_ops": 235
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 50200576,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 50528256,
+            "files_checked": 768,
+            "limited": false,
+            "reindexed_worktrees": 2,
+            "status": "complete",
+            "worktrees": 4
+          },
+          "wall_ns": 95072339,
+          "child_user_seconds": 0.02227199999999996,
+          "child_system_seconds": 0.04313800000000001,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 141651968,
+            "write_ops": 2796
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143630336,
+            "write_ops": 2907
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 1978368,
+            "write_ops": 111
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 4
+          },
+          "wall_ns": 4962934,
+          "child_user_seconds": 0.0016639999999999988,
+          "child_system_seconds": 0.0030979999999999897,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143630336,
+            "write_ops": 2907
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143630336,
+            "write_ops": 2907
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "edits": [
+        "file-0000",
+        "file-0001",
+        "file-0002"
+      ]
+    },
+    {
+      "pair": 1,
+      "arm": "strata",
+      "binary_sha256": "a87a0be6bc571142f930d7ec5b08c02ba56910fcbf7f5ad63015d08f0e990b82",
+      "initial_layout": "independent",
+      "checkout_sha256": [
+        "5be942a989a9665c5c9c0e6ef2cf06f37ca5c0bf5fa55d319f2a5f9ea667695a",
+        "7f29011d51cb741f1bd5e5fb224196902d99715bd13326e4b1af65c47eafc941",
+        "45800fb1864a0e448343bc197b323f7feafd2227210c52f9ed971531610c90b6",
+        "7707f7f60d164cb97e1fd614240dbf1e8f270ddfa9a34702bbbef63bf11cae07"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1515520,
+          "write_ops": 32
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "before_sample_extent": [
+        [
+          154468352,
+          false
+        ],
+        [
+          206442496,
+          false
+        ],
+        [
+          231641088,
+          false
+        ],
+        [
+          256843776,
+          false
+        ]
+      ],
+      "after_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 25100288,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 25165824,
+            "files_checked": 384,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 4
+          },
+          "wall_ns": 256627151,
+          "child_user_seconds": 0.010665999999999953,
+          "child_system_seconds": 0.031023000000000023,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 138289152,
+            "write_ops": 2549
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 141520896,
+            "write_ops": 2786
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 3231744,
+            "write_ops": 237
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 50200576,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 50528256,
+            "files_checked": 768,
+            "limited": false,
+            "reindexed_worktrees": 2,
+            "status": "complete",
+            "worktrees": 4
+          },
+          "wall_ns": 102375608,
+          "child_user_seconds": 0.023400000000000087,
+          "child_system_seconds": 0.04032199999999997,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 141520896,
+            "write_ops": 2786
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143466496,
+            "write_ops": 2895
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 1945600,
+            "write_ops": 109
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 4
+          },
+          "wall_ns": 5329299,
+          "child_user_seconds": 0.0019919999999999938,
+          "child_system_seconds": 0.003045999999999993,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143466496,
+            "write_ops": 2895
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143466496,
+            "write_ops": 2895
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "edits": [
+        "file-0001",
+        "file-0002",
+        "file-0003"
+      ]
+    },
+    {
+      "pair": 1,
+      "arm": "git",
+      "binary_sha256": "096961d248a573a9ab6699cb38dd27043f178567911aa56dbf6152a48af43725",
+      "initial_layout": "independent",
+      "checkout_sha256": [
+        "5be942a989a9665c5c9c0e6ef2cf06f37ca5c0bf5fa55d319f2a5f9ea667695a",
+        "7f29011d51cb741f1bd5e5fb224196902d99715bd13326e4b1af65c47eafc941",
+        "45800fb1864a0e448343bc197b323f7feafd2227210c52f9ed971531610c90b6",
+        "7707f7f60d164cb97e1fd614240dbf1e8f270ddfa9a34702bbbef63bf11cae07"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1482752,
+          "write_ops": 30
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "before_sample_extent": [
+        [
+          154468352,
+          false
+        ],
+        [
+          206442496,
+          false
+        ],
+        [
+          231641088,
+          false
+        ],
+        [
+          256843776,
+          false
+        ]
+      ],
+      "after_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 25100288,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 25165824,
+            "files_checked": 384,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 4
+          },
+          "wall_ns": 155138680,
+          "child_user_seconds": 0.013322000000000056,
+          "child_system_seconds": 0.034642000000000006,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 138256384,
+            "write_ops": 2548
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 141455360,
+            "write_ops": 2783
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 3198976,
+            "write_ops": 235
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 50200576,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 50528256,
+            "files_checked": 768,
+            "limited": false,
+            "reindexed_worktrees": 2,
+            "status": "complete",
+            "worktrees": 4
+          },
+          "wall_ns": 105912918,
+          "child_user_seconds": 0.02573700000000001,
+          "child_system_seconds": 0.05117699999999997,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 141455360,
+            "write_ops": 2783
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143433728,
+            "write_ops": 2894
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 1978368,
+            "write_ops": 111
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 4
+          },
+          "wall_ns": 5249652,
+          "child_user_seconds": 0.0030369999999999564,
+          "child_system_seconds": 0.0019340000000000468,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143433728,
+            "write_ops": 2894
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 143433728,
+            "write_ops": 2894
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "edits": [
+        "file-0001",
+        "file-0002",
+        "file-0003"
+      ]
+    },
+    {
+      "pair": 2,
+      "arm": "git",
+      "binary_sha256": "096961d248a573a9ab6699cb38dd27043f178567911aa56dbf6152a48af43725",
+      "initial_layout": "reflinked",
+      "checkout_sha256": [
+        "5be942a989a9665c5c9c0e6ef2cf06f37ca5c0bf5fa55d319f2a5f9ea667695a",
+        "45800fb1864a0e448343bc197b323f7feafd2227210c52f9ed971531610c90b6",
+        "7707f7f60d164cb97e1fd614240dbf1e8f270ddfa9a34702bbbef63bf11cae07",
+        "b77c7244e8c9148581a7f01c049899f3df4a70356e5f8e0e0c008c4fe4b1aad3"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1482752,
+          "write_ops": 30
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "before_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "after_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 25100288,
+            "bytes_submitted": 4096,
+            "files_checked": 384,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 4
+          },
+          "wall_ns": 190577929,
+          "child_user_seconds": 0.018488999999999978,
+          "child_system_seconds": 0.021027000000000018,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 128188416,
+            "write_ops": 2422
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 130764800,
+            "write_ops": 2619
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 2576384,
+            "write_ops": 197
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 50200576,
+            "bytes_submitted": 20480,
+            "files_checked": 768,
+            "limited": false,
+            "reindexed_worktrees": 2,
+            "status": "complete",
+            "worktrees": 4
+          },
+          "wall_ns": 81873046,
+          "child_user_seconds": 0.025115,
+          "child_system_seconds": 0.03377399999999997,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 130764800,
+            "write_ops": 2619
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 131956736,
+            "write_ops": 2682
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 1191936,
+            "write_ops": 63
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 4
+          },
+          "wall_ns": 6836188,
+          "child_user_seconds": 0.002246999999999888,
+          "child_system_seconds": 0.0036490000000000133,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 131956736,
+            "write_ops": 2682
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 131956736,
+            "write_ops": 2682
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "edits": [
+        "file-0002",
+        "file-0003",
+        "file-0004"
+      ]
+    },
+    {
+      "pair": 2,
+      "arm": "strata",
+      "binary_sha256": "a87a0be6bc571142f930d7ec5b08c02ba56910fcbf7f5ad63015d08f0e990b82",
+      "initial_layout": "reflinked",
+      "checkout_sha256": [
+        "5be942a989a9665c5c9c0e6ef2cf06f37ca5c0bf5fa55d319f2a5f9ea667695a",
+        "45800fb1864a0e448343bc197b323f7feafd2227210c52f9ed971531610c90b6",
+        "7707f7f60d164cb97e1fd614240dbf1e8f270ddfa9a34702bbbef63bf11cae07",
+        "b77c7244e8c9148581a7f01c049899f3df4a70356e5f8e0e0c008c4fe4b1aad3"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1482752,
+          "write_ops": 30
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "before_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "after_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 25100288,
+            "bytes_submitted": 4096,
+            "files_checked": 384,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 4
+          },
+          "wall_ns": 195995429,
+          "child_user_seconds": 0.009692999999999952,
+          "child_system_seconds": 0.02553899999999998,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 128122880,
+            "write_ops": 2418
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 130699264,
+            "write_ops": 2615
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 2576384,
+            "write_ops": 197
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 50200576,
+            "bytes_submitted": 20480,
+            "files_checked": 768,
+            "limited": false,
+            "reindexed_worktrees": 2,
+            "status": "complete",
+            "worktrees": 4
+          },
+          "wall_ns": 75149762,
+          "child_user_seconds": 0.01680999999999999,
+          "child_system_seconds": 0.02777700000000005,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 130699264,
+            "write_ops": 2615
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 131891200,
+            "write_ops": 2678
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 1191936,
+            "write_ops": 63
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 4
+          },
+          "wall_ns": 6648322,
+          "child_user_seconds": 0.002734000000000014,
+          "child_system_seconds": 0.002494999999999914,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 131891200,
+            "write_ops": 2678
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 131891200,
+            "write_ops": 2678
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "edits": [
+        "file-0002",
+        "file-0003",
+        "file-0004"
+      ]
+    },
+    {
+      "pair": 3,
+      "arm": "strata",
+      "binary_sha256": "a87a0be6bc571142f930d7ec5b08c02ba56910fcbf7f5ad63015d08f0e990b82",
+      "initial_layout": "reflinked",
+      "checkout_sha256": [
+        "5be942a989a9665c5c9c0e6ef2cf06f37ca5c0bf5fa55d319f2a5f9ea667695a",
+        "7707f7f60d164cb97e1fd614240dbf1e8f270ddfa9a34702bbbef63bf11cae07",
+        "b77c7244e8c9148581a7f01c049899f3df4a70356e5f8e0e0c008c4fe4b1aad3",
+        "c97b8c6932c679e984f0f51a6fe35a13805f9c63514cadf1dbeaf994172ce9d9"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1515520,
+          "write_ops": 32
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "before_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "after_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 25100288,
+            "bytes_submitted": 4096,
+            "files_checked": 384,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 4
+          },
+          "wall_ns": 199370928,
+          "child_user_seconds": 0.008179000000000047,
+          "child_system_seconds": 0.028343000000000007,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 128155648,
+            "write_ops": 2417
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 130732032,
+            "write_ops": 2614
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 2576384,
+            "write_ops": 197
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 50200576,
+            "bytes_submitted": 20480,
+            "files_checked": 768,
+            "limited": false,
+            "reindexed_worktrees": 2,
+            "status": "complete",
+            "worktrees": 4
+          },
+          "wall_ns": 75231134,
+          "child_user_seconds": 0.018677999999999972,
+          "child_system_seconds": 0.028309999999999946,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 130732032,
+            "write_ops": 2614
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 131891200,
+            "write_ops": 2675
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 1159168,
+            "write_ops": 61
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 4
+          },
+          "wall_ns": 8126565,
+          "child_user_seconds": 0.001462999999999992,
+          "child_system_seconds": 0.004245000000000054,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 131891200,
+            "write_ops": 2675
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 131891200,
+            "write_ops": 2675
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "edits": [
+        "file-0003",
+        "file-0004",
+        "file-0005"
+      ]
+    },
+    {
+      "pair": 3,
+      "arm": "git",
+      "binary_sha256": "096961d248a573a9ab6699cb38dd27043f178567911aa56dbf6152a48af43725",
+      "initial_layout": "reflinked",
+      "checkout_sha256": [
+        "5be942a989a9665c5c9c0e6ef2cf06f37ca5c0bf5fa55d319f2a5f9ea667695a",
+        "7707f7f60d164cb97e1fd614240dbf1e8f270ddfa9a34702bbbef63bf11cae07",
+        "b77c7244e8c9148581a7f01c049899f3df4a70356e5f8e0e0c008c4fe4b1aad3",
+        "c97b8c6932c679e984f0f51a6fe35a13805f9c63514cadf1dbeaf994172ce9d9"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1482752,
+          "write_ops": 30
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "before_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "after_sample_extent": [
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ],
+        [
+          154468352,
+          true
+        ]
+      ],
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 25100288,
+            "bytes_submitted": 4096,
+            "files_checked": 384,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 4
+          },
+          "wall_ns": 397107219,
+          "child_user_seconds": 0.015001000000000042,
+          "child_system_seconds": 0.028802999999999912,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 128385024,
+            "write_ops": 2434
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 130994176,
+            "write_ops": 2633
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 2609152,
+            "write_ops": 199
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 50200576,
+            "bytes_submitted": 20480,
+            "files_checked": 768,
+            "limited": false,
+            "reindexed_worktrees": 2,
+            "status": "complete",
+            "worktrees": 4
+          },
+          "wall_ns": 255869553,
+          "child_user_seconds": 0.02562500000000001,
+          "child_system_seconds": 0.03241500000000008,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 130994176,
+            "write_ops": 2633
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 132153344,
+            "write_ops": 2694
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 1159168,
+            "write_ops": 61
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 4
+          },
+          "wall_ns": 9421170,
+          "child_user_seconds": 0.0010540000000001104,
+          "child_system_seconds": 0.004928999999999961,
+          "block_start": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 132153344,
+            "write_ops": 2694
+          },
+          "block_end": {
+            "read_bytes": 76726272,
+            "read_ops": 1167,
+            "write_bytes": 132153344,
+            "write_ops": 2694
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ],
+      "edits": [
+        "file-0003",
+        "file-0004",
+        "file-0005"
+      ]
+    }
+  ],
+  "arm_labels": {
+    "git": "rc5",
+    "strata": "candidate"
+  },
+  "orders": [
+    [
+      "git",
+      "strata"
+    ],
+    [
+      "strata",
+      "git"
+    ],
+    [
+      "git",
+      "strata"
+    ],
+    [
+      "strata",
+      "git"
+    ]
+  ],
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "status": "COMPLETE"
+}

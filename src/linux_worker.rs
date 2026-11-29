@@ -668,7 +668,13 @@ fn mappings(file: &File, size: u64) -> Option<Vec<Mapping>> {
 /// write. Skipped bytes are never counted as accepted/reclaimed, and every
 /// other range still goes through the kernel's atomic equality check.
 fn shared_ranges(source: &File, dest: &File, size: u64, block: u64) -> Vec<(u64, u64)> {
-    let (Some(source), Some(dest)) = (mappings(source, size), mappings(dest, size)) else {
+    // A new checkout normally owns its blocks. If none of its mappings are
+    // shared, inspecting the donor cannot find a range we can skip.
+    let Some(dest) = mappings(dest, size).filter(|map| map.iter().any(|extent| extent.shared))
+    else {
+        return Vec::new();
+    };
+    let Some(source) = mappings(source, size) else {
         return Vec::new();
     };
     let mut ranges: Vec<(u64, u64)> = Vec::new();
@@ -761,14 +767,14 @@ fn process(
         if (src.dev(), src.ino()) == (dst.dev(), dst.ino()) || src.size() != dst.size() {
             continue;
         }
-        let stamp = format!("{}:{}", identity(&src), identity(&dst));
+        let stamp = || format!("{}:{}", identity(&src), identity(&dst));
         let mut offset = if job.donor == Some(id) {
             // Older workers could pause an already shared span mid-block.
             job.offset / block * block
         } else {
             0
         };
-        if offset != 0 && job.stamp.as_deref() != Some(&stamp) {
+        if offset != 0 && job.stamp.as_deref() != Some(&stamp()) {
             offset = 0;
         }
         let shared = shared_ranges(&source, &dest, dst.size(), block);
@@ -786,7 +792,7 @@ fn process(
             if remaining_budget == 0 {
                 db.execute(
                     "UPDATE files SET donor=?,offset=?,stamp=? WHERE id=?",
-                    params![id, offset, stamp, job.id],
+                    params![id, offset, stamp(), job.id],
                 )?;
                 return Ok(false);
             }
@@ -817,7 +823,7 @@ fn process(
             if length == 0 {
                 db.execute(
                     "UPDATE files SET donor=?,offset=?,stamp=? WHERE id=?",
-                    params![id, offset, stamp, job.id],
+                    params![id, offset, stamp(), job.id],
                 )?;
                 return Ok(false);
             }
@@ -1089,13 +1095,16 @@ pub(crate) fn scan_with_location(
             },
         )?
         .collect::<rusqlite::Result<Vec<_>>>()?;
-    for job in jobs.iter().take(max_files) {
-        report.files_checked += 1;
-        if !process(&tx, &roots, job, &mut report, max_bytes, block)? {
-            report.limited = true;
-            break;
+    if !jobs.is_empty() {
+        let mut done = tx.prepare(&format!("{DONE} WHERE id=?"))?;
+        for job in jobs.iter().take(max_files) {
+            report.files_checked += 1;
+            if !process(&tx, &roots, job, &mut report, max_bytes, block)? {
+                report.limited = true;
+                break;
+            }
+            done.execute([job.id])?;
         }
-        tx.execute(&format!("{DONE} WHERE id=?"), [job.id])?;
     }
     report.limited |= jobs.len() > max_files;
     tx.commit()?;

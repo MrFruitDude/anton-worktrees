@@ -2,13 +2,13 @@
 
 <!-- README narrative drafted by Gemini 4 Neon (High). The alpha.5 and two-hop measurement paragraphs were written by Gemini 4 Neon via Google AI Studio. -->
 
-Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS. Applications read files directly. Edits allocate private blocks for the changed copy. The Rust release candidate is `v0.2.0-rc.5`.
+Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS. Applications read files directly. Edits allocate private blocks for the changed copy. The Rust release candidate is `v0.2.0-rc.6`.
 
 ![Space used by 40 edited worktrees](bench/figures/rust-worktree-storage.png)
 
 ## Install
 
-Download the archive for your Mac or Linux system and its matching `.sha256` file into an empty directory. [Six native builds](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.5)
+Download the archive for your Mac or Linux system and its matching `.sha256` file into an empty directory. [Six native builds](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.6)
 
 The storage preview adds source sharing on macOS and optional Cargo and Bun output sharing on Linux. [Download alpha.5](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.3.0-alpha.5) · [Measurements and installation checks](bench/results/package-alpha5/README.md)
 

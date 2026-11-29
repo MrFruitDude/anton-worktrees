@@ -1,0 +1,1407 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Fresh networkless QEMU/KVM Btrfs disk per arm; /sys/block/vdb/stat (512-byte sectors); fixture syncfs",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": {
+    "rc5": "096961d248a573a9ab6699cb38dd27043f178567911aa56dbf6152a48af43725",
+    "candidate": "a87a0be6bc571142f930d7ec5b08c02ba56910fcbf7f5ad63015d08f0e990b82"
+  },
+  "source_sha256": null,
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 6001,
+    "bytes": null,
+    "worktrees": 1,
+    "pairs": 4,
+    "seed": null,
+    "idle": null,
+    "archive_sha256": "d1818d3def42cad7f5086ea7735af937bbbf89a161a408faea3bb8cd142ea789",
+    "tree": "b9fd7825cf27b09c946322d8f54d52884813154b"
+  },
+  "runs": [
+    {
+      "pair": 0,
+      "arm": "git",
+      "binary_sha256": "096961d248a573a9ab6699cb38dd27043f178567911aa56dbf6152a48af43725",
+      "source_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "source_bytes": 114354961,
+      "edits": [
+        "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "apps/desktop/src/app/CodexAuthCallback.ts"
+      ],
+      "checkout_sha256": [
+        "e09c6e001845d8a0bf2f2fcb616be739eca4d6506063ed006c563bb0afeb40e5",
+        "439f3de652b365167d545fbb7199cccce7c0880d835d013477d60720c0510fd4"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1781760,
+          "write_ops": 50
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_status_sha256": "6500da53a492524498d5ce2880be720e648255af826f5f61755fde8eb08e82f5",
+      "index_sha256": "190a4c08acc2fe39e3c7a43e80e3e93b7a2340167dd3123069e0f7231a647d76",
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 41276520,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41276520,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 1122852808,
+          "wall_with_flush_ns": 1194712504,
+          "child_user_seconds": 0.13979199999999992,
+          "child_system_seconds": 0.24401399999999995,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 335990784,
+            "write_ops": 14556
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 347860992,
+            "write_ops": 15084
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11870208,
+            "write_ops": 528
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 41790233,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41790233,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 841100650,
+          "wall_with_flush_ns": 880614434,
+          "child_user_seconds": 0.059171000000000085,
+          "child_system_seconds": 0.21447800000000017,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 347860992,
+            "write_ops": 15084
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 354029568,
+            "write_ops": 15438
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 6168576,
+            "write_ops": 354
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 31282056,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 31282056,
+            "files_checked": 1904,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          },
+          "wall_ns": 563313809,
+          "wall_with_flush_ns": 602241548,
+          "child_user_seconds": 0.05390800000000029,
+          "child_system_seconds": 0.18310700000000013,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 354029568,
+            "write_ops": 15438
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359907328,
+            "write_ops": 15777
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5877760,
+            "write_ops": 339
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 2
+          },
+          "wall_ns": 12006147,
+          "wall_with_flush_ns": 12642258,
+          "child_user_seconds": 0.0006649999999996936,
+          "child_system_seconds": 0.005500999999999756,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359907328,
+            "write_ops": 15777
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359907328,
+            "write_ops": 15777
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ]
+    },
+    {
+      "pair": 0,
+      "arm": "strata",
+      "binary_sha256": "a87a0be6bc571142f930d7ec5b08c02ba56910fcbf7f5ad63015d08f0e990b82",
+      "source_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "source_bytes": 114354961,
+      "edits": [
+        "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "apps/desktop/src/app/CodexAuthCallback.ts"
+      ],
+      "checkout_sha256": [
+        "e09c6e001845d8a0bf2f2fcb616be739eca4d6506063ed006c563bb0afeb40e5",
+        "439f3de652b365167d545fbb7199cccce7c0880d835d013477d60720c0510fd4"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1716224,
+          "write_ops": 46
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_status_sha256": "6500da53a492524498d5ce2880be720e648255af826f5f61755fde8eb08e82f5",
+      "index_sha256": "190a4c08acc2fe39e3c7a43e80e3e93b7a2340167dd3123069e0f7231a647d76",
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 41276520,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41276520,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 568055764,
+          "wall_with_flush_ns": 595958891,
+          "child_user_seconds": 0.09402899999999992,
+          "child_system_seconds": 0.16037100000000004,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 334929920,
+            "write_ops": 14514
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 346570752,
+            "write_ops": 15028
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11640832,
+            "write_ops": 514
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 41790233,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41790233,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 226781657,
+          "wall_with_flush_ns": 256077545,
+          "child_user_seconds": 0.03808599999999984,
+          "child_system_seconds": 0.10825499999999977,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 346570752,
+            "write_ops": 15028
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 352608256,
+            "write_ops": 15374
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 6037504,
+            "write_ops": 346
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 31282056,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 31282056,
+            "files_checked": 1904,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          },
+          "wall_ns": 250561995,
+          "wall_with_flush_ns": 278801246,
+          "child_user_seconds": 0.03222800000000037,
+          "child_system_seconds": 0.11460300000000023,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 352608256,
+            "write_ops": 15374
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 358289408,
+            "write_ops": 15701
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5681152,
+            "write_ops": 327
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 2
+          },
+          "wall_ns": 6189482,
+          "wall_with_flush_ns": 6430706,
+          "child_user_seconds": 0.0009019999999999584,
+          "child_system_seconds": 0.004677000000000042,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 358289408,
+            "write_ops": 15701
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 358289408,
+            "write_ops": 15701
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "arm": "strata",
+      "binary_sha256": "a87a0be6bc571142f930d7ec5b08c02ba56910fcbf7f5ad63015d08f0e990b82",
+      "source_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "source_bytes": 114354961,
+      "edits": [
+        "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "apps/desktop/src/app/CodexAuthCallback.ts"
+      ],
+      "checkout_sha256": [
+        "e09c6e001845d8a0bf2f2fcb616be739eca4d6506063ed006c563bb0afeb40e5",
+        "439f3de652b365167d545fbb7199cccce7c0880d835d013477d60720c0510fd4"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1748992,
+          "write_ops": 48
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_status_sha256": "6500da53a492524498d5ce2880be720e648255af826f5f61755fde8eb08e82f5",
+      "index_sha256": "190a4c08acc2fe39e3c7a43e80e3e93b7a2340167dd3123069e0f7231a647d76",
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 41276520,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41276520,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 667321799,
+          "wall_with_flush_ns": 702612952,
+          "child_user_seconds": 0.08332500000000032,
+          "child_system_seconds": 0.162315,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 335761408,
+            "write_ops": 14529
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 347369472,
+            "write_ops": 15042
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11608064,
+            "write_ops": 513
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 41790233,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41790233,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 232419390,
+          "wall_with_flush_ns": 282381484,
+          "child_user_seconds": 0.03425199999999995,
+          "child_system_seconds": 0.10624400000000023,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 347369472,
+            "write_ops": 15042
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 353603584,
+            "write_ops": 15400
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 6234112,
+            "write_ops": 358
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 31282056,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 31282056,
+            "files_checked": 1904,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          },
+          "wall_ns": 233878225,
+          "wall_with_flush_ns": 257025992,
+          "child_user_seconds": 0.0378339999999997,
+          "child_system_seconds": 0.09564899999999987,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 353603584,
+            "write_ops": 15400
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359383040,
+            "write_ops": 15733
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5779456,
+            "write_ops": 333
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 2
+          },
+          "wall_ns": 4746042,
+          "wall_with_flush_ns": 4856169,
+          "child_user_seconds": 0.0,
+          "child_system_seconds": 0.004506000000000121,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359383040,
+            "write_ops": 15733
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359383040,
+            "write_ops": 15733
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "arm": "git",
+      "binary_sha256": "096961d248a573a9ab6699cb38dd27043f178567911aa56dbf6152a48af43725",
+      "source_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "source_bytes": 114354961,
+      "edits": [
+        "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "apps/desktop/src/app/CodexAuthCallback.ts"
+      ],
+      "checkout_sha256": [
+        "e09c6e001845d8a0bf2f2fcb616be739eca4d6506063ed006c563bb0afeb40e5",
+        "439f3de652b365167d545fbb7199cccce7c0880d835d013477d60720c0510fd4"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1748992,
+          "write_ops": 48
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_status_sha256": "6500da53a492524498d5ce2880be720e648255af826f5f61755fde8eb08e82f5",
+      "index_sha256": "190a4c08acc2fe39e3c7a43e80e3e93b7a2340167dd3123069e0f7231a647d76",
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 41276520,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41276520,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 513026023,
+          "wall_with_flush_ns": 552514766,
+          "child_user_seconds": 0.11653899999999995,
+          "child_system_seconds": 0.14640199999999992,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 335454208,
+            "write_ops": 14552
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 347029504,
+            "write_ops": 15062
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11575296,
+            "write_ops": 510
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 41790233,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41790233,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 283326981,
+          "wall_with_flush_ns": 343724701,
+          "child_user_seconds": 0.05601400000000023,
+          "child_system_seconds": 0.13571500000000003,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 347029504,
+            "write_ops": 15062
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 353099776,
+            "write_ops": 15410
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 6070272,
+            "write_ops": 348
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 31282056,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 31282056,
+            "files_checked": 1904,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          },
+          "wall_ns": 301424988,
+          "wall_with_flush_ns": 331764511,
+          "child_user_seconds": 0.04549000000000003,
+          "child_system_seconds": 0.147289,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 353099776,
+            "write_ops": 15410
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 358879232,
+            "write_ops": 15743
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5779456,
+            "write_ops": 333
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 2
+          },
+          "wall_ns": 5172543,
+          "wall_with_flush_ns": 5297867,
+          "child_user_seconds": 0.001878999999999742,
+          "child_system_seconds": 0.002982999999999958,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 358879232,
+            "write_ops": 15743
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 358879232,
+            "write_ops": 15743
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "arm": "git",
+      "binary_sha256": "096961d248a573a9ab6699cb38dd27043f178567911aa56dbf6152a48af43725",
+      "source_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "source_bytes": 114354961,
+      "edits": [
+        "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "apps/desktop/src/app/CodexAuthCallback.ts"
+      ],
+      "checkout_sha256": [
+        "e09c6e001845d8a0bf2f2fcb616be739eca4d6506063ed006c563bb0afeb40e5",
+        "439f3de652b365167d545fbb7199cccce7c0880d835d013477d60720c0510fd4"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1814528,
+          "write_ops": 52
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_status_sha256": "6500da53a492524498d5ce2880be720e648255af826f5f61755fde8eb08e82f5",
+      "index_sha256": "190a4c08acc2fe39e3c7a43e80e3e93b7a2340167dd3123069e0f7231a647d76",
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 41276520,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41276520,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 519563981,
+          "wall_with_flush_ns": 548706378,
+          "child_user_seconds": 0.11025700000000027,
+          "child_system_seconds": 0.16615800000000003,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 335323136,
+            "write_ops": 14534
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 346865664,
+            "write_ops": 15042
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11542528,
+            "write_ops": 508
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 41790233,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41790233,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 223524729,
+          "wall_with_flush_ns": 253069966,
+          "child_user_seconds": 0.05168999999999979,
+          "child_system_seconds": 0.12346400000000002,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 346865664,
+            "write_ops": 15042
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 353263616,
+            "write_ops": 15410
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 6397952,
+            "write_ops": 368
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 31282056,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 31282056,
+            "files_checked": 1904,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          },
+          "wall_ns": 198054017,
+          "wall_with_flush_ns": 228817902,
+          "child_user_seconds": 0.051539,
+          "child_system_seconds": 0.10375900000000016,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 353263616,
+            "write_ops": 15410
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359043072,
+            "write_ops": 15743
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5779456,
+            "write_ops": 333
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 2
+          },
+          "wall_ns": 4617717,
+          "wall_with_flush_ns": 4732677,
+          "child_user_seconds": 0.0022519999999999207,
+          "child_system_seconds": 0.002177999999999791,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359043072,
+            "write_ops": 15743
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359043072,
+            "write_ops": 15743
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "arm": "strata",
+      "binary_sha256": "a87a0be6bc571142f930d7ec5b08c02ba56910fcbf7f5ad63015d08f0e990b82",
+      "source_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "source_bytes": 114354961,
+      "edits": [
+        "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "apps/desktop/src/app/CodexAuthCallback.ts"
+      ],
+      "checkout_sha256": [
+        "e09c6e001845d8a0bf2f2fcb616be739eca4d6506063ed006c563bb0afeb40e5",
+        "439f3de652b365167d545fbb7199cccce7c0880d835d013477d60720c0510fd4"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1880064,
+          "write_ops": 56
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_status_sha256": "6500da53a492524498d5ce2880be720e648255af826f5f61755fde8eb08e82f5",
+      "index_sha256": "190a4c08acc2fe39e3c7a43e80e3e93b7a2340167dd3123069e0f7231a647d76",
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 41276520,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41276520,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 531204243,
+          "wall_with_flush_ns": 562297179,
+          "child_user_seconds": 0.13357799999999997,
+          "child_system_seconds": 0.22516800000000003,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 335224832,
+            "write_ops": 14518
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 346669056,
+            "write_ops": 15020
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11444224,
+            "write_ops": 502
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 41790233,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41790233,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 202601022,
+          "wall_with_flush_ns": 228903427,
+          "child_user_seconds": 0.040941000000000116,
+          "child_system_seconds": 0.11799000000000004,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 346669056,
+            "write_ops": 15020
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 352935936,
+            "write_ops": 15380
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 6266880,
+            "write_ops": 360
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 31282056,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 31282056,
+            "files_checked": 1904,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          },
+          "wall_ns": 197363860,
+          "wall_with_flush_ns": 224709768,
+          "child_user_seconds": 0.027787000000000006,
+          "child_system_seconds": 0.114792,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 352935936,
+            "write_ops": 15380
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 358715392,
+            "write_ops": 15713
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5779456,
+            "write_ops": 333
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 2
+          },
+          "wall_ns": 5131973,
+          "wall_with_flush_ns": 5309710,
+          "child_user_seconds": 0.0019079999999997987,
+          "child_system_seconds": 0.002909999999999968,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 358715392,
+            "write_ops": 15713
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 358715392,
+            "write_ops": 15713
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "arm": "strata",
+      "binary_sha256": "a87a0be6bc571142f930d7ec5b08c02ba56910fcbf7f5ad63015d08f0e990b82",
+      "source_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "source_bytes": 114354961,
+      "edits": [
+        "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "apps/desktop/src/app/CodexAuthCallback.ts"
+      ],
+      "checkout_sha256": [
+        "e09c6e001845d8a0bf2f2fcb616be739eca4d6506063ed006c563bb0afeb40e5",
+        "439f3de652b365167d545fbb7199cccce7c0880d835d013477d60720c0510fd4"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1847296,
+          "write_ops": 54
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_status_sha256": "6500da53a492524498d5ce2880be720e648255af826f5f61755fde8eb08e82f5",
+      "index_sha256": "190a4c08acc2fe39e3c7a43e80e3e93b7a2340167dd3123069e0f7231a647d76",
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 41276520,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41276520,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 405857160,
+          "wall_with_flush_ns": 435892010,
+          "child_user_seconds": 0.08566299999999982,
+          "child_system_seconds": 0.12191599999999991,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 335958016,
+            "write_ops": 14548
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 347828224,
+            "write_ops": 15076
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11870208,
+            "write_ops": 528
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 41790233,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41790233,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 176140318,
+          "wall_with_flush_ns": 206259114,
+          "child_user_seconds": 0.0427820000000001,
+          "child_system_seconds": 0.08823500000000006,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 347828224,
+            "write_ops": 15076
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 354095104,
+            "write_ops": 15436
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 6266880,
+            "write_ops": 360
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 31282056,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 31282056,
+            "files_checked": 1904,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          },
+          "wall_ns": 172399038,
+          "wall_with_flush_ns": 200134370,
+          "child_user_seconds": 0.03567500000000012,
+          "child_system_seconds": 0.08670200000000006,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 354095104,
+            "write_ops": 15436
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359907328,
+            "write_ops": 15771
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5812224,
+            "write_ops": 335
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 2
+          },
+          "wall_ns": 6669355,
+          "wall_with_flush_ns": 6823734,
+          "child_user_seconds": 0.003699000000000119,
+          "child_system_seconds": 0.001282999999999923,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359907328,
+            "write_ops": 15771
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359907328,
+            "write_ops": 15771
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "arm": "git",
+      "binary_sha256": "096961d248a573a9ab6699cb38dd27043f178567911aa56dbf6152a48af43725",
+      "source_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "source_bytes": 114354961,
+      "edits": [
+        "apps/desktop/src/app/CodexAuthCallback.test.ts",
+        "apps/desktop/src/app/CodexAuthCallback.ts"
+      ],
+      "checkout_sha256": [
+        "e09c6e001845d8a0bf2f2fcb616be739eca4d6506063ed006c563bb0afeb40e5",
+        "439f3de652b365167d545fbb7199cccce7c0880d835d013477d60720c0510fd4"
+      ],
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1912832,
+          "write_ops": 58
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "git_status_sha256": "6500da53a492524498d5ce2880be720e648255af826f5f61755fde8eb08e82f5",
+      "index_sha256": "190a4c08acc2fe39e3c7a43e80e3e93b7a2340167dd3123069e0f7231a647d76",
+      "phases": [
+        {
+          "report": {
+            "bytes_accepted": 41276520,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41276520,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 2,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 561052528,
+          "wall_with_flush_ns": 590290912,
+          "child_user_seconds": 0.11474800000000007,
+          "child_system_seconds": 0.1594,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 335880192,
+            "write_ops": 14572
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 347422720,
+            "write_ops": 15080
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 11542528,
+            "write_ops": 508
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 41790233,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 41790233,
+            "files_checked": 2048,
+            "limited": true,
+            "reindexed_worktrees": 0,
+            "status": "limited",
+            "worktrees": 2
+          },
+          "wall_ns": 238109805,
+          "wall_with_flush_ns": 266839011,
+          "child_user_seconds": 0.06228699999999998,
+          "child_system_seconds": 0.11675799999999992,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 347422720,
+            "write_ops": 15080
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 353492992,
+            "write_ops": 15428
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 6070272,
+            "write_ops": 348
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 31282056,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 31282056,
+            "files_checked": 1904,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "complete",
+            "worktrees": 2
+          },
+          "wall_ns": 240713301,
+          "wall_with_flush_ns": 283451397,
+          "child_user_seconds": 0.06931399999999988,
+          "child_system_seconds": 0.11527700000000007,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 353492992,
+            "write_ops": 15428
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359403520,
+            "write_ops": 15769
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5910528,
+            "write_ops": 341
+          }
+        },
+        {
+          "report": {
+            "bytes_accepted": 0,
+            "bytes_skipped_mapped_shared": 0,
+            "bytes_submitted": 0,
+            "files_checked": 0,
+            "limited": false,
+            "reindexed_worktrees": 0,
+            "status": "idle",
+            "worktrees": 2
+          },
+          "wall_ns": 4940604,
+          "wall_with_flush_ns": 5061274,
+          "child_user_seconds": 0.0023050000000002235,
+          "child_system_seconds": 0.0023820000000001063,
+          "block_start": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359403520,
+            "write_ops": 15769
+          },
+          "block_end": {
+            "read_bytes": 1228800,
+            "read_ops": 15,
+            "write_bytes": 359403520,
+            "write_ops": 15769
+          },
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 0,
+            "write_ops": 0
+          }
+        }
+      ]
+    }
+  ],
+  "arm_labels": {
+    "git": "rc5",
+    "strata": "candidate"
+  },
+  "orders": [
+    [
+      "git",
+      "strata"
+    ],
+    [
+      "strata",
+      "git"
+    ],
+    [
+      "git",
+      "strata"
+    ],
+    [
+      "strata",
+      "git"
+    ]
+  ],
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "status": "COMPLETE"
+}
