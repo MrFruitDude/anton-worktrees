@@ -1,6 +1,6 @@
 # Anton Worktrees
 
-<!-- README narrative drafted by Gemini 4 Neon (High). Benchmark values were updated from the exact RC2 qualification record. -->
+<!-- README narrative drafted by Gemini 4 Neon (High). The alpha.5 compatibility and measurement paragraphs were written by Gemini 4 Neon via Google AI Studio. -->
 
 Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs and APFS. Applications read files directly. Edits allocate private blocks for the changed copy. The Rust release candidate is `v0.2.0-rc.4`.
 
@@ -36,7 +36,9 @@ anton-worktrees warm
 
 ## Compatibility and uninstall
 
-Git owns branches, refs, indexes, and registration. Stock Git handles misses, checkout/index/ref hooks, custom `core.hooksPath`, `-b`, submodules, sparse seeded checkouts, filters, external attributes, and unsupported settings (`STRATA_BYPASS=1` forces Git). Seeded indexes start blank so first status verifies content ([Index](bench/results/index-compatibility.md)). Ignored outputs, untracked files, and separate clones stay out of scope.
+Git owns branches, refs, indexes, and registration. Stock Git handles misses, checkout/index/ref hooks, custom `core.hooksPath`, `-b`, submodules, sparse seeded checkouts, filters, external attributes, and unsupported settings (`STRATA_BYPASS=1` forces Git). Seeded indexes start blank so first status verifies content ([Index](bench/results/index-compatibility.md)).
+
+By default, Anton Worktrees operates on tracked files, while ordinary unrelated untracked files and separate clones stay out of scope. Alpha.5 adds opt-in support for selected ignored Cargo and Bun build outputs on Linux Btrfs. See [Preview setup](https://github.com/MrFruitDude/anton-worktrees/blob/v0.3.0-alpha.5/docs/experimental-cargo.md).
 
 ```sh
 anton-worktrees clear-seeds
@@ -46,6 +48,8 @@ anton-worktrees uninstall
 Existing worktrees stay usable.
 
 ## Benchmarks
+
+In release measurements, twelve Btrfs worktrees dominated by identical compiled Rust dependencies retained 246.1 MB stock vs 22.3 MB with the worker (11.02×), with about 8% more device writes. On a separate 128 MiB binary fixture, prepared CLI create dropped from 277 to 42 ms, while create + first status went from 982 to 1,426 ms. Runs also recorded 96 successful warm T3 thread opens with mixed latency. See [Alpha.5 measurements](bench/results/package-alpha5/README.md).
 
 ![Earlier RC1 comparison on the public T3 server corpus](bench/figures/t3-native-cache.png)
 
