@@ -1,0 +1,35 @@
+name: Linux checkpoint
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bench/cargo-outputs/mixed/chunks/upper-checkpoint/**'
+      - 'bench/cargo-outputs/mixed/chunks/demo/**'
+      - 'bench/cargo-outputs/mixed/chunks/portable/**'
+      - 'bench/cargo-outputs/mixed/chunks/two-hop/**'
+      - 'bench/cargo-outputs/mixed/chunks/mount/**'
+      - 'bench/cargo-outputs/mixed/chunks/capacity/compare.py'
+      - '.github/workflows/checkpoint.yml'
+  pull_request:
+    paths:
+      - 'bench/cargo-outputs/mixed/chunks/**'
+      - '.github/workflows/checkpoint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reopen:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check checkpoint formats and archive references
+        run: cargo test --release --locked --manifest-path bench/cargo-outputs/mixed/chunks/upper-checkpoint/Cargo.toml
+      - name: Reopen two real worktrees through FUSE and OverlayFS
+        run: |
+          command -v fusermount3 >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y fuse3; }
+          test -c /dev/fuse || sudo modprobe fuse
+          sh bench/cargo-outputs/mixed/chunks/demo/run.sh
