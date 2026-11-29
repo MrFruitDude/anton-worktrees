@@ -16,6 +16,8 @@ A bounded search for Git replacement refs reduced median checkout on a 100,000-t
 
 Two-worker APFS metadata preparation reduced standalone checkout of 6,001 public T3 files from 340 to 281 ms across six pairs. Median packaged T3 creation remained about 1.59 s for both Anton variants and 0.28 s with T3’s cache. Git detected all 24 preserved-timestamp edits on the experimental path. This change remains a research patch. [CLI, packaged T3 and edit controls](bench/checkout-parallel-apfs/README.md)
 
+On eight Linux worktrees, a Rust experiment grouped eight Btrfs destinations per kernel call. Calls fell from 256 to 32 and median CPU fell 15.6%. Median elapsed time rose from 15.71 to 17.58 ms. All widths reached the same 4.125 MiB of distinct file data from 36 MiB and preserved the local edit. Production queue behavior remains unmeasured. [Btrfs grouping experiment](bench/btrfs-ranges/multiple-destinations/README.md)
+
 ## Requirements
 
 | Requirement | Evidence or remaining work |
