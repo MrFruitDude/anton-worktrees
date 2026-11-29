@@ -1,0 +1,210 @@
+{
+  "platform": "Darwin",
+  "machine": "arm64",
+  "kernel": "27.0.0",
+  "versions": {
+    "alpha1": "anton-archive 0.1.0-alpha.1",
+    "ordinary": "anton-archive 0.1.0-alpha.2"
+  },
+  "binary_sha256": {
+    "alpha1": "54e73754bf33304c3a181a54f19155038f16eb47289543e757cc2e7e54ada0d2",
+    "ordinary": "4e08fa5ead6f460dfffb51fdd87a0a9f3fda4623f8f9183348d97b25ece6b5cb"
+  },
+  "pinned_cpu": null,
+  "cases": {
+    "v3": {
+      "archive_sha256": "a5e445d0f875e8f5b5ef721164a2e27f970a89841c6aba93e11c77af5b038ac6",
+      "archive_bytes": 2641767,
+      "expected": {
+        "files_verified": 194,
+        "recipes_verified": 97
+      },
+      "default_vs_alpha1": [
+        [
+          {
+            "arm": "alpha1",
+            "wall_s": 0.6029195420000002,
+            "cpu_s": 0.59,
+            "user_s": 0.58,
+            "system_s": 0.01,
+            "peak_rss_kib": 2832,
+            "block_input_operations": 0
+          },
+          {
+            "arm": "ordinary",
+            "wall_s": 0.602722875,
+            "cpu_s": 0.59,
+            "user_s": 0.58,
+            "system_s": 0.01,
+            "peak_rss_kib": 2880,
+            "block_input_operations": 0
+          }
+        ],
+        [
+          {
+            "arm": "ordinary",
+            "wall_s": 0.6031136250000002,
+            "cpu_s": 0.59,
+            "user_s": 0.58,
+            "system_s": 0.01,
+            "peak_rss_kib": 2832,
+            "block_input_operations": 0
+          },
+          {
+            "arm": "alpha1",
+            "wall_s": 0.6057194580000003,
+            "cpu_s": 0.59,
+            "user_s": 0.58,
+            "system_s": 0.01,
+            "peak_rss_kib": 2832,
+            "block_input_operations": 0
+          }
+        ]
+      ],
+      "cache_vs_default": [
+        [
+          {
+            "arm": "ordinary",
+            "wall_s": 0.6029667500000002,
+            "cpu_s": 0.59,
+            "user_s": 0.58,
+            "system_s": 0.01,
+            "peak_rss_kib": 2848,
+            "block_input_operations": 0
+          },
+          {
+            "arm": "cache",
+            "wall_s": 0.5952579999999994,
+            "cpu_s": 0.58,
+            "user_s": 0.58,
+            "system_s": 0.0,
+            "peak_rss_kib": 5056,
+            "block_input_operations": 0
+          }
+        ],
+        [
+          {
+            "arm": "cache",
+            "wall_s": 0.5919377920000004,
+            "cpu_s": 0.58,
+            "user_s": 0.58,
+            "system_s": 0.0,
+            "peak_rss_kib": 5088,
+            "block_input_operations": 0
+          },
+          {
+            "arm": "ordinary",
+            "wall_s": 0.6029586670000002,
+            "cpu_s": 0.59,
+            "user_s": 0.58,
+            "system_s": 0.01,
+            "peak_rss_kib": 2848,
+            "block_input_operations": 0
+          }
+        ]
+      ],
+      "rejected_corruption": {
+        "alpha1": "checksum mismatch",
+        "ordinary": "checksum mismatch",
+        "cache": "checksum mismatch"
+      }
+    },
+    "v5": {
+      "archive_sha256": "ef2c52eed5e9b9dbb33b67e948bf397aa72afbd7f9efa3359a7cd3ffa580c85d",
+      "archive_bytes": 2648145,
+      "expected": {
+        "files_verified": 196,
+        "recipes_verified": 98
+      },
+      "default_vs_alpha1": [
+        [
+          {
+            "arm": "alpha1",
+            "wall_s": 0.6162421659999993,
+            "cpu_s": 0.6,
+            "user_s": 0.59,
+            "system_s": 0.01,
+            "peak_rss_kib": 2848,
+            "block_input_operations": 0
+          },
+          {
+            "arm": "ordinary",
+            "wall_s": 0.6171293339999995,
+            "cpu_s": 0.6,
+            "user_s": 0.59,
+            "system_s": 0.01,
+            "peak_rss_kib": 2880,
+            "block_input_operations": 0
+          }
+        ],
+        [
+          {
+            "arm": "ordinary",
+            "wall_s": 0.6199414579999996,
+            "cpu_s": 0.61,
+            "user_s": 0.6,
+            "system_s": 0.01,
+            "peak_rss_kib": 2896,
+            "block_input_operations": 0
+          },
+          {
+            "arm": "alpha1",
+            "wall_s": 0.6426002080000011,
+            "cpu_s": 0.63,
+            "user_s": 0.62,
+            "system_s": 0.01,
+            "peak_rss_kib": 2832,
+            "block_input_operations": 0
+          }
+        ]
+      ],
+      "cache_vs_default": [
+        [
+          {
+            "arm": "ordinary",
+            "wall_s": 0.6351417920000006,
+            "cpu_s": 0.62,
+            "user_s": 0.61,
+            "system_s": 0.01,
+            "peak_rss_kib": 2864,
+            "block_input_operations": 0
+          },
+          {
+            "arm": "cache",
+            "wall_s": 0.5982884999999989,
+            "cpu_s": 0.59,
+            "user_s": 0.59,
+            "system_s": 0.0,
+            "peak_rss_kib": 6096,
+            "block_input_operations": 0
+          }
+        ],
+        [
+          {
+            "arm": "cache",
+            "wall_s": 0.597786417,
+            "cpu_s": 0.59,
+            "user_s": 0.59,
+            "system_s": 0.0,
+            "peak_rss_kib": 6128,
+            "block_input_operations": 0
+          },
+          {
+            "arm": "ordinary",
+            "wall_s": 0.6203573329999994,
+            "cpu_s": 0.61,
+            "user_s": 0.6,
+            "system_s": 0.01,
+            "peak_rss_kib": 2896,
+            "block_input_operations": 0
+          }
+        ]
+      ],
+      "rejected_corruption": {
+        "alpha1": "checksum mismatch",
+        "ordinary": "checksum mismatch",
+        "cache": "checksum mismatch"
+      }
+    }
+  }
+}
