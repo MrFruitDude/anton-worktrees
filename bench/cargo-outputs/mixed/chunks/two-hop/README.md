@@ -2,6 +2,8 @@
 
 Twelve Git worktrees held 1,480 Rust build artifacts from the mixed corpus. Each tree had its own writable Cargo output directory. Allowing a compressed block to reference an earlier block that itself uses a reference brought the archive file down to **77,833,562 bytes** from 88,266,513. All 1,480 complete files and 1,024 independent byte ranges matched the originals.
 
+To try it on Linux, run the self-contained [two-worktree demo](../demo/README.md). It builds the Rust tools, edits a file, checkpoints it, and reopens both worktrees in temporary storage.
+
 | Btrfs occupied space | Native files | Archive and writable layers | Reduction |
 | --- | ---: | ---: | ---: |
 | Fresh worktrees | 850.74 MB | 76.28 MB | 11.15× |
