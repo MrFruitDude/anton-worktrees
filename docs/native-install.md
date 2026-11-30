@@ -4,6 +4,8 @@ Anton Worktrees installs one Rust executable under both `anton-worktrees` and th
 
 ## Install or upgrade
 
+Homebrew users can install a package that selects the appropriate release archive and verifies its checksum. [Homebrew installation](homebrew.md)
+
 Download the archive and matching `.sha256` for your system. On older Linux distributions, choose the static musl build. The RC7 x86-64 musl binary started on Debian with glibc 2.31 and 2.36. The x86-64 GNU build requires glibc 2.34 and started on 2.36. The ARM64 GNU build declares a glibc 2.39 requirement. [RC7 packages](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.7) · [Six package checksums](../bench/btrfs-ranges/worker-cost/installed-git/release-assets.json) · [Linux startup checks](../bench/btrfs-ranges/worker-cost/installed-git/linux-startup.json)
 
 | System | Archive target |

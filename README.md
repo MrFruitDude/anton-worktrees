@@ -8,7 +8,15 @@ Anton Worktrees lets ordinary, writable Git worktrees share disk blocks on Btrfs
 
 ## Install
 
-Download the archive for your Mac or Linux system and its matching `.sha256` file into an empty directory. [Six native builds](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.7)
+With Homebrew on macOS or Linux, install the CLI and start per-user maintenance. [Homebrew setup and upgrades](docs/homebrew.md)
+
+```sh
+brew tap mrfruitdude/anton-worktrees https://github.com/MrFruitDude/anton-worktrees.git
+brew install mrfruitdude/anton-worktrees/anton-worktrees
+"$(brew --prefix mrfruitdude/anton-worktrees/anton-worktrees)/bin/anton-worktrees" install
+```
+
+For a direct install, download the archive for your Mac or Linux system and its matching `.sha256` file into an empty directory. [Six native builds](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.2.0-rc.7)
 
 The storage preview adds source sharing on macOS and optional Cargo and Bun output sharing on Linux. [Download alpha.5](https://github.com/MrFruitDude/anton-worktrees/releases/tag/v0.3.0-alpha.5) · [Measurements and installation checks](bench/results/package-alpha5/README.md)
 
