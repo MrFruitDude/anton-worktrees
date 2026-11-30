@@ -112,7 +112,8 @@ def trial(arm, copies):
     print(f"{arm}: source ready", file=sys.stderr, flush=True)
     pack_phases = {}
     costs["build_strict_packs"], (packs, spans, chosen_paths) = timed(
-        lambda: packed_layout(root, repo, env, choices if arm == "aligned" else [], paths, pack_phases))
+        lambda: packed_layout(root, repo, env, choices if arm in ("aligned", "clone-layout") else [], paths, pack_phases,
+                              preserve_inode=Path("/bench/preserve-inode").exists(), clone_layout=arm == "clone-layout"))
     pack_files = {path for pack in packs for path in (pack, pack.with_suffix(".idx"))}
     packdir = repo / ".git/objects/pack"
     for extra in packdir.iterdir():
@@ -129,13 +130,15 @@ def trial(arm, copies):
                                                  for path in linked])
     snapshots["before_sharing"] = counters(root)
     print(f"{arm}: checkouts ready", file=sys.stderr, flush=True)
-    if spans:
+    if arm == "clone-layout":
+        share = dict(cloned_at_pack_creation=sum(s[3] for s in spans))
+    elif spans:
         costs["pack_compare_and_share"], share = timed(lambda: pack_dedupe(packs[0], spans, chosen_paths))
     else:
         share = dict(attempted_bytes=0, shared_logical_bytes=0, errors={})
     snapshots["after_pack_sharing"] = counters(root)
     cloned = inline = 0
-    if arm in {"shared", "aligned"}:
+    if arm in {"shared", "aligned", "clone-layout"}:
         regular = [name for mode, _, name in paths if mode != "120000"]
         costs["reflink_worktrees"], (cloned, inline) = timed(lambda: clone_worktrees(repo, linked, regular))
     snapshots["retained"] = counters(root)
@@ -196,7 +199,8 @@ def host():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--worktrees", type=int, choices=(4, 12), default=4)
     parser.add_argument("--reverse", action="store_true")
-    parser.add_argument("--only", choices=ARMS)
+    parser.add_argument("--only", choices=(*ARMS, "clone-layout"))
+    parser.add_argument("--compare-direction", action="store_true")
     args = parser.parse_args()
     assert not args.output.exists() and cap.sha(args.bundle) == BUNDLE_SHA
     assert json.loads(args.inventory.read_text())["git_tree"] == TREE
@@ -206,14 +210,17 @@ def host():
     args.files, args.bytes, args.pairs, args.seed, args.idle = 6001, None, 1, None, None
     args.source_sha256 = BUNDLE_SHA
     create_disk, describe, run = device.create_disk, device.metadata, subprocess.run
-    arm_order = (args.only,) if args.only else (ARMS[::-1] if args.reverse else ARMS)
+    routes = ("shared", "aligned", "clone-layout") if args.compare_direction else ARMS
+    arm_order = (args.only,) if args.only else (routes[::-1] if args.reverse else routes)
 
     def stage(image, size, *format_options):
         if image.name == "root.ext4":
             root = Path(format_options[-1])
             shutil.copy2(__file__, root / "bench/full.py")
-            for relative in ("capacity.py", "public-corpus/corpus_capacity.py", "public-corpus/inventory.py"):
+            for relative in ("capacity.py", "public-corpus/corpus_capacity.py", "public-corpus/inventory.py", "public-corpus/tail.py"):
                 shutil.copy2(HERE.parents[1] / relative, root / "bench")
+            if args.compare_direction or args.only == "clone-layout":
+                (root / "bench/preserve-inode").touch()
             shutil.copy2(args.bundle, root / "fixture.bundle")
             shutil.copy2(args.inventory, root / "inventory.json")
             (root / "linked-count").write_text(str(args.worktrees))

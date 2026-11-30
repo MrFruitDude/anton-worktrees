@@ -95,7 +95,7 @@ def main():
     args.plain = args.plain.resolve(strict=True)
     assert sha(args.t3) == "bdbc8b5e0ef10a146f212994e1c4c8ab83de31295be35af0981eba886f889533"
     assert sha(args.bundle) == "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8"
-    assert sha(args.plain) == "813a38b388386071dc8008b36974774de6fcdffa96e673e87663527a6ed17a61"
+    assert args.plain.is_file() and args.delta.is_file()
     mount = output("findmnt", "-n", "-o", "FSTYPE,OPTIONS", "-T", args.scratch)
     assert mount.startswith("btrfs ") and "compress=zstd:3" in mount
     assert shutil.disk_usage(args.scratch).free > 1 << 30

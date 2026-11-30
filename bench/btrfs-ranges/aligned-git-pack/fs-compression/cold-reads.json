@@ -1,0 +1,1405 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Fresh networkless QEMU/KVM Btrfs disk per arm; /sys/block/vdb/stat (512-byte sectors); fixture syncfs",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": "8333e1cf21634240aa2eaa2e24b11cef874df8576ab8585cca853f0cd3e35a3c",
+  "source_sha256": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 8,
+    "bytes": null,
+    "worktrees": 12,
+    "pairs": 2,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "arm": "stock",
+      "empty": {
+        "used": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 172032
+      },
+      "files": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "size": 2338471,
+          "source_path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "size": 1051363,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "size": 692581,
+          "source_path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "size": 691989,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "size": 579102,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "size": 576443,
+          "source_path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "size": 545450,
+          "source_path": "packages/provider-acp/src/server/adapter.ts",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "size": 540766,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      },
+      "phases": {
+        "pack": {
+          "wall_ms": 377.902806,
+          "cpu_ms": 370.104
+        },
+        "index_install": {
+          "wall_ms": 83.854982,
+          "cpu_ms": 47.401999999999944
+        },
+        "native_creates": {
+          "wall_ms": 431.712449,
+          "cpu_ms": 286.81
+        },
+        "share_and_sync": {
+          "wall_ms": 0.295276,
+          "cpu_ms": 0.2830000000000332
+        }
+      },
+      "before": {
+        "used": {
+          "data": 17477632,
+          "metadata": 983040,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 19836928
+      },
+      "setup_ms": 1241.088804,
+      "logical_pack_bytes": 967912,
+      "edges": 0,
+      "after": {
+        "used": {
+          "data": 17477632,
+          "metadata": 983040,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 19836928
+      },
+      "share_flush_ms": 0.317512,
+      "accepted_from_pack": 0,
+      "pack_mapping": {
+        "sampled_extents": 1,
+        "any_encoded": false,
+        "any_shared": false
+      },
+      "source_mapping": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "sampled_extents": 18,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "sampled_extents": 9,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "sampled_extents": 6,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "sampled_extents": 6,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": false
+        }
+      },
+      "worktree_reads": [
+        {
+          "linked_tree": 1,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 691.806,
+            "cpu_us": 123.063,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 24678.993,
+            "cpu_us": 6375.575,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 3041.259,
+            "cpu_us": 2897.607,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 5,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 801.631,
+            "cpu_us": 104.72,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 20821.67,
+            "cpu_us": 4499.122,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 1481.408,
+            "cpu_us": 1384.105,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 9,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 4142.269,
+            "cpu_us": 123.916,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 20398.44,
+            "cpu_us": 3629.813,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 1305.186,
+            "cpu_us": 1242.587,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        }
+      ],
+      "verified_worktrees": 13,
+      "clean_before_edit": true,
+      "edit_isolated": true,
+      "fsck": true
+    },
+    {
+      "arm": "shared",
+      "empty": {
+        "used": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 172032
+      },
+      "files": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "size": 2338471,
+          "source_path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "size": 1051363,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "size": 692581,
+          "source_path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "size": 691989,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "size": 579102,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "size": 576443,
+          "source_path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "size": 545450,
+          "source_path": "packages/provider-acp/src/server/adapter.ts",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "size": 540766,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      },
+      "phases": {
+        "pack": {
+          "wall_ms": 381.894813,
+          "cpu_ms": 377.947
+        },
+        "index_install": {
+          "wall_ms": 110.9398,
+          "cpu_ms": 49.582999999999934
+        },
+        "native_creates": {
+          "wall_ms": 421.292219,
+          "cpu_ms": 288.17700000000013
+        },
+        "share_and_sync": {
+          "wall_ms": 37.477941,
+          "cpu_ms": 21.286000000000026
+        }
+      },
+      "before": {
+        "used": {
+          "data": 17477632,
+          "metadata": 983040,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 19836928
+      },
+      "setup_ms": 1245.743272,
+      "logical_pack_bytes": 967912,
+      "edges": 0,
+      "after": {
+        "used": {
+          "data": 2240512,
+          "metadata": 851968,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 20762624
+      },
+      "share_flush_ms": 37.494269,
+      "accepted_from_pack": 0,
+      "pack_mapping": {
+        "sampled_extents": 1,
+        "any_encoded": false,
+        "any_shared": false
+      },
+      "source_mapping": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "sampled_extents": 18,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "sampled_extents": 9,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "sampled_extents": 6,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "sampled_extents": 6,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": true
+        }
+      },
+      "worktree_reads": [
+        {
+          "linked_tree": 1,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 687.831,
+            "cpu_us": 93.111,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 20253.516,
+            "cpu_us": 8743.627,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 2952.661,
+            "cpu_us": 2933.784,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 5,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 759.634,
+            "cpu_us": 92.923,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 17251.798,
+            "cpu_us": 4053.253,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 1184.917,
+            "cpu_us": 1178.271,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 9,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 668.815,
+            "cpu_us": 114.195,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 16432.653,
+            "cpu_us": 2922.91,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 1082.535,
+            "cpu_us": 1078.793,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        }
+      ],
+      "verified_worktrees": 13,
+      "clean_before_edit": true,
+      "edit_isolated": true,
+      "fsck": true
+    },
+    {
+      "arm": "aligned",
+      "empty": {
+        "used": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 172032
+      },
+      "files": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "size": 2338471,
+          "source_path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "size": 1051363,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "size": 692581,
+          "source_path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "size": 691989,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "size": 579102,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "size": 576443,
+          "source_path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "size": 545450,
+          "source_path": "packages/provider-acp/src/server/adapter.ts",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "size": 540766,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      },
+      "phases": {
+        "pack": {
+          "wall_ms": 67.916552,
+          "cpu_ms": 42.132999999999974
+        },
+        "index_install": {
+          "wall_ms": 123.7066,
+          "cpu_ms": 89.733
+        },
+        "native_creates": {
+          "wall_ms": 409.366179,
+          "cpu_ms": 295.811
+        },
+        "share_and_sync": {
+          "wall_ms": 94.29405,
+          "cpu_ms": 55.29200000000001
+        }
+      },
+      "before": {
+        "used": {
+          "data": 17784832,
+          "metadata": 1015808,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 21524480
+      },
+      "setup_ms": 1055.363111,
+      "logical_pack_bytes": 7483510,
+      "edges": 118,
+      "after": {
+        "used": {
+          "data": 1359872,
+          "metadata": 1146880,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 22810624
+      },
+      "share_flush_ms": 94.384578,
+      "accepted_from_pack": 7000064,
+      "pack_mapping": {
+        "sampled_extents": 58,
+        "any_encoded": true,
+        "any_shared": true
+      },
+      "source_mapping": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "sampled_extents": 39,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "sampled_extents": 19,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "sampled_extents": 19,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "sampled_extents": 16,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "sampled_extents": 16,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "sampled_extents": 16,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "sampled_extents": 12,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "sampled_extents": 15,
+          "any_encoded": true,
+          "any_shared": true
+        }
+      },
+      "worktree_reads": [
+        {
+          "linked_tree": 1,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 959.992,
+            "cpu_us": 96.79,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 28527.085,
+            "cpu_us": 9074.071,
+            "bytes": 7016165,
+            "device_read_ops": 100,
+            "device_read_bytes": 3526656
+          },
+          "warm_all": {
+            "wall_us": 2628.396,
+            "cpu_us": 2621.658,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 5,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 715.507,
+            "cpu_us": 78.647,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 25674.345,
+            "cpu_us": 5513.98,
+            "bytes": 7016165,
+            "device_read_ops": 100,
+            "device_read_bytes": 3526656
+          },
+          "warm_all": {
+            "wall_us": 1270.245,
+            "cpu_us": 1259.531,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 9,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 744.465,
+            "cpu_us": 93.245,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 21608.667,
+            "cpu_us": 4203.198,
+            "bytes": 7016165,
+            "device_read_ops": 100,
+            "device_read_bytes": 3526656
+          },
+          "warm_all": {
+            "wall_us": 1370.889,
+            "cpu_us": 1315.435,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        }
+      ],
+      "verified_worktrees": 13,
+      "clean_before_edit": true,
+      "edit_isolated": true,
+      "fsck": true
+    },
+    {
+      "arm": "aligned",
+      "empty": {
+        "used": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 172032
+      },
+      "files": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "size": 2338471,
+          "source_path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "size": 1051363,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "size": 692581,
+          "source_path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "size": 691989,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "size": 579102,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "size": 576443,
+          "source_path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "size": 545450,
+          "source_path": "packages/provider-acp/src/server/adapter.ts",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "size": 540766,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      },
+      "phases": {
+        "pack": {
+          "wall_ms": 139.310055,
+          "cpu_ms": 50.28400000000002
+        },
+        "index_install": {
+          "wall_ms": 115.175516,
+          "cpu_ms": 75.88799999999995
+        },
+        "native_creates": {
+          "wall_ms": 537.943183,
+          "cpu_ms": 374.9779999999999
+        },
+        "share_and_sync": {
+          "wall_ms": 59.054106,
+          "cpu_ms": 38.31899999999999
+        }
+      },
+      "before": {
+        "used": {
+          "data": 17784832,
+          "metadata": 1015808,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 21524480
+      },
+      "setup_ms": 1149.694868,
+      "logical_pack_bytes": 7483510,
+      "edges": 118,
+      "after": {
+        "used": {
+          "data": 1359872,
+          "metadata": 1146880,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 22810624
+      },
+      "share_flush_ms": 59.070818,
+      "accepted_from_pack": 7000064,
+      "pack_mapping": {
+        "sampled_extents": 58,
+        "any_encoded": true,
+        "any_shared": true
+      },
+      "source_mapping": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "sampled_extents": 39,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "sampled_extents": 19,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "sampled_extents": 19,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "sampled_extents": 16,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "sampled_extents": 16,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "sampled_extents": 16,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "sampled_extents": 12,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "sampled_extents": 15,
+          "any_encoded": true,
+          "any_shared": true
+        }
+      },
+      "worktree_reads": [
+        {
+          "linked_tree": 1,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 981.309,
+            "cpu_us": 95.732,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 24744.534,
+            "cpu_us": 6173.603,
+            "bytes": 7016165,
+            "device_read_ops": 100,
+            "device_read_bytes": 3526656
+          },
+          "warm_all": {
+            "wall_us": 3020.071,
+            "cpu_us": 2997.341,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 5,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 2607.162,
+            "cpu_us": 82.246,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 21359.604,
+            "cpu_us": 5760.96,
+            "bytes": 7016165,
+            "device_read_ops": 100,
+            "device_read_bytes": 3526656
+          },
+          "warm_all": {
+            "wall_us": 1060.333,
+            "cpu_us": 1053.064,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 9,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 1515.338,
+            "cpu_us": 90.712,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 18866.282,
+            "cpu_us": 3242.702,
+            "bytes": 7016165,
+            "device_read_ops": 100,
+            "device_read_bytes": 3526656
+          },
+          "warm_all": {
+            "wall_us": 1121.695,
+            "cpu_us": 1112.096,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        }
+      ],
+      "verified_worktrees": 13,
+      "clean_before_edit": true,
+      "edit_isolated": true,
+      "fsck": true
+    },
+    {
+      "arm": "shared",
+      "empty": {
+        "used": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 172032
+      },
+      "files": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "size": 2338471,
+          "source_path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "size": 1051363,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "size": 692581,
+          "source_path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "size": 691989,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "size": 579102,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "size": 576443,
+          "source_path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "size": 545450,
+          "source_path": "packages/provider-acp/src/server/adapter.ts",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "size": 540766,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      },
+      "phases": {
+        "pack": {
+          "wall_ms": 406.296379,
+          "cpu_ms": 404.60100000000006
+        },
+        "index_install": {
+          "wall_ms": 64.819246,
+          "cpu_ms": 45.577999999999896
+        },
+        "native_creates": {
+          "wall_ms": 496.857216,
+          "cpu_ms": 389.378
+        },
+        "share_and_sync": {
+          "wall_ms": 49.644382,
+          "cpu_ms": 29.117999999999977
+        }
+      },
+      "before": {
+        "used": {
+          "data": 17477632,
+          "metadata": 983040,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 19968000
+      },
+      "setup_ms": 1324.90643,
+      "logical_pack_bytes": 967912,
+      "edges": 0,
+      "after": {
+        "used": {
+          "data": 2240512,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 20860928
+      },
+      "share_flush_ms": 49.659997,
+      "accepted_from_pack": 0,
+      "pack_mapping": {
+        "sampled_extents": 1,
+        "any_encoded": false,
+        "any_shared": false
+      },
+      "source_mapping": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "sampled_extents": 18,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "sampled_extents": 9,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "sampled_extents": 6,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "sampled_extents": 6,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": true
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": true
+        }
+      },
+      "worktree_reads": [
+        {
+          "linked_tree": 1,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 4171.379,
+            "cpu_us": 111.513,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 23490.189,
+            "cpu_us": 6272.263,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 2677.786,
+            "cpu_us": 2660.042,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 5,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 1944.212,
+            "cpu_us": 125.711,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 36245.473,
+            "cpu_us": 4024.427,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 1324.085,
+            "cpu_us": 1315.559,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 9,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 1143.639,
+            "cpu_us": 98.103,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 27403.272,
+            "cpu_us": 9280.921,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 1204.215,
+            "cpu_us": 1192.205,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        }
+      ],
+      "verified_worktrees": 13,
+      "clean_before_edit": true,
+      "edit_isolated": true,
+      "fsck": true
+    },
+    {
+      "arm": "stock",
+      "empty": {
+        "used": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 172032
+      },
+      "files": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "size": 2338471,
+          "source_path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "size": 1051363,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "size": 692581,
+          "source_path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "size": 691989,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "size": 579102,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "size": 576443,
+          "source_path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "size": 545450,
+          "source_path": "packages/provider-acp/src/server/adapter.ts",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "size": 540766,
+          "source_path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      },
+      "phases": {
+        "pack": {
+          "wall_ms": 373.071376,
+          "cpu_ms": 371.66999999999996
+        },
+        "index_install": {
+          "wall_ms": 63.458824,
+          "cpu_ms": 45.45500000000003
+        },
+        "native_creates": {
+          "wall_ms": 521.089513,
+          "cpu_ms": 415.76900000000006
+        },
+        "share_and_sync": {
+          "wall_ms": 0.401224,
+          "cpu_ms": 0.33900000000008923
+        }
+      },
+      "before": {
+        "used": {
+          "data": 17477632,
+          "metadata": 983040,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 19804160
+      },
+      "setup_ms": 1455.68635,
+      "logical_pack_bytes": 967912,
+      "edges": 0,
+      "after": {
+        "used": {
+          "data": 17477632,
+          "metadata": 983040,
+          "system": 32768
+        },
+        "read_bytes": 180224,
+        "written_bytes": 19804160
+      },
+      "share_flush_ms": 0.429951,
+      "accepted_from_pack": 0,
+      "pack_mapping": {
+        "sampled_extents": 1,
+        "any_encoded": false,
+        "any_shared": false
+      },
+      "source_mapping": {
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41": {
+          "sampled_extents": 18,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c": {
+          "sampled_extents": 9,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75": {
+          "sampled_extents": 6,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "bfcfca13046c270509046f24141dd832672e50c2": {
+          "sampled_extents": 6,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": false
+        },
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92": {
+          "sampled_extents": 5,
+          "any_encoded": true,
+          "any_shared": false
+        }
+      },
+      "worktree_reads": [
+        {
+          "linked_tree": 1,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 751.959,
+            "cpu_us": 91.367,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 22438.697,
+            "cpu_us": 5718.297,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 2516.833,
+            "cpu_us": 2508.112,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 5,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 3716.391,
+            "cpu_us": 99.837,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 27358.747,
+            "cpu_us": 5650.126,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 1120.449,
+            "cpu_us": 1114.981,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        },
+        {
+          "linked_tree": 9,
+          "cold_resident_pages": 0,
+          "warm_resident_pages": 1717,
+          "cold_first_4k": {
+            "wall_us": 729.038,
+            "cpu_us": 106.867,
+            "bytes": 4096,
+            "device_read_ops": 1,
+            "device_read_bytes": 20480
+          },
+          "cold_all": {
+            "wall_us": 19008.268,
+            "cpu_us": 4167.583,
+            "bytes": 7016165,
+            "device_read_ops": 8,
+            "device_read_bytes": 1269760
+          },
+          "warm_all": {
+            "wall_us": 1131.873,
+            "cpu_us": 1127.925,
+            "bytes": 7016165,
+            "device_read_ops": 0,
+            "device_read_bytes": 0
+          }
+        }
+      ],
+      "verified_worktrees": 13,
+      "clean_before_edit": true,
+      "edit_isolated": true,
+      "fsck": true
+    }
+  ],
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "status": "COMPLETE",
+  "measure": "All Btrfs disk_used above empty, data single, metadata DUP",
+  "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "mount": "compress=zstd:3",
+  "vm_order": [
+    [
+      0,
+      "stock"
+    ],
+    [
+      0,
+      "shared"
+    ],
+    [
+      0,
+      "aligned"
+    ],
+    [
+      1,
+      "aligned"
+    ],
+    [
+      1,
+      "shared"
+    ],
+    [
+      1,
+      "stock"
+    ]
+  ]
+}

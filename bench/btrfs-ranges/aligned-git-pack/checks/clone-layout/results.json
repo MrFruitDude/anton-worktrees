@@ -1,0 +1,81 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Native Btrfs FIEMAP in a disposable networkless guest",
+  "scope": "Git pack bytes, reflink mappings, source metadata and integrity",
+  "binary_sha256": "3fcb31f8ca7bf26ed42b63428e12bf4f78bef021a3743d980432403049e842a0",
+  "source_sha256": null,
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 2,
+    "bytes": null,
+    "worktrees": null,
+    "pairs": 1,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "pair": 0,
+      "arm": "clone-layout",
+      "local": {
+        "modes": {
+          "plain": {
+            "pack_sha256": "3b2b0c600b610c77261aefb0993b32dd6b369192c0ed9205b2c32ca776bd243b",
+            "pack_bytes": 8953993,
+            "mapped_spans": 138,
+            "mapped_payload_bytes": 8388608,
+            "repeated_frame_pages": 134,
+            "strict_git_objects": 2
+          },
+          "delta": {
+            "pack_sha256": "3dc242272ef6f2a86e748baa5769125ba1c0af5f8aa4e09cf8014f9afd741ae6",
+            "pack_bytes": 8954105,
+            "mapped_spans": 138,
+            "mapped_payload_bytes": 8388608,
+            "repeated_frame_pages": 134,
+            "strict_git_objects": 4
+          }
+        },
+        "source_extent_counts": [
+          1,
+          1
+        ],
+        "source_layout_and_metadata_unchanged": true,
+        "source_mutation_isolated": true,
+        "mismatch_and_no_clobber_verified": true
+      },
+      "cross_subvolume": {
+        "modes": {
+          "plain": {
+            "pack_sha256": "3b2b0c600b610c77261aefb0993b32dd6b369192c0ed9205b2c32ca776bd243b",
+            "pack_bytes": 8953993,
+            "mapped_spans": 138,
+            "mapped_payload_bytes": 8388608,
+            "repeated_frame_pages": 134,
+            "strict_git_objects": 2
+          },
+          "delta": {
+            "pack_sha256": "3dc242272ef6f2a86e748baa5769125ba1c0af5f8aa4e09cf8014f9afd741ae6",
+            "pack_bytes": 8954105,
+            "mapped_spans": 138,
+            "mapped_payload_bytes": 8388608,
+            "repeated_frame_pages": 134,
+            "strict_git_objects": 4
+          }
+        },
+        "source_extent_counts": [
+          1,
+          1
+        ],
+        "source_layout_and_metadata_unchanged": true,
+        "source_mutation_isolated": true,
+        "mismatch_and_no_clobber_verified": true
+      },
+      "subvolume_inode": 256
+    }
+  ],
+  "reference_binary_sha256": "8333e1cf21634240aa2eaa2e24b11cef874df8576ab8585cca853f0cd3e35a3c",
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0",
+  "status": "COMPLETE",
+  "unsupported_filesystem_refused": true
+}

@@ -1,0 +1,15 @@
+[package]
+name = "mac-aligned-pack"
+version = "0.1.0"
+edition = "2021"
+description = "Research same-offset SHA-1 Git pack writer on a private copy-on-write clone"
+license = "MIT"
+publish = false
+
+[dependencies]
+adler2 = "2"
+anyhow = "1"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+libc = "0.2"
+sha1 = "0.10"
+tempfile = "3"

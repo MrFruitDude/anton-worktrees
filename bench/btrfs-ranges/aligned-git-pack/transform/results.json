@@ -1,0 +1,179 @@
+{
+  "status": "COMPLETE",
+  "transform_sha256": "c6d34ef9487ce8bd8aa43b35161ba61b65da02c0e9db2c76eb4be959dd93ffdb",
+  "writer_sha256": "813a38b388386071dc8008b36974774de6fcdffa96e673e87663527a6ed17a61",
+  "git": "git version 2.56.0",
+  "fixtures": [
+    {
+      "fixture": "public-t3",
+      "native_pack_bytes": 30962178,
+      "native_index_bytes": 179544,
+      "transformed_pack_bytes": 37489473,
+      "transformed_index_bytes": 179544,
+      "objects": 6374,
+      "delta_count": 374,
+      "maximum_delta_depth": 5,
+      "ofs_delta_records_converted": 374,
+      "ref_delta_records_preserved": 0,
+      "refs": 1,
+      "reachable_objects": 6374,
+      "selected_blobs": [
+        "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+        "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+        "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+        "bfcfca13046c270509046f24141dd832672e50c2",
+        "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc",
+        "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43",
+        "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834",
+        "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92"
+      ],
+      "aligned_bytes": 7000064,
+      "transformation_wall_ms": 3438.597108,
+      "transformation_cpu_ms": 3250.6149999999993,
+      "separate_native_install_ms": 675.38002,
+      "internal_stages": {
+        "objects": 6374,
+        "aligned_bases": 8,
+        "ofs_converted": 374,
+        "input_check_ms": 860,
+        "assemble_ms": 392,
+        "output_check_ms": 2177
+      },
+      "input_unchanged": true,
+      "native_graph_and_streams_verified": true,
+      "fail_closed_controls": [
+        "duplicate",
+        "absent",
+        "non_blob",
+        "malformed",
+        "delta",
+        "corrupt_pack",
+        "corrupt_index",
+        "existing_output"
+      ]
+    },
+    {
+      "fixture": "sibling-ofs",
+      "native_pack_bytes": 4214036,
+      "native_index_bytes": 1548,
+      "transformed_pack_bytes": 4495475,
+      "transformed_index_bytes": 1548,
+      "objects": 17,
+      "delta_count": 7,
+      "maximum_delta_depth": 1,
+      "ofs_delta_records_converted": 7,
+      "ref_delta_records_preserved": 0,
+      "refs": 6,
+      "reachable_objects": 17,
+      "selected_blobs": [
+        "56e5bd4b321290d0a5d08b9ec8bcfed0404ee602"
+      ],
+      "aligned_bytes": 4194304,
+      "transformation_wall_ms": 479.422137,
+      "transformation_cpu_ms": 446.6360000000008,
+      "separate_native_install_ms": 166.52023,
+      "internal_stages": {
+        "objects": 17,
+        "aligned_bases": 1,
+        "ofs_converted": 7,
+        "input_check_ms": 109,
+        "assemble_ms": 70,
+        "output_check_ms": 297
+      },
+      "input_unchanged": true,
+      "native_graph_and_streams_verified": true,
+      "fail_closed_controls": [
+        "duplicate",
+        "absent",
+        "non_blob",
+        "malformed",
+        "delta",
+        "corrupt_pack",
+        "corrupt_index",
+        "existing_output"
+      ]
+    },
+    {
+      "fixture": "sibling-ref",
+      "native_pack_bytes": 4214154,
+      "native_index_bytes": 1548,
+      "transformed_pack_bytes": 4495475,
+      "transformed_index_bytes": 1548,
+      "objects": 17,
+      "delta_count": 7,
+      "maximum_delta_depth": 1,
+      "ofs_delta_records_converted": 0,
+      "ref_delta_records_preserved": 7,
+      "refs": 6,
+      "reachable_objects": 17,
+      "selected_blobs": [
+        "56e5bd4b321290d0a5d08b9ec8bcfed0404ee602"
+      ],
+      "aligned_bytes": 4194304,
+      "transformation_wall_ms": 461.788455,
+      "transformation_cpu_ms": 437.63300000000004,
+      "separate_native_install_ms": 100.495278,
+      "internal_stages": {
+        "objects": 17,
+        "aligned_bases": 1,
+        "ofs_converted": 0,
+        "input_check_ms": 107,
+        "assemble_ms": 62,
+        "output_check_ms": 289
+      },
+      "input_unchanged": true,
+      "native_graph_and_streams_verified": true,
+      "fail_closed_controls": [
+        "duplicate",
+        "absent",
+        "non_blob",
+        "malformed",
+        "delta",
+        "corrupt_pack",
+        "corrupt_index",
+        "existing_output"
+      ]
+    },
+    {
+      "fixture": "independent-oracle",
+      "native_pack_bytes": 4209297,
+      "native_index_bytes": 1408,
+      "transformed_pack_bytes": 4490618,
+      "transformed_index_bytes": 1408,
+      "objects": 12,
+      "delta_count": 5,
+      "maximum_delta_depth": 1,
+      "ofs_delta_records_converted": 0,
+      "ref_delta_records_preserved": 5,
+      "refs": 4,
+      "reachable_objects": 12,
+      "selected_blobs": [
+        "8e273361119021bcb26d0f5e39044ebc23f653f7"
+      ],
+      "aligned_bytes": 4194304,
+      "transformation_wall_ms": 408.322502,
+      "transformation_cpu_ms": 392.75399999999894,
+      "separate_native_install_ms": 85.123643,
+      "internal_stages": {
+        "objects": 12,
+        "aligned_bases": 1,
+        "ofs_converted": 0,
+        "input_check_ms": 94,
+        "assemble_ms": 56,
+        "output_check_ms": 255
+      },
+      "input_unchanged": true,
+      "native_graph_and_streams_verified": true,
+      "fail_closed_controls": [
+        "duplicate",
+        "absent",
+        "non_blob",
+        "malformed",
+        "delta",
+        "corrupt_pack",
+        "corrupt_index",
+        "existing_output"
+      ]
+    }
+  ]
+}

@@ -85,10 +85,11 @@ def profile(root, arm, args, files, payload):
     spans = []
 
     def generate():
-        if arm == "aligned":
+        if arm in ("aligned", "clone-layout"):
             inputs = root / "inputs.tsv"
             inputs.write_text("".join(f"{oid}\t{repo / oid}\n" for oid in files))
-            rows = cap.command([args.writer, temp, inputs], env, stdout=subprocess.PIPE).decode().splitlines()
+            flags = ["--clone-layout"] if arm == "clone-layout" else []
+            rows = cap.command([args.writer, *flags, temp, inputs], env, stdout=subprocess.PIPE).decode().splitlines()
             inputs.unlink()
             return [(oid, int(pos), int(offset), int(size))
                     for oid, pos, offset, size in (row.split("\t") for row in rows)]
@@ -98,14 +99,21 @@ def profile(root, arm, args, files, payload):
         return []
 
     timings["pack_build"], spans = measure(generate)
-    assert bool(spans) == (arm == "aligned")
+    assert bool(spans) == (arm in ("aligned", "clone-layout"))
 
     def install():
-        with temp.open("rb") as stream:
-            packid = git(env, repo, "index-pack", "--stdin", "--strict", stdin=stream).decode().split()[-1]
-        pack = repo / ".git/objects/pack" / f"pack-{packid}.pack"
-        assert sha(pack) == sha(temp)
-        temp.unlink()
+        expected_digest = sha(temp)
+        if getattr(args, "compare_layout", False):
+            packid = git(env, repo, "index-pack", "--strict", temp).decode().split()[-1]
+            pack = repo / ".git/objects/pack" / f"pack-{packid}.pack"
+            temp.rename(pack)
+            temp.with_suffix(".idx").rename(pack.with_suffix(".idx"))
+        else:
+            with temp.open("rb") as stream:
+                packid = git(env, repo, "index-pack", "--stdin", "--strict", stdin=stream).decode().split()[-1]
+            pack = repo / ".git/objects/pack" / f"pack-{packid}.pack"
+            temp.unlink()
+        assert sha(pack) == expected_digest
         for oid in files:
             (repo / ".git/objects" / oid[:2] / oid[2:]).unlink()
         assert not git(env, repo, "fsck", "--full").strip()
@@ -163,11 +171,12 @@ def profile(root, arm, args, files, payload):
 
     def share():
         for oid, pos, offset, length in spans:
-            cap.dedupe(pack, pos, length, [(repo / oid, offset)])
+            if arm != "clone-layout":
+                cap.dedupe(pack, pos, length, [(repo / oid, offset)])
         for oid, info in files.items():
             cap.dedupe(repo / oid, 0, info["size"], [(path / oid, 0) for path in trees])
 
-    if arm == "aligned":
+    if arm in ("aligned", "shared", "clone-layout"):
         timings["post_checkout_kernel_sharing"], _ = measure(share)
     timings["filesystem_writeback"], _ = measure(lambda: cap.flush(root))
     operational = sum(row["wall_ms"] for name,row in timings.items()
@@ -175,9 +184,9 @@ def profile(root, arm, args, files, payload):
     operational += startup_ms + sum(row["create_status_ms"] for row in creates)
     end_lifecycle = (time.perf_counter_ns() - start_lifecycle) / 1e6
     mapping = dict(pack=encoded(pack), source={oid: encoded(repo / oid) for oid in files})
-    assert mapping["pack"]["any_encoded"] if arm=="aligned" else any(
+    assert mapping["pack"]["any_encoded"] if arm in ("aligned", "clone-layout") else any(
         row["any_encoded"] for row in mapping["source"].values())
-    if arm=="aligned":
+    if arm in ("aligned", "clone-layout", "shared"):
         assert all(row["any_shared"] for row in mapping["source"].values())
     allocated_payload = sum((p/oid).stat().st_blocks*512 for p in [repo,*trees] for oid in files)
 
@@ -218,8 +227,9 @@ def profile(root, arm, args, files, payload):
                 compressed_mappings=mapping, pack_logical_bytes=pack.stat().st_size,
                 pack_allocated_bytes=pack.stat().st_blocks*512,
                 checkout_allocations_summed_without_sharing_deduction=allocated_payload,
-                pack_spans=len(spans), accepted_pack_sharing_bytes=sum(s[-1] for s in spans),
-                accepted_source_sharing_bytes=sum(v["size"] for v in files.values()) * COPIES if spans else 0,
+                pack_spans=len(spans), accepted_pack_sharing_bytes=sum(s[-1] for s in spans) if arm == "aligned" else 0,
+                cloned_to_pack_during_build=sum(s[-1] for s in spans) if arm == "clone-layout" else 0,
+                accepted_source_sharing_bytes=sum(v["size"] for v in files.values()) * COPIES if arm in ("aligned", "shared", "clone-layout") else 0,
                 browser_cold_ms=[r["ms"] for r in cold], browser_warm_ms=[r["ms"] for r in warm],
                 clean_content_and_mode_checks=True, restored_mtime_edit_isolated=True)
 
@@ -228,14 +238,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("writer", "t3", "bundle", "scratch", "output"):
         parser.add_argument("--"+name, required=True, type=Path)
+    parser.add_argument("--compare-layout", action="store_true")
+    parser.add_argument("--writer-sha256", help="Match an exact previously built research binary")
     args = parser.parse_args()
+    orders = (("stock", "shared", "clone-layout"), ("clone-layout", "shared", "stock")) if args.compare_layout else ORDERS
     assert sha(args.t3) == "bdbc8b5e0ef10a146f212994e1c4c8ab83de31295be35af0981eba886f889533"
     assert sha(args.bundle) == "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8"
-    assert sha(args.writer) == "813a38b388386071dc8008b36974774de6fcdffa96e673e87663527a6ed17a61"
+    if args.writer_sha256:
+        assert sha(args.writer) == args.writer_sha256
     mount = output("findmnt", "-n", "-o", "FSTYPE,OPTIONS", "-T", args.scratch)
     assert mount.startswith("btrfs ") and "compress=zstd:3" in mount
     assert shutil.disk_usage(args.scratch).free > 1 << 30
-    result=dict(status="RUNNING", profiles=[], orders=ORDERS, t3=output(args.t3,"--version"),
+    result=dict(status="RUNNING", profiles=[], orders=orders, t3=output(args.t3,"--version"),
                 t3_sha256=sha(args.t3), writer_sha256=sha(args.writer), kernel=os.uname().release,
                 git=output("git","--version"), filesystem="Btrfs compress=zstd:3")
     with tempfile.TemporaryDirectory(prefix="t3-source-pack-",dir=args.scratch) as folder:
@@ -255,7 +269,7 @@ def main():
             path.unlink()
         result["io_control"], _ = measure(io_control)
         assert result["io_control"]["write_bytes"] >= 2 << 20
-        for bi, order in enumerate(ORDERS,1):
+        for bi, order in enumerate(orders,1):
             for pos, arm in enumerate(order,1):
                 print(bi,arm,flush=True)
                 with tempfile.TemporaryDirectory(prefix="trial-",dir=base) as child:

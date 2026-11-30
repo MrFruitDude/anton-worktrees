@@ -7,6 +7,9 @@ use std::io::{self, BufRead, BufReader, BufWriter, Read, Write};
 use std::path::{Path, PathBuf};
 use tempfile::NamedTempFile;
 
+#[cfg(target_os = "linux")]
+mod clone_layout;
+
 const PAGE: usize = 4096;
 // Stored DEFLATE blocks use a 16-bit length. Keep each new file span page aligned.
 const BLOCK: usize = 15 * PAGE;
@@ -19,6 +22,18 @@ struct Pack<W> {
     digest: Sha1,
     position: u64,
 }
+
+trait PackOutput: Write {
+    fn source(&self, path: &Path) -> Result<File> {
+        Ok(File::open(path)?)
+    }
+
+    fn put_span(&mut self, _source: &File, _offset: u64, bytes: &[u8]) -> Result<()> {
+        Ok(self.write_all(bytes)?)
+    }
+}
+
+impl PackOutput for BufWriter<&mut File> {}
 
 impl<W: Write> Pack<W> {
     fn put(&mut self, bytes: &[u8]) -> Result<()> {
@@ -37,6 +52,15 @@ impl<W: Write> Pack<W> {
             size >>= 7;
         }
         self.put(&[byte])
+    }
+}
+
+impl<W: PackOutput> Pack<W> {
+    fn put_span(&mut self, source: &File, offset: u64, bytes: &[u8]) -> Result<()> {
+        self.output.put_span(source, offset, bytes)?;
+        self.digest.update(bytes);
+        self.position += bytes.len() as u64;
+        Ok(())
     }
 }
 
@@ -104,22 +128,26 @@ fn prefix_delta(size: u64, base_size: u64) -> Vec<u8> {
     bytes
 }
 
-fn store_block<W: Write>(pack: &mut Pack<W>, bytes: &[u8], last: bool) -> Result<()> {
-    let len = u16::try_from(bytes.len())?;
+fn store_header<W: Write>(pack: &mut Pack<W>, len: usize, last: bool) -> Result<()> {
+    let len = u16::try_from(len)?;
     pack.put(&[u8::from(last)])?;
     pack.put(&len.to_le_bytes())?;
-    pack.put(&(!len).to_le_bytes())?;
+    pack.put(&(!len).to_le_bytes())
+}
+
+fn store_block<W: Write>(pack: &mut Pack<W>, bytes: &[u8], last: bool) -> Result<()> {
+    store_header(pack, bytes.len(), last)?;
     pack.put(bytes)
 }
 
-fn write_blob<W: Write, M: Write>(
+fn write_blob<W: PackOutput, M: Write>(
     pack: &mut Pack<W>,
     spans: &mut M,
     oid: &str,
     path: &Path,
     private_base: bool,
 ) -> Result<Option<String>> {
-    let mut file = File::open(path)?;
+    let mut file = pack.output.source(path)?;
     let metadata = file.metadata()?;
     ensure!(metadata.is_file(), "expected a regular input file");
     let size = metadata.len();
@@ -163,7 +191,12 @@ fn write_blob<W: Write, M: Write>(
                 length / PAGE * PAGE
             )?;
         }
-        store_block(pack, bytes, final_block && !private_base)?;
+        store_header(pack, length, final_block && !private_base)?;
+        let aligned = length / PAGE * PAGE;
+        if aligned != 0 {
+            pack.put_span(&file, offset, &bytes[..aligned])?;
+        }
+        pack.put(&bytes[aligned..])?;
         blob.update(&*bytes);
         if let Some(hash) = &mut base {
             hash.update(&*bytes);
@@ -226,8 +259,12 @@ fn manifest(path: &Path) -> Result<Vec<(String, PathBuf)>> {
     Ok(inputs)
 }
 
-fn run(output: &Path, manifest_path: &Path, delta_base: bool, bind_map: bool) -> Result<()> {
-    let inputs = manifest(manifest_path)?;
+fn write_pack<W: PackOutput>(
+    output: W,
+    spanfile: &mut File,
+    inputs: Vec<(String, PathBuf)>,
+    delta_base: bool,
+) -> Result<sha1::digest::Output<Sha1>> {
     let mut ids: HashSet<_> = inputs.iter().map(|(oid, _)| oid.clone()).collect();
     let helpers = inputs
         .iter()
@@ -239,6 +276,43 @@ fn run(output: &Path, manifest_path: &Path, delta_base: bool, bind_map: bool) ->
             .checked_add(helpers)
             .context("object count overflow")?,
     )?;
+    let mut spans = BufWriter::new(spanfile);
+    let mut pack = Pack {
+        output,
+        digest: Sha1::new(),
+        position: 0,
+    };
+    pack.put(b"PACK")?;
+    pack.put(&2u32.to_be_bytes())?;
+    pack.put(&count.to_be_bytes())?;
+    for (oid, path) in inputs {
+        let helper = write_blob(
+            &mut pack,
+            &mut spans,
+            &oid,
+            &path,
+            delta_base && oid != EMPTY_OID,
+        )
+        .with_context(|| format!("{} ({oid})", path.display()))?;
+        if let Some(id) = helper {
+            ensure!(ids.insert(id), "duplicate base object");
+        }
+    }
+    let pack_id = pack.digest.finalize();
+    pack.output.write_all(&pack_id)?;
+    pack.output.flush()?;
+    spans.flush()?;
+    Ok(pack_id)
+}
+
+fn run(
+    output: &Path,
+    manifest_path: &Path,
+    delta_base: bool,
+    bind_map: bool,
+    clone_layout: bool,
+) -> Result<()> {
+    let inputs = manifest(manifest_path)?;
     let dir = output
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
@@ -246,35 +320,18 @@ fn run(output: &Path, manifest_path: &Path, delta_base: bool, bind_map: bool) ->
     let mut temporary = NamedTempFile::new_in(dir)?;
     // Spool spans separately so a changed input can never advertise an incomplete pack.
     let mut spanfile = tempfile::tempfile_in(dir)?;
-    let pack_id;
-    {
-        let mut spans = BufWriter::new(&mut spanfile);
-        let mut pack = Pack {
-            output: BufWriter::new(temporary.as_file_mut()),
-            digest: Sha1::new(),
-            position: 0,
-        };
-        pack.put(b"PACK")?;
-        pack.put(&2u32.to_be_bytes())?;
-        pack.put(&count.to_be_bytes())?;
-        for (oid, path) in inputs {
-            let helper = write_blob(
-                &mut pack,
-                &mut spans,
-                &oid,
-                &path,
-                delta_base && oid != EMPTY_OID,
-            )
-            .with_context(|| format!("{} ({oid})", path.display()))?;
-            if let Some(id) = helper {
-                ensure!(ids.insert(id), "duplicate base object");
-            }
+    let pack_id = if clone_layout {
+        #[cfg(target_os = "linux")]
+        {
+            let writer = clone_layout::CloneLayout::new(temporary.as_file_mut(), dir)?;
+            write_pack(writer, &mut spanfile, inputs, delta_base)?
         }
-        pack_id = pack.digest.finalize();
-        pack.output.write_all(&pack_id)?;
-        pack.output.flush()?;
-        spans.flush()?;
-    }
+        #[cfg(not(target_os = "linux"))]
+        bail!("--clone-layout requires Linux Btrfs");
+    } else {
+        let writer = BufWriter::new(temporary.as_file_mut());
+        write_pack(writer, &mut spanfile, inputs, delta_base)?
+    };
     temporary.as_file().sync_all()?;
     temporary.persist_noclobber(output)?;
     use std::io::Seek;
@@ -293,11 +350,19 @@ fn main() -> Result<()> {
         [flag, rest @ ..] if flag == "--bind-map" => (true, rest),
         rest => (false, rest),
     };
+    let (clone_layout, args) = match args {
+        [flag, rest @ ..] if flag == "--clone-layout" => (true, rest),
+        rest => (false, rest),
+    };
     match args {
-        [output, manifest] => run(Path::new(output), Path::new(manifest), false, bind_map),
+        [output, manifest] => run(
+            Path::new(output), Path::new(manifest), false, bind_map, clone_layout,
+        ),
         [flag, output, manifest] if flag == "--delta-base" => {
-            run(Path::new(output), Path::new(manifest), true, bind_map)
+            run(Path::new(output), Path::new(manifest), true, bind_map, clone_layout)
         }
-        _ => bail!("usage: aligned-pack [--bind-map] [--delta-base] OUTPUT.pack MANIFEST.tsv"),
+        _ => bail!(
+            "usage: aligned-pack [--bind-map] [--clone-layout] [--delta-base] OUTPUT.pack MANIFEST.tsv"
+        ),
     }
 }

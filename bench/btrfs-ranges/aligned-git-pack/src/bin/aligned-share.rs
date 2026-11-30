@@ -3,17 +3,19 @@
 mod linux {
     use anyhow::{ensure, Context, Result};
     use rustix::fs::{openat2, Mode, OFlags, ResolveFlags};
-    use std::collections::{BTreeMap, HashSet};
+    use std::collections::{BTreeMap, BTreeSet, HashSet};
     use std::ffi::OsStr;
     use std::fs::{File, OpenOptions};
-    use std::io::{self, BufRead, BufReader};
+    use std::io::{self, BufRead, BufReader, Write};
     use std::os::fd::AsRawFd;
     use std::os::unix::{ffi::OsStrExt, fs::FileExt, fs::MetadataExt, fs::OpenOptionsExt};
     use std::path::{Component, Path, PathBuf};
-    use std::process::Command;
+    use std::process::{Command, Stdio};
 
     const PAGE: u64 = 4096;
     const BATCH: usize = 32;
+    const RETRY_PER_SPAN: u64 = 16;
+    const RETRY_PER_DESTINATION: u64 = 128;
     type Oid = [u8; 40];
 
     #[derive(Clone, Copy)]
@@ -119,11 +121,17 @@ mod linux {
         relative: PathBuf,
     }
 
+    struct Indexed {
+        directory: usize,
+        oid: Oid,
+    }
+
     fn collect(
         root: &File,
         directory: usize,
         maps: &BTreeMap<Oid, Vec<Span>>,
         candidates: &mut BTreeMap<Oid, Vec<Candidate>>,
+        mut related: Option<&mut BTreeMap<PathBuf, Vec<Indexed>>>,
     ) -> Result<()> {
         let pinned = PathBuf::from(format!("/proc/self/fd/{}", root.as_raw_fd()));
         for row in git(&pinned, &["ls-files", "--full-name", "--stage", "-z"])?.split(|&b| b == 0) {
@@ -137,7 +145,7 @@ mod linux {
             let Some(oid) = fields.next().and_then(|o| Oid::try_from(o).ok()) else {
                 continue;
             };
-            if fields.next() != Some(b"0") || !maps.contains_key(&oid) {
+            if fields.next() != Some(b"0") || (related.is_none() && !maps.contains_key(&oid)) {
                 continue;
             }
             let relative = Path::new(OsStr::from_bytes(&row[tab + 1..]));
@@ -147,10 +155,18 @@ mod linux {
             {
                 continue;
             }
-            candidates.entry(oid).or_default().push(Candidate {
-                directory,
-                relative: relative.into(),
-            });
+            if maps.contains_key(&oid) {
+                candidates.entry(oid).or_default().push(Candidate {
+                    directory,
+                    relative: relative.into(),
+                });
+            }
+            if let Some(index) = related.as_mut() {
+                index
+                    .entry(relative.into())
+                    .or_default()
+                    .push(Indexed { directory, oid });
+            }
         }
         Ok(())
     }
@@ -210,11 +226,17 @@ mod linux {
         different_ranges: u64,
     }
 
-    fn share(pack: &File, span: Span, files: &[File], totals: &mut Totals) -> Result<()> {
+    fn share<'a>(
+        pack: &File,
+        span: Span,
+        files: impl ExactSizeIterator<Item = &'a File>,
+        totals: &mut Totals,
+    ) -> Result<u32> {
+        let count = files.len();
         let mut r = Request {
             start: span.pack_offset,
             length: span.length,
-            count: files.len() as u16,
+            count: count as u16,
             reserved1: 0,
             reserved2: 0,
             targets: [Target::default(); BATCH],
@@ -224,26 +246,199 @@ mod linux {
             slot.offset = span.file_offset;
         }
         totals.calls += 1;
-        totals.submitted += span.length * files.len() as u64;
+        totals.submitted += span.length * count as u64;
         // Linux UAPI FIDEDUPERANGE compares each destination while holding filesystem locks.
         // Matching bytes may share even during edits. The destination keeps its own inode.
         let result = unsafe { libc::ioctl(pack.as_raw_fd(), 0xc0189436_u32 as _, &mut r) };
         if result < 0 {
             return Err(io::Error::last_os_error().into());
         }
-        for row in &r.targets[..files.len()] {
+        let mut different = 0;
+        for (index, row) in r.targets[..count].iter().enumerate() {
             match row.status {
                 0 => totals.accepted += row.shared.min(span.length),
-                1 => totals.different_ranges += 1,
+                1 => {
+                    totals.different_ranges += 1;
+                    different |= 1_u32 << index;
+                }
                 _ => totals.failed_ranges += 1,
             }
+        }
+        Ok(different)
+    }
+
+    fn object_sizes(repo: &Path, oids: BTreeSet<Oid>) -> Result<BTreeMap<Oid, u64>> {
+        if oids.is_empty() {
+            return Ok(BTreeMap::new());
+        }
+        let mut child = Command::new("git")
+            .current_dir(repo)
+            .env("GIT_OPTIONAL_LOCKS", "0")
+            .args(["cat-file", "--batch-check"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()?;
+        let mut stdin = child.stdin.take().context("missing Git stdin")?;
+        let output = std::thread::scope(|scope| -> Result<_> {
+            let writer = scope.spawn(move || -> io::Result<()> {
+                for oid in oids {
+                    stdin.write_all(&oid)?;
+                    stdin.write_all(b"\n")?;
+                }
+                Ok(())
+            });
+            let output = child.wait_with_output()?;
+            writer
+                .join()
+                .map_err(|_| anyhow::anyhow!("Git input writer panicked"))??;
+            Ok(output)
+        })?;
+        ensure!(output.status.success(), "git cat-file --batch-check failed");
+        let mut sizes = BTreeMap::new();
+        for line in std::str::from_utf8(&output.stdout)?.lines() {
+            let mut fields = line.split_whitespace();
+            if let (Some(oid), Some("blob"), Some(size), None) =
+                (fields.next(), fields.next(), fields.next(), fields.next())
+            {
+                sizes.insert(
+                    Oid::try_from(oid.as_bytes()).context("invalid Git blob ID")?,
+                    size.parse()?,
+                );
+            }
+        }
+        Ok(sizes)
+    }
+
+    #[derive(Default)]
+    struct Related {
+        totals: Totals,
+        retry_pages: u64,
+        skipped_retry_pages: u64,
+        retry_accepted: u64,
+    }
+
+    fn share_related_group(
+        pack: &File,
+        spans: &[Span],
+        files: &[File],
+        stats: &mut Related,
+    ) -> Result<()> {
+        let mut remaining = [RETRY_PER_DESTINATION; BATCH];
+        for &span in spans {
+            let different = share(pack, span, files.iter(), &mut stats.totals)?;
+            let pages = span.length / PAGE;
+            if different == 0 || pages <= 1 {
+                continue;
+            }
+            let mut attempts = 0;
+            for page in 0..pages.min(RETRY_PER_SPAN) {
+                let mut retry = Vec::new();
+                for (index, file) in files.iter().enumerate() {
+                    if different & (1_u32 << index) != 0 && remaining[index] != 0 {
+                        remaining[index] -= 1;
+                        retry.push(file);
+                    }
+                }
+                if retry.is_empty() {
+                    break;
+                }
+                attempts += retry.len() as u64;
+                let accepted = stats.totals.accepted;
+                share(
+                    pack,
+                    Span {
+                        pack_offset: span.pack_offset + page * PAGE,
+                        file_offset: span.file_offset + page * PAGE,
+                        length: PAGE,
+                    },
+                    retry.into_iter(),
+                    &mut stats.totals,
+                )?;
+                stats.retry_accepted += stats.totals.accepted - accepted;
+            }
+            stats.retry_pages += attempts;
+            stats.skipped_retry_pages += pages * u64::from(different.count_ones()) - attempts;
         }
         Ok(())
     }
 
+    fn related_share(
+        repo: &Path,
+        pack: &File,
+        maps: &BTreeMap<Oid, Vec<Span>>,
+        pinned: &[File],
+        index: BTreeMap<PathBuf, Vec<Indexed>>,
+        mut seen: HashSet<(u64, u64)>,
+    ) -> Result<Related> {
+        let sizes = object_sizes(
+            repo,
+            index
+                .values()
+                .filter(|members| members.iter().any(|member| maps.contains_key(&member.oid)))
+                .flat_map(|members| members.iter().map(|member| member.oid))
+                .collect(),
+        )?;
+        let mut stats = Related::default();
+        for (relative, members) in index {
+            let mut donors = BTreeMap::<u64, Oid>::new();
+            for member in &members {
+                let (Some(&length), Some(spans)) = (sizes.get(&member.oid), maps.get(&member.oid))
+                else {
+                    continue;
+                };
+                let last = spans.last().context("missing spans")?;
+                if last.file_offset + last.length <= length {
+                    donors
+                        .entry(length)
+                        .and_modify(|oid| *oid = (*oid).min(member.oid))
+                        .or_insert(member.oid);
+                }
+            }
+            let mut by_donor = BTreeMap::<Oid, Vec<usize>>::new();
+            for member in members {
+                if maps.contains_key(&member.oid) {
+                    continue;
+                }
+                if let Some(donor) = sizes.get(&member.oid).and_then(|length| donors.get(length)) {
+                    by_donor.entry(*donor).or_default().push(member.directory);
+                }
+            }
+            for (donor, directories) in by_donor {
+                let length = sizes[&donor];
+                for group in directories.chunks(BATCH) {
+                    let mut files = Vec::new();
+                    for &directory in group {
+                        if let Ok(Some(file)) = destination(&pinned[directory], &relative, length) {
+                            let meta = file.metadata()?;
+                            if meta.len() == length && seen.insert((meta.dev(), meta.ino())) {
+                                files.push(file);
+                                continue;
+                            }
+                        }
+                        stats.totals.skipped_paths += 1;
+                    }
+                    if !files.is_empty() {
+                        stats.totals.files += files.len();
+                        share_related_group(pack, &maps[&donor], &files, &mut stats)?;
+                    }
+                }
+            }
+        }
+        Ok(stats)
+    }
+
     pub fn run() -> Result<()> {
-        let args: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
-        ensure!(args.len() == 3, "usage: aligned-share PACK SPANS.tsv REPO");
+        let mut args: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
+        let enable_related = args
+            .first()
+            .is_some_and(|arg| arg.as_os_str() == "--related");
+        if enable_related {
+            args.remove(0);
+        }
+        ensure!(
+            args.len() == 3,
+            "usage: aligned-share [--related] PACK SPANS.tsv REPO"
+        );
         let pack = OpenOptions::new()
             .read(true)
             .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
@@ -265,6 +460,8 @@ mod linux {
         let maps = spans(&args[1], metadata.len() - 20, &id)?;
         let common = common_dir(&args[2])?;
         let mut candidates = BTreeMap::new();
+        let mut related = enable_related.then(BTreeMap::new);
+        let mut seen_exact = HashSet::new();
         let mut pinned = Vec::new();
         let mut totals = Totals::default();
         for path in roots(&args[2])? {
@@ -282,7 +479,14 @@ mod linux {
             {
                 let path = PathBuf::from(format!("/proc/self/fd/{}", root.as_raw_fd()));
                 if common_dir(&path).ok() == Some(common)
-                    && collect(&root, pinned.len(), &maps, &mut candidates).is_ok()
+                    && collect(
+                        &root,
+                        pinned.len(),
+                        &maps,
+                        &mut candidates,
+                        related.as_mut(),
+                    )
+                    .is_ok()
                 {
                     pinned.push(root);
                     continue;
@@ -297,23 +501,40 @@ mod linux {
             for group in paths.chunks(BATCH) {
                 let mut files = Vec::new();
                 for p in group {
-                    match destination(&pinned[p.directory], &p.relative, required_len) {
-                        Ok(Some(f)) if seen.insert((f.metadata()?.dev(), f.metadata()?.ino())) => {
-                            files.push(f)
+                    if let Ok(Some(file)) =
+                        destination(&pinned[p.directory], &p.relative, required_len)
+                    {
+                        let meta = file.metadata()?;
+                        let identity = (meta.dev(), meta.ino());
+                        if seen.insert(identity) {
+                            if enable_related {
+                                seen_exact.insert(identity);
+                            }
+                            files.push(file);
+                            continue;
                         }
-                        _ => totals.skipped_paths += 1,
                     }
+                    totals.skipped_paths += 1;
                 }
                 if files.is_empty() {
                     continue;
                 }
                 totals.files += files.len();
                 for &span in &maps[&oid] {
-                    share(&pack, span, &files, &mut totals)?;
+                    share(&pack, span, files.iter(), &mut totals)?;
                 }
             }
         }
-        println!("{{\"worktrees\":{},\"skipped_worktrees\":{},\"files\":{},\"skipped_paths\":{},\"calls\":{},\"submitted\":{},\"accepted\":{},\"different_ranges\":{},\"failed_ranges\":{}}}",
+        let extra = if let Some(index) = related {
+            let stats = related_share(&args[2], &pack, &maps, &pinned, index, seen_exact)?;
+            let t = stats.totals;
+            format!(",\"related\":{{\"files\":{},\"skipped_paths\":{},\"calls\":{},\"submitted\":{},\"accepted\":{},\"different_ranges\":{},\"failed_ranges\":{},\"retry_pages\":{},\"skipped_retry_pages\":{},\"retry_accepted\":{}}}",
+                t.files, t.skipped_paths, t.calls, t.submitted, t.accepted, t.different_ranges, t.failed_ranges,
+                stats.retry_pages, stats.skipped_retry_pages, stats.retry_accepted)
+        } else {
+            String::new()
+        };
+        println!("{{\"worktrees\":{},\"skipped_worktrees\":{},\"files\":{},\"skipped_paths\":{},\"calls\":{},\"submitted\":{},\"accepted\":{},\"different_ranges\":{},\"failed_ranges\":{}{extra}}}",
             pinned.len(), totals.skipped_worktrees, totals.files, totals.skipped_paths, totals.calls, totals.submitted,
             totals.accepted, totals.different_ranges, totals.failed_ranges);
         Ok(())

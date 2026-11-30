@@ -1,0 +1,1130 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Fresh isolated Btrfs vdb per trial; syncfs before device and allocation sampling",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": "813a38b388386071dc8008b36974774de6fcdffa96e673e87663527a6ed17a61",
+  "source_sha256": null,
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 1,
+    "bytes": 4194304,
+    "worktrees": 3,
+    "pairs": 2,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "pair": 0,
+      "arm": "stock",
+      "volumes": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 20987904,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 20987904,
+          "metadata": 458752,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "prepare": {
+          "command_ns": 563949168,
+          "through_flush_ns": 639943092,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 35201024,
+            "write_ops": 63
+          }
+        },
+        "generate_packs": {
+          "command_ns": 346356556,
+          "through_flush_ns": 372730554,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4612096,
+            "write_ops": 29
+          }
+        },
+        "install_packs": {
+          "command_ns": 349171067,
+          "through_flush_ns": 355053193,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4886528,
+            "write_ops": 51
+          }
+        },
+        "native_checkouts": {
+          "command_ns": 58331590,
+          "through_flush_ns": 101141652,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 13148160,
+            "write_ops": 42
+          }
+        }
+      },
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 2,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "base_oid": "8e273361119021bcb26d0f5e39044ebc23f653f7",
+      "source_sha256": "72f13d019b55de143ea68700a7869ea8794dcd167eb89cc66aefcef84a15c6a2",
+      "sibling_sha256": [
+        "2a3b7d5a9c432f6d46b8ccade9eb38d2b43b97215c90af2eb0e7fbf0fa59d387",
+        "3ae502e61af6910ead26f31089f720e4e56afdb0b5e627c28aadad9e9e98b732",
+        "c572f5904a7913dc4c00e81fbede33c76c85a7653b2f1ef2909b9d85be02746d"
+      ],
+      "sibling_oids": [
+        "6083806878c577f9586d382accca86cf47685846",
+        "b9b095988a55ff76caa8164a15802e96e77da567",
+        "a9a928d5961f4b83e7585b8cfc72034fc0e86e93"
+      ],
+      "changed_pages": [
+        39,
+        347,
+        811
+      ],
+      "overlap_equal_worktree_bytes": 0,
+      "aligned_base_bytes": 0,
+      "packs": [
+        {
+          "pack_bytes": 4209297,
+          "index_bytes": 1408
+        }
+      ],
+      "packed_objects": {
+        "d9d8aaea6392bfc3eac461d7035f6c59be325606": {
+          "kind": "commit",
+          "packed_bytes": 129,
+          "delta_parent": null
+        },
+        "e766b00813f607dd43235f9da5b2b63bc1b3d907": {
+          "kind": "commit",
+          "packed_bytes": 150,
+          "delta_parent": null
+        },
+        "0a935235e71c258971212d9264c93a5a0860dd23": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "e766b00813f607dd43235f9da5b2b63bc1b3d907"
+        },
+        "5328409c2ffc0637618034b3c4f5da3c7b96a3ff": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "e766b00813f607dd43235f9da5b2b63bc1b3d907"
+        },
+        "1d012292afe84dcb2d1cbb2591f04d3cc4f5cb86": {
+          "kind": "tree",
+          "packed_bytes": 47,
+          "delta_parent": null
+        },
+        "8e273361119021bcb26d0f5e39044ebc23f653f7": {
+          "kind": "blob",
+          "packed_bytes": 4195599,
+          "delta_parent": null
+        },
+        "3a6130b5e386e99014c5593f663a0ed2a5bc9e55": {
+          "kind": "tree",
+          "packed_bytes": 47,
+          "delta_parent": null
+        },
+        "6083806878c577f9586d382accca86cf47685846": {
+          "kind": "blob",
+          "packed_bytes": 4364,
+          "delta_parent": "8e273361119021bcb26d0f5e39044ebc23f653f7"
+        },
+        "f95f375a8ec3ec137ca67fc135b5e6425b249b33": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "b9b095988a55ff76caa8164a15802e96e77da567": {
+          "kind": "blob",
+          "packed_bytes": 4345,
+          "delta_parent": "8e273361119021bcb26d0f5e39044ebc23f653f7"
+        },
+        "9986677e995822e5edc43b55ef8bd61c3848d277": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "a9a928d5961f4b83e7585b8cfc72034fc0e86e93": {
+          "kind": "blob",
+          "packed_bytes": 4316,
+          "delta_parent": "8e273361119021bcb26d0f5e39044ebc23f653f7"
+        }
+      },
+      "installed_sha256": {
+        "pack-683000fcb84eb47e6b8930a17b731e2b2e7d57df.pack": "fa66db0393798ec73a3bef5d81fd9d866f54eb9ede119d85ee93eca2fdf2c880",
+        "pack-683000fcb84eb47e6b8930a17b731e2b2e7d57df.idx": "c0a00a1d1adc4e5b35c76bb65ac027957105c70b9ce85d0cdb72a52411b582a4"
+      },
+      "git_fsck_no_dangling": true,
+      "local_changed_pages_verified": true,
+      "edit_isolated": true
+    },
+    {
+      "pair": 0,
+      "arm": "ordinary-share",
+      "volumes": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 20987904,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 8417280,
+          "metadata": 458752,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "prepare": {
+          "command_ns": 604046068,
+          "through_flush_ns": 692130319,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 35168256,
+            "write_ops": 57
+          }
+        },
+        "generate_packs": {
+          "command_ns": 263015584,
+          "through_flush_ns": 278570457,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4677632,
+            "write_ops": 33
+          }
+        },
+        "install_packs": {
+          "command_ns": 393635736,
+          "through_flush_ns": 399830061,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4886528,
+            "write_ops": 51
+          }
+        },
+        "native_checkouts": {
+          "command_ns": 27410510,
+          "through_flush_ns": 73114234,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 13148160,
+            "write_ops": 42
+          }
+        },
+        "share_equal_pages_to_revisions": {
+          "command_ns": 53497850,
+          "through_flush_ns": 60541205,
+          "block_io": {
+            "read_bytes": 12570624,
+            "read_ops": 17,
+            "write_bytes": 544768,
+            "write_ops": 38
+          }
+        }
+      },
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 2,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "base_oid": "8e273361119021bcb26d0f5e39044ebc23f653f7",
+      "source_sha256": "72f13d019b55de143ea68700a7869ea8794dcd167eb89cc66aefcef84a15c6a2",
+      "sibling_sha256": [
+        "2a3b7d5a9c432f6d46b8ccade9eb38d2b43b97215c90af2eb0e7fbf0fa59d387",
+        "3ae502e61af6910ead26f31089f720e4e56afdb0b5e627c28aadad9e9e98b732",
+        "c572f5904a7913dc4c00e81fbede33c76c85a7653b2f1ef2909b9d85be02746d"
+      ],
+      "sibling_oids": [
+        "6083806878c577f9586d382accca86cf47685846",
+        "b9b095988a55ff76caa8164a15802e96e77da567",
+        "a9a928d5961f4b83e7585b8cfc72034fc0e86e93"
+      ],
+      "changed_pages": [
+        39,
+        347,
+        811
+      ],
+      "overlap_equal_worktree_bytes": 12570624,
+      "aligned_base_bytes": 0,
+      "packs": [
+        {
+          "pack_bytes": 4209297,
+          "index_bytes": 1408
+        }
+      ],
+      "packed_objects": {
+        "d9d8aaea6392bfc3eac461d7035f6c59be325606": {
+          "kind": "commit",
+          "packed_bytes": 129,
+          "delta_parent": null
+        },
+        "e766b00813f607dd43235f9da5b2b63bc1b3d907": {
+          "kind": "commit",
+          "packed_bytes": 150,
+          "delta_parent": null
+        },
+        "0a935235e71c258971212d9264c93a5a0860dd23": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "e766b00813f607dd43235f9da5b2b63bc1b3d907"
+        },
+        "5328409c2ffc0637618034b3c4f5da3c7b96a3ff": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "e766b00813f607dd43235f9da5b2b63bc1b3d907"
+        },
+        "1d012292afe84dcb2d1cbb2591f04d3cc4f5cb86": {
+          "kind": "tree",
+          "packed_bytes": 47,
+          "delta_parent": null
+        },
+        "8e273361119021bcb26d0f5e39044ebc23f653f7": {
+          "kind": "blob",
+          "packed_bytes": 4195599,
+          "delta_parent": null
+        },
+        "3a6130b5e386e99014c5593f663a0ed2a5bc9e55": {
+          "kind": "tree",
+          "packed_bytes": 47,
+          "delta_parent": null
+        },
+        "6083806878c577f9586d382accca86cf47685846": {
+          "kind": "blob",
+          "packed_bytes": 4364,
+          "delta_parent": "8e273361119021bcb26d0f5e39044ebc23f653f7"
+        },
+        "f95f375a8ec3ec137ca67fc135b5e6425b249b33": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "b9b095988a55ff76caa8164a15802e96e77da567": {
+          "kind": "blob",
+          "packed_bytes": 4345,
+          "delta_parent": "8e273361119021bcb26d0f5e39044ebc23f653f7"
+        },
+        "9986677e995822e5edc43b55ef8bd61c3848d277": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "a9a928d5961f4b83e7585b8cfc72034fc0e86e93": {
+          "kind": "blob",
+          "packed_bytes": 4316,
+          "delta_parent": "8e273361119021bcb26d0f5e39044ebc23f653f7"
+        }
+      },
+      "installed_sha256": {
+        "pack-683000fcb84eb47e6b8930a17b731e2b2e7d57df.pack": "fa66db0393798ec73a3bef5d81fd9d866f54eb9ede119d85ee93eca2fdf2c880",
+        "pack-683000fcb84eb47e6b8930a17b731e2b2e7d57df.idx": "c0a00a1d1adc4e5b35c76bb65ac027957105c70b9ce85d0cdb72a52411b582a4"
+      },
+      "git_fsck_no_dangling": true,
+      "local_changed_pages_verified": true,
+      "edit_isolated": true
+    },
+    {
+      "pair": 0,
+      "arm": "aligned-share",
+      "volumes": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 21270528,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 4505600,
+          "metadata": 425984,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "prepare": {
+          "command_ns": 625829297,
+          "through_flush_ns": 693360020,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 35201024,
+            "write_ops": 59
+          }
+        },
+        "generate_packs": {
+          "command_ns": 60497903,
+          "through_flush_ns": 69412395,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5267456,
+            "write_ops": 54
+          }
+        },
+        "install_packs": {
+          "command_ns": 408859880,
+          "through_flush_ns": 416647994,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5378048,
+            "write_ops": 69
+          }
+        },
+        "native_checkouts": {
+          "command_ns": 35111724,
+          "through_flush_ns": 78361407,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 13180928,
+            "write_ops": 42
+          }
+        },
+        "share_pack_to_base": {
+          "command_ns": 3413616,
+          "through_flush_ns": 10204347,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 368640,
+            "write_ops": 25
+          }
+        },
+        "share_equal_pages_to_revisions": {
+          "command_ns": 51636666,
+          "through_flush_ns": 58779107,
+          "block_io": {
+            "read_bytes": 12570624,
+            "read_ops": 221,
+            "write_bytes": 544768,
+            "write_ops": 38
+          }
+        }
+      },
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 2,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "base_oid": "8e273361119021bcb26d0f5e39044ebc23f653f7",
+      "source_sha256": "72f13d019b55de143ea68700a7869ea8794dcd167eb89cc66aefcef84a15c6a2",
+      "sibling_sha256": [
+        "2a3b7d5a9c432f6d46b8ccade9eb38d2b43b97215c90af2eb0e7fbf0fa59d387",
+        "3ae502e61af6910ead26f31089f720e4e56afdb0b5e627c28aadad9e9e98b732",
+        "c572f5904a7913dc4c00e81fbede33c76c85a7653b2f1ef2909b9d85be02746d"
+      ],
+      "sibling_oids": [
+        "6083806878c577f9586d382accca86cf47685846",
+        "b9b095988a55ff76caa8164a15802e96e77da567",
+        "a9a928d5961f4b83e7585b8cfc72034fc0e86e93"
+      ],
+      "changed_pages": [
+        39,
+        347,
+        811
+      ],
+      "overlap_equal_worktree_bytes": 12570624,
+      "aligned_base_bytes": 4194304,
+      "packs": [
+        {
+          "pack_bytes": 4489489,
+          "index_bytes": 1184
+        },
+        {
+          "pack_bytes": 674,
+          "index_bytes": 1296
+        }
+      ],
+      "packed_objects": {
+        "8e273361119021bcb26d0f5e39044ebc23f653f7": {
+          "kind": "blob",
+          "packed_bytes": 4476920,
+          "delta_parent": null
+        },
+        "6083806878c577f9586d382accca86cf47685846": {
+          "kind": "blob",
+          "packed_bytes": 4179,
+          "delta_parent": "8e273361119021bcb26d0f5e39044ebc23f653f7"
+        },
+        "b9b095988a55ff76caa8164a15802e96e77da567": {
+          "kind": "blob",
+          "packed_bytes": 4179,
+          "delta_parent": "8e273361119021bcb26d0f5e39044ebc23f653f7"
+        },
+        "a9a928d5961f4b83e7585b8cfc72034fc0e86e93": {
+          "kind": "blob",
+          "packed_bytes": 4179,
+          "delta_parent": "8e273361119021bcb26d0f5e39044ebc23f653f7"
+        },
+        "0a935235e71c258971212d9264c93a5a0860dd23": {
+          "kind": "commit",
+          "packed_bytes": 151,
+          "delta_parent": null
+        },
+        "1d012292afe84dcb2d1cbb2591f04d3cc4f5cb86": {
+          "kind": "tree",
+          "packed_bytes": 47,
+          "delta_parent": null
+        },
+        "3a6130b5e386e99014c5593f663a0ed2a5bc9e55": {
+          "kind": "tree",
+          "packed_bytes": 47,
+          "delta_parent": null
+        },
+        "5328409c2ffc0637618034b3c4f5da3c7b96a3ff": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "0a935235e71c258971212d9264c93a5a0860dd23"
+        },
+        "9986677e995822e5edc43b55ef8bd61c3848d277": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "d9d8aaea6392bfc3eac461d7035f6c59be325606": {
+          "kind": "commit",
+          "packed_bytes": 129,
+          "delta_parent": null
+        },
+        "e766b00813f607dd43235f9da5b2b63bc1b3d907": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "0a935235e71c258971212d9264c93a5a0860dd23"
+        },
+        "f95f375a8ec3ec137ca67fc135b5e6425b249b33": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        }
+      },
+      "installed_sha256": {
+        "pack-6002124566dcb3a417144a2fb7897aecc3fd7507.pack": "137f17dcf00f24ece1b9498897ffb770c0d20d95ed05bc109f5a2c015cef1ce2",
+        "pack-6002124566dcb3a417144a2fb7897aecc3fd7507.idx": "e0e4186e83969934e916db48f7c6437144f068de44a9bcd7c9ee0074bf51b0c8",
+        "pack-d3c6a225eb4dd680c59fd4b7723f4e6808a5e0aa.pack": "aa5d498692e1318c3a293aa8d8d2d5d19c462ac7e786c81422530073f5ee4e46",
+        "pack-d3c6a225eb4dd680c59fd4b7723f4e6808a5e0aa.idx": "7c20a892394d20d0de25b16a635c14807ada11efbab62dce94f0bf93032c198d"
+      },
+      "git_fsck_no_dangling": true,
+      "local_changed_pages_verified": true,
+      "edit_isolated": true
+    },
+    {
+      "pair": 1,
+      "arm": "aligned-share",
+      "volumes": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 21270528,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 4505600,
+          "metadata": 425984,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "prepare": {
+          "command_ns": 608588226,
+          "through_flush_ns": 670427199,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 35241984,
+            "write_ops": 61
+          }
+        },
+        "generate_packs": {
+          "command_ns": 74412174,
+          "through_flush_ns": 89204226,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5267456,
+            "write_ops": 54
+          }
+        },
+        "install_packs": {
+          "command_ns": 392735696,
+          "through_flush_ns": 400487208,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 5378048,
+            "write_ops": 69
+          }
+        },
+        "native_checkouts": {
+          "command_ns": 74851913,
+          "through_flush_ns": 118763534,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 13180928,
+            "write_ops": 42
+          }
+        },
+        "share_pack_to_base": {
+          "command_ns": 3307129,
+          "through_flush_ns": 11145141,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 368640,
+            "write_ops": 25
+          }
+        },
+        "share_equal_pages_to_revisions": {
+          "command_ns": 49006980,
+          "through_flush_ns": 57964586,
+          "block_io": {
+            "read_bytes": 12570624,
+            "read_ops": 221,
+            "write_bytes": 512000,
+            "write_ops": 36
+          }
+        }
+      },
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 2,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "base_oid": "a94169b2653cfe8b5933baa326c7824670c1cfab",
+      "source_sha256": "00ac566b706f0a390834938f7306da75e5208f26bd383d4671f3cd4e0d7767a3",
+      "sibling_sha256": [
+        "4659e531ae4d1c66c33b34dd599c9399c334bb2ce0468d283a7fbfdc25d38df0",
+        "ec7b8fcc552caadfe80327081520a7532dce33fdaf76d073c73ebbf0b1131143",
+        "07eaa4652134f17dff16ab1fce3525270dbc19c343d8d525a7407c1642f1e714"
+      ],
+      "sibling_oids": [
+        "ed47c0da3fb5dd170051988853adf2ade6b28c9e",
+        "954fc88771a11c939a587b695d4d9897699e3b87",
+        "5416846f0d2cba837cbc9723ae8e6beee7baa718"
+      ],
+      "changed_pages": [
+        39,
+        347,
+        811
+      ],
+      "overlap_equal_worktree_bytes": 12570624,
+      "aligned_base_bytes": 4194304,
+      "packs": [
+        {
+          "pack_bytes": 4489489,
+          "index_bytes": 1184
+        },
+        {
+          "pack_bytes": 675,
+          "index_bytes": 1296
+        }
+      ],
+      "packed_objects": {
+        "a94169b2653cfe8b5933baa326c7824670c1cfab": {
+          "kind": "blob",
+          "packed_bytes": 4476920,
+          "delta_parent": null
+        },
+        "ed47c0da3fb5dd170051988853adf2ade6b28c9e": {
+          "kind": "blob",
+          "packed_bytes": 4179,
+          "delta_parent": "a94169b2653cfe8b5933baa326c7824670c1cfab"
+        },
+        "954fc88771a11c939a587b695d4d9897699e3b87": {
+          "kind": "blob",
+          "packed_bytes": 4179,
+          "delta_parent": "a94169b2653cfe8b5933baa326c7824670c1cfab"
+        },
+        "5416846f0d2cba837cbc9723ae8e6beee7baa718": {
+          "kind": "blob",
+          "packed_bytes": 4179,
+          "delta_parent": "a94169b2653cfe8b5933baa326c7824670c1cfab"
+        },
+        "0928ec25da28a09b25b867847806640319703b63": {
+          "kind": "commit",
+          "packed_bytes": 129,
+          "delta_parent": null
+        },
+        "10687af4c602c8febc517843dd7e2e6ba36aa4b9": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "38cc37cd74fe6fe33eb564947f8a6c4ef2e95fb9": {
+          "kind": "commit",
+          "packed_bytes": 150,
+          "delta_parent": null
+        },
+        "4136184a374a558168645f6a1bffb68298e4fd4e": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "38cc37cd74fe6fe33eb564947f8a6c4ef2e95fb9"
+        },
+        "5b76feee29264cbf964032998dd12a9037f1f700": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "8d89998628f081198dc0018f7ca9cd8539e714d8": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "c79ecce84ad2c4bfb1f8d387c88540225c2f36eb": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "f4c0f288809b5ec42111143061cef3db014f0526": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "38cc37cd74fe6fe33eb564947f8a6c4ef2e95fb9"
+        }
+      },
+      "installed_sha256": {
+        "pack-fb9de1dadc2a28973e6952ab9d13061c19fefad1.pack": "f911091287f6a93cbbab65912e5c7dee7021c2f43103c6b399be1c67c9f83e30",
+        "pack-fb9de1dadc2a28973e6952ab9d13061c19fefad1.idx": "0effdc56eec28b60bf140d037169abac201e5a7a660d35585ee5982bedaf9f8c",
+        "pack-f9ce57ba29accd73dda13a8379c31118cab7751a.pack": "e934e268f75b5a7da17c6ea50846caf28c227925a3d83b9b5582f7cf3e718edd",
+        "pack-f9ce57ba29accd73dda13a8379c31118cab7751a.idx": "292874c475d8072460651ac072c7babb41fe370ceaf2a895b5898979ae7cb386"
+      },
+      "git_fsck_no_dangling": true,
+      "local_changed_pages_verified": true,
+      "edit_isolated": true
+    },
+    {
+      "pair": 1,
+      "arm": "ordinary-share",
+      "volumes": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 20987904,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 8417280,
+          "metadata": 393216,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "prepare": {
+          "command_ns": 613041194,
+          "through_flush_ns": 677403668,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 35176448,
+            "write_ops": 57
+          }
+        },
+        "generate_packs": {
+          "command_ns": 259287181,
+          "through_flush_ns": 274084578,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4612096,
+            "write_ops": 29
+          }
+        },
+        "install_packs": {
+          "command_ns": 328771122,
+          "through_flush_ns": 335259002,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4952064,
+            "write_ops": 55
+          }
+        },
+        "native_checkouts": {
+          "command_ns": 30351403,
+          "through_flush_ns": 74268367,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 13148160,
+            "write_ops": 40
+          }
+        },
+        "share_equal_pages_to_revisions": {
+          "command_ns": 57503918,
+          "through_flush_ns": 63959039,
+          "block_io": {
+            "read_bytes": 12570624,
+            "read_ops": 17,
+            "write_bytes": 446464,
+            "write_ops": 32
+          }
+        }
+      },
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 2,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "base_oid": "a94169b2653cfe8b5933baa326c7824670c1cfab",
+      "source_sha256": "00ac566b706f0a390834938f7306da75e5208f26bd383d4671f3cd4e0d7767a3",
+      "sibling_sha256": [
+        "4659e531ae4d1c66c33b34dd599c9399c334bb2ce0468d283a7fbfdc25d38df0",
+        "ec7b8fcc552caadfe80327081520a7532dce33fdaf76d073c73ebbf0b1131143",
+        "07eaa4652134f17dff16ab1fce3525270dbc19c343d8d525a7407c1642f1e714"
+      ],
+      "sibling_oids": [
+        "ed47c0da3fb5dd170051988853adf2ade6b28c9e",
+        "954fc88771a11c939a587b695d4d9897699e3b87",
+        "5416846f0d2cba837cbc9723ae8e6beee7baa718"
+      ],
+      "changed_pages": [
+        39,
+        347,
+        811
+      ],
+      "overlap_equal_worktree_bytes": 12570624,
+      "aligned_base_bytes": 0,
+      "packs": [
+        {
+          "pack_bytes": 4209298,
+          "index_bytes": 1408
+        }
+      ],
+      "packed_objects": {
+        "0928ec25da28a09b25b867847806640319703b63": {
+          "kind": "commit",
+          "packed_bytes": 129,
+          "delta_parent": null
+        },
+        "f4c0f288809b5ec42111143061cef3db014f0526": {
+          "kind": "commit",
+          "packed_bytes": 149,
+          "delta_parent": null
+        },
+        "4136184a374a558168645f6a1bffb68298e4fd4e": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "f4c0f288809b5ec42111143061cef3db014f0526"
+        },
+        "38cc37cd74fe6fe33eb564947f8a6c4ef2e95fb9": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "f4c0f288809b5ec42111143061cef3db014f0526"
+        },
+        "5b76feee29264cbf964032998dd12a9037f1f700": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "a94169b2653cfe8b5933baa326c7824670c1cfab": {
+          "kind": "blob",
+          "packed_bytes": 4195599,
+          "delta_parent": null
+        },
+        "8d89998628f081198dc0018f7ca9cd8539e714d8": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "ed47c0da3fb5dd170051988853adf2ade6b28c9e": {
+          "kind": "blob",
+          "packed_bytes": 4364,
+          "delta_parent": "a94169b2653cfe8b5933baa326c7824670c1cfab"
+        },
+        "10687af4c602c8febc517843dd7e2e6ba36aa4b9": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "954fc88771a11c939a587b695d4d9897699e3b87": {
+          "kind": "blob",
+          "packed_bytes": 4345,
+          "delta_parent": "a94169b2653cfe8b5933baa326c7824670c1cfab"
+        },
+        "c79ecce84ad2c4bfb1f8d387c88540225c2f36eb": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "5416846f0d2cba837cbc9723ae8e6beee7baa718": {
+          "kind": "blob",
+          "packed_bytes": 4316,
+          "delta_parent": "a94169b2653cfe8b5933baa326c7824670c1cfab"
+        }
+      },
+      "installed_sha256": {
+        "pack-1af0420107ac13e9438892a9366bbb3796b7a05e.pack": "e81943c1750e4f8d70c584b1650b7f45b68b2c811bbbe8b74e6c9f8831d17983",
+        "pack-1af0420107ac13e9438892a9366bbb3796b7a05e.idx": "e78cd828eed403d885b24a5f35c60811e958184bbfcf6e96417529df58dacc25"
+      },
+      "git_fsck_no_dangling": true,
+      "local_changed_pages_verified": true,
+      "edit_isolated": true
+    },
+    {
+      "pair": 1,
+      "arm": "stock",
+      "volumes": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 20987904,
+          "metadata": 458752,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 20987904,
+          "metadata": 458752,
+          "system": 32768
+        }
+      },
+      "phases": {
+        "prepare": {
+          "command_ns": 681755623,
+          "through_flush_ns": 759999009,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 35209216,
+            "write_ops": 59
+          }
+        },
+        "generate_packs": {
+          "command_ns": 361103472,
+          "through_flush_ns": 378957546,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4612096,
+            "write_ops": 29
+          }
+        },
+        "install_packs": {
+          "command_ns": 342179264,
+          "through_flush_ns": 350127124,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 4886528,
+            "write_ops": 51
+          }
+        },
+        "native_checkouts": {
+          "command_ns": 62460022,
+          "through_flush_ns": 118989388,
+          "block_io": {
+            "read_bytes": 0,
+            "read_ops": 0,
+            "write_bytes": 13148160,
+            "write_ops": 42
+          }
+        }
+      },
+      "counter_control": {
+        "write": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 1355776,
+          "write_ops": 24
+        },
+        "read": {
+          "read_bytes": 1048576,
+          "read_ops": 1,
+          "write_bytes": 0,
+          "write_ops": 0
+        }
+      },
+      "base_oid": "a94169b2653cfe8b5933baa326c7824670c1cfab",
+      "source_sha256": "00ac566b706f0a390834938f7306da75e5208f26bd383d4671f3cd4e0d7767a3",
+      "sibling_sha256": [
+        "4659e531ae4d1c66c33b34dd599c9399c334bb2ce0468d283a7fbfdc25d38df0",
+        "ec7b8fcc552caadfe80327081520a7532dce33fdaf76d073c73ebbf0b1131143",
+        "07eaa4652134f17dff16ab1fce3525270dbc19c343d8d525a7407c1642f1e714"
+      ],
+      "sibling_oids": [
+        "ed47c0da3fb5dd170051988853adf2ade6b28c9e",
+        "954fc88771a11c939a587b695d4d9897699e3b87",
+        "5416846f0d2cba837cbc9723ae8e6beee7baa718"
+      ],
+      "changed_pages": [
+        39,
+        347,
+        811
+      ],
+      "overlap_equal_worktree_bytes": 0,
+      "aligned_base_bytes": 0,
+      "packs": [
+        {
+          "pack_bytes": 4209298,
+          "index_bytes": 1408
+        }
+      ],
+      "packed_objects": {
+        "0928ec25da28a09b25b867847806640319703b63": {
+          "kind": "commit",
+          "packed_bytes": 129,
+          "delta_parent": null
+        },
+        "f4c0f288809b5ec42111143061cef3db014f0526": {
+          "kind": "commit",
+          "packed_bytes": 149,
+          "delta_parent": null
+        },
+        "4136184a374a558168645f6a1bffb68298e4fd4e": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "f4c0f288809b5ec42111143061cef3db014f0526"
+        },
+        "38cc37cd74fe6fe33eb564947f8a6c4ef2e95fb9": {
+          "kind": "commit",
+          "packed_bytes": 86,
+          "delta_parent": "f4c0f288809b5ec42111143061cef3db014f0526"
+        },
+        "5b76feee29264cbf964032998dd12a9037f1f700": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "a94169b2653cfe8b5933baa326c7824670c1cfab": {
+          "kind": "blob",
+          "packed_bytes": 4195599,
+          "delta_parent": null
+        },
+        "8d89998628f081198dc0018f7ca9cd8539e714d8": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "ed47c0da3fb5dd170051988853adf2ade6b28c9e": {
+          "kind": "blob",
+          "packed_bytes": 4364,
+          "delta_parent": "a94169b2653cfe8b5933baa326c7824670c1cfab"
+        },
+        "10687af4c602c8febc517843dd7e2e6ba36aa4b9": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "954fc88771a11c939a587b695d4d9897699e3b87": {
+          "kind": "blob",
+          "packed_bytes": 4345,
+          "delta_parent": "a94169b2653cfe8b5933baa326c7824670c1cfab"
+        },
+        "c79ecce84ad2c4bfb1f8d387c88540225c2f36eb": {
+          "kind": "tree",
+          "packed_bytes": 48,
+          "delta_parent": null
+        },
+        "5416846f0d2cba837cbc9723ae8e6beee7baa718": {
+          "kind": "blob",
+          "packed_bytes": 4316,
+          "delta_parent": "a94169b2653cfe8b5933baa326c7824670c1cfab"
+        }
+      },
+      "installed_sha256": {
+        "pack-1af0420107ac13e9438892a9366bbb3796b7a05e.pack": "e81943c1750e4f8d70c584b1650b7f45b68b2c811bbbe8b74e6c9f8831d17983",
+        "pack-1af0420107ac13e9438892a9366bbb3796b7a05e.idx": "e78cd828eed403d885b24a5f35c60811e958184bbfcf6e96417529df58dacc25"
+      },
+      "git_fsck_no_dangling": true,
+      "local_changed_pages_verified": true,
+      "edit_isolated": true
+    }
+  ],
+  "status": "COMPLETE",
+  "orders": [
+    [
+      "stock",
+      "ordinary-share",
+      "aligned-share"
+    ],
+    [
+      "aligned-share",
+      "ordinary-share",
+      "stock"
+    ]
+  ],
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0"
+}

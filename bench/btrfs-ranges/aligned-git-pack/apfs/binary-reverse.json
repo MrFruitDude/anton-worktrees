@@ -1,0 +1,91 @@
+{
+  "status": "COMPLETE",
+  "results": [
+    {
+      "arm": "aligned",
+      "whole_volume_bytes_above_baseline": 1089536,
+      "baseline_bytes": 1785856,
+      "retained_bytes": 2875392,
+      "packs": [
+        {
+          "logical_bytes": 247,
+          "index_bytes": 1128,
+          "sha256": "bdade8b3339962ca02ed223a364d3cf4e1f4555c9d82f3a7b656ae7cea62bc23"
+        },
+        {
+          "logical_bytes": 660921,
+          "index_bytes": 1100,
+          "sha256": "b2b3621e3eafc804f0968fd8273018e4820eaf2faff5da877c0156722fb4d298"
+        }
+      ],
+      "shared_pack_audit": [
+        {
+          "oid": "80b269e8699a1474a460a626623af93f2ff669b2",
+          "pages_compared": 162,
+          "unchanged_full_pages": 150,
+          "physical_matches": 120,
+          "unchanged_pages_not_shared_by_stripe_position": {
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "pack_and_index_renamed": true,
+          "logical_pack_bytes": 660921,
+          "write_calls": 12,
+          "written_bytes": 45080
+        }
+      ],
+      "physical_control": {
+        "pages": 64,
+        "unchanged_after_edit": 60,
+        "known_clone_match": true,
+        "independent_file_disjoint": true,
+        "random_prefix_refused": true
+      },
+      "pack_setup_ms": 107.811167,
+      "linked_setup_ms": 107.070167,
+      "same_git_objects_clean_status_and_isolated_edit": true,
+      "no_loose_objects_after_pack_install": true
+    },
+    {
+      "arm": "stock",
+      "whole_volume_bytes_above_baseline": 1114112,
+      "baseline_bytes": 1785856,
+      "retained_bytes": 2899968,
+      "packs": [
+        {
+          "logical_bytes": 198527,
+          "index_bytes": 1156,
+          "sha256": "61e9dd64e3af534f3c6a04a145e00d1d42cffd5a97a6156c47e546b56413a3fe"
+        }
+      ],
+      "shared_pack_audit": [],
+      "physical_control": {
+        "pages": 64,
+        "unchanged_after_edit": 60,
+        "known_clone_match": true,
+        "independent_file_disjoint": true,
+        "random_prefix_refused": true
+      },
+      "pack_setup_ms": 87.137542,
+      "linked_setup_ms": 137.798042,
+      "same_git_objects_clean_status_and_isolated_edit": true,
+      "no_loose_objects_after_pack_install": true
+    }
+  ],
+  "assets": [
+    {
+      "name": "80b269e8699a1474a460a626623af93f2ff669b2.wasm",
+      "source_path": "apps/web/src/terminal/ghostty/vendor/ghostty-vt.wasm",
+      "oid": "80b269e8699a1474a460a626623af93f2ff669b2",
+      "logical_bytes": 660897,
+      "sha256": "5e6a60cdfae2381b695c90d3bac0c039f63974e4c1373403a8cb6b37862133c6"
+    }
+  ],
+  "linked_worktrees": 4,
+  "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "git": "git version 2.52.0",
+  "model": "Macmini9,1",
+  "filesystem": "APFS",
+  "macos": "27.0.1"
+}

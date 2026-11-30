@@ -16,6 +16,8 @@ Each arm checked every tracked Git object ID and file mode in the source and all
 
 Retained bytes are Btrfs profile-aware `disk_used` for data, metadata and system after `syncfs`, less the empty-volume sample. The guest used single data and DUP metadata. Device writes are settled guest block-sector deltas for the lifecycle, including temporary pack generation and native checkout writes, with verification edits afterward. No post-baseline reads reached the fixture device in this warm lifecycle. The measured checkout times varied during the single arm sequence. This run establishes retained allocation on the tested four-worktree workload.
 
+The stock source and object catalog occupied 86.46 MB before creating any linked worktrees. Even if all four new worktrees added zero bytes, keeping that initial storage would cap the whole-volume improvement at **3.56×** for this fixture. A 10× result here would require shrinking the initial storage below 30.76 MB as well.
+
 ## Reproduce
 
 Use the pinned [public fixture](../../../../discovery-mount/leaf-markers/mac-holdout/README.md), exact bundle SHA-256 `a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8`, and the [full corpus inventory](../../public-corpus/inventory.json). Build the [producer](../../src/main.rs) with `cargo build --locked --release`. Use a private scratch directory and a Linux kernel with built-in virtio and Btrfs support.
@@ -25,3 +27,5 @@ python3 run.py --bundle "$BUNDLE" --inventory "$INVENTORY" \
   --binary "$PRODUCER" --qemu "$QEMU" --bios-dir "$BIOS" --kernel "$KERNEL" \
   --parent "$SCRATCH" --output "$SCRATCH/full-zstd.json" --worktrees 4
 ```
+
+The later direct writer retained 120.43 and 120.75 MB on this complete fixture. Both orders are compared with in-place-indexed controls. [Physical layout and read costs](../direction.md)

@@ -1,0 +1,175 @@
+{
+  "status": "COMPLETE",
+  "results": [
+    {
+      "arm": "stock",
+      "whole_volume_bytes_above_baseline": 5656576,
+      "baseline_bytes": 1785856,
+      "retained_bytes": 7442432,
+      "packs": [
+        {
+          "logical_bytes": 616025,
+          "index_bytes": 1240,
+          "sha256": "619600dc34fe5b8d472eaf35384060cee197552c5a058a603f9b03ae890e696b"
+        }
+      ],
+      "shared_pack_audit": [],
+      "physical_control": {
+        "pages": 64,
+        "unchanged_after_edit": 60,
+        "known_clone_match": true,
+        "independent_file_disjoint": true,
+        "random_prefix_refused": true
+      },
+      "pack_setup_ms": 157.667042,
+      "linked_setup_ms": 168.011792,
+      "same_git_objects_clean_status_and_isolated_edit": true,
+      "no_loose_objects_after_pack_install": true
+    },
+    {
+      "arm": "aligned",
+      "whole_volume_bytes_above_baseline": 6311936,
+      "baseline_bytes": 1785856,
+      "retained_bytes": 8097792,
+      "packs": [
+        {
+          "logical_bytes": 692013,
+          "index_bytes": 1100,
+          "sha256": "525806ce51f1be47e7b30e045224401acb0d370dbd572293b131bd9481f17eb2"
+        },
+        {
+          "logical_bytes": 1049724,
+          "index_bytes": 1100,
+          "sha256": "d4c5d5c4895ad4853677cfbcc67777aa7155831e74e9c8ac369c866c93f73c84"
+        },
+        {
+          "logical_bytes": 2338495,
+          "index_bytes": 1100,
+          "sha256": "b2affd3cef900dc06c747abe620219a2d7e502649559246b6d3cb247dc6c909b"
+        },
+        {
+          "logical_bytes": 427,
+          "index_bytes": 1128,
+          "sha256": "f1454d50bb96f67f8c9892a629d84adab1e77f67dcd9570689e7f58ba1038f97"
+        },
+        {
+          "logical_bytes": 692605,
+          "index_bytes": 1100,
+          "sha256": "eccfd9e91cd9bf79f6f474ad51e4cf83f48dc3f7f0305ecb7ef300099290bc9a"
+        }
+      ],
+      "shared_pack_audit": [
+        {
+          "oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+          "pages_compared": 571,
+          "unchanged_full_pages": 534,
+          "physical_matches": 424,
+          "unchanged_pages_not_shared_by_stripe_position": {
+            "1": 36,
+            "2": 36,
+            "3": 36,
+            "8": 1,
+            "9": 1
+          },
+          "pack_and_index_renamed": true,
+          "logical_pack_bytes": 2338495,
+          "write_calls": 37,
+          "written_bytes": 147480
+        },
+        {
+          "oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+          "pages_compared": 257,
+          "unchanged_full_pages": 240,
+          "physical_matches": 192,
+          "unchanged_pages_not_shared_by_stripe_position": {
+            "1": 16,
+            "2": 16,
+            "3": 16
+          },
+          "pack_and_index_renamed": true,
+          "logical_pack_bytes": 1049724,
+          "write_calls": 18,
+          "written_bytes": 66684
+        },
+        {
+          "oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+          "pages_compared": 170,
+          "unchanged_full_pages": 158,
+          "physical_matches": 124,
+          "unchanged_pages_not_shared_by_stripe_position": {
+            "1": 11,
+            "2": 11,
+            "3": 11,
+            "8": 1
+          },
+          "pack_and_index_renamed": true,
+          "logical_pack_bytes": 692605,
+          "write_calls": 12,
+          "written_bytes": 45080
+        },
+        {
+          "oid": "bfcfca13046c270509046f24141dd832672e50c2",
+          "pages_compared": 169,
+          "unchanged_full_pages": 157,
+          "physical_matches": 124,
+          "unchanged_pages_not_shared_by_stripe_position": {
+            "1": 11,
+            "2": 11,
+            "3": 11
+          },
+          "pack_and_index_renamed": true,
+          "logical_pack_bytes": 692013,
+          "write_calls": 12,
+          "written_bytes": 45080
+        }
+      ],
+      "physical_control": {
+        "pages": 64,
+        "unchanged_after_edit": 60,
+        "known_clone_match": true,
+        "independent_file_disjoint": true,
+        "random_prefix_refused": true
+      },
+      "pack_setup_ms": 291.372125,
+      "linked_setup_ms": 166.288333,
+      "same_git_objects_clean_status_and_isolated_edit": true,
+      "no_loose_objects_after_pack_install": true
+    }
+  ],
+  "assets": [
+    {
+      "name": "1d42bdef01985d1c5e41a6b8aef948fbec124c41.ts",
+      "source_path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+      "oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+      "logical_bytes": 2338471,
+      "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+    },
+    {
+      "name": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c.ts",
+      "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+      "oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+      "logical_bytes": 1051363,
+      "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+    },
+    {
+      "name": "fd70a904360df63dfbe11f505b679e4fa00c5d75.ts",
+      "source_path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+      "oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+      "logical_bytes": 692581,
+      "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+    },
+    {
+      "name": "bfcfca13046c270509046f24141dd832672e50c2.ts",
+      "source_path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "oid": "bfcfca13046c270509046f24141dd832672e50c2",
+      "logical_bytes": 691989,
+      "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+    }
+  ],
+  "linked_worktrees": 4,
+  "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "git": "git version 2.52.0",
+  "model": "Macmini9,1",
+  "filesystem": "APFS",
+  "macos": "27.0.1"
+}

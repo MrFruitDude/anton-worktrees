@@ -29,17 +29,25 @@ def choose(rows, minimum=None):
     return [row for row in rows if (eligible(row) if minimum is None else eligible(row, minimum))]
 
 
-def packed_layout(root, repo, env, chosen, paths, times):
+def packed_layout(root, repo, env, chosen, paths, times, *, preserve_inode=False, clone_layout=False):
     packs, spans = [], []
     eligible_paths = {}
     representatives = {oid: path for mode, oid, path in paths if mode in {"100644", "100755"}}
 
     def install(temp):
-        with temp.open("rb") as stream:
-            name = git(repo, env, "index-pack", "--stdin", "--strict", stdin=stream).decode().split()[-1]
-        pack = repo / ".git/objects/pack" / f"pack-{name}.pack"
-        assert digest(pack) == digest(temp)
-        temp.unlink()
+        if preserve_inode:
+            expected = digest(temp)
+            name = git(repo, env, "index-pack", "--strict", temp).decode().strip().split()[-1]
+            pack = repo / ".git/objects/pack" / f"pack-{name}.pack"
+            temp.replace(pack)
+            temp.with_suffix(".idx").replace(pack.with_suffix(".idx"))
+            assert digest(pack) == expected
+        else:
+            with temp.open("rb") as stream:
+                name = git(repo, env, "index-pack", "--stdin", "--strict", stdin=stream).decode().split()[-1]
+            pack = repo / ".git/objects/pack" / f"pack-{name}.pack"
+            assert digest(pack) == digest(temp)
+            temp.unlink()
         return pack
 
     if chosen:
@@ -48,7 +56,7 @@ def packed_layout(root, repo, env, chosen, paths, times):
         manifest.write_text("".join(f"{oid}\t{path}\n" for oid, path in eligible_paths.items()))
         temp = root / "aligned.pack"
         times["generate_aligned_ns"], raw = cap.timings(lambda: cap.command(
-            ["/usr/bin/strata-worktrees", temp, manifest], env, stdout=subprocess.PIPE))
+            ["/usr/bin/strata-worktrees", *(["--clone-layout"] if clone_layout else []), temp, manifest], env, stdout=subprocess.PIPE))
         times["install_aligned_ns"], pack = cap.timings(lambda: install(temp))
         packs.append(pack)
         for line in raw.decode().splitlines():

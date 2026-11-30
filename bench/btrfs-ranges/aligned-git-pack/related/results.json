@@ -1,0 +1,365 @@
+{
+  "revisions": {
+    "A": "00346ab2f9ce237bcaf85925da1378c51b274400",
+    "B": "1d63a22439b26fe748c25b624b646eb354cdfcfb",
+    "C": "ccfb0a6b4e95611c3fec10947924ded33b66a986"
+  },
+  "object_ids": {
+    "A": "71c86839be43b033b7207c86000cb6cd6595a9b7",
+    "B": "8c9dbac614a071869fea886038bd5e5d8c765ea1",
+    "C": "8f4c412c06a6f15e9eba159f7e6ecc34e26373b9"
+  },
+  "representative_asset_sha256": "120da6c53f9a3e1d07346de5242ccce7ae1b49c2bdd788d196f1d66f26f3d2fd",
+  "stable_choice": {
+    "manifest_order": [
+      "8c9dbac614a071869fea886038bd5e5d8c765ea1",
+      "71c86839be43b033b7207c86000cb6cd6595a9b7"
+    ],
+    "chosen_oid": "71c86839be43b033b7207c86000cb6cd6595a9b7",
+    "physical_addresses_match": true,
+    "pack_sha256": "eff1532c5656e586f6dda84fde83cac2a1a415991f4eed87767e80eca7ae5fd4",
+    "report": {
+      "worktrees": 40,
+      "skipped_worktrees": 0,
+      "files": 37,
+      "skipped_paths": 1,
+      "calls": 36,
+      "submitted": 27279360,
+      "accepted": 26480640,
+      "different_ranges": 13,
+      "failed_ranges": 0,
+      "related": {
+        "files": 1,
+        "skipped_paths": 1,
+        "calls": 42,
+        "submitted": 860160,
+        "accepted": 712704,
+        "different_ranges": 8,
+        "failed_ranges": 0,
+        "retry_pages": 30,
+        "skipped_retry_pages": 0,
+        "retry_accepted": 98304
+      }
+    }
+  },
+  "pack_sha256": "c9e3d9808c3bd89199fe750bf1d481f9fd210200039a37eea5152c8f1a573a81",
+  "exact": {
+    "worktrees": 40,
+    "skipped_worktrees": 0,
+    "files": 2,
+    "skipped_paths": 0,
+    "calls": 12,
+    "submitted": 1474560,
+    "accepted": 1474560,
+    "different_ranges": 0,
+    "failed_ranges": 0
+  },
+  "with_related": {
+    "worktrees": 40,
+    "skipped_worktrees": 0,
+    "files": 2,
+    "skipped_paths": 0,
+    "calls": 12,
+    "submitted": 1474560,
+    "accepted": 1474560,
+    "different_ranges": 0,
+    "failed_ranges": 0,
+    "related": {
+      "files": 36,
+      "skipped_paths": 2,
+      "calls": 182,
+      "submitted": 31367168,
+      "accepted": 25075712,
+      "different_ranges": 388,
+      "failed_ranges": 0,
+      "retry_pages": 1178,
+      "skipped_retry_pages": 52,
+      "retry_accepted": 3571712
+    }
+  },
+  "commands": [
+    [
+      "aligned-share",
+      "PACK",
+      "SPANS",
+      "REPO"
+    ],
+    [
+      "aligned-share",
+      "--related",
+      "PACK",
+      "WRONG_MAP",
+      "REPO"
+    ],
+    [
+      "aligned-share",
+      "--related",
+      "PACK",
+      "SPANS",
+      "REPO"
+    ],
+    [
+      "aligned-share",
+      "--related",
+      "TWO_DONOR_PACK",
+      "OTHER_PACK_MAP",
+      "REPO"
+    ],
+    [
+      "aligned-share",
+      "--related",
+      "TWO_DONOR_PACK",
+      "TWO_DONOR_SPANS",
+      "REPO"
+    ]
+  ],
+  "file_results": {
+    "source": {
+      "shared_pages": 180,
+      "differing_pages": 0,
+      "git_status": "",
+      "mode": "0o644"
+    },
+    "base-checkout": {
+      "shared_pages": 180,
+      "differing_pages": 0,
+      "git_status": "",
+      "mode": "0o644"
+    },
+    "variant-b": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "variant-c": {
+      "shared_pages": 174,
+      "differing_pages": 6,
+      "git_status": "",
+      "mode": "0o644"
+    },
+    "dirty": {
+      "shared_pages": 173,
+      "differing_pages": 7,
+      "git_status": "M asset.bin",
+      "mode": "0o755"
+    },
+    "unrelated": {
+      "shared_pages": 0,
+      "differing_pages": 180,
+      "git_status": "M asset.bin",
+      "mode": "0o755"
+    },
+    "short": {
+      "shared_pages": 0,
+      "differing_pages": 6,
+      "git_status": "M asset.bin",
+      "mode": "0o644"
+    },
+    "batch-0": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-1": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-2": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-3": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-4": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-5": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-6": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-7": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-8": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-9": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-10": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-11": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-12": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-13": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-14": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-15": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-16": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-17": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-18": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-19": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-20": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-21": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-22": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-23": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-24": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-25": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-26": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-27": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-28": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-29": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-30": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    },
+    "batch-31": {
+      "shared_pages": 175,
+      "differing_pages": 5,
+      "git_status": "",
+      "mode": "0o755"
+    }
+  },
+  "index_pack_strict_and_full_fsck": true,
+  "modes_mtimes_inode_status_preserved": true,
+  "descriptor_read_before_and_after": true,
+  "symlink_skipped_and_target_intact": true,
+  "wrong_map_rejected_before_sharing": true,
+  "short_destination_skipped": true,
+  "nonmatching_relative_path_skipped": true,
+  "status": "COMPLETE",
+  "filesystem": "Btrfs",
+  "kernel": "7.2.15-1-omarchy",
+  "writer_sha256": "8333e1cf21634240aa2eaa2e24b11cef874df8576ab8585cca853f0cd3e35a3c",
+  "consumer_sha256": "c42f29618d214b9de20b9cf67ec93e8bea4279800e0f0fbe75e2d8a0deb60ae6",
+  "git": "git version 2.56.0"
+}

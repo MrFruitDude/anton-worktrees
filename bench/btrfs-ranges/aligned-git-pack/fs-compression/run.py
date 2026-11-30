@@ -74,25 +74,38 @@ def measure(root, arm):
     temp = root / "new.pack"
     spans = []
     phase = phase_start()
-    if arm in ("aligned", "delta-base"):
+    if arm in ("aligned", "delta-base", "reverse", "clone-layout"):
         manifest = root / "inputs.tsv"
         manifest.write_text("".join(f"{oid}\t{repo / oid}\n" for oid in files))
-        flags = ["--delta-base"] if arm == "delta-base" else []
+        flags = {"delta-base": ["--delta-base"], "clone-layout": ["--clone-layout"]}.get(arm, [])
         data = base.command(["/usr/bin/strata-worktrees", *flags, temp, manifest], env, stdout=subprocess.PIPE)
         spans = [(oid, int(pos), int(offset), int(length)) for oid, pos, offset, length in
                  (line.split("\t") for line in data.decode().splitlines())]
         manifest.unlink()
+        if arm == "reverse":
+            from reverse import rebuild
+            new_pack = root / "physical.pack"
+            result["reverse"] = rebuild(temp, new_pack, spans, {oid: repo / oid for oid in files})
+            assert base.sha(new_pack) == base.sha(temp)
+            new_pack.replace(temp)
     else:
         with temp.open("wb") as stream:
             base.git(env, repo, "pack-objects", "--stdout", input=("\n".join(files) + "\n").encode(),
                      stdout=stream)
     result["phases"]["pack"] = phase_end(phase)
     phase = phase_start()
-    with temp.open("rb") as stream:
-        packid = base.git(env, repo, "index-pack", "--stdin", "--strict",
-                          stdin=stream, stdout=subprocess.PIPE).decode().split()[-1]
-    pack = packdir / f"pack-{packid}.pack"
-    temp.unlink()
+    if Path("/bench/preserve-inode").exists():
+        # Index this inode in place. Reading the pack through stdin would allocate a second copy.
+        packid = g("index-pack", "--strict", temp).decode().strip().split()[-1]
+        pack = packdir / f"pack-{packid}.pack"
+        temp.rename(pack)
+        temp.with_suffix(".idx").rename(pack.with_suffix(".idx"))
+    else:
+        with temp.open("rb") as stream:
+            packid = base.git(env, repo, "index-pack", "--stdin", "--strict",
+                              stdin=stream, stdout=subprocess.PIPE).decode().split()[-1]
+        pack = packdir / f"pack-{packid}.pack"
+        temp.unlink()
     for oid in files:
         (repo / ".git/objects" / oid[:2] / oid[2:]).unlink()
     result["phases"]["index_install"] = phase_end(phase)
@@ -108,7 +121,8 @@ def measure(root, arm):
     started = time.monotonic_ns()
     phase = phase_start()
     for oid, pos, offset, length in spans:
-        base.dedupe(pack, pos, length, [(repo / oid, offset)])
+        if arm not in ("reverse", "clone-layout"):
+            base.dedupe(pack, pos, length, [(repo / oid, offset)])
     if arm != "stock":
         for oid, info in files.items():
             base.dedupe(repo / oid, 0, info["size"], [(tree / oid, 0) for tree in trees[1:]])
@@ -117,6 +131,12 @@ def measure(root, arm):
     result.update(after=after, share_flush_ms=(time.monotonic_ns() - started) / 1e6,
                   accepted_from_pack=sum(s[-1] for s in spans), pack_mapping=encoded(pack),
                   source_mapping={oid: encoded(repo / oid) for oid in files})
+    if Path("/bench/cold_read.py").exists():
+        from cold_read import observe
+        result["worktree_reads"] = observe(trees, pack, files)
+    if Path("/bench/measure-git-reads").exists():
+        from cold_read import observe_objects
+        result["object_reads"] = observe_objects(trees, pack, files, env)
     for tree in trees:
         for oid, info in files.items():
             assert base.sha(tree / oid) == info["sha256"]
@@ -162,6 +182,9 @@ def host():
     for name in ("bundle", "binary", "qemu", "kernel", "bios-dir", "parent", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--delta-compare", action="store_true")
+    parser.add_argument("--read-probe", action="store_true")
+    parser.add_argument("--object-reads", action="store_true")
+    parser.add_argument("--direction", choices=("rebuild", "direct"))
     args = parser.parse_args()
     assert not args.output.exists()
     sys.path.insert(0, str(HERE.parents[2]))
@@ -177,6 +200,13 @@ def host():
             root = Path(mkfs[-1])
             shutil.copy2(__file__, root / "bench/experiment.py")
             shutil.copy2(base.__file__, root / "bench/capacity.py")
+            if args.direction:
+                (root / "bench/preserve-inode").touch()
+                shutil.copy2(HERE / "reverse.py", root / "bench/reverse.py")
+            if args.object_reads:
+                (root / "bench/measure-git-reads").touch()
+            if args.read_probe or args.object_reads:
+                shutil.copy2(HERE / "cold_read.py", root / "bench/cold_read.py")
             inputs = root / "bench/input"
             inputs.mkdir()
             with tempfile.TemporaryDirectory(dir=args.parent) as temp:
@@ -202,6 +232,8 @@ def host():
         create_disk(image, image_size, *mkfs)
 
     arms = ("shared", "aligned", "delta-base") if args.delta_compare else ORDER
+    if args.direction:
+        arms = ("shared", "aligned", "reverse" if args.direction == "rebuild" else "clone-layout")
     orders = [(i, arm) for i, route in enumerate((arms, arms[::-1])) for arm in route]
     def verify(result):
         assert [row["arm"] for row in result["runs"]] == [arm for _, arm in orders]
