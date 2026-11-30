@@ -2,9 +2,10 @@ use super::{PackOutput, PAGE};
 use anyhow::{ensure, Context, Result};
 use std::collections::VecDeque;
 use std::fs::File;
-use std::io::{self, Seek, SeekFrom, Write};
+use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::mem::MaybeUninit;
 use std::os::fd::AsRawFd;
+use std::os::unix::fs::FileExt;
 use std::path::Path;
 
 const BTRFS_MAGIC: u32 = 0x9123_683e;
@@ -46,10 +47,11 @@ pub(super) struct CloneLayout<'a> {
     pending: Vec<u8>,
     frames: VecDeque<(u64, [u8; PAGE])>,
     reuse_frames: bool,
+    readback: bool,
 }
 
 impl<'a> CloneLayout<'a> {
-    pub(super) fn new(file: &'a mut File, scratch: &'a Path) -> Result<Self> {
+    pub(super) fn new(file: &'a mut File, scratch: &'a Path, readback: bool) -> Result<Self> {
         let mut fs = MaybeUninit::<libc::statfs>::uninit();
         if unsafe { libc::fstatfs(file.as_raw_fd(), fs.as_mut_ptr()) } != 0 {
             return Err(io::Error::last_os_error().into());
@@ -57,7 +59,7 @@ impl<'a> CloneLayout<'a> {
         let fs = unsafe { fs.assume_init() };
         ensure!(
             fs.f_type as u32 == BTRFS_MAGIC && fs.f_bsize == PAGE as _,
-            "--clone-layout requires a Btrfs output with 4 KiB blocks"
+            "--clone-layout and --pack-readback require a Btrfs output with 4 KiB blocks"
         );
         Ok(Self {
             file,
@@ -66,6 +68,7 @@ impl<'a> CloneLayout<'a> {
             pending: Vec::with_capacity(PAGE),
             frames: VecDeque::with_capacity(FRAME_CACHE),
             reuse_frames: true,
+            readback,
         })
     }
 
@@ -154,6 +157,9 @@ impl PackOutput for CloneLayout<'_> {
             source.metadata()?.is_file(),
             "expected a regular input file"
         );
+        if self.readback {
+            return Ok(source);
+        }
         // A dedicated anonymous inode pins the source bytes for hashing and
         // cloning. Later writes to the original path won't alter this view.
         let pinned = tempfile::tempfile_in(self.scratch)?;
@@ -165,18 +171,51 @@ impl PackOutput for CloneLayout<'_> {
     }
 
     fn put_span(&mut self, source: &File, offset: u64, bytes: &[u8]) -> Result<()> {
+        self.clone_span(source, offset, bytes.len())
+    }
+
+    fn reads_staged_pack(&self) -> bool {
+        self.readback
+    }
+
+    fn clone_span(&mut self, source: &File, offset: u64, length: usize) -> Result<()> {
         ensure!(
             self.pending.is_empty()
                 && self.offset.is_multiple_of(PAGE as u64)
                 && offset.is_multiple_of(PAGE as u64)
-                && bytes.len().is_multiple_of(PAGE),
+                && length.is_multiple_of(PAGE),
             "unaligned pack data span"
         );
-        let length = bytes.len() as u64;
+        let length = length as u64;
         clone_range(source, offset, length, self.file, self.offset)
             .context("FICLONERANGE pack span")?;
         self.offset += length;
         self.file.seek(SeekFrom::Start(self.offset))?;
         Ok(())
+    }
+
+    fn staged_reader(&mut self, offset: u64) -> Result<Box<dyn Read + '_>> {
+        self.flush()?;
+        ensure!(offset <= self.offset, "staged position exceeds pack length");
+        Ok(Box::new(StagedReader {
+            file: self.file,
+            offset,
+            end: self.offset,
+        }))
+    }
+}
+
+struct StagedReader<'a> {
+    file: &'a File,
+    offset: u64,
+    end: u64,
+}
+
+impl Read for StagedReader<'_> {
+    fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+        let available = (self.end - self.offset).min(buffer.len() as u64) as usize;
+        let read = self.file.read_at(&mut buffer[..available], self.offset)?;
+        self.offset += read as u64;
+        Ok(read)
     }
 }

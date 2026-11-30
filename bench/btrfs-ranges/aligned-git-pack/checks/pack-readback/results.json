@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETE",
+  "method": "Native filesystem tests; no I/O timing",
+  "writer_sha256": "6cf86edee46490544a1a778b55e49e7536249e11690913852c0401951689c9de",
+  "reference_sha256": "8333e1cf21634240aa2eaa2e24b11cef874df8576ab8585cca853f0cd3e35a3c",
+  "kernel": "7.2.15-1-omarchy",
+  "git": "git version 2.56.0",
+  "layouts": {
+    "modes": {
+      "plain": {
+        "pack_sha256": "3b2b0c600b610c77261aefb0993b32dd6b369192c0ed9205b2c32ca776bd243b",
+        "pack_bytes": 8953993,
+        "mapped_spans": 138,
+        "mapped_payload_bytes": 8388608,
+        "repeated_frame_pages": 134,
+        "strict_git_objects": 2
+      },
+      "delta": {
+        "pack_sha256": "3dc242272ef6f2a86e748baa5769125ba1c0af5f8aa4e09cf8014f9afd741ae6",
+        "pack_bytes": 8954105,
+        "mapped_spans": 138,
+        "mapped_payload_bytes": 8388608,
+        "repeated_frame_pages": 134,
+        "strict_git_objects": 4
+      }
+    },
+    "source_extent_counts": [
+      2,
+      2
+    ],
+    "source_layout_and_metadata_unchanged": true,
+    "source_mutation_isolated": true,
+    "mismatch_and_no_clobber_verified": true
+  },
+  "concurrent_source_edit": {
+    "source_bytes": 33554432,
+    "observed_private_pack_bytes": 1114112,
+    "edited_source_offset": 33550336,
+    "reject": "blob OID mismatch",
+    "no_published_pack_or_spans": true
+  },
+  "fallbacks": {
+    "cross_device_clone_refused": true,
+    "non_btrfs_output_refused": true,
+    "buffered_mode_native_git_verified": true
+  }
+}

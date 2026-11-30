@@ -1,0 +1,457 @@
+{
+  "status": "COMPLETE",
+  "host": {
+    "macos": "27.2.1",
+    "macos_build": "26B131",
+    "model": "Mac16,5",
+    "architecture": "arm64",
+    "git": "git version 2.55.0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "aligned_binary_sha256": "cf62bdf0dc132ae8d80da25c7f60429878001114335ff4fe3901706a68632cd5",
+    "same_offset_binary_sha256": "8860a79d142508a441b7d4b6cb38fffaed4842c71d163537e523ea4da5bb5f88"
+  },
+  "sources_verified_on_mac": true,
+  "ordinary": {
+    "git": "git version 2.55.0",
+    "sizes": [
+      0,
+      1,
+      15,
+      16,
+      31,
+      4095,
+      4096,
+      4097,
+      61439,
+      61440,
+      61441,
+      65535,
+      65536,
+      122880,
+      129017,
+      3145739
+    ],
+    "file_bytes": 3725378,
+    "pack_bytes": 3989539,
+    "span_count": 65,
+    "aligned_bytes": 3710976,
+    "pack_sha256": "1cd14db52d58ae457546115e5608ea211b73da67f19f8e983eb1346338b9d828",
+    "validated": [
+      "git index-pack --strict",
+      "git fsck --full",
+      "all blob OIDs and bytes",
+      "independent zlib decode",
+      "span alignment, bytes and coverage",
+      "deterministic output",
+      "no overwrite",
+      "digest mismatch rollback",
+      "duplicate rejection",
+      "retry"
+    ]
+  },
+  "delta": {
+    "git": "git version 2.55.0",
+    "sizes": [
+      0,
+      1,
+      15,
+      127,
+      128,
+      4095,
+      4096,
+      4097,
+      61439,
+      61440,
+      61441,
+      16842753
+    ],
+    "objects": 23,
+    "verified_targets": 12,
+    "verified_bases": 11,
+    "spans": 280,
+    "span_bytes": 17031168,
+    "pack_sha256": "30b9c185bfaf370c36249ac50221c7a2ce2f74eb4e623b5a529949aec0b28353"
+  },
+  "identical_linux_pack_sha256": true,
+  "linux_reference": {
+    "ordinary": {
+      "git": "git version 2.56.0",
+      "sizes": [
+        0,
+        1,
+        15,
+        16,
+        31,
+        4095,
+        4096,
+        4097,
+        61439,
+        61440,
+        61441,
+        65535,
+        65536,
+        122880,
+        129017,
+        3145739
+      ],
+      "file_bytes": 3725378,
+      "pack_bytes": 3989539,
+      "span_count": 65,
+      "aligned_bytes": 3710976,
+      "pack_sha256": "1cd14db52d58ae457546115e5608ea211b73da67f19f8e983eb1346338b9d828",
+      "validated": [
+        "git index-pack --strict",
+        "git fsck --full",
+        "all blob OIDs and bytes",
+        "independent zlib decode",
+        "span alignment, bytes and coverage",
+        "deterministic output",
+        "no overwrite",
+        "digest mismatch rollback",
+        "duplicate rejection",
+        "retry"
+      ]
+    },
+    "delta": {
+      "git": "git version 2.56.0",
+      "sizes": [
+        0,
+        1,
+        15,
+        127,
+        128,
+        4095,
+        4096,
+        4097,
+        61439,
+        61440,
+        61441,
+        16842753
+      ],
+      "objects": 23,
+      "verified_targets": 12,
+      "verified_bases": 11,
+      "spans": 280,
+      "span_bytes": 17031168,
+      "pack_sha256": "30b9c185bfaf370c36249ac50221c7a2ce2f74eb4e623b5a529949aec0b28353"
+    }
+  },
+  "linux_only_rejections": [
+    {
+      "flags": [
+        "--clone-layout"
+      ],
+      "exit_code": 1,
+      "stderr": "Error: --clone-layout and --pack-readback require Linux Btrfs",
+      "stdout_bytes": 0,
+      "output_exists": false,
+      "scratch_entries_before": [
+        "blob",
+        "inputs.tsv"
+      ],
+      "scratch_entries_after": [
+        "blob",
+        "inputs.tsv"
+      ]
+    },
+    {
+      "flags": [
+        "--pack-readback"
+      ],
+      "exit_code": 1,
+      "stderr": "Error: --clone-layout and --pack-readback require Linux Btrfs",
+      "stdout_bytes": 0,
+      "output_exists": false,
+      "scratch_entries_before": [
+        "blob",
+        "inputs.tsv"
+      ],
+      "scratch_entries_after": [
+        "blob",
+        "inputs.tsv"
+      ]
+    },
+    {
+      "flags": [
+        "--bind-map",
+        "--clone-layout",
+        "--pack-readback",
+        "--delta-base"
+      ],
+      "exit_code": 1,
+      "stderr": "Error: --clone-layout and --pack-readback require Linux Btrfs",
+      "stdout_bytes": 0,
+      "output_exists": false,
+      "scratch_entries_before": [
+        "blob",
+        "inputs.tsv"
+      ],
+      "scratch_entries_after": [
+        "blob",
+        "inputs.tsv"
+      ]
+    }
+  ],
+  "same_offset": {
+    "status": "COMPLETE",
+    "os": "Darwin",
+    "kernel": "27.2.0",
+    "architecture": "arm64",
+    "writer_sha256": "8860a79d142508a441b7d4b6cb38fffaed4842c71d163537e523ea4da5bb5f88",
+    "git": "git version 2.55.0",
+    "rows": [
+      {
+        "label": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "blob_oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+        "bytes": 2338471,
+        "wall_ms": 309.678875,
+        "cpu_ms": 31.40900000000005,
+        "status": "published",
+        "pack_bytes": 2338495,
+        "spans": 36,
+        "aligned_bytes": 2187264,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "8191d0eab99fb6be6f499ddd7c02befe906bd75af91c005361ca7b44169879d9"
+      },
+      {
+        "label": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+        "blob_oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+        "bytes": 1051363,
+        "wall_ms": 32.656875,
+        "cpu_ms": 17.439999999999955,
+        "status": "published",
+        "pack_bytes": 1049724,
+        "spans": 16,
+        "aligned_bytes": 983040,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "7a42808cb2241411b783f44c68c20d1ff46245bf521bcb6d9d3f8738fa9a38b9"
+      },
+      {
+        "label": "apps/server/src/orchestration-v2/Orchestrator.ts",
+        "blob_oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+        "bytes": 692581,
+        "wall_ms": 26.960583,
+        "cpu_ms": 14.772999999999815,
+        "status": "published",
+        "pack_bytes": 692605,
+        "spans": 11,
+        "aligned_bytes": 647168,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "be156dc85bc620da3483fd9173c2fd6e7aa0ffc6c276862bfd2ab2c0b795ba18"
+      },
+      {
+        "label": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+        "blob_oid": "bfcfca13046c270509046f24141dd832672e50c2",
+        "bytes": 691989,
+        "wall_ms": 26.889708,
+        "cpu_ms": 14.957999999999805,
+        "status": "published",
+        "pack_bytes": 692013,
+        "spans": 11,
+        "aligned_bytes": 643072,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "c29b97a6e47953a91ccb40905e0aff7e6624abd73c3989ee3d36680473de111d"
+      },
+      {
+        "label": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+        "blob_oid": "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc",
+        "bytes": 579102,
+        "wall_ms": 23.557792,
+        "cpu_ms": 12.411999999999978,
+        "status": "published",
+        "pack_bytes": 579126,
+        "spans": 9,
+        "aligned_bytes": 540672,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "120deca9e512d3bd0e7f3e47ac5332a59873a008c4533d990f3dfe8486b68bde"
+      },
+      {
+        "label": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+        "blob_oid": "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43",
+        "bytes": 576443,
+        "wall_ms": 29.017542,
+        "cpu_ms": 12.571999999999917,
+        "status": "published",
+        "pack_bytes": 576467,
+        "spans": 9,
+        "aligned_bytes": 536576,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "e4ecd502ae726049264c808d788c485d6d45c26ba6a19c2f508eb45b9d129d15"
+      },
+      {
+        "label": "packages/provider-acp/src/server/adapter.ts",
+        "blob_oid": "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834",
+        "bytes": 545450,
+        "wall_ms": 29.550209,
+        "cpu_ms": 13.39199999999996,
+        "status": "published",
+        "pack_bytes": 545474,
+        "spans": 9,
+        "aligned_bytes": 507904,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "d199d85d4840cc2ee1a237006124ac7bb03d7f20e9e3fde5efb0b01ee52ae66a"
+      },
+      {
+        "label": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+        "blob_oid": "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92",
+        "bytes": 540766,
+        "wall_ms": 22.428167,
+        "cpu_ms": 12.3120000000001,
+        "status": "published",
+        "pack_bytes": 540790,
+        "spans": 9,
+        "aligned_bytes": 503808,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "053a25927646e174699a35605f3c75a5f845b86b0271c0ac88b779c178afd4df"
+      },
+      {
+        "label": "smallest_eligible",
+        "blob_oid": "8747ac36f68043c6365695b9f9c8f84929d0f740",
+        "bytes": 8192,
+        "wall_ms": 27.366125,
+        "cpu_ms": 8.196000000000092,
+        "status": "published",
+        "pack_bytes": 8216,
+        "spans": 1,
+        "aligned_bytes": 4096,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "b45676f09f6b111cd1c3c7bdfc2e86d30a61bf723907f0477fdc7b088c71dbaa"
+      },
+      {
+        "label": "partial_stored_final",
+        "blob_oid": "ba9d0100d9386614786ccf651f1c60c4070becb6",
+        "bytes": 73781,
+        "wall_ms": 23.441375,
+        "cpu_ms": 8.31599999999999,
+        "status": "published",
+        "pack_bytes": 73805,
+        "spans": 2,
+        "aligned_bytes": 65536,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "ef2196a4f71a8f13d474aa4ded8b315ef10505b67430fbcda28ab11806170efc"
+      },
+      {
+        "label": "exact_stripe_length",
+        "blob_oid": "7a8c92b86359ea63957a7e0091c6546ba6350021",
+        "bytes": 131072,
+        "wall_ms": 24.97425,
+        "cpu_ms": 8.819000000000132,
+        "status": "published",
+        "pack_bytes": 131096,
+        "spans": 2,
+        "aligned_bytes": 122880,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "6e41ef1c148d41430f33e3b1d3a78bc28cdbfcbf17f353b16936d85be0b85991"
+      },
+      {
+        "label": "short_final_finish",
+        "blob_oid": "e6d0fffc18839d104ecfae1e416d362589cd0ad3",
+        "bytes": 131081,
+        "wall_ms": 22.518292,
+        "cpu_ms": 8.520000000000305,
+        "status": "published",
+        "pack_bytes": 131107,
+        "spans": 2,
+        "aligned_bytes": 122880,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "86f0c6cdf081fab386272ebb1eae59f1e60283ee509b9c08ce4ea1c7dc85a8de"
+      },
+      {
+        "label": "compressible_page_final_finish",
+        "blob_oid": "df9331944c3a196210d1f5756d9ca8cb15d121a1",
+        "bytes": 69632,
+        "wall_ms": 18.320333,
+        "cpu_ms": 8.65500000000008,
+        "status": "published",
+        "pack_bytes": 65581,
+        "spans": 1,
+        "aligned_bytes": 61440,
+        "verified_physical_bytes": null,
+        "native_git_strict": true,
+        "independent_zlib": true,
+        "source_unchanged": true,
+        "pack_sha256": "fd59f60b138fd300ed008373e686af38997333a018a76944a07e0798a7264a45"
+      },
+      {
+        "label": "no_untouched_page",
+        "blob_oid": "83f883836da36bfe76037fd398807acb3ac9e4fe",
+        "bytes": 8191,
+        "wall_ms": 15.132958,
+        "cpu_ms": 6.210000000000271,
+        "status": "declined",
+        "reason": "declined: source has no complete untouched payload page"
+      },
+      {
+        "label": "random_first_header",
+        "blob_oid": "2607e778eb3ed9b21d02216139c1e816019da494",
+        "bytes": 65536,
+        "wall_ms": 12.429834,
+        "cpu_ms": 6.011999999999906,
+        "status": "declined",
+        "reason": "declined: source header compression exceeds its 4 KiB reservation"
+      },
+      {
+        "label": "random_later_header",
+        "blob_oid": "75c2963eeb239e2409224376241a589b0f335a37",
+        "bytes": 131072,
+        "wall_ms": 12.933041,
+        "cpu_ms": 6.6269999999999385,
+        "status": "declined",
+        "reason": "declined: source header compression exceeds its 4 KiB reservation"
+      },
+      {
+        "label": "random_final_header",
+        "blob_oid": "56c7517e7da7e839f457e70dc0e92d113938b146",
+        "bytes": 69632,
+        "wall_ms": 11.553208,
+        "cpu_ms": 5.992999999999915,
+        "status": "declined",
+        "reason": "declined: final header exceeds its 4 KiB reservation"
+      }
+    ],
+    "error_controls": [
+      "incorrect_manifest_oid",
+      "changed_source_against_original_oid",
+      "existing_output_unchanged",
+      "existing_dangling_symlink_unchanged",
+      "private_stage_cleaned_on_all_errors"
+    ]
+  },
+  "same_offset_matches_linux": true
+}

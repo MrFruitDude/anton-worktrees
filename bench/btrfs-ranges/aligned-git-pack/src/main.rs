@@ -3,7 +3,7 @@ use sha1::{Digest, Sha1};
 use std::collections::HashSet;
 use std::ffi::OsString;
 use std::fs::File;
-use std::io::{self, BufRead, BufReader, BufWriter, Read, Write};
+use std::io::{self, BufRead, BufReader, BufWriter, Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 use tempfile::NamedTempFile;
 
@@ -30,6 +30,18 @@ trait PackOutput: Write {
 
     fn put_span(&mut self, _source: &File, _offset: u64, bytes: &[u8]) -> Result<()> {
         Ok(self.write_all(bytes)?)
+    }
+
+    fn reads_staged_pack(&self) -> bool {
+        false
+    }
+
+    fn clone_span(&mut self, _source: &File, _offset: u64, _length: usize) -> Result<()> {
+        bail!("pack output does not support staging clone ranges");
+    }
+
+    fn staged_reader(&mut self, _offset: u64) -> Result<Box<dyn Read + '_>> {
+        bail!("pack output does not support staged reads");
     }
 }
 
@@ -64,13 +76,18 @@ impl<W: PackOutput> Pack<W> {
     }
 }
 
-fn padding(position: u64, out: &mut Vec<u8>) {
-    out.clear();
+fn padding_len(position: u64) -> usize {
     let mut size = (PAGE - ((position % PAGE as u64) as usize + 5) % PAGE) % PAGE;
     // Any sufficiently large size is a sum of 5-byte and 6-byte empty blocks.
     while 6 * (size % 5) > size {
         size += PAGE;
     }
+    size
+}
+
+fn padding(position: u64, out: &mut Vec<u8>) {
+    out.clear();
+    let size = padding_len(position);
     let sixes = size % 5;
     for _ in 0..sixes {
         out.extend_from_slice(EMPTY_FIXED_STORED);
@@ -128,16 +145,113 @@ fn prefix_delta(size: u64, base_size: u64) -> Vec<u8> {
     bytes
 }
 
-fn store_header<W: Write>(pack: &mut Pack<W>, len: usize, last: bool) -> Result<()> {
+fn block_header(len: usize, last: bool) -> Result<[u8; 5]> {
     let len = u16::try_from(len)?;
-    pack.put(&[u8::from(last)])?;
-    pack.put(&len.to_le_bytes())?;
-    pack.put(&(!len).to_le_bytes())
+    let [lo, hi] = len.to_le_bytes();
+    Ok([u8::from(last), lo, hi, !lo, !hi])
+}
+
+fn store_header<W: Write>(pack: &mut Pack<W>, len: usize, last: bool) -> Result<()> {
+    pack.put(&block_header(len, last)?)
 }
 
 fn store_block<W: Write>(pack: &mut Pack<W>, bytes: &[u8], last: bool) -> Result<()> {
     store_header(pack, bytes.len(), last)?;
     pack.put(bytes)
+}
+
+fn blocks(size: u64) -> impl Iterator<Item = (u64, usize)> {
+    (0..size.max(1))
+        .step_by(BLOCK)
+        .map(move |offset| (offset, (size - offset).min(BLOCK as u64) as usize))
+}
+
+struct BlobHashes {
+    blob: Sha1,
+    base: Option<Sha1>,
+    a: u32,
+    b: u32,
+}
+
+impl BlobHashes {
+    fn update(&mut self, bytes: &[u8]) {
+        self.blob.update(bytes);
+        if let Some(hash) = &mut self.base {
+            hash.update(bytes);
+        }
+        update_adler(bytes, &mut self.a, &mut self.b);
+    }
+}
+
+fn stage_body<W: PackOutput, M: Write>(
+    pack: &mut Pack<W>,
+    spans: &mut M,
+    file: &mut File,
+    oid: &str,
+    size: u64,
+    private_base: bool,
+) -> Result<u64> {
+    let start = pack.position;
+    let mut pad = Vec::with_capacity(PAGE + 20);
+    let mut edge = [0; PAGE];
+    for (offset, length) in blocks(size) {
+        if length >= PAGE {
+            padding(pack.position, &mut pad);
+            pack.output.write_all(&pad)?;
+            pack.position += pad.len() as u64;
+            writeln!(
+                spans,
+                "{oid}\t{}\t{offset}\t{}",
+                pack.position + 5,
+                length / PAGE * PAGE
+            )?;
+        }
+        let header = block_header(length, offset + length as u64 == size && !private_base)?;
+        pack.output.write_all(&header)?;
+        pack.position += header.len() as u64;
+        let aligned = length / PAGE * PAGE;
+        if aligned != 0 {
+            pack.output.clone_span(file, offset, aligned)?;
+        }
+        let tail = &mut edge[..length - aligned];
+        if !tail.is_empty() {
+            file.seek(SeekFrom::Start(offset + aligned as u64))?;
+            file.read_exact(tail)?;
+            pack.output.write_all(tail)?;
+        }
+        pack.position += length as u64;
+    }
+    ensure!(
+        file.metadata()?.len() == size,
+        "file size changed while staging"
+    );
+    Ok(start)
+}
+
+fn hash_staged_body<W: PackOutput>(
+    pack: &mut Pack<W>,
+    mut position: u64,
+    size: u64,
+    hashes: &mut BlobHashes,
+) -> Result<()> {
+    let capacity = (pack.position - position).min(1 << 20) as usize;
+    let mut input = BufReader::with_capacity(capacity, pack.output.staged_reader(position)?);
+    let mut buffer = vec![0; BLOCK.min(capacity)];
+    for (_, length) in blocks(size) {
+        let framing = if length >= PAGE {
+            padding_len(position) + 5
+        } else {
+            5
+        };
+        input.read_exact(&mut buffer[..framing])?;
+        pack.digest.update(&buffer[..framing]);
+        input.read_exact(&mut buffer[..length])?;
+        pack.digest.update(&buffer[..length]);
+        hashes.update(&buffer[..length]);
+        position += (framing + length) as u64;
+    }
+    ensure!(position == pack.position, "staged pack length mismatch");
+    Ok(())
 }
 
 fn write_blob<W: PackOutput, M: Write>(
@@ -161,7 +275,7 @@ fn write_blob<W: PackOutput, M: Write>(
         Vec::new()
     };
     let stored_size = size + suffix.len() as u64;
-    let mut base = private_base.then(|| {
+    let base = private_base.then(|| {
         let mut hash = Sha1::new();
         hash.update(format!("blob {stored_size}\0").as_bytes());
         hash
@@ -170,44 +284,48 @@ fn write_blob<W: PackOutput, M: Write>(
     pack.put(&[0x78, 0x01])?;
     let mut blob = Sha1::new();
     blob.update(format!("blob {size}\0").as_bytes());
-    let (mut a, mut b) = (1, 0);
-    let mut buffer = vec![0; BLOCK];
-    let mut pad = Vec::with_capacity(PAGE + 20);
-    let mut offset = 0;
-    loop {
-        let length = (size - offset).min(BLOCK as u64) as usize;
-        let final_block = offset + length as u64 == size;
-        let bytes = &mut buffer[..length];
-        file.read_exact(bytes)?;
-        if length >= PAGE {
-            padding(pack.position, &mut pad);
-            pack.put(&pad)?;
+    let mut hashes = BlobHashes {
+        blob,
+        base,
+        a: 1,
+        b: 0,
+    };
+    if pack.output.reads_staged_pack() {
+        let start = stage_body(pack, spans, &mut file, oid, size, private_base)?;
+        hash_staged_body(pack, start, size, &mut hashes)?;
+    } else {
+        let mut buffer = vec![0; BLOCK];
+        let mut pad = Vec::with_capacity(PAGE + 20);
+        for (offset, length) in blocks(size) {
+            let final_block = offset + length as u64 == size;
+            let bytes = &mut buffer[..length];
+            file.read_exact(bytes)?;
+            if length >= PAGE {
+                padding(pack.position, &mut pad);
+                pack.put(&pad)?;
+                writeln!(
+                    spans,
+                    "{oid}\t{}\t{offset}\t{}",
+                    pack.position + 5,
+                    length / PAGE * PAGE
+                )?;
+            }
+            store_header(pack, length, final_block && !private_base)?;
+            let aligned = length / PAGE * PAGE;
+            if aligned != 0 {
+                pack.put_span(&file, offset, &bytes[..aligned])?;
+            }
+            pack.put(&bytes[aligned..])?;
+            hashes.update(bytes);
         }
-        if length >= PAGE {
-            writeln!(
-                spans,
-                "{oid}\t{}\t{offset}\t{}",
-                pack.position + 5,
-                length / PAGE * PAGE
-            )?;
-        }
-        store_header(pack, length, final_block && !private_base)?;
-        let aligned = length / PAGE * PAGE;
-        if aligned != 0 {
-            pack.put_span(&file, offset, &bytes[..aligned])?;
-        }
-        pack.put(&bytes[aligned..])?;
-        blob.update(&*bytes);
-        if let Some(hash) = &mut base {
-            hash.update(&*bytes);
-        }
-        update_adler(bytes, &mut a, &mut b);
-        offset += length as u64;
-        if final_block {
-            break;
-        }
+        ensure!(file.read(&mut [0])? == 0, "file grew while reading");
     }
-    ensure!(file.read(&mut [0])? == 0, "file grew while reading");
+    let BlobHashes {
+        blob,
+        base,
+        mut a,
+        mut b,
+    } = hashes;
     ensure!(format!("{:x}", blob.finalize()) == oid, "blob OID mismatch");
     if private_base {
         store_block(pack, &suffix, true)?;
@@ -311,6 +429,7 @@ fn run(
     delta_base: bool,
     bind_map: bool,
     clone_layout: bool,
+    pack_readback: bool,
 ) -> Result<()> {
     let inputs = manifest(manifest_path)?;
     let dir = output
@@ -320,21 +439,21 @@ fn run(
     let mut temporary = NamedTempFile::new_in(dir)?;
     // Spool spans separately so a changed input can never advertise an incomplete pack.
     let mut spanfile = tempfile::tempfile_in(dir)?;
-    let pack_id = if clone_layout {
+    let pack_id = if clone_layout || pack_readback {
         #[cfg(target_os = "linux")]
         {
-            let writer = clone_layout::CloneLayout::new(temporary.as_file_mut(), dir)?;
+            let writer =
+                clone_layout::CloneLayout::new(temporary.as_file_mut(), dir, pack_readback)?;
             write_pack(writer, &mut spanfile, inputs, delta_base)?
         }
         #[cfg(not(target_os = "linux"))]
-        bail!("--clone-layout requires Linux Btrfs");
+        bail!("--clone-layout and --pack-readback require Linux Btrfs");
     } else {
         let writer = BufWriter::new(temporary.as_file_mut());
         write_pack(writer, &mut spanfile, inputs, delta_base)?
     };
     temporary.as_file().sync_all()?;
     temporary.persist_noclobber(output)?;
-    use std::io::Seek;
     spanfile.rewind()?;
     let mut stdout = io::stdout().lock();
     if bind_map {
@@ -354,15 +473,19 @@ fn main() -> Result<()> {
         [flag, rest @ ..] if flag == "--clone-layout" => (true, rest),
         rest => (false, rest),
     };
+    let (pack_readback, args) = match args {
+        [flag, rest @ ..] if flag == "--pack-readback" => (true, rest),
+        rest => (false, rest),
+    };
     match args {
         [output, manifest] => run(
-            Path::new(output), Path::new(manifest), false, bind_map, clone_layout,
+            Path::new(output), Path::new(manifest), false, bind_map, clone_layout, pack_readback,
         ),
         [flag, output, manifest] if flag == "--delta-base" => {
-            run(Path::new(output), Path::new(manifest), true, bind_map, clone_layout)
+            run(Path::new(output), Path::new(manifest), true, bind_map, clone_layout, pack_readback)
         }
         _ => bail!(
-            "usage: aligned-pack [--bind-map] [--clone-layout] [--delta-base] OUTPUT.pack MANIFEST.tsv"
+            "usage: aligned-pack [--bind-map] [--clone-layout] [--pack-readback] [--delta-base] OUTPUT.pack MANIFEST.tsv"
         ),
     }
 }

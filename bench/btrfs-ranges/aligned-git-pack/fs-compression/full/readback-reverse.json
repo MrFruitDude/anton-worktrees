@@ -1,0 +1,309 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Networkless 2-vCPU KVM; Btrfs data single / metadata DUP, compress=zstd:3",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": "6cf86edee46490544a1a778b55e49e7536249e11690913852c0401951689c9de",
+  "source_sha256": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 6001,
+    "bytes": null,
+    "worktrees": 4,
+    "pairs": 1,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "arm": "pack-readback",
+      "tracked_paths": 6001,
+      "unique_blobs": 5973,
+      "pool": 230,
+      "eligible_logical_bytes": 61244932,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "linked_worktrees": 4,
+      "pack_sizes": [
+        {
+          "pack": 65358356,
+          "index": 7512
+        },
+        {
+          "pack": 13613402,
+          "index": 173104
+        }
+      ],
+      "pack_and_index_sha256": {
+        "pack-69cfa5ccf27fa769a75ebad9ad018b6797427993.pack": [
+          "0c9d7c880c87a6e67b03be8ac8150842067e6e841c0a699eb23d3bfe76971788",
+          "663bb5b38f505ed736e517b8a078307af421a24c8e7bccbed03a50064c8b5437"
+        ],
+        "pack-199f5e11d8b2198c66313f48c16fb682d5e223ca.pack": [
+          "78e02b32c0ba1e6cc917dcebd7cd94b115bf207513aa006f40f72b677cc0e5d3",
+          "8a68ca8eab247c4a2d5a2e1b2c86094e35139b7ca7f825142d8e7f6ae6c5fd9c"
+        ]
+      },
+      "samples": {
+        "empty": {
+          "disk_used_bytes": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "read_bytes": 180224,
+          "written_bytes": 172032
+        },
+        "packed_source": {
+          "disk_used_bytes": {
+            "data": 58720256,
+            "metadata": 13369344,
+            "system": 32768
+          },
+          "read_bytes": 46178304,
+          "written_bytes": 105279488
+        },
+        "before_sharing": {
+          "disk_used_bytes": {
+            "data": 230608896,
+            "metadata": 62914560,
+            "system": 32768
+          },
+          "read_bytes": 46178304,
+          "written_bytes": 328556544
+        },
+        "after_pack_sharing": {
+          "disk_used_bytes": {
+            "data": 230608896,
+            "metadata": 62914560,
+            "system": 32768
+          },
+          "read_bytes": 46178304,
+          "written_bytes": 328556544
+        },
+        "retained": {
+          "disk_used_bytes": {
+            "data": 59736064,
+            "metadata": 61112320,
+            "system": 32768
+          },
+          "read_bytes": 46178304,
+          "written_bytes": 374571008
+        }
+      },
+      "timings_ms": {
+        "clone_bundle": 2762.182336,
+        "build_strict_packs": 4436.406897,
+        "native_checkout": 6087.441425,
+        "reflink_worktrees": 1015.781686
+      },
+      "pack_timings_ns": {
+        "generate_aligned_ns": 1182901622,
+        "install_aligned_ns": 1002667519,
+        "generate_normal_ns": 112041973,
+        "install_normal_ns": 525044823
+      },
+      "pack_sharing": {
+        "cloned_at_pack_creation": 60760064
+      },
+      "regular_paths_reflinked": 3346,
+      "inline_paths_skipped": 2655,
+      "exact_checkout_ids_and_modes": true,
+      "strict_fsck": true,
+      "restored_edit_and_peer_isolation": true
+    },
+    {
+      "arm": "clone-layout",
+      "tracked_paths": 6001,
+      "unique_blobs": 5973,
+      "pool": 230,
+      "eligible_logical_bytes": 61244932,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "linked_worktrees": 4,
+      "pack_sizes": [
+        {
+          "pack": 65358356,
+          "index": 7512
+        },
+        {
+          "pack": 13613402,
+          "index": 173104
+        }
+      ],
+      "pack_and_index_sha256": {
+        "pack-69cfa5ccf27fa769a75ebad9ad018b6797427993.pack": [
+          "0c9d7c880c87a6e67b03be8ac8150842067e6e841c0a699eb23d3bfe76971788",
+          "663bb5b38f505ed736e517b8a078307af421a24c8e7bccbed03a50064c8b5437"
+        ],
+        "pack-199f5e11d8b2198c66313f48c16fb682d5e223ca.pack": [
+          "78e02b32c0ba1e6cc917dcebd7cd94b115bf207513aa006f40f72b677cc0e5d3",
+          "8a68ca8eab247c4a2d5a2e1b2c86094e35139b7ca7f825142d8e7f6ae6c5fd9c"
+        ]
+      },
+      "samples": {
+        "empty": {
+          "disk_used_bytes": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "read_bytes": 180224,
+          "written_bytes": 172032
+        },
+        "packed_source": {
+          "disk_used_bytes": {
+            "data": 58789888,
+            "metadata": 13697024,
+            "system": 32768
+          },
+          "read_bytes": 70053888,
+          "written_bytes": 106168320
+        },
+        "before_sharing": {
+          "disk_used_bytes": {
+            "data": 230608896,
+            "metadata": 63111168,
+            "system": 32768
+          },
+          "read_bytes": 70053888,
+          "written_bytes": 329080832
+        },
+        "after_pack_sharing": {
+          "disk_used_bytes": {
+            "data": 230608896,
+            "metadata": 63111168,
+            "system": 32768
+          },
+          "read_bytes": 70053888,
+          "written_bytes": 329080832
+        },
+        "retained": {
+          "disk_used_bytes": {
+            "data": 59805696,
+            "metadata": 61308928,
+            "system": 32768
+          },
+          "read_bytes": 70053888,
+          "written_bytes": 375193600
+        }
+      },
+      "timings_ms": {
+        "clone_bundle": 2941.870953,
+        "build_strict_packs": 4400.102241,
+        "native_checkout": 5045.231975,
+        "reflink_worktrees": 961.770139
+      },
+      "pack_timings_ns": {
+        "generate_aligned_ns": 1248433899,
+        "install_aligned_ns": 961264068,
+        "generate_normal_ns": 107412979,
+        "install_normal_ns": 508657888
+      },
+      "pack_sharing": {
+        "cloned_at_pack_creation": 60760064
+      },
+      "regular_paths_reflinked": 3346,
+      "inline_paths_skipped": 2655,
+      "exact_checkout_ids_and_modes": true,
+      "strict_fsck": true,
+      "restored_edit_and_peer_isolation": true
+    },
+    {
+      "arm": "shared",
+      "tracked_paths": 6001,
+      "unique_blobs": 5973,
+      "pool": 230,
+      "eligible_logical_bytes": 61244932,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "linked_worktrees": 4,
+      "pack_sizes": [
+        {
+          "pack": 30968711,
+          "index": 179544
+        }
+      ],
+      "pack_and_index_sha256": {
+        "pack-c5f0e087c683895c8988a1d657078a2927b520c3.pack": [
+          "40a92295b121a7c3527efc5067c635101ddc92216f769862500426df32a8dbee",
+          "483860eec8eff10d4a3f7e1307f689e072dc977b23b065f222a6b148b8013e05"
+        ]
+      },
+      "samples": {
+        "empty": {
+          "disk_used_bytes": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "read_bytes": 180224,
+          "written_bytes": 172032
+        },
+        "packed_source": {
+          "disk_used_bytes": {
+            "data": 74121216,
+            "metadata": 12812288,
+            "system": 32768
+          },
+          "read_bytes": 180224,
+          "written_bytes": 119717888
+        },
+        "before_sharing": {
+          "disk_used_bytes": {
+            "data": 245944320,
+            "metadata": 62128128,
+            "system": 32768
+          },
+          "read_bytes": 180224,
+          "written_bytes": 342765568
+        },
+        "after_pack_sharing": {
+          "disk_used_bytes": {
+            "data": 245944320,
+            "metadata": 62128128,
+            "system": 32768
+          },
+          "read_bytes": 180224,
+          "written_bytes": 342765568
+        },
+        "retained": {
+          "disk_used_bytes": {
+            "data": 75137024,
+            "metadata": 60555264,
+            "system": 32768
+          },
+          "read_bytes": 180224,
+          "written_bytes": 388845568
+        }
+      },
+      "timings_ms": {
+        "clone_bundle": 2544.417905,
+        "build_strict_packs": 2531.10258,
+        "native_checkout": 4027.725599,
+        "reflink_worktrees": 937.304108
+      },
+      "pack_timings_ns": {
+        "generate_normal_ns": 140869087,
+        "install_normal_ns": 1116581994
+      },
+      "pack_sharing": {
+        "attempted_bytes": 0,
+        "shared_logical_bytes": 0,
+        "errors": {}
+      },
+      "regular_paths_reflinked": 3346,
+      "inline_paths_skipped": 2655,
+      "exact_checkout_ids_and_modes": true,
+      "strict_fsck": true,
+      "restored_edit_and_peer_isolation": true
+    }
+  ],
+  "status": "COMPLETE",
+  "mount": "compress=zstd:3",
+  "order": [
+    "pack-readback",
+    "clone-layout",
+    "shared"
+  ],
+  "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "inventory_sha256": "f4425ca81d65f40d0b6d81729aebaae518b6f745bd882e1dcbdf730bda20b7cc",
+  "linked_worktrees": 4,
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0"
+}

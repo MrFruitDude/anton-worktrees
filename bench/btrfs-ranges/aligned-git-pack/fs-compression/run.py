@@ -74,10 +74,10 @@ def measure(root, arm):
     temp = root / "new.pack"
     spans = []
     phase = phase_start()
-    if arm in ("aligned", "delta-base", "reverse", "clone-layout"):
+    if arm in ("aligned", "delta-base", "reverse", "clone-layout", "pack-readback"):
         manifest = root / "inputs.tsv"
         manifest.write_text("".join(f"{oid}\t{repo / oid}\n" for oid in files))
-        flags = {"delta-base": ["--delta-base"], "clone-layout": ["--clone-layout"]}.get(arm, [])
+        flags = {"delta-base": ["--delta-base"], "clone-layout": ["--clone-layout"], "pack-readback": ["--pack-readback"]}.get(arm, [])
         data = base.command(["/usr/bin/strata-worktrees", *flags, temp, manifest], env, stdout=subprocess.PIPE)
         spans = [(oid, int(pos), int(offset), int(length)) for oid, pos, offset, length in
                  (line.split("\t") for line in data.decode().splitlines())]
@@ -121,7 +121,7 @@ def measure(root, arm):
     started = time.monotonic_ns()
     phase = phase_start()
     for oid, pos, offset, length in spans:
-        if arm not in ("reverse", "clone-layout"):
+        if arm not in ("reverse", "clone-layout", "pack-readback"):
             base.dedupe(pack, pos, length, [(repo / oid, offset)])
     if arm != "stock":
         for oid, info in files.items():
@@ -184,7 +184,7 @@ def host():
     parser.add_argument("--delta-compare", action="store_true")
     parser.add_argument("--read-probe", action="store_true")
     parser.add_argument("--object-reads", action="store_true")
-    parser.add_argument("--direction", choices=("rebuild", "direct"))
+    parser.add_argument("--direction", choices=("rebuild", "direct", "readback"))
     args = parser.parse_args()
     assert not args.output.exists()
     sys.path.insert(0, str(HERE.parents[2]))
@@ -234,6 +234,8 @@ def host():
     arms = ("shared", "aligned", "delta-base") if args.delta_compare else ORDER
     if args.direction:
         arms = ("shared", "aligned", "reverse" if args.direction == "rebuild" else "clone-layout")
+    if args.direction == "readback":
+        arms = ("shared", "clone-layout", "pack-readback")
     orders = [(i, arm) for i, route in enumerate((arms, arms[::-1])) for arm in route]
     def verify(result):
         assert [row["arm"] for row in result["runs"]] == [arm for _, arm in orders]

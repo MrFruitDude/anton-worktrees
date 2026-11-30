@@ -84,11 +84,14 @@ def profile(root, arm, args, files, payload):
     temp = root / "new.pack"
     spans = []
 
+    direct = arm in ("clone-layout", "pack-readback")
+    aligned = arm == "aligned" or direct
+
     def generate():
-        if arm in ("aligned", "clone-layout"):
+        if aligned:
             inputs = root / "inputs.tsv"
             inputs.write_text("".join(f"{oid}\t{repo / oid}\n" for oid in files))
-            flags = ["--clone-layout"] if arm == "clone-layout" else []
+            flags = ["--" + arm] if direct else []
             rows = cap.command([args.writer, *flags, temp, inputs], env, stdout=subprocess.PIPE).decode().splitlines()
             inputs.unlink()
             return [(oid, int(pos), int(offset), int(size))
@@ -99,11 +102,11 @@ def profile(root, arm, args, files, payload):
         return []
 
     timings["pack_build"], spans = measure(generate)
-    assert bool(spans) == (arm in ("aligned", "clone-layout"))
+    assert bool(spans) == aligned
 
     def install():
         expected_digest = sha(temp)
-        if getattr(args, "compare_layout", False):
+        if getattr(args, "compare_layout", False) or getattr(args, "compare_readback", False):
             packid = git(env, repo, "index-pack", "--strict", temp).decode().split()[-1]
             pack = repo / ".git/objects/pack" / f"pack-{packid}.pack"
             temp.rename(pack)
@@ -171,12 +174,12 @@ def profile(root, arm, args, files, payload):
 
     def share():
         for oid, pos, offset, length in spans:
-            if arm != "clone-layout":
+            if not direct:
                 cap.dedupe(pack, pos, length, [(repo / oid, offset)])
         for oid, info in files.items():
             cap.dedupe(repo / oid, 0, info["size"], [(path / oid, 0) for path in trees])
 
-    if arm in ("aligned", "shared", "clone-layout"):
+    if aligned or arm == "shared":
         timings["post_checkout_kernel_sharing"], _ = measure(share)
     timings["filesystem_writeback"], _ = measure(lambda: cap.flush(root))
     operational = sum(row["wall_ms"] for name,row in timings.items()
@@ -184,9 +187,9 @@ def profile(root, arm, args, files, payload):
     operational += startup_ms + sum(row["create_status_ms"] for row in creates)
     end_lifecycle = (time.perf_counter_ns() - start_lifecycle) / 1e6
     mapping = dict(pack=encoded(pack), source={oid: encoded(repo / oid) for oid in files})
-    assert mapping["pack"]["any_encoded"] if arm in ("aligned", "clone-layout") else any(
+    assert mapping["pack"]["any_encoded"] if aligned else any(
         row["any_encoded"] for row in mapping["source"].values())
-    if arm in ("aligned", "clone-layout", "shared"):
+    if aligned or arm == "shared":
         assert all(row["any_shared"] for row in mapping["source"].values())
     allocated_payload = sum((p/oid).stat().st_blocks*512 for p in [repo,*trees] for oid in files)
 
@@ -228,8 +231,8 @@ def profile(root, arm, args, files, payload):
                 pack_allocated_bytes=pack.stat().st_blocks*512,
                 checkout_allocations_summed_without_sharing_deduction=allocated_payload,
                 pack_spans=len(spans), accepted_pack_sharing_bytes=sum(s[-1] for s in spans) if arm == "aligned" else 0,
-                cloned_to_pack_during_build=sum(s[-1] for s in spans) if arm == "clone-layout" else 0,
-                accepted_source_sharing_bytes=sum(v["size"] for v in files.values()) * COPIES if arm in ("aligned", "shared", "clone-layout") else 0,
+                cloned_to_pack_during_build=sum(s[-1] for s in spans) if direct else 0,
+                accepted_source_sharing_bytes=sum(v["size"] for v in files.values()) * COPIES if aligned or arm == "shared" else 0,
                 browser_cold_ms=[r["ms"] for r in cold], browser_warm_ms=[r["ms"] for r in warm],
                 clean_content_and_mode_checks=True, restored_mtime_edit_isolated=True)
 
@@ -239,9 +242,13 @@ def main():
     for name in ("writer", "t3", "bundle", "scratch", "output"):
         parser.add_argument("--"+name, required=True, type=Path)
     parser.add_argument("--compare-layout", action="store_true")
+    parser.add_argument("--compare-readback", action="store_true")
     parser.add_argument("--writer-sha256", help="Match an exact previously built research binary")
     args = parser.parse_args()
     orders = (("stock", "shared", "clone-layout"), ("clone-layout", "shared", "stock")) if args.compare_layout else ORDERS
+    if args.compare_readback:
+        arms = ("stock", "shared", "pack-readback")
+        orders = (arms, arms[::-1])
     assert sha(args.t3) == "bdbc8b5e0ef10a146f212994e1c4c8ab83de31295be35af0981eba886f889533"
     assert sha(args.bundle) == "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8"
     if args.writer_sha256:

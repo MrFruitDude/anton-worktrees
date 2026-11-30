@@ -42,6 +42,8 @@ T3 nightly .5452 created twelve worktrees through its normal Linux checkout RPC 
 
 The reverse layout finished the charged lifecycle sooner in both blocks. Checkout and warm browser results changed order against stock. The workload used eight selected files and two profiles per route. The stock results do not establish a speed advantage over T3's macOS cache.
 
+A subsequent writer verifies the staged pack directly. In two full-source trials it reduced the extra device reads from 69.87 to 46.00 MB. [Readback results and new T3 profiles](readback.md)
+
 ## Reproduce
 
 Build the Rust writer, then use the commands in the [eight-file runner](README.md) and the [full-source runner](full/README.md). For the eight-file run, add `--direction direct --object-reads`. For the complete tree, add `--compare-direction` and repeat with `--reverse` on a fresh output path. For packaged T3, add `--compare-layout` to the [T3 runner](t3/run.py).

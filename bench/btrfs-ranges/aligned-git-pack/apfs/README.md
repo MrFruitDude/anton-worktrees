@@ -21,6 +21,8 @@ The native WASM pairs saved 24,576 whole-volume bytes in both orders while retai
 
 Whole-volume figures are APFS used bytes after a flush and remount, minus an empty baseline on the same image. Logical pack sizes report archive size. These were local fixture runs with no transport or cold-clone timing.
 
+Allowing larger compressed prefixes on each stripe admitted zero additional blobs across all 230 considered. [Adaptive fit screen](adaptive/README.md)
+
 ## Reproduce
 
 Use the pinned public source bundle, SHA-256 `a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8`. Prepare the subset and transfer only the selected files and asset manifest to Apple Silicon macOS. The [private image helper](../../../apfs-compression/pack/inline/benchmark.py) uses a disposable APFS image.

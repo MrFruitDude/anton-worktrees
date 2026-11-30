@@ -29,7 +29,7 @@ def choose(rows, minimum=None):
     return [row for row in rows if (eligible(row) if minimum is None else eligible(row, minimum))]
 
 
-def packed_layout(root, repo, env, chosen, paths, times, *, preserve_inode=False, clone_layout=False):
+def packed_layout(root, repo, env, chosen, paths, times, *, preserve_inode=False, writer_flags=()):
     packs, spans = [], []
     eligible_paths = {}
     representatives = {oid: path for mode, oid, path in paths if mode in {"100644", "100755"}}
@@ -56,7 +56,7 @@ def packed_layout(root, repo, env, chosen, paths, times, *, preserve_inode=False
         manifest.write_text("".join(f"{oid}\t{path}\n" for oid, path in eligible_paths.items()))
         temp = root / "aligned.pack"
         times["generate_aligned_ns"], raw = cap.timings(lambda: cap.command(
-            ["/usr/bin/strata-worktrees", *(["--clone-layout"] if clone_layout else []), temp, manifest], env, stdout=subprocess.PIPE))
+            ["/usr/bin/strata-worktrees", *writer_flags, temp, manifest], env, stdout=subprocess.PIPE))
         times["install_aligned_ns"], pack = cap.timings(lambda: install(temp))
         packs.append(pack)
         for line in raw.decode().splitlines():
