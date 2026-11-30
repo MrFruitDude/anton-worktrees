@@ -1,0 +1,169 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Isolated Btrfs vdb; profile-aware data/metadata/system disk_used after syncfs",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": "813a38b388386071dc8008b36974774de6fcdffa96e673e87663527a6ed17a61",
+  "source_sha256": "d1818d3def42cad7f5086ea7735af937bbbf89a161a408faea3bb8cd142ea789",
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 6001,
+    "bytes": null,
+    "worktrees": 12,
+    "pairs": 1,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "arm": "worktree-share",
+      "pair": 0,
+      "files": 6001,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "source_archive_sha256": "d1818d3def42cad7f5086ea7735af937bbbf89a161a408faea3bb8cd142ea789",
+      "linked_worktrees": 12,
+      "selected": [],
+      "selected_spans": 0,
+      "pack_worktree_overlap_bytes": 0,
+      "eligible_asset_sha256": "a8e2fc5ae3c2525812151b95da80c5beab0befa84aca84fc33aaed94317502df",
+      "pack_sizes": [
+        {
+          "pack_bytes": 31210265,
+          "index_bytes": 179544
+        }
+      ],
+      "pack_and_index_sha256": {
+        "pack-2d2701538d250f17c87efbecaac0a0e997a36a8c.pack": [
+          "3481dff201b41b82d574d84d34a2017fa467bbec946b7798592c220dec5e867e",
+          "c72eae8bffc2dc15675ff550baea0ba72a8395883742cbe77edfd3373c2f59c0"
+        ]
+      },
+      "fsck_full_passed": true,
+      "edit_isolated": true,
+      "regular_paths_reflinked": 4416,
+      "inline_or_empty_paths_uncloned": 1585,
+      "refusal_threshold": null,
+      "volume": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 1616240640,
+          "metadata": 159088640,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 162127872,
+          "metadata": 150470656,
+          "system": 32768
+        }
+      },
+      "timings_ns": {
+        "prepare_ns": 4927836385,
+        "generate_normal_ns": 4164369639,
+        "install_normal_ns": 2506310199,
+        "checkout_ns": 20749718956,
+        "share_source_to_worktrees_ns": 3446346966
+      },
+      "tail": null,
+      "no_eligible_producer_declined": false
+    },
+    {
+      "arm": "hybrid-tail",
+      "pair": 0,
+      "files": 6001,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "source_archive_sha256": "d1818d3def42cad7f5086ea7735af937bbbf89a161a408faea3bb8cd142ea789",
+      "linked_worktrees": 12,
+      "selected": [
+        "1e2127fadb98cac292ea75e5352077bbc30d97fa"
+      ],
+      "selected_spans": 20,
+      "pack_worktree_overlap_bytes": 1175552,
+      "eligible_asset_sha256": "a8e2fc5ae3c2525812151b95da80c5beab0befa84aca84fc33aaed94317502df",
+      "pack_sizes": [
+        {
+          "pack_bytes": 1259520,
+          "index_bytes": 1100
+        },
+        {
+          "pack_bytes": 30218131,
+          "index_bytes": 179516
+        }
+      ],
+      "pack_and_index_sha256": {
+        "pack-105ccc319b0abcef8969007741e38bd76a78aaff.pack": [
+          "aef257c4cf011cd55722df0d756326b2032b7126c4c993bacb57d7f9212cd9a1",
+          "ad934b898fba9c34b772560d896d9aa44b9296e8452c5394bc4b567372f3447d"
+        ],
+        "pack-6e4bb870c979c08beed2bb7cac3ecac00b57740c.pack": [
+          "c2b5429e84e334bc5551dfb4fcc1f8944901b3e1847e6c1ed3c5ab1cfaa79b8f",
+          "1e4e6eb123458df468d1de9f6e7598c2790d915b0834d6fa26a4ab7e0ee7101c"
+        ]
+      },
+      "fsck_full_passed": true,
+      "edit_isolated": true,
+      "regular_paths_reflinked": 4416,
+      "inline_or_empty_paths_uncloned": 1585,
+      "refusal_threshold": null,
+      "volume": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 1616510976,
+          "metadata": 160694272,
+          "system": 32768
+        },
+        "after_pack_body": {
+          "data": 1616510976,
+          "metadata": 160694272,
+          "system": 32768
+        },
+        "after_tail": {
+          "data": 1615335424,
+          "metadata": 160694272,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 161222656,
+          "metadata": 151945216,
+          "system": 32768
+        }
+      },
+      "timings_ns": {
+        "prepare_ns": 5490684443,
+        "generate_aligned_ns": 1747221995,
+        "install_aligned_ns": 74126640,
+        "generate_normal_ns": 7555045849,
+        "install_normal_ns": 1891360925,
+        "checkout_ns": 20709627386,
+        "share_pack_to_source_ns": 1434472,
+        "unpin_tail_ns": 44508338,
+        "share_source_to_worktrees_ns": 4781491110
+      },
+      "tail": {
+        "offset": 1175552,
+        "requested_bytes": 2024,
+        "ioctl_errno": null,
+        "status": 0,
+        "accepted_bytes": 2024,
+        "mapped_eof_shared": true,
+        "inode_mode_size_mtime_and_bytes_verified": true
+      },
+      "no_eligible_producer_declined": false
+    }
+  ],
+  "status": "COMPLETE",
+  "inventory_sha256": "f4425ca81d65f40d0b6d81729aebaae518b6f745bd882e1dcbdf730bda20b7cc",
+  "orders": [
+    [
+      "worktree-share",
+      "hybrid-tail"
+    ]
+  ],
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0"
+}

@@ -1,0 +1,410 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Fresh isolated Btrfs vdb per trial, FIEMAP and Btrfs sysfs disk_used",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": "813a38b388386071dc8008b36974774de6fcdffa96e673e87663527a6ed17a61",
+  "source_sha256": null,
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 2,
+    "bytes": 4194304,
+    "worktrees": 12,
+    "pairs": 2,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "arm": "ordinary",
+      "pair": 0,
+      "timings_ns": {
+        "prepare_repo_ns": 398990670,
+        "generate_pack_ns": 559949908,
+        "install_and_verify_pack_ns": 442148169,
+        "checkout_12_ns": 503414260,
+        "flush_after_ns": 65815
+      },
+      "before": {
+        "asset_worktree_union_bytes": 109051904,
+        "pack_extent_bytes": 8392704,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 0,
+        "asset_worktree_pack_index_union_bytes": 117444608,
+        "union_with_text_control_bytes": 117444608,
+        "pack_logical_bytes": 8391230,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "after": {
+        "asset_worktree_union_bytes": 109051904,
+        "pack_extent_bytes": 8392704,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 0,
+        "asset_worktree_pack_index_union_bytes": 117444608,
+        "union_with_text_control_bytes": 117444608,
+        "pack_logical_bytes": 8391230,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "aligned_spans": 0,
+      "aligned_bytes": 0,
+      "pack_sha256": "a7150e218c4b13131af5bd2642ac428f857d11bdb0200c6284aeefafc24dc725",
+      "index_sha256": "4c823cf47f33b2623b0d7df88ee4b9740e0bf6813336307ed28da4f50e220f6a",
+      "asset_sha256": {
+        "asset-a.bin": "5a03416c32283454144268694d3046a63130e298b566f8ad6052cd70a6a7d1d1",
+        "asset-b.bin": "431ad49c56b15bf5722dd44b50f6ab240a087866b0dd60e9f7054d6da3746bf9"
+      },
+      "fsck_full_passed": true,
+      "fsck_stdout": [],
+      "native_index_pack_passed": true,
+      "edit_isolated": true,
+      "volume": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 117444608,
+          "metadata": 851968,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 117444608,
+          "metadata": 851968,
+          "system": 32768
+        }
+      }
+    },
+    {
+      "arm": "worktree-share",
+      "pair": 0,
+      "timings_ns": {
+        "prepare_repo_ns": 377350918,
+        "generate_pack_ns": 385761301,
+        "install_and_verify_pack_ns": 444520330,
+        "checkout_12_ns": 471853954,
+        "share_source_to_worktrees_ns": 42200139,
+        "flush_after_ns": 48602831
+      },
+      "before": {
+        "asset_worktree_union_bytes": 109051904,
+        "pack_extent_bytes": 8392704,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 0,
+        "asset_worktree_pack_index_union_bytes": 117444608,
+        "union_with_text_control_bytes": 117444608,
+        "pack_logical_bytes": 8391230,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "after": {
+        "asset_worktree_union_bytes": 8388608,
+        "pack_extent_bytes": 8392704,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 0,
+        "asset_worktree_pack_index_union_bytes": 16781312,
+        "union_with_text_control_bytes": 16781312,
+        "pack_logical_bytes": 8391230,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "aligned_spans": 0,
+      "aligned_bytes": 0,
+      "pack_sha256": "a7150e218c4b13131af5bd2642ac428f857d11bdb0200c6284aeefafc24dc725",
+      "index_sha256": "4c823cf47f33b2623b0d7df88ee4b9740e0bf6813336307ed28da4f50e220f6a",
+      "asset_sha256": {
+        "asset-a.bin": "5a03416c32283454144268694d3046a63130e298b566f8ad6052cd70a6a7d1d1",
+        "asset-b.bin": "431ad49c56b15bf5722dd44b50f6ab240a087866b0dd60e9f7054d6da3746bf9"
+      },
+      "fsck_full_passed": true,
+      "fsck_stdout": [],
+      "native_index_pack_passed": true,
+      "edit_isolated": true,
+      "volume": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 117444608,
+          "metadata": 917504,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 16781312,
+          "metadata": 655360,
+          "system": 32768
+        }
+      }
+    },
+    {
+      "arm": "pack-share",
+      "pair": 0,
+      "timings_ns": {
+        "prepare_repo_ns": 383293003,
+        "generate_pack_ns": 133951115,
+        "install_and_verify_pack_ns": 302325239,
+        "checkout_12_ns": 537897363,
+        "share_pack_to_source_ns": 6951721,
+        "share_source_to_worktrees_ns": 25343884,
+        "flush_after_ns": 13617314
+      },
+      "before": {
+        "asset_worktree_union_bytes": 109051904,
+        "pack_extent_bytes": 8957952,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 0,
+        "asset_worktree_pack_index_union_bytes": 118009856,
+        "union_with_text_control_bytes": 118009856,
+        "pack_logical_bytes": 8953880,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "after": {
+        "asset_worktree_union_bytes": 8388608,
+        "pack_extent_bytes": 8957952,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 8388608,
+        "asset_worktree_pack_index_union_bytes": 8957952,
+        "union_with_text_control_bytes": 8957952,
+        "pack_logical_bytes": 8953880,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "aligned_spans": 138,
+      "aligned_bytes": 8388608,
+      "pack_sha256": "22ca6445817c5f7ae3374f3bb59e76fd9752f8ca9884d3eaad1ec61d7a5fe97e",
+      "index_sha256": "b7c7a4ef1bc72c6b8ccf50a8892ea52ac47ca1286344b402c8613073650c3bdb",
+      "asset_sha256": {
+        "asset-a.bin": "5a03416c32283454144268694d3046a63130e298b566f8ad6052cd70a6a7d1d1",
+        "asset-b.bin": "431ad49c56b15bf5722dd44b50f6ab240a087866b0dd60e9f7054d6da3746bf9"
+      },
+      "fsck_full_passed": true,
+      "fsck_stdout": [],
+      "native_index_pack_passed": true,
+      "edit_isolated": true,
+      "volume": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 118009856,
+          "metadata": 884736,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 8957952,
+          "metadata": 1146880,
+          "system": 32768
+        }
+      }
+    },
+    {
+      "arm": "pack-share",
+      "pair": 1,
+      "timings_ns": {
+        "prepare_repo_ns": 450057798,
+        "generate_pack_ns": 82737647,
+        "install_and_verify_pack_ns": 256398920,
+        "checkout_12_ns": 566595081,
+        "share_pack_to_source_ns": 13477041,
+        "share_source_to_worktrees_ns": 25256323,
+        "flush_after_ns": 13100148
+      },
+      "before": {
+        "asset_worktree_union_bytes": 109051904,
+        "pack_extent_bytes": 8957952,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 0,
+        "asset_worktree_pack_index_union_bytes": 118009856,
+        "union_with_text_control_bytes": 118009856,
+        "pack_logical_bytes": 8953880,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "after": {
+        "asset_worktree_union_bytes": 8388608,
+        "pack_extent_bytes": 8957952,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 8388608,
+        "asset_worktree_pack_index_union_bytes": 8957952,
+        "union_with_text_control_bytes": 8957952,
+        "pack_logical_bytes": 8953880,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "aligned_spans": 138,
+      "aligned_bytes": 8388608,
+      "pack_sha256": "18ba9c68167e78cf7b86b86ce80448ee3524d1a71de1c3c3a2ab5fa55b0b324a",
+      "index_sha256": "0231b11628ee467e5027475afba5ea42c4e3fc171e458c8da02a75bcacc6f8f6",
+      "asset_sha256": {
+        "asset-a.bin": "d4f9614f145c9e3df2780a9017a8b91c4639810e076275d8db670f1ac0869334",
+        "asset-b.bin": "423c6029bf777e83e57238cea9a2d3ab476085d5c451cbde90369593320fd97f"
+      },
+      "fsck_full_passed": true,
+      "fsck_stdout": [],
+      "native_index_pack_passed": true,
+      "edit_isolated": true,
+      "volume": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 118009856,
+          "metadata": 819200,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 8957952,
+          "metadata": 1114112,
+          "system": 32768
+        }
+      }
+    },
+    {
+      "arm": "worktree-share",
+      "pair": 1,
+      "timings_ns": {
+        "prepare_repo_ns": 285451539,
+        "generate_pack_ns": 412882494,
+        "install_and_verify_pack_ns": 250838187,
+        "checkout_12_ns": 319483972,
+        "share_source_to_worktrees_ns": 33632593,
+        "flush_after_ns": 36035054
+      },
+      "before": {
+        "asset_worktree_union_bytes": 109051904,
+        "pack_extent_bytes": 8392704,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 0,
+        "asset_worktree_pack_index_union_bytes": 117444608,
+        "union_with_text_control_bytes": 117444608,
+        "pack_logical_bytes": 8391230,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "after": {
+        "asset_worktree_union_bytes": 8388608,
+        "pack_extent_bytes": 8392704,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 0,
+        "asset_worktree_pack_index_union_bytes": 16781312,
+        "union_with_text_control_bytes": 16781312,
+        "pack_logical_bytes": 8391230,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "aligned_spans": 0,
+      "aligned_bytes": 0,
+      "pack_sha256": "7154337948a5a5a883c312e17e768f668befb0e28136605179df4a6d5a02687f",
+      "index_sha256": "14ae7eed168d0f6b61309f8cd9d423283b5772ce96cc4ef334eff9024162477d",
+      "asset_sha256": {
+        "asset-a.bin": "d4f9614f145c9e3df2780a9017a8b91c4639810e076275d8db670f1ac0869334",
+        "asset-b.bin": "423c6029bf777e83e57238cea9a2d3ab476085d5c451cbde90369593320fd97f"
+      },
+      "fsck_full_passed": true,
+      "fsck_stdout": [],
+      "native_index_pack_passed": true,
+      "edit_isolated": true,
+      "volume": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 117444608,
+          "metadata": 851968,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 16781312,
+          "metadata": 589824,
+          "system": 32768
+        }
+      }
+    },
+    {
+      "arm": "ordinary",
+      "pair": 1,
+      "timings_ns": {
+        "prepare_repo_ns": 274805857,
+        "generate_pack_ns": 337380775,
+        "install_and_verify_pack_ns": 241040796,
+        "checkout_12_ns": 282416104,
+        "flush_after_ns": 50158
+      },
+      "before": {
+        "asset_worktree_union_bytes": 109051904,
+        "pack_extent_bytes": 8392704,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 0,
+        "asset_worktree_pack_index_union_bytes": 117444608,
+        "union_with_text_control_bytes": 117444608,
+        "pack_logical_bytes": 8391230,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "after": {
+        "asset_worktree_union_bytes": 109051904,
+        "pack_extent_bytes": 8392704,
+        "pack_index_extent_bytes": 0,
+        "pack_worktree_overlap_bytes": 0,
+        "asset_worktree_pack_index_union_bytes": 117444608,
+        "union_with_text_control_bytes": 117444608,
+        "pack_logical_bytes": 8391230,
+        "pack_index_logical_bytes": 1128,
+        "text_control_logical_bytes": 273
+      },
+      "aligned_spans": 0,
+      "aligned_bytes": 0,
+      "pack_sha256": "7154337948a5a5a883c312e17e768f668befb0e28136605179df4a6d5a02687f",
+      "index_sha256": "14ae7eed168d0f6b61309f8cd9d423283b5772ce96cc4ef334eff9024162477d",
+      "asset_sha256": {
+        "asset-a.bin": "d4f9614f145c9e3df2780a9017a8b91c4639810e076275d8db670f1ac0869334",
+        "asset-b.bin": "423c6029bf777e83e57238cea9a2d3ab476085d5c451cbde90369593320fd97f"
+      },
+      "fsck_full_passed": true,
+      "fsck_stdout": [],
+      "native_index_pack_passed": true,
+      "edit_isolated": true,
+      "volume": {
+        "empty": {
+          "data": 0,
+          "metadata": 294912,
+          "system": 32768
+        },
+        "before_sharing": {
+          "data": 117444608,
+          "metadata": 851968,
+          "system": 32768
+        },
+        "after_sharing": {
+          "data": 117444608,
+          "metadata": 851968,
+          "system": 32768
+        }
+      }
+    }
+  ],
+  "orders": [
+    [
+      "ordinary",
+      "worktree-share",
+      "pack-share"
+    ],
+    [
+      "pack-share",
+      "worktree-share",
+      "ordinary"
+    ]
+  ],
+  "status": "COMPLETE",
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0"
+}

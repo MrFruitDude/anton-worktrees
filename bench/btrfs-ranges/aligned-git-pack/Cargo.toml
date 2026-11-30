@@ -1,0 +1,16 @@
+[package]
+name = "aligned-pack"
+description = "Research writer for range-shareable standard Git SHA-1 packs"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+sha1 = "0.10"
+tempfile = "3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+rustix = { version = "1", features = ["fs"] }
