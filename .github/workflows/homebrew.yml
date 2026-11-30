@@ -1,0 +1,39 @@
+name: Homebrew install
+on:
+  push:
+    branches: [main]
+    paths: [Formula/anton-worktrees.rb, .github/workflows/homebrew.yml]
+  pull_request:
+    paths: [Formula/anton-worktrees.rb, .github/workflows/homebrew.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022
+        with:
+          stable: true
+      - name: Install, test and uninstall the formula
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_ANALYTICS: "1"
+        run: |
+          tap=mrfruitdude/anton-worktrees
+          formula="$tap/anton-worktrees"
+          brew tap "$tap" "$GITHUB_WORKSPACE"
+          cmp "$GITHUB_WORKSPACE/Formula/anton-worktrees.rb" "$(brew --repository "$tap")/Formula/anton-worktrees.rb"
+          brew install "$formula"
+          brew test "$formula"
+          brew uninstall "$formula"
+          brew untap "$tap"
