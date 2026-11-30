@@ -1,0 +1,675 @@
+{
+  "status": "COMPLETE",
+  "filesystem": "btrfs",
+  "kernel": "7.2.15-1-omarchy",
+  "git": "git version 2.56.0",
+  "t3": "t3 v0.1.14-nightly.20261129.5452",
+  "t3_sha256": "bdbc8b5e0ef10a146f212994e1c4c8ab83de31295be35af0981eba886f889533",
+  "anton": "strata-worktrees 0.2.0-rc.6",
+  "anton_sha256": "cd2c3ee219e62842382d08bf2a6a10b2267d7ae69ed32c8794a9e1e7dca09d07",
+  "orders": [
+    [
+      "stock",
+      "anton"
+    ],
+    [
+      "anton",
+      "stock"
+    ]
+  ],
+  "pairs": [
+    {
+      "corpus": "source",
+      "arm": "stock",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "fixture_bytes": 114354961,
+      "installed_adapter": false,
+      "installation_ms": null,
+      "private_registration_ms": null,
+      "seed_preparation_ms": null,
+      "warm_receipt": null,
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 1761.516723,
+          "create_rpc_outer_ms": 1761.941566,
+          "first_status_ms": 454.420139,
+          "create_and_status_ms": 2215.936862,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 1866.7444130000003,
+          "create_rpc_outer_ms": 1867.093486,
+          "first_status_ms": 38.421943,
+          "create_and_status_ms": 1905.1663560000004,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 1197.2085699999998,
+          "create_rpc_outer_ms": 1197.471678,
+          "first_status_ms": 348.520017,
+          "create_and_status_ms": 1545.7285869999998,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 1463.6072250000007,
+          "create_rpc_outer_ms": 1463.960123,
+          "first_status_ms": 30.739618,
+          "create_and_status_ms": 1494.3468430000007,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "pair": 1,
+      "position": 1,
+      "load_before": [
+        11.8466796875,
+        11.0908203125,
+        10.27978515625
+      ],
+      "load_after": [
+        11.30126953125,
+        11.00439453125,
+        10.26416015625
+      ]
+    },
+    {
+      "corpus": "source",
+      "arm": "anton",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "fixture_bytes": 114354961,
+      "installed_adapter": true,
+      "installation_ms": 1641.073027,
+      "private_registration_ms": 21.369612,
+      "seed_preparation_ms": 4176.199313,
+      "warm_receipt": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 1188.743281,
+          "create_rpc_outer_ms": 1192.661165,
+          "first_status_ms": 181.748631,
+          "create_and_status_ms": 1370.491912,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 4156.885649,
+          "create_rpc_outer_ms": 4157.336445,
+          "first_status_ms": 26.946113,
+          "create_and_status_ms": 4183.831762,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 7083.947931999999,
+          "create_rpc_outer_ms": 7084.303585,
+          "first_status_ms": 41.210111,
+          "create_and_status_ms": 7125.158042999999,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 3427.566444,
+          "create_rpc_outer_ms": 3428.250341,
+          "first_status_ms": 46.610695,
+          "create_and_status_ms": 3474.177139,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "pair": 1,
+      "position": 2,
+      "load_before": [
+        11.4375,
+        11.03759765625,
+        10.279296875
+      ],
+      "load_after": [
+        11.4892578125,
+        11.0576171875,
+        10.30810546875
+      ]
+    },
+    {
+      "corpus": "source",
+      "arm": "anton",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "fixture_bytes": 114354961,
+      "installed_adapter": true,
+      "installation_ms": 48.21392,
+      "private_registration_ms": 334.324371,
+      "seed_preparation_ms": 939.940299,
+      "warm_receipt": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 1586.301102,
+          "create_rpc_outer_ms": 1586.648522,
+          "first_status_ms": 19.426817,
+          "create_and_status_ms": 1605.727919,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 2314.426715,
+          "create_rpc_outer_ms": 2314.77088,
+          "first_status_ms": 16.190646,
+          "create_and_status_ms": 2330.617361,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 2446.000843,
+          "create_rpc_outer_ms": 2446.257133,
+          "first_status_ms": 20.379048,
+          "create_and_status_ms": 2466.3798909999996,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 2570.446153000001,
+          "create_rpc_outer_ms": 2570.79345,
+          "first_status_ms": 16.630152,
+          "create_and_status_ms": 2587.076305000001,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "pair": 2,
+      "position": 1,
+      "load_before": [
+        9.65771484375,
+        10.65478515625,
+        10.21826171875
+      ],
+      "load_after": [
+        9.30224609375,
+        10.5244140625,
+        10.181640625
+      ]
+    },
+    {
+      "corpus": "source",
+      "arm": "stock",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "fixture_bytes": 114354961,
+      "installed_adapter": false,
+      "installation_ms": null,
+      "private_registration_ms": null,
+      "seed_preparation_ms": null,
+      "warm_receipt": null,
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 1487.017618,
+          "create_rpc_outer_ms": 1487.931946,
+          "first_status_ms": 18.392379,
+          "create_and_status_ms": 1505.409997,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 1806.197204,
+          "create_rpc_outer_ms": 1806.526261,
+          "first_status_ms": 18.183334,
+          "create_and_status_ms": 1824.3805380000001,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 860.3135360000006,
+          "create_rpc_outer_ms": 860.552644,
+          "first_status_ms": 188.956135,
+          "create_and_status_ms": 1049.2696710000005,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 1483.8042079999996,
+          "create_rpc_outer_ms": 1486.091499,
+          "first_status_ms": 25.028918,
+          "create_and_status_ms": 1508.8331259999995,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "pair": 2,
+      "position": 2,
+      "load_before": [
+        9.03759765625,
+        10.44921875,
+        10.1591796875
+      ],
+      "load_after": [
+        8.89208984375,
+        10.345703125,
+        10.1298828125
+      ]
+    },
+    {
+      "corpus": "assets",
+      "arm": "anton",
+      "head": "132f7fdc83e3d5146f0264628ff5ed5137dc8194",
+      "tree": "4c69660e077497b054566bae874575c7ee7d159c",
+      "files": 4,
+      "fixture_bytes": 134217728,
+      "installed_adapter": true,
+      "installation_ms": 2996.470581,
+      "private_registration_ms": 1033.826658,
+      "seed_preparation_ms": 4634.528634,
+      "warm_receipt": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 726.54134,
+          "create_rpc_outer_ms": 726.799822,
+          "first_status_ms": 4.868918,
+          "create_and_status_ms": 731.410258,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 866.8827299999994,
+          "create_rpc_outer_ms": 867.136373,
+          "first_status_ms": 2.612025,
+          "create_and_status_ms": 869.4947549999994,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 1238.274073999999,
+          "create_rpc_outer_ms": 1238.586008,
+          "first_status_ms": 7.281896,
+          "create_and_status_ms": 1245.555969999999,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 1141.430038999999,
+          "create_rpc_outer_ms": 1141.734503,
+          "first_status_ms": 6.061294,
+          "create_and_status_ms": 1147.491332999999,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe",
+      "pair": 1,
+      "position": 1,
+      "load_before": [
+        8.89208984375,
+        10.345703125,
+        10.1298828125
+      ],
+      "load_after": [
+        9.38623046875,
+        10.37548828125,
+        10.14697265625
+      ]
+    },
+    {
+      "corpus": "assets",
+      "arm": "stock",
+      "head": "132f7fdc83e3d5146f0264628ff5ed5137dc8194",
+      "tree": "4c69660e077497b054566bae874575c7ee7d159c",
+      "files": 4,
+      "fixture_bytes": 134217728,
+      "installed_adapter": false,
+      "installation_ms": null,
+      "private_registration_ms": null,
+      "seed_preparation_ms": null,
+      "warm_receipt": null,
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 719.415991,
+          "create_rpc_outer_ms": 720.698164,
+          "first_status_ms": 1160.378738,
+          "create_and_status_ms": 1879.7947290000002,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 867.9748210000002,
+          "create_rpc_outer_ms": 868.23174,
+          "first_status_ms": 2.518903,
+          "create_and_status_ms": 870.4937240000003,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 944.9828540000003,
+          "create_rpc_outer_ms": 945.241566,
+          "first_status_ms": 312.478046,
+          "create_and_status_ms": 1257.4609000000003,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 1292.5911690000003,
+          "create_rpc_outer_ms": 1292.85775,
+          "first_status_ms": 210.058163,
+          "create_and_status_ms": 1502.6493320000002,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe",
+      "pair": 1,
+      "position": 2,
+      "load_before": [
+        9.38623046875,
+        10.37548828125,
+        10.14697265625
+      ],
+      "load_after": [
+        9.1123046875,
+        10.28125,
+        10.1181640625
+      ]
+    },
+    {
+      "corpus": "assets",
+      "arm": "stock",
+      "head": "132f7fdc83e3d5146f0264628ff5ed5137dc8194",
+      "tree": "4c69660e077497b054566bae874575c7ee7d159c",
+      "files": 4,
+      "fixture_bytes": 134217728,
+      "installed_adapter": false,
+      "installation_ms": null,
+      "private_registration_ms": null,
+      "seed_preparation_ms": null,
+      "warm_receipt": null,
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 697.275246,
+          "create_rpc_outer_ms": 697.477553,
+          "first_status_ms": 415.299261,
+          "create_and_status_ms": 1112.574507,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 1051.1896410000002,
+          "create_rpc_outer_ms": 1051.430256,
+          "first_status_ms": 128.680936,
+          "create_and_status_ms": 1179.8705770000001,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 1531.9275819999998,
+          "create_rpc_outer_ms": 1532.163356,
+          "first_status_ms": 219.02996,
+          "create_and_status_ms": 1750.9575419999999,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 1107.2083329999996,
+          "create_rpc_outer_ms": 1107.478637,
+          "first_status_ms": 2.764003,
+          "create_and_status_ms": 1109.9723359999996,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe",
+      "pair": 2,
+      "position": 1,
+      "load_before": [
+        9.1123046875,
+        10.28125,
+        10.1181640625
+      ],
+      "load_after": [
+        8.3984375,
+        10.05712890625,
+        10.046875
+      ]
+    },
+    {
+      "corpus": "assets",
+      "arm": "anton",
+      "head": "132f7fdc83e3d5146f0264628ff5ed5137dc8194",
+      "tree": "4c69660e077497b054566bae874575c7ee7d159c",
+      "files": 4,
+      "fixture_bytes": 134217728,
+      "installed_adapter": true,
+      "installation_ms": 3012.976974,
+      "private_registration_ms": 29.332556,
+      "seed_preparation_ms": 911.043737,
+      "warm_receipt": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 1595.4835750000002,
+          "create_rpc_outer_ms": 1595.769371,
+          "first_status_ms": 2.486429,
+          "create_and_status_ms": 1597.9700040000002,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 639.6567680000003,
+          "create_rpc_outer_ms": 639.86074,
+          "first_status_ms": 437.008638,
+          "create_and_status_ms": 1076.6654060000003,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 659.6390820000006,
+          "create_rpc_outer_ms": 659.887909,
+          "first_status_ms": 2.656665,
+          "create_and_status_ms": 662.2957470000006,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 665.5086190000002,
+          "create_rpc_outer_ms": 665.753906,
+          "first_status_ms": 2.252671,
+          "create_and_status_ms": 667.7612900000001,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "84fdba8862c63b4fa4fd15783d8bb35232708a52183d1691fb72bd587b54c5fe",
+      "pair": 2,
+      "position": 2,
+      "load_before": [
+        8.3984375,
+        10.05712890625,
+        10.046875
+      ],
+      "load_after": [
+        9.11962890625,
+        10.13134765625,
+        10.07275390625
+      ]
+    }
+  ],
+  "resumed_after_completed_profiles": 2
+}

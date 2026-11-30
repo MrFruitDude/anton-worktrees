@@ -1,0 +1,787 @@
+{
+  "status": "COMPLETE",
+  "base": "a483149a6e696d76bbc95dd9cfcd1e3b5a7850b9",
+  "filesystem": "btrfs",
+  "kernel": "7.2.15-1-omarchy",
+  "git": "git version 2.56.0",
+  "orders": [
+    [
+      "release",
+      "prefix"
+    ],
+    [
+      "prefix",
+      "release"
+    ]
+  ],
+  "binary_sha256": {
+    "release": "cd2c3ee219e62842382d08bf2a6a10b2267d7ae69ed32c8794a9e1e7dca09d07",
+    "prefix": "510ea56610130bd7903634ac5312c0b18f2de33b25b50f43d102ce3ef5f54b97"
+  },
+  "versions": {
+    "release": "strata-worktrees 0.2.0-rc.6",
+    "prefix": "strata-worktrees 0.2.0-rc.6"
+  },
+  "trials": [
+    {
+      "block": 1,
+      "arm": "release",
+      "fixture": "large",
+      "head": "add154344e237aeaf8e190fcd493d0692605f69e",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "a7fa2cd8bc3de93938d6300a3c62b678f76ad75cd48bf1e065a76e3ed8ce4cff",
+        "02.bin": "d68771733810d6f05ac4ebf42912fcfe70ad54973e0729cb9ca355bc0c9d661f",
+        "03.bin": "ff731e489a946b303cf7d4bad0403448c6867bd418f8f465b433b5367448a574"
+      },
+      "warm": {
+        "wall_ms": 851.506518,
+        "cpu_ms": 650.3639999999999
+      },
+      "create": {
+        "wall_ms": 12.345084,
+        "cpu_ms": 17.052999999999983
+      },
+      "private_seed_new_bytes": 134217728,
+      "retained_source_seed_linked_bytes": 268435456,
+      "source_seed_shared_bytes": 0,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "01.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "02.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "03.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 1,
+      "arm": "prefix",
+      "fixture": "large",
+      "head": "add154344e237aeaf8e190fcd493d0692605f69e",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "a7fa2cd8bc3de93938d6300a3c62b678f76ad75cd48bf1e065a76e3ed8ce4cff",
+        "02.bin": "d68771733810d6f05ac4ebf42912fcfe70ad54973e0729cb9ca355bc0c9d661f",
+        "03.bin": "ff731e489a946b303cf7d4bad0403448c6867bd418f8f465b433b5367448a574"
+      },
+      "warm": {
+        "wall_ms": 649.343614,
+        "cpu_ms": 490.61500000000035
+      },
+      "create": {
+        "wall_ms": 12.541987,
+        "cpu_ms": 17.47199999999982
+      },
+      "private_seed_new_bytes": 100663296,
+      "retained_source_seed_linked_bytes": 234881024,
+      "source_seed_shared_bytes": 33554432,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 33554432
+        },
+        "01.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "02.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "03.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 2,
+      "arm": "prefix",
+      "fixture": "large",
+      "head": "add154344e237aeaf8e190fcd493d0692605f69e",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "a7fa2cd8bc3de93938d6300a3c62b678f76ad75cd48bf1e065a76e3ed8ce4cff",
+        "02.bin": "d68771733810d6f05ac4ebf42912fcfe70ad54973e0729cb9ca355bc0c9d661f",
+        "03.bin": "ff731e489a946b303cf7d4bad0403448c6867bd418f8f465b433b5367448a574"
+      },
+      "warm": {
+        "wall_ms": 651.942677,
+        "cpu_ms": 501.7780000000008
+      },
+      "create": {
+        "wall_ms": 12.315218,
+        "cpu_ms": 16.614999999999604
+      },
+      "private_seed_new_bytes": 100663296,
+      "retained_source_seed_linked_bytes": 234881024,
+      "source_seed_shared_bytes": 33554432,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 33554432
+        },
+        "01.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "02.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "03.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 2,
+      "arm": "release",
+      "fixture": "large",
+      "head": "add154344e237aeaf8e190fcd493d0692605f69e",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "a7fa2cd8bc3de93938d6300a3c62b678f76ad75cd48bf1e065a76e3ed8ce4cff",
+        "02.bin": "d68771733810d6f05ac4ebf42912fcfe70ad54973e0729cb9ca355bc0c9d661f",
+        "03.bin": "ff731e489a946b303cf7d4bad0403448c6867bd418f8f465b433b5367448a574"
+      },
+      "warm": {
+        "wall_ms": 639.237696,
+        "cpu_ms": 548.7309999999997
+      },
+      "create": {
+        "wall_ms": 14.174749,
+        "cpu_ms": 17.43399999999906
+      },
+      "private_seed_new_bytes": 134217728,
+      "retained_source_seed_linked_bytes": 268435456,
+      "source_seed_shared_bytes": 0,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "01.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "02.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "03.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 1,
+      "arm": "release",
+      "fixture": "legacy",
+      "head": "486033fb9a7bdbc36cf2c86322c29ee0639e1b56",
+      "payload_sha256": {
+        "00.bin": "4bc12878363e6c8accb33881d9a56b631499f3c1f4432d5d1d8c6fb7a46d6edc",
+        "01.bin": "59486c0ae3ce4e0e0a5ac54edf5588faccc0dd390232c2ec8540d633aafb9762"
+      },
+      "warm": {
+        "wall_ms": 1299.804806,
+        "cpu_ms": 169.4370000000003
+      },
+      "create": {
+        "wall_ms": 12.546536,
+        "cpu_ms": 16.86200000000082
+      },
+      "private_seed_new_bytes": 0,
+      "retained_source_seed_linked_bytes": 33554432,
+      "source_seed_shared_bytes": 33554432,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 16777216,
+          "source_allocated": 16777216,
+          "seed_allocated": 16777216,
+          "source_seed_shared": 16777216
+        },
+        "01.bin": {
+          "logical_bytes": 16777216,
+          "source_allocated": 16777216,
+          "seed_allocated": 16777216,
+          "source_seed_shared": 16777216
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 1,
+      "arm": "prefix",
+      "fixture": "legacy",
+      "head": "486033fb9a7bdbc36cf2c86322c29ee0639e1b56",
+      "payload_sha256": {
+        "00.bin": "4bc12878363e6c8accb33881d9a56b631499f3c1f4432d5d1d8c6fb7a46d6edc",
+        "01.bin": "59486c0ae3ce4e0e0a5ac54edf5588faccc0dd390232c2ec8540d633aafb9762"
+      },
+      "warm": {
+        "wall_ms": 494.30471,
+        "cpu_ms": 168.67500000000123
+      },
+      "create": {
+        "wall_ms": 11.519508,
+        "cpu_ms": 15.673999999999744
+      },
+      "private_seed_new_bytes": 16777216,
+      "retained_source_seed_linked_bytes": 50331648,
+      "source_seed_shared_bytes": 16777216,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 16777216,
+          "source_allocated": 16777216,
+          "seed_allocated": 16777216,
+          "source_seed_shared": 16777216
+        },
+        "01.bin": {
+          "logical_bytes": 16777216,
+          "source_allocated": 16777216,
+          "seed_allocated": 16777216,
+          "source_seed_shared": 0
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 2,
+      "arm": "prefix",
+      "fixture": "legacy",
+      "head": "486033fb9a7bdbc36cf2c86322c29ee0639e1b56",
+      "payload_sha256": {
+        "00.bin": "4bc12878363e6c8accb33881d9a56b631499f3c1f4432d5d1d8c6fb7a46d6edc",
+        "01.bin": "59486c0ae3ce4e0e0a5ac54edf5588faccc0dd390232c2ec8540d633aafb9762"
+      },
+      "warm": {
+        "wall_ms": 1238.780931,
+        "cpu_ms": 194.88700000000136
+      },
+      "create": {
+        "wall_ms": 12.315369,
+        "cpu_ms": 16.668999999998935
+      },
+      "private_seed_new_bytes": 0,
+      "retained_source_seed_linked_bytes": 33554432,
+      "source_seed_shared_bytes": 33554432,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 16777216,
+          "source_allocated": 16777216,
+          "seed_allocated": 16777216,
+          "source_seed_shared": 16777216
+        },
+        "01.bin": {
+          "logical_bytes": 16777216,
+          "source_allocated": 16777216,
+          "seed_allocated": 16777216,
+          "source_seed_shared": 16777216
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 2,
+      "arm": "release",
+      "fixture": "legacy",
+      "head": "486033fb9a7bdbc36cf2c86322c29ee0639e1b56",
+      "payload_sha256": {
+        "00.bin": "4bc12878363e6c8accb33881d9a56b631499f3c1f4432d5d1d8c6fb7a46d6edc",
+        "01.bin": "59486c0ae3ce4e0e0a5ac54edf5588faccc0dd390232c2ec8540d633aafb9762"
+      },
+      "warm": {
+        "wall_ms": 1214.710005,
+        "cpu_ms": 269.08100000000036
+      },
+      "create": {
+        "wall_ms": 12.351509,
+        "cpu_ms": 16.69900000000002
+      },
+      "private_seed_new_bytes": 16777216,
+      "retained_source_seed_linked_bytes": 50331648,
+      "source_seed_shared_bytes": 16777216,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 16777216,
+          "source_allocated": 16777216,
+          "seed_allocated": 16777216,
+          "source_seed_shared": 16777216
+        },
+        "01.bin": {
+          "logical_bytes": 16777216,
+          "source_allocated": 16777216,
+          "seed_allocated": 16777216,
+          "source_seed_shared": 0
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 1,
+      "arm": "release",
+      "fixture": "mixed",
+      "head": "bbee2fd739b5b6196a23a60440fb5f547d430015",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "638cb506fdcc6e663135ed48ce6b5dc5a4a78e28ff7837dc39b5f58bad78d9a7",
+        "02.bin": "444f9164ab7aa5e92b9d97522b0fbfe1397c54dbfeae84cd94fe56f984fc1ca4",
+        "03.bin": "0ac21aaab559ac082e035c429ec1b4c078ef8dd83f0f54d2a9e4060a314c7e20",
+        "04.bin": "2d8fdbc3b22be111b6d3b6e1b3d42c46d87eb1ee9f78a9520dfc446093fabe70"
+      },
+      "warm": {
+        "wall_ms": 818.194809,
+        "cpu_ms": 159.8010000000021
+      },
+      "create": {
+        "wall_ms": 11.756161,
+        "cpu_ms": 15.845000000000109
+      },
+      "private_seed_new_bytes": 39845888,
+      "retained_source_seed_linked_bytes": 81788928,
+      "source_seed_shared_bytes": 2097152,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "01.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 2097152
+        },
+        "02.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 0
+        },
+        "03.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 0
+        },
+        "04.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 0
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 1,
+      "arm": "prefix",
+      "fixture": "mixed",
+      "head": "bbee2fd739b5b6196a23a60440fb5f547d430015",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "638cb506fdcc6e663135ed48ce6b5dc5a4a78e28ff7837dc39b5f58bad78d9a7",
+        "02.bin": "444f9164ab7aa5e92b9d97522b0fbfe1397c54dbfeae84cd94fe56f984fc1ca4",
+        "03.bin": "0ac21aaab559ac082e035c429ec1b4c078ef8dd83f0f54d2a9e4060a314c7e20",
+        "04.bin": "2d8fdbc3b22be111b6d3b6e1b3d42c46d87eb1ee9f78a9520dfc446093fabe70"
+      },
+      "warm": {
+        "wall_ms": 1643.273348,
+        "cpu_ms": 187.51699999999838
+      },
+      "create": {
+        "wall_ms": 12.161838,
+        "cpu_ms": 16.730999999999163
+      },
+      "private_seed_new_bytes": 39845888,
+      "retained_source_seed_linked_bytes": 81788928,
+      "source_seed_shared_bytes": 2097152,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "01.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 2097152
+        },
+        "02.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 0
+        },
+        "03.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 0
+        },
+        "04.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 0
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 2,
+      "arm": "prefix",
+      "fixture": "mixed",
+      "head": "bbee2fd739b5b6196a23a60440fb5f547d430015",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "638cb506fdcc6e663135ed48ce6b5dc5a4a78e28ff7837dc39b5f58bad78d9a7",
+        "02.bin": "444f9164ab7aa5e92b9d97522b0fbfe1397c54dbfeae84cd94fe56f984fc1ca4",
+        "03.bin": "0ac21aaab559ac082e035c429ec1b4c078ef8dd83f0f54d2a9e4060a314c7e20",
+        "04.bin": "2d8fdbc3b22be111b6d3b6e1b3d42c46d87eb1ee9f78a9520dfc446093fabe70"
+      },
+      "warm": {
+        "wall_ms": 465.244661,
+        "cpu_ms": 198.097999999999
+      },
+      "create": {
+        "wall_ms": 12.023015,
+        "cpu_ms": 16.501000000002097
+      },
+      "private_seed_new_bytes": 16777216,
+      "retained_source_seed_linked_bytes": 58720256,
+      "source_seed_shared_bytes": 25165824,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 16777216
+        },
+        "01.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 2097152
+        },
+        "02.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 2097152
+        },
+        "03.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 2097152
+        },
+        "04.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 2097152
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 2,
+      "arm": "release",
+      "fixture": "mixed",
+      "head": "bbee2fd739b5b6196a23a60440fb5f547d430015",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "638cb506fdcc6e663135ed48ce6b5dc5a4a78e28ff7837dc39b5f58bad78d9a7",
+        "02.bin": "444f9164ab7aa5e92b9d97522b0fbfe1397c54dbfeae84cd94fe56f984fc1ca4",
+        "03.bin": "0ac21aaab559ac082e035c429ec1b4c078ef8dd83f0f54d2a9e4060a314c7e20",
+        "04.bin": "2d8fdbc3b22be111b6d3b6e1b3d42c46d87eb1ee9f78a9520dfc446093fabe70"
+      },
+      "warm": {
+        "wall_ms": 434.972352,
+        "cpu_ms": 181.28700000000154
+      },
+      "create": {
+        "wall_ms": 11.890742,
+        "cpu_ms": 16.526000000000707
+      },
+      "private_seed_new_bytes": 33554432,
+      "retained_source_seed_linked_bytes": 75497472,
+      "source_seed_shared_bytes": 8388608,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "01.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 2097152
+        },
+        "02.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 2097152
+        },
+        "03.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 2097152
+        },
+        "04.bin": {
+          "logical_bytes": 2097152,
+          "source_allocated": 2097152,
+          "seed_allocated": 2097152,
+          "source_seed_shared": 2097152
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 1,
+      "arm": "release",
+      "fixture": "guards",
+      "head": "f042500b4f8fb2c9ee2a609a28a95f9a95979a0f",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "a7fa2cd8bc3de93938d6300a3c62b678f76ad75cd48bf1e065a76e3ed8ce4cff",
+        "02.bin": "d68771733810d6f05ac4ebf42912fcfe70ad54973e0729cb9ca355bc0c9d661f"
+      },
+      "warm": {
+        "wall_ms": 594.207944,
+        "cpu_ms": 376.70099999999974
+      },
+      "create": {
+        "wall_ms": 11.957444,
+        "cpu_ms": 16.425999999999608
+      },
+      "private_seed_new_bytes": 100663296,
+      "retained_source_seed_linked_bytes": 197132288,
+      "source_seed_shared_bytes": 0,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "01.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 29360128,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "02.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 1,
+      "arm": "prefix",
+      "fixture": "guards",
+      "head": "f042500b4f8fb2c9ee2a609a28a95f9a95979a0f",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "a7fa2cd8bc3de93938d6300a3c62b678f76ad75cd48bf1e065a76e3ed8ce4cff",
+        "02.bin": "d68771733810d6f05ac4ebf42912fcfe70ad54973e0729cb9ca355bc0c9d661f"
+      },
+      "warm": {
+        "wall_ms": 548.034899,
+        "cpu_ms": 370.1460000000005
+      },
+      "create": {
+        "wall_ms": 11.589784,
+        "cpu_ms": 15.791999999999806
+      },
+      "private_seed_new_bytes": 83886080,
+      "retained_source_seed_linked_bytes": 180355072,
+      "source_seed_shared_bytes": 16777216,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "01.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 29360128,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "02.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 16777216
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 2,
+      "arm": "prefix",
+      "fixture": "guards",
+      "head": "f042500b4f8fb2c9ee2a609a28a95f9a95979a0f",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "a7fa2cd8bc3de93938d6300a3c62b678f76ad75cd48bf1e065a76e3ed8ce4cff",
+        "02.bin": "d68771733810d6f05ac4ebf42912fcfe70ad54973e0729cb9ca355bc0c9d661f"
+      },
+      "warm": {
+        "wall_ms": 431.151758,
+        "cpu_ms": 414.0500000000009
+      },
+      "create": {
+        "wall_ms": 12.053076,
+        "cpu_ms": 17.02899999999863
+      },
+      "private_seed_new_bytes": 83886080,
+      "retained_source_seed_linked_bytes": 180355072,
+      "source_seed_shared_bytes": 16777216,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "01.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 29360128,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "02.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 16777216
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    },
+    {
+      "block": 2,
+      "arm": "release",
+      "fixture": "guards",
+      "head": "f042500b4f8fb2c9ee2a609a28a95f9a95979a0f",
+      "payload_sha256": {
+        "00.bin": "50eea9c720bc184e764447ec088ea60a2e1b06ac47dd9fe6c21425be16a5dd15",
+        "01.bin": "a7fa2cd8bc3de93938d6300a3c62b678f76ad75cd48bf1e065a76e3ed8ce4cff",
+        "02.bin": "d68771733810d6f05ac4ebf42912fcfe70ad54973e0729cb9ca355bc0c9d661f"
+      },
+      "warm": {
+        "wall_ms": 653.88941,
+        "cpu_ms": 374.7200000000022
+      },
+      "create": {
+        "wall_ms": 11.737627,
+        "cpu_ms": 15.85299999999945
+      },
+      "private_seed_new_bytes": 100663296,
+      "retained_source_seed_linked_bytes": 197132288,
+      "source_seed_shared_bytes": 0,
+      "per_file": {
+        "00.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "01.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 29360128,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        },
+        "02.bin": {
+          "logical_bytes": 33554432,
+          "source_allocated": 33554432,
+          "seed_allocated": 33554432,
+          "source_seed_shared": 0
+        }
+      },
+      "seed_hit": true,
+      "committed_bytes_and_source_isolation": true
+    }
+  ]
+}

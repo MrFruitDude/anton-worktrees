@@ -1,0 +1,103 @@
+--- a/src/seed/donor.rs
++++ b/src/seed/donor.rs
+@@ -32,7 +32,7 @@
+     };
+
+     const MIN_FILE: u64 = 16 * 1024;
+-    const MAX_FILE: u64 = 16 * 1024 * 1024;
++    const MAX_SLICE: u64 = 16 * 1024 * 1024;
+     const MAX_BYTES: u64 = 32 * 1024 * 1024;
+     const MAX_FILES: usize = 128;
+     const MAX_TREE_ROWS: usize = 2048;
+@@ -101,11 +101,9 @@
+         if (source_meta.dev(), source_meta.ino())
+             == (destination_meta.dev(), destination_meta.ino())
+             || source_meta.len() != destination_meta.len()
+-            || !(MIN_FILE..=MAX_FILE).contains(&source_meta.len())
++            || source_meta.len() < MIN_FILE
+             || source_meta.mode() & 0o7000 != 0
+             || destination_meta.mode() & 0o7000 != 0
+-            || !dense(&source, source_meta.len())
+-            || !dense(&destination, destination_meta.len())
+         {
+             return None;
+         }
+@@ -127,6 +125,7 @@
+         let mut considered = 0_usize;
+         let mut attempted_bytes = 0_u64;
+         let mut accepted_bytes = 0_u64;
++        let mut large = Vec::new();
+         for row in tree.split(|&byte| byte == 0).take(MAX_TREE_ROWS) {
+             if started.elapsed() >= MAX_TIME
+                 || considered >= MAX_FILES
+@@ -146,6 +145,13 @@
+             else {
+                 continue;
+             };
++            if size > MAX_SLICE {
++                large.push(relative);
++                continue;
++            }
++            if !dense(&source_file, size) || !dense(&destination_file, size) {
++                continue;
++            }
+             if started.elapsed() >= MAX_TIME {
+                 break;
+             }
+@@ -161,6 +167,45 @@
+                 accepted_bytes = accepted_bytes.saturating_add(accepted);
+             }
+         }
++        // Give the original size class first claim on the existing budgets.
++        for relative in large {
++            if started.elapsed() >= MAX_TIME || MAX_BYTES - attempted_bytes < MIN_FILE {
++                break;
++            }
++            let Some((source_file, destination_file, size)) =
++                open_pair(&source, &destination, &relative)
++            else {
++                continue;
++            };
++            if size <= MAX_SLICE || !dense(&source_file, size) || !dense(&destination_file, size) {
++                continue;
++            }
++            let mut stat = std::mem::MaybeUninit::<libc::statvfs>::uninit();
++            if unsafe { libc::fstatvfs(destination_file.as_raw_fd(), stat.as_mut_ptr()) } != 0 {
++                continue;
++            }
++            let block = unsafe { stat.assume_init() }.f_frsize as u64;
++            if block == 0 || MAX_SLICE % block != 0 {
++                continue;
++            }
++            let mut offset = 0;
++            while started.elapsed() < MAX_TIME {
++                let remaining = (size - offset).min(MAX_BYTES - attempted_bytes);
++                let length = remaining.min(MAX_SLICE) / block * block;
++                if length < MIN_FILE {
++                    break;
++                }
++                attempted_bytes += length;
++                let accepted =
++                    linux_worker::dedupe(&source_file, &destination_file, offset, length)
++                        .unwrap_or(0);
++                accepted_bytes = accepted_bytes.saturating_add(accepted);
++                if accepted != length {
++                    break;
++                }
++                offset += length;
++            }
++        }
+         Ok(super::ShareStats {
+             candidate_files: considered,
+             bytes_attempted: attempted_bytes,
+--- a/src/linux_worker.rs
++++ b/src/linux_worker.rs
+@@ -539,7 +539,7 @@
+     dedupe(source, dest, 0, length)
+ }
+
+-fn dedupe(source: &File, dest: &File, offset: u64, length: u64) -> io::Result<u64> {
++pub(crate) fn dedupe(source: &File, dest: &File, offset: u64, length: u64) -> io::Result<u64> {
+     let mut request = DedupeRange {
+         source_offset: offset,
+         source_length: length,
