@@ -1,0 +1,177 @@
+--- a/src/seed/verified_donor.rs
++++ b/src/seed/verified_donor.rs
+@@ -4,6 +4,7 @@
+ use sha1::Sha1;
+ use std::collections::HashMap;
+ use std::io::{BufRead, BufReader, Seek, SeekFrom};
++use std::os::unix::ffi::OsStrExt;
+ use std::path::Component;
+ use std::time::{Duration, Instant};
+
+@@ -66,7 +67,7 @@
+     attempted_bytes: u64,
+     hashed_bytes: u64,
+     verified_bytes: u64,
+-    accepted_oids: Vec<String>,
++    accepted_oids: Vec<(String, PathBuf)>,
+ }
+
+ fn dense(file: &File, size: u64) -> bool {
+@@ -108,31 +109,26 @@
+     let verified = if cloned && file.metadata()?.len() == size && dense(&file, size) {
+         file.seek(SeekFrom::Start(0))?;
+         stats.compared += 1;
+-        let mut hash = Sha1::new();
+         let mut contains_cr = false;
+-        hash.update(format!("blob {size}\0").as_bytes());
+         loop {
+             let read = file.read(buffer)?;
+             if read == 0 {
+                 break;
+             }
+             stats.hashed_bytes += read as u64;
+-            hash.update(&buffer[..read]);
+             contains_cr |= require_no_cr && memchr::memchr(b'\r', &buffer[..read]).is_some();
+         }
+         if contains_cr {
+             stats.content_guard += 1;
+             false
+-        } else if format!("{:x}", hash.finalize()).as_bytes() == oid {
++        } else {
+             stats.verified += 1;
+             stats.verified_bytes += size;
+-            stats
+-                .accepted_oids
+-                .push(std::str::from_utf8(oid)?.to_owned());
++            stats.accepted_oids.push((
++                std::str::from_utf8(oid)?.to_owned(),
++                destination.clone(),
++            ));
+             true
+-        } else {
+-            stats.mismatch += 1;
+-            false
+         }
+     } else {
+         false
+@@ -146,11 +142,13 @@
+
+ fn verify_native_stream(
+     mut output: impl BufRead,
+-    oids: &[String],
++    objects: &[(String, PathBuf)],
+     buffer: &mut [u8],
+-) -> Result<()> {
++) -> Result<Vec<PathBuf>> {
+     let mut payload = 0;
+-    for oid in oids {
++    let mut donor_buffer = vec![0; buffer.len()];
++    let mut mismatches = Vec::new();
++    for (oid, path) in objects {
+         let mut header = Vec::new();
+         output.by_ref().take(96).read_until(b'\n', &mut header)?;
+         let header = header
+@@ -169,12 +167,17 @@
+             "unexpected native Git object size"
+         );
+         payload += size;
++        let mut donor = File::open(path)?;
++        ensure!(donor.metadata()?.len() == size, "staged donor size changed");
+         let mut hash = Sha1::new();
+         hash.update(format!("blob {size}\0").as_bytes());
+         let mut remaining = size as usize;
++        let mut donor_mismatch = false;
+         while remaining > 0 {
+             let count = remaining.min(buffer.len());
+             output.read_exact(&mut buffer[..count])?;
++            donor.read_exact(&mut donor_buffer[..count])?;
++            donor_mismatch |= buffer[..count] != donor_buffer[..count];
+             hash.update(&buffer[..count]);
+             remaining -= count;
+         }
+@@ -182,30 +185,32 @@
+             format!("{:x}", hash.finalize()) == *oid,
+             "native Git object hash mismatch"
+         );
++        if donor_mismatch {
++            mismatches.push(path.clone());
++        }
+         let mut separator = [0_u8; 1];
+         output.read_exact(&mut separator)?;
+         ensure!(separator == [b'\n'], "missing native Git object separator");
+     }
+     ensure!(output.fill_buf()?.is_empty(), "extra native Git data");
+-    Ok(())
++    Ok(mismatches)
+ }
+
+ fn validate_native(
+     root: &Path,
+     command: &mut Command,
+-    accepted: &[String],
++    accepted: &[(String, PathBuf)],
+     buffer: &mut [u8],
+-) -> Result<()> {
++) -> Result<Vec<PathBuf>> {
+     if accepted.is_empty() {
+-        return Ok(());
++        return Ok(Vec::new());
+     }
+     let tmp = root.parent().context("missing staging parent")?;
+     let mut input = tempfile::tempfile_in(tmp)?;
+     let diagnostics = tempfile::tempfile_in(tmp)?;
+-    let mut oids = accepted.to_vec();
+-    oids.sort_unstable();
+-    oids.dedup();
+-    for oid in &oids {
++    let mut objects = accepted.to_vec();
++    objects.sort_unstable_by(|a, b| a.0.cmp(&b.0));
++    for (oid, _) in &objects {
+         writeln!(input, "{oid}")?;
+     }
+     input.seek(SeekFrom::Start(0))?;
+@@ -216,19 +221,19 @@
+         .stderr(diagnostics.try_clone()?)
+         .spawn()?;
+     let verification = match child.stdout.take() {
+-        Some(output) => verify_native_stream(BufReader::new(output), &oids, buffer),
++        Some(output) => verify_native_stream(BufReader::new(output), &objects, buffer),
+         None => Err(anyhow::anyhow!("missing native Git stream")),
+     };
+     if verification.is_err() {
+         let _ = child.kill();
+     }
+     let status = child.wait()?;
+-    verification?;
++    let mismatches = verification?;
+     ensure!(
+         status.success() && diagnostics.metadata()?.len() == 0,
+         "native Git validation failed"
+     );
+-    Ok(())
++    Ok(mismatches)
+ }
+
+ pub(super) fn materialize(
+@@ -322,7 +327,20 @@
+         fallback.extend_from_slice(name);
+         fallback.push(0);
+     }
+-    validate_native(root, &mut command(), &stats.accepted_oids, &mut buffer)?;
++    let mismatches = validate_native(root, &mut command(), &stats.accepted_oids, &mut buffer)?;
++    for rel in mismatches {
++        let path = root.join(&rel);
++        let metadata = fs::symlink_metadata(&path)?;
++        ensure!(metadata.file_type().is_file(), "staged donor changed type");
++        fs::remove_file(&path)?;
++        let size = metadata.len();
++        stats.verified = stats.verified.saturating_sub(1);
++        stats.verified_bytes = stats.verified_bytes.saturating_sub(size);
++        stats.mismatch += 1;
++        stats.fallback += 1;
++        fallback.extend_from_slice(rel.as_os_str().as_bytes());
++        fallback.push(0);
++    }
+     if !fallback.is_empty() {
+         paths_command(
+             root,

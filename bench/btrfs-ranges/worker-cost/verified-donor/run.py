@@ -28,6 +28,8 @@ ROOT = Path("/fixture")
 GIT = "/usr/bin/git"
 RELEASE = "/usr/bin/anton-rc7"
 CANDIDATE = "/usr/bin/strata-worktrees"
+FUSED = "/usr/bin/strata-fused"
+STREAM = "/usr/bin/strata-stream"
 BASE = "38746761fb885b465e1df94e111166f3e50d8563"
 RC7_SHA = "7f049ffd96d279f90ccb750d467e9d66d20f167b67bc6661befbf148a371af07"
 BUNDLE = "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8"
@@ -65,7 +67,7 @@ def warm(env, binary):
                 for line in reply.stderr.splitlines() if line.startswith(b"verified-donor ")]
     manifests = list(Path(env["STRATA_HOME"]).rglob("index.sha256"))
     assert len(details) == 1 and len(receipts) <= 1, (details, reply.stderr)
-    assert len(manifests) == bool(details[0]["warm"]), (details, reply.stderr)
+    assert len(manifests) == bool(details[0]["warm"]), (details, reply.stderr.decode(errors="replace"))
     return (manifests[0].parent / "tree" if manifests else None), (receipts[0] if receipts else None)
 
 
@@ -250,7 +252,7 @@ def controls(binary, arm):
         assert broken_seed and (broken_seed / "raw").read_bytes() == data
     else:
         assert broken_seed is None
-    if arm == "checked":
+    if arm in {"checked", "fused", "stream"}:
         # Restore the expected pathname with a well-formed zlib stream whose
         # bytes and Git blob ID differ from the expected object.
         wrong = bytes([data[0] ^ 1]) + data[1:]
@@ -258,16 +260,40 @@ def controls(binary, arm):
         corrupt_seed, _ = warm(me, binary)
         assert corrupt_seed is None
         assert not list(Path(me["STRATA_HOME"]).rglob("tree"))
-    return dict(dirty_missing_sparse_symlink_and_executable_native=True,
+        longer = data + b"wrong length"
+        loose.write_bytes(zlib.compress(f"blob {len(longer)}\0".encode() + longer))
+        corrupt_seed, _ = warm(me, binary)
+        assert corrupt_seed is None and not list(Path(me["STRATA_HOME"]).rglob("tree"))
+
+    resized = None
+    if arm in {"fused", "stream"}:
+        labels = ("nested/grown file", "truncated", "past-lower-bound", "past-upper-bound")
+        lengths = (8192, 131072, 1024, (16 << 20) + 1)
+        originals = {name: rng.randbytes(size) for name, size in zip(labels, lengths)}
+        se, sr = fixture("size-changes", originals)
+        for name in labels:
+            (sr / name).write_bytes(b"x" * 65536)
+        before = git(se, sr, "ls-files", "--stage", "-z")
+        clean, witness = warm(se, binary)
+        resized = clean is not None
+        if clean:
+            assert witness["mismatch"] == 4 and witness["fallback"] == 4 and witness["verified"] == 0
+            assert all((clean / name).read_bytes() == data for name, data in originals.items())
+        assert all((sr / name).read_bytes() == b"x" * 65536 for name in labels)
+        assert before == git(se, sr, "ls-files", "--stage", "-z")
+        assert resized == (arm == "stream")
+    return dict(rejects_wrong_sized_corrupt_blob=arm in {"checked", "fused", "stream"},
+                resized_dirty_files_warmed=resized, dirty_missing_sparse_symlink_and_executable_native=True,
                 cached_root_and_nested_attributes_forced_crlf=True, clean_verified_donor=receipt is not None,
                 identity_lf_and_native_raw_crlf_and_binary=True,
                 autocrlf_and_eol_config_delegated=True,
                 native_batch_detected_missing=True, seed_published_without_blob=broken_seed is not None,
-                rejects_wrong_framed_hash_without_publication=True if arm == "checked" else None)
+                rejects_wrong_framed_hash_without_publication=True if arm in {"checked", "fused", "stream"} else None)
 
 
 def trial(arm, pair):
-    binary = RELEASE if arm == "release" else CANDIDATE
+    binary = {"release": RELEASE, "verified": CANDIDATE, "checked": CANDIDATE, "fused": FUSED, "stream": STREAM}[arm]
+    binary_sha256 = cap.sha(Path(binary))
     env = environment(ROOT)
     repo, linked = ROOT / "source", ROOT / "linked"
     empty = counts()
@@ -301,7 +327,7 @@ def trial(arm, pair):
         assert result["missing_objects"] == 0
         validation.update(result)
     return dict(arm=arm, pair=pair, kernel=os.uname().release, git=git(env, repo, "--version").decode().strip(),
-                empty=empty[0], registered_checkout=source[0], warm=timing,
+                binary_sha256=binary_sha256, empty=empty[0], registered_checkout=source[0], warm=timing,
                 seed_hit_and_first_status=create, final_retained=full, donor=receipt,
                 separate_object_validation_after_checkout=validation,
                 proof=verify(env, repo, seed, linked, contents),
@@ -338,10 +364,25 @@ def host():
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ("bundle", "release", "binary", "qemu", "bios-dir", "kernel", "parent", "output"):
         parser.add_argument("--" + flag, required=True, type=Path)
-    parser.add_argument("--checked", action="store_true", help="Compare one pair with the native validation patch")
+    parser.add_argument("--checked", action="store_true", help="Compare one pair with native object validation")
+    parser.add_argument("--fused-binary", type=Path, help="Compare the checked --binary with a fused verifier")
+    parser.add_argument("--stream-binary", type=Path, help="Compare --fused-binary with a single-read verifier")
     args = parser.parse_args()
+    if args.stream_binary and not args.fused_binary:
+        parser.error("--stream-binary needs --fused-binary")
+    if args.checked and args.fused_binary:
+        parser.error("--checked selects the released versus checked pair")
     orders = (("release", "checked"),) if args.checked else ORDERS
-    assert not args.output.exists() and cap.sha(args.release) == RC7_SHA and cap.sha(args.bundle) == BUNDLE
+    hashes = {"release": cap.sha(args.release), "verified": cap.sha(args.binary)}
+    if args.fused_binary:
+        orders = (("checked", "fused"), ("fused", "checked"))
+        hashes["fused"] = cap.sha(args.fused_binary)
+    if args.stream_binary:
+        orders = (("fused", "stream"), ("stream", "fused"))
+        hashes["stream"] = cap.sha(args.stream_binary)
+    assert len(set(hashes.values())) == len(hashes), "comparison binaries must differ"
+    hashes["checked"] = hashes["verified"]
+    assert not args.output.exists() and hashes["release"] == RC7_SHA and cap.sha(args.bundle) == BUNDLE
     args.git = Path(GIT)
     args.files, args.bytes, args.worktrees, args.pairs = 6001, None, 1, len(orders)
     args.seed, args.idle, args.source_sha256 = None, None, BUNDLE
@@ -354,6 +395,10 @@ def host():
             shutil.copy2(cap.__file__, root / "bench/capacity.py")
             shutil.copy2(args.bundle, root / "fixture.bundle")
             device.stage_binary(root, args.release, RELEASE)
+            if args.fused_binary:
+                device.stage_binary(root, args.fused_binary, FUSED)
+            if args.stream_binary:
+                device.stage_binary(root, args.stream_binary, STREAM)
             (root / "init").write_text("#!/bin/sh\nexec /usr/bin/python3 /bench/verified_donor.py --guest\n")
         create_disk(path, size, *fmt)
 
@@ -367,6 +412,9 @@ def host():
     def metadata(args, _):
         return original_metadata(args, "RC7 warm on fresh two-vCPU networkless Btrfs compress=zstd:3 guests") | dict(
             status="RUNNING", release_binary_sha256=RC7_SHA, release_source=BASE,
+            checked_binary_sha256=hashes["checked"] if args.checked or args.fused_binary else None,
+            fused_binary_sha256=hashes.get("fused"),
+            stream_binary_sha256=cap.sha(args.stream_binary) if args.stream_binary else None,
             bundle_commit=COMMIT, bundle_tree=TREE, orders=orders)
 
     def validate(report):
@@ -374,6 +422,7 @@ def host():
         assert [(r["pair"], r["arm"]) for r in rows] == [
             (pair, arm) for pair, order in enumerate(orders) for arm in order]
         assert all(r["proof"]["native_strict_fsck"] for r in rows)
+        assert all(r["binary_sha256"] == hashes[r["arm"]] for r in rows)
         assert len({r["proof"]["seed_index_sha256"] for r in rows}) == 1
         report["status"] = "COMPLETE"
         device.save(args.output, report)

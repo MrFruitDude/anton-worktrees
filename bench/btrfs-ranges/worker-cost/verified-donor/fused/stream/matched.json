@@ -1,0 +1,403 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "RC7 warm on fresh two-vCPU networkless Btrfs compress=zstd:3 guests",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": "e29933f6643f1e7674350db176fe3444ebe6760a3b5ab643a71bbd91ac6b0ca9",
+  "source_sha256": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 6001,
+    "bytes": null,
+    "worktrees": 1,
+    "pairs": 2,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "arm": "fused",
+      "pair": 0,
+      "kernel": "7.2.15-4-omarchy",
+      "git": "git version 2.56.0",
+      "binary_sha256": "cd47a4a048dc61460f0e9f8a72594a0cb07b4308db8e69aad65b6ad4755cd679",
+      "empty": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768
+      },
+      "registered_checkout": {
+        "data": 74117120,
+        "metadata": 12746752,
+        "system": 32768
+      },
+      "warm": {
+        "command_ms": 3067.521601,
+        "cpu_ms": 1564.874,
+        "through_syncfs_ms": 3076.277696,
+        "block_io": {
+          "read_bytes": 42057728,
+          "read_ops": 3341,
+          "write_bytes": 27508736,
+          "write_ops": 920
+        },
+        "allocated": {
+          "data": 88080384,
+          "metadata": 24674304,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 13963264,
+          "metadata": 11927552,
+          "system": 0
+        }
+      },
+      "seed_hit_and_first_status": {
+        "command_ms": 4345.850235,
+        "cpu_ms": 1866.1389999999992,
+        "through_syncfs_ms": 4492.112492,
+        "block_io": {
+          "read_bytes": 42700800,
+          "read_ops": 3353,
+          "write_bytes": 13332480,
+          "write_ops": 809
+        },
+        "allocated": {
+          "data": 88297472,
+          "metadata": 35848192,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 217088,
+          "metadata": 11173888,
+          "system": 0
+        }
+      },
+      "final_retained": {
+        "data": 88297472,
+        "metadata": 35553280,
+        "system": 0
+      },
+      "donor": {
+        "compared": 3329,
+        "verified": 3313,
+        "mismatch": 0,
+        "attributed": 14,
+        "content_guard": 16,
+        "fallback": 2688,
+        "attempted_bytes": 105805215,
+        "hashed_bytes": 105805215,
+        "verified_bytes": 91789962
+      },
+      "separate_object_validation_after_checkout": null,
+      "proof": {
+        "checked_paths": 6001,
+        "checked_bytes": 114354961,
+        "mapped_source_seed_exact_paths_ge_64KiB": 219,
+        "seed_index_sha256": "acaee3899b108ea0119573e2002629bab5a4db11eba4537509b288abb095e9a5",
+        "native_strict_fsck": true,
+        "seed_hit_clean_then_restored_mtime_edit_detected": true,
+        "source_and_peer_isolated": true
+      },
+      "guards": {
+        "rejects_wrong_sized_corrupt_blob": true,
+        "resized_dirty_files_warmed": false,
+        "dirty_missing_sparse_symlink_and_executable_native": true,
+        "cached_root_and_nested_attributes_forced_crlf": true,
+        "clean_verified_donor": true,
+        "identity_lf_and_native_raw_crlf_and_binary": true,
+        "autocrlf_and_eol_config_delegated": true,
+        "native_batch_detected_missing": true,
+        "seed_published_without_blob": false,
+        "rejects_wrong_framed_hash_without_publication": true
+      }
+    },
+    {
+      "arm": "stream",
+      "pair": 0,
+      "kernel": "7.2.15-4-omarchy",
+      "git": "git version 2.56.0",
+      "binary_sha256": "f6bd75e15b2e34c5b21deb42dab71c891cf8cbcecc945f87c1c325338db12b1e",
+      "empty": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768
+      },
+      "registered_checkout": {
+        "data": 74117120,
+        "metadata": 12910592,
+        "system": 32768
+      },
+      "warm": {
+        "command_ms": 6431.77682,
+        "cpu_ms": 1764.9020000000007,
+        "through_syncfs_ms": 6493.517668,
+        "block_io": {
+          "read_bytes": 42057728,
+          "read_ops": 3341,
+          "write_bytes": 28131328,
+          "write_ops": 957
+        },
+        "allocated": {
+          "data": 88080384,
+          "metadata": 25198592,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 13963264,
+          "metadata": 12288000,
+          "system": 0
+        }
+      },
+      "seed_hit_and_first_status": {
+        "command_ms": 8364.498558,
+        "cpu_ms": 2210.8660000000004,
+        "through_syncfs_ms": 8513.144047,
+        "block_io": {
+          "read_bytes": 42700800,
+          "read_ops": 3359,
+          "write_bytes": 13168640,
+          "write_ops": 799
+        },
+        "allocated": {
+          "data": 88297472,
+          "metadata": 36241408,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 217088,
+          "metadata": 11042816,
+          "system": 0
+        }
+      },
+      "final_retained": {
+        "data": 88297472,
+        "metadata": 35946496,
+        "system": 0
+      },
+      "donor": {
+        "compared": 3329,
+        "verified": 3313,
+        "mismatch": 0,
+        "attributed": 14,
+        "content_guard": 16,
+        "fallback": 2688,
+        "attempted_bytes": 105805215,
+        "native_hashed_bytes": 105805215,
+        "verified_bytes": 91789962
+      },
+      "separate_object_validation_after_checkout": null,
+      "proof": {
+        "checked_paths": 6001,
+        "checked_bytes": 114354961,
+        "mapped_source_seed_exact_paths_ge_64KiB": 219,
+        "seed_index_sha256": "acaee3899b108ea0119573e2002629bab5a4db11eba4537509b288abb095e9a5",
+        "native_strict_fsck": true,
+        "seed_hit_clean_then_restored_mtime_edit_detected": true,
+        "source_and_peer_isolated": true
+      },
+      "guards": {
+        "rejects_wrong_sized_corrupt_blob": true,
+        "resized_dirty_files_warmed": true,
+        "dirty_missing_sparse_symlink_and_executable_native": true,
+        "cached_root_and_nested_attributes_forced_crlf": true,
+        "clean_verified_donor": true,
+        "identity_lf_and_native_raw_crlf_and_binary": true,
+        "autocrlf_and_eol_config_delegated": true,
+        "native_batch_detected_missing": true,
+        "seed_published_without_blob": false,
+        "rejects_wrong_framed_hash_without_publication": true
+      }
+    },
+    {
+      "arm": "stream",
+      "pair": 1,
+      "kernel": "7.2.15-4-omarchy",
+      "git": "git version 2.56.0",
+      "binary_sha256": "f6bd75e15b2e34c5b21deb42dab71c891cf8cbcecc945f87c1c325338db12b1e",
+      "empty": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768
+      },
+      "registered_checkout": {
+        "data": 74117120,
+        "metadata": 12681216,
+        "system": 32768
+      },
+      "warm": {
+        "command_ms": 5495.409872,
+        "cpu_ms": 1511.5810000000001,
+        "through_syncfs_ms": 5527.573168,
+        "block_io": {
+          "read_bytes": 42057728,
+          "read_ops": 3340,
+          "write_bytes": 28622848,
+          "write_ops": 988
+        },
+        "allocated": {
+          "data": 88080384,
+          "metadata": 24969216,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 13963264,
+          "metadata": 12288000,
+          "system": 0
+        }
+      },
+      "seed_hit_and_first_status": {
+        "command_ms": 5431.57889,
+        "cpu_ms": 1556.7930000000003,
+        "through_syncfs_ms": 5501.223559,
+        "block_io": {
+          "read_bytes": 42700800,
+          "read_ops": 3356,
+          "write_bytes": 13234176,
+          "write_ops": 803
+        },
+        "allocated": {
+          "data": 88297472,
+          "metadata": 35979264,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 217088,
+          "metadata": 11010048,
+          "system": 0
+        }
+      },
+      "final_retained": {
+        "data": 88297472,
+        "metadata": 35684352,
+        "system": 0
+      },
+      "donor": {
+        "compared": 3329,
+        "verified": 3313,
+        "mismatch": 0,
+        "attributed": 14,
+        "content_guard": 16,
+        "fallback": 2688,
+        "attempted_bytes": 105805215,
+        "native_hashed_bytes": 105805215,
+        "verified_bytes": 91789962
+      },
+      "separate_object_validation_after_checkout": null,
+      "proof": {
+        "checked_paths": 6001,
+        "checked_bytes": 114354961,
+        "mapped_source_seed_exact_paths_ge_64KiB": 219,
+        "seed_index_sha256": "acaee3899b108ea0119573e2002629bab5a4db11eba4537509b288abb095e9a5",
+        "native_strict_fsck": true,
+        "seed_hit_clean_then_restored_mtime_edit_detected": true,
+        "source_and_peer_isolated": true
+      },
+      "guards": null
+    },
+    {
+      "arm": "fused",
+      "pair": 1,
+      "kernel": "7.2.15-4-omarchy",
+      "git": "git version 2.56.0",
+      "binary_sha256": "cd47a4a048dc61460f0e9f8a72594a0cb07b4308db8e69aad65b6ad4755cd679",
+      "empty": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768
+      },
+      "registered_checkout": {
+        "data": 74117120,
+        "metadata": 12877824,
+        "system": 32768
+      },
+      "warm": {
+        "command_ms": 2231.809377,
+        "cpu_ms": 1282.278,
+        "through_syncfs_ms": 2247.366556,
+        "block_io": {
+          "read_bytes": 42057728,
+          "read_ops": 3341,
+          "write_bytes": 27967488,
+          "write_ops": 948
+        },
+        "allocated": {
+          "data": 88080384,
+          "metadata": 25034752,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 13963264,
+          "metadata": 12156928,
+          "system": 0
+        }
+      },
+      "seed_hit_and_first_status": {
+        "command_ms": 2390.026825,
+        "cpu_ms": 1311.5119999999995,
+        "through_syncfs_ms": 2469.040674,
+        "block_io": {
+          "read_bytes": 42700800,
+          "read_ops": 3355,
+          "write_bytes": 13365248,
+          "write_ops": 811
+        },
+        "allocated": {
+          "data": 88297472,
+          "metadata": 36110336,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 217088,
+          "metadata": 11075584,
+          "system": 0
+        }
+      },
+      "final_retained": {
+        "data": 88297472,
+        "metadata": 35815424,
+        "system": 0
+      },
+      "donor": {
+        "compared": 3329,
+        "verified": 3313,
+        "mismatch": 0,
+        "attributed": 14,
+        "content_guard": 16,
+        "fallback": 2688,
+        "attempted_bytes": 105805215,
+        "hashed_bytes": 105805215,
+        "verified_bytes": 91789962
+      },
+      "separate_object_validation_after_checkout": null,
+      "proof": {
+        "checked_paths": 6001,
+        "checked_bytes": 114354961,
+        "mapped_source_seed_exact_paths_ge_64KiB": 219,
+        "seed_index_sha256": "acaee3899b108ea0119573e2002629bab5a4db11eba4537509b288abb095e9a5",
+        "native_strict_fsck": true,
+        "seed_hit_clean_then_restored_mtime_edit_detected": true,
+        "source_and_peer_isolated": true
+      },
+      "guards": null
+    }
+  ],
+  "status": "COMPLETE",
+  "release_binary_sha256": "7f049ffd96d279f90ccb750d467e9d66d20f167b67bc6661befbf148a371af07",
+  "release_source": "38746761fb885b465e1df94e111166f3e50d8563",
+  "checked_binary_sha256": "e29933f6643f1e7674350db176fe3444ebe6760a3b5ab643a71bbd91ac6b0ca9",
+  "fused_binary_sha256": "cd47a4a048dc61460f0e9f8a72594a0cb07b4308db8e69aad65b6ad4755cd679",
+  "stream_binary_sha256": "f6bd75e15b2e34c5b21deb42dab71c891cf8cbcecc945f87c1c325338db12b1e",
+  "bundle_commit": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+  "bundle_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "orders": [
+    [
+      "fused",
+      "stream"
+    ],
+    [
+      "stream",
+      "fused"
+    ]
+  ],
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0"
+}
