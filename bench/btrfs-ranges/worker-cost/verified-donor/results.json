@@ -1,0 +1,416 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "RC7 warm on fresh two-vCPU networkless Btrfs compress=zstd:3 guests",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": "d07b54f2c4a7d0af00d816779af25e708ff923606c7eb6284852d45520710701",
+  "source_sha256": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 6001,
+    "bytes": null,
+    "worktrees": 1,
+    "pairs": 2,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "arm": "release",
+      "pair": 0,
+      "kernel": "7.2.15-4-omarchy",
+      "git": "git version 2.56.0",
+      "empty": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768
+      },
+      "registered_checkout": {
+        "data": 74117120,
+        "metadata": 12582912,
+        "system": 32768
+      },
+      "warm": {
+        "command_ms": 1498.734339,
+        "cpu_ms": 718.5509999999997,
+        "through_syncfs_ms": 1523.924725,
+        "block_io": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 56500224,
+          "write_ops": 4451
+        },
+        "allocated": {
+          "data": 116862976,
+          "metadata": 24805376,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 42745856,
+          "metadata": 12222464,
+          "system": 0
+        }
+      },
+      "seed_hit_and_first_status": {
+        "command_ms": 3081.874718,
+        "cpu_ms": 1425.656,
+        "through_syncfs_ms": 3144.206814,
+        "block_io": {
+          "read_bytes": 42700800,
+          "read_ops": 3358,
+          "write_bytes": 13037568,
+          "write_ops": 791
+        },
+        "allocated": {
+          "data": 117080064,
+          "metadata": 35880960,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 217088,
+          "metadata": 11075584,
+          "system": 0
+        }
+      },
+      "final_retained": {
+        "data": 117080064,
+        "metadata": 35586048,
+        "system": 0
+      },
+      "donor": null,
+      "separate_object_validation_after_checkout": null,
+      "proof": {
+        "checked_paths": 6001,
+        "checked_bytes": 114354961,
+        "mapped_source_seed_exact_paths_ge_64KiB": 0,
+        "seed_index_sha256": "acaee3899b108ea0119573e2002629bab5a4db11eba4537509b288abb095e9a5",
+        "native_strict_fsck": true,
+        "seed_hit_clean_then_restored_mtime_edit_detected": true,
+        "source_and_peer_isolated": true
+      },
+      "guards": {
+        "dirty_missing_sparse_symlink_and_executable_native": true,
+        "cached_root_and_nested_attributes_forced_crlf": true,
+        "clean_verified_donor": false,
+        "identity_lf_and_native_raw_crlf_and_binary": true,
+        "autocrlf_and_eol_config_delegated": true,
+        "native_batch_detected_missing": true,
+        "seed_published_without_blob": false
+      }
+    },
+    {
+      "arm": "verified",
+      "pair": 0,
+      "kernel": "7.2.15-4-omarchy",
+      "git": "git version 2.56.0",
+      "empty": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768
+      },
+      "registered_checkout": {
+        "data": 74117120,
+        "metadata": 12615680,
+        "system": 32768
+      },
+      "warm": {
+        "command_ms": 2331.751748,
+        "cpu_ms": 1172.305,
+        "through_syncfs_ms": 2349.7127,
+        "block_io": {
+          "read_bytes": 42057728,
+          "read_ops": 3341,
+          "write_bytes": 27901952,
+          "write_ops": 944
+        },
+        "allocated": {
+          "data": 88080384,
+          "metadata": 24739840,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 13963264,
+          "metadata": 12124160,
+          "system": 0
+        }
+      },
+      "seed_hit_and_first_status": {
+        "command_ms": 2427.691007,
+        "cpu_ms": 1425.7530000000002,
+        "through_syncfs_ms": 2498.063921,
+        "block_io": {
+          "read_bytes": 42700800,
+          "read_ops": 3355,
+          "write_bytes": 13365248,
+          "write_ops": 811
+        },
+        "allocated": {
+          "data": 88297472,
+          "metadata": 35880960,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 217088,
+          "metadata": 11141120,
+          "system": 0
+        }
+      },
+      "final_retained": {
+        "data": 88297472,
+        "metadata": 35586048,
+        "system": 0
+      },
+      "donor": {
+        "compared": 3329,
+        "verified": 3313,
+        "mismatch": 0,
+        "attributed": 14,
+        "content_guard": 16,
+        "fallback": 2688,
+        "attempted_bytes": 105805215,
+        "hashed_bytes": 105805215,
+        "verified_bytes": 91789962
+      },
+      "separate_object_validation_after_checkout": {
+        "command_ms": 409.366944,
+        "cpu_ms": 517.0370000000001,
+        "through_syncfs_ms": 416.41035,
+        "block_io": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 270336,
+          "write_ops": 19
+        },
+        "allocated": {
+          "data": 88297472,
+          "metadata": 35880960,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 0,
+          "metadata": 0,
+          "system": 0
+        },
+        "objects": 3313,
+        "logical_payload_bytes": 91789962,
+        "missing_objects": 0
+      },
+      "proof": {
+        "checked_paths": 6001,
+        "checked_bytes": 114354961,
+        "mapped_source_seed_exact_paths_ge_64KiB": 219,
+        "seed_index_sha256": "acaee3899b108ea0119573e2002629bab5a4db11eba4537509b288abb095e9a5",
+        "native_strict_fsck": true,
+        "seed_hit_clean_then_restored_mtime_edit_detected": true,
+        "source_and_peer_isolated": true
+      },
+      "guards": {
+        "dirty_missing_sparse_symlink_and_executable_native": true,
+        "cached_root_and_nested_attributes_forced_crlf": true,
+        "clean_verified_donor": true,
+        "identity_lf_and_native_raw_crlf_and_binary": true,
+        "autocrlf_and_eol_config_delegated": true,
+        "native_batch_detected_missing": true,
+        "seed_published_without_blob": true
+      }
+    },
+    {
+      "arm": "verified",
+      "pair": 1,
+      "kernel": "7.2.15-4-omarchy",
+      "git": "git version 2.56.0",
+      "empty": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768
+      },
+      "registered_checkout": {
+        "data": 74117120,
+        "metadata": 12615680,
+        "system": 32768
+      },
+      "warm": {
+        "command_ms": 3333.256519,
+        "cpu_ms": 1321.395,
+        "through_syncfs_ms": 3365.429945,
+        "block_io": {
+          "read_bytes": 32960512,
+          "read_ops": 2313,
+          "write_bytes": 35602432,
+          "write_ops": 2014
+        },
+        "allocated": {
+          "data": 95780864,
+          "metadata": 24576000,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 21663744,
+          "metadata": 11960320,
+          "system": 0
+        }
+      },
+      "seed_hit_and_first_status": {
+        "command_ms": 3217.218783,
+        "cpu_ms": 1452.195999999999,
+        "through_syncfs_ms": 3300.535372,
+        "block_io": {
+          "read_bytes": 42700800,
+          "read_ops": 3355,
+          "write_bytes": 13430784,
+          "write_ops": 815
+        },
+        "allocated": {
+          "data": 95997952,
+          "metadata": 35782656,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 217088,
+          "metadata": 11206656,
+          "system": 0
+        }
+      },
+      "final_retained": {
+        "data": 95997952,
+        "metadata": 35487744,
+        "system": 0
+      },
+      "donor": {
+        "compared": 2302,
+        "verified": 2288,
+        "mismatch": 0,
+        "attributed": 14,
+        "content_guard": 14,
+        "fallback": 3713,
+        "attempted_bytes": 79898161,
+        "hashed_bytes": 79898161,
+        "verified_bytes": 67721381
+      },
+      "separate_object_validation_after_checkout": {
+        "command_ms": 315.279412,
+        "cpu_ms": 336.5330000000011,
+        "through_syncfs_ms": 325.461493,
+        "block_io": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 270336,
+          "write_ops": 19
+        },
+        "allocated": {
+          "data": 95997952,
+          "metadata": 35782656,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 0,
+          "metadata": 0,
+          "system": 0
+        },
+        "objects": 2288,
+        "logical_payload_bytes": 67721381,
+        "missing_objects": 0
+      },
+      "proof": {
+        "checked_paths": 6001,
+        "checked_bytes": 114354961,
+        "mapped_source_seed_exact_paths_ge_64KiB": 173,
+        "seed_index_sha256": "acaee3899b108ea0119573e2002629bab5a4db11eba4537509b288abb095e9a5",
+        "native_strict_fsck": true,
+        "seed_hit_clean_then_restored_mtime_edit_detected": true,
+        "source_and_peer_isolated": true
+      },
+      "guards": null
+    },
+    {
+      "arm": "release",
+      "pair": 1,
+      "kernel": "7.2.15-4-omarchy",
+      "git": "git version 2.56.0",
+      "empty": {
+        "data": 0,
+        "metadata": 294912,
+        "system": 32768
+      },
+      "registered_checkout": {
+        "data": 74117120,
+        "metadata": 12648448,
+        "system": 32768
+      },
+      "warm": {
+        "command_ms": 2144.753278,
+        "cpu_ms": 747.5090000000002,
+        "through_syncfs_ms": 2166.035014,
+        "block_io": {
+          "read_bytes": 0,
+          "read_ops": 0,
+          "write_bytes": 56631296,
+          "write_ops": 4459
+        },
+        "allocated": {
+          "data": 116862976,
+          "metadata": 24903680,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 42745856,
+          "metadata": 12255232,
+          "system": 0
+        }
+      },
+      "seed_hit_and_first_status": {
+        "command_ms": 3073.379561,
+        "cpu_ms": 1616.8390000000002,
+        "through_syncfs_ms": 3142.050368,
+        "block_io": {
+          "read_bytes": 42700800,
+          "read_ops": 3358,
+          "write_bytes": 13070336,
+          "write_ops": 793
+        },
+        "allocated": {
+          "data": 117080064,
+          "metadata": 36012032,
+          "system": 32768
+        },
+        "allocation_delta": {
+          "data": 217088,
+          "metadata": 11108352,
+          "system": 0
+        }
+      },
+      "final_retained": {
+        "data": 117080064,
+        "metadata": 35717120,
+        "system": 0
+      },
+      "donor": null,
+      "separate_object_validation_after_checkout": null,
+      "proof": {
+        "checked_paths": 6001,
+        "checked_bytes": 114354961,
+        "mapped_source_seed_exact_paths_ge_64KiB": 0,
+        "seed_index_sha256": "acaee3899b108ea0119573e2002629bab5a4db11eba4537509b288abb095e9a5",
+        "native_strict_fsck": true,
+        "seed_hit_clean_then_restored_mtime_edit_detected": true,
+        "source_and_peer_isolated": true
+      },
+      "guards": null
+    }
+  ],
+  "status": "COMPLETE",
+  "release_binary_sha256": "7f049ffd96d279f90ccb750d467e9d66d20f167b67bc6661befbf148a371af07",
+  "release_source": "38746761fb885b465e1df94e111166f3e50d8563",
+  "bundle_commit": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+  "bundle_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "orders": [
+    [
+      "release",
+      "verified"
+    ],
+    [
+      "verified",
+      "release"
+    ]
+  ],
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0"
+}
