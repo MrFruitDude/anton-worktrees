@@ -66,8 +66,6 @@ jobs:
       SOURCE: bench/btrfs-ranges/aligned-git-pack
       CARGO_TARGET_DIR: ${{ github.workspace }}/target/aligned-pack-kit
       PYTHONDONTWRITEBYTECODE: '1'
-      GIT_CONFIG_GLOBAL: /dev/null
-      GIT_CONFIG_NOSYSTEM: '1'
     defaults:
       run:
         shell: bash
@@ -80,6 +78,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build and exercise native Git binaries
+        env:
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_CONFIG_NOSYSTEM: '1'
         run: |
           test "$(rustc -vV | sed -n 's/^host: //p')" = "$TARGET"
           writer=(--bin aligned-pack)
@@ -110,6 +111,9 @@ jobs:
 
       - name: Verify physical sharing on disposable Btrfs
         if: runner.os == 'Linux'
+        env:
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_CONFIG_NOSYSTEM: '1'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends btrfs-progs
@@ -136,6 +140,9 @@ jobs:
 
       - name: Verify singleton pack on disposable APFS
         if: runner.os == 'macOS'
+        env:
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_CONFIG_NOSYSTEM: '1'
         run: |
           scratch=$(mktemp -d "$RUNNER_TEMP/aligned-apfs.XXXXXX")
           mounted="$scratch/volume"

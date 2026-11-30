@@ -1,6 +1,6 @@
 # Anton aligned pack research kit
 
-This standalone preview packages the experimental Git pack tools separately from Anton's worktree releases and services. Use disposable repositories and a native Git installation on your PATH. Linux artifacts use GNU libc. The x86-64 build uses Ubuntu 22.04 and the arm64 build uses Ubuntu 24.04. macOS builds target macOS 15 on Apple Silicon and Intel.
+This standalone preview packages the experimental Git pack tools separately from Anton's worktree releases and services. Use disposable repositories and a native Git installation on your PATH. Linux artifacts use GNU libc. The x86-64 build uses Ubuntu 22.04 and the arm64 build uses Ubuntu 24.04. macOS builds use macOS 15 runners on Apple Silicon and Intel.
 
 ## Install
 
@@ -27,13 +27,29 @@ Run the extracted binaries directly. `BUILDINFO` records the source commit, buil
 Examples below assume absolute paths to disposable fixture data and outputs. Generate a fresh bound map alongside its pack.
 
 ```sh
-./aligned-pack --bind-map "$PACK" "$MANIFEST" > "$SPANS"
+(set -C; ./aligned-pack --bind-map "$PACK" "$MANIFEST" > "$SPANS")
 git -C "$REPO" index-pack --strict "$PACK"
 ./mac-aligned-pack "$SINGLETON" "$BLOB_OID" "$SOURCE_FILE"
 ./aligned-pack-transform "$INPUT_IDX" "$BASE_OIDS" "$PWD/aligned-pack" "$TRANSFORMED"
 ```
 
 On Linux Btrfs, pin the pack path and its bound map on the same filesystem as the worktrees before running `./aligned-share "$PACK" "$SPANS" "$REPO"`. Use `--related` to opt in to comparing same-path blobs across revisions. Native Git repack and GC can replace pack identities. Regenerate the map after a pack changes. The source checkout contains the experiment reports and format limits.
+
+## Linux physical pack layouts
+
+On Linux Btrfs with 4 KiB blocks, `--clone-layout` and `--pack-readback` create the same standard pack bytes and bound span map as the buffered writer while cloning matching donor ranges during construction. Both modes require regular source files on the same Btrfs filesystem as the output. The readback mode checks cloned object bytes against their Git blob OIDs through the completed private pack.
+
+Use fresh staging paths on the test repository's filesystem and choose one physical mode per pack. The writer publishes a new pack and refuses an existing output. Shell noclobber protects the existing map on a rerun.
+
+```sh
+(set -C; ./aligned-pack --bind-map --clone-layout "$CLONE_PACK" "$MANIFEST" > "$CLONE_SPANS")
+git -C "$REPO" index-pack --strict "$CLONE_PACK"
+
+(set -C; ./aligned-pack --bind-map --pack-readback "$READBACK_PACK" "$MANIFEST" > "$READBACK_SPANS")
+git -C "$REPO" index-pack --strict "$READBACK_PACK"
+```
+
+Index by pathname to keep the pack inode and its shared ranges. When installing in a disposable Git object store, move the verified pack and index under the returned `pack-<id>` basename on the same filesystem with no-replace semantics. A pack piped through standard input gets a new inode. Keep each map paired with the pack that produced it.
 
 ## CI and prereleases
 
