@@ -18,3 +18,5 @@ An earlier comparison used the same executable in both arms. The table uses only
 Start with the [checked donor build](../README.md#checked-variant) and preserve a copy of its binary. Apply [fused.patch](fused.patch) on top, then rebuild in release mode. Use the parent runner with the same public bundle, GNU RC7 binary, QEMU, firmware and kernel as the checked experiment. Pass the checked executable as `--binary` and the new executable as `--fused-binary`. Use a fresh `--output` path. The default comparison runs both orders. [Runner](../run.py)
 
 A [follow-up on size-changing edits](stream/README.md) compares the revised verifier under the normal time budget and at equal coverage.
+
+The [smaller size mismatch fix](repaired/README.md) kept the original read order and passed the same edits. Its speed changed direction across the matched pairs.

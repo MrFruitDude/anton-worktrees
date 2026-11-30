@@ -1,0 +1,60 @@
+--- a/src/seed/verified_donor.rs
++++ b/src/seed/verified_donor.rs
+@@ -124,10 +124,9 @@
+         } else {
+             stats.verified += 1;
+             stats.verified_bytes += size;
+-            stats.accepted_oids.push((
+-                std::str::from_utf8(oid)?.to_owned(),
+-                destination.clone(),
+-            ));
++            stats
++                .accepted_oids
++                .push((std::str::from_utf8(oid)?.to_owned(), destination.clone()));
+             true
+         }
+     } else {
+@@ -162,22 +161,22 @@
+         let size: u64 =
+             std::str::from_utf8(parts.next().context("missing object size")?)?.parse()?;
+         ensure!(
+-            parts.next().is_none()
+-                && (MIN_FILE..=MAX_FILE.min(MAX_BYTES - payload)).contains(&size),
++            parts.next().is_none() && size <= MAX_BYTES - payload,
+             "unexpected native Git object size"
+         );
+         payload += size;
+         let mut donor = File::open(path)?;
+-        ensure!(donor.metadata()?.len() == size, "staged donor size changed");
++        let mut donor_mismatch = donor.metadata()?.len() != size;
+         let mut hash = Sha1::new();
+         hash.update(format!("blob {size}\0").as_bytes());
+         let mut remaining = size as usize;
+-        let mut donor_mismatch = false;
+         while remaining > 0 {
+             let count = remaining.min(buffer.len());
+             output.read_exact(&mut buffer[..count])?;
+-            donor.read_exact(&mut donor_buffer[..count])?;
+-            donor_mismatch |= buffer[..count] != donor_buffer[..count];
++            if !donor_mismatch {
++                donor.read_exact(&mut donor_buffer[..count])?;
++                donor_mismatch = buffer[..count] != donor_buffer[..count];
++            }
+             hash.update(&buffer[..count]);
+             remaining -= count;
+         }
+@@ -328,8 +327,12 @@
+         fallback.push(0);
+     }
+     let mismatches = validate_native(root, &mut command(), &stats.accepted_oids, &mut buffer)?;
+-    for rel in mismatches {
+-        let path = root.join(&rel);
++    let mismatches: std::collections::HashSet<_> = mismatches.into_iter().collect();
++    stats
++        .accepted_oids
++        .retain(|(_, path)| !mismatches.contains(path));
++    for path in mismatches {
++        let rel = path.strip_prefix(root)?;
+         let metadata = fs::symlink_metadata(&path)?;
+         ensure!(metadata.file_type().is_file(), "staged donor changed type");
+         fs::remove_file(&path)?;

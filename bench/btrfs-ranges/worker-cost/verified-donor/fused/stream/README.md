@@ -9,7 +9,7 @@ A local edit that changes file length made the earlier fused verifier abandon se
 | 2 | Single read | 91.79 MB | 3.10 / 1.46 s | 42.06 / 27.80 MB | 123.85 MB |
 | 2 | Fused | 91.79 MB | 3.61 / 1.56 s | 42.06 / 27.61 MB | 123.72 MB |
 
-The two-second budget limits when a clone can start. The revised version saves eligible private clones first. It then compares each clone with Git's decoded bytes, checks line endings, and hashes the framed native object in the same pass. A mismatch returns the path to native Git checkout. It rejects the seed if any proposed donor's native object is missing, has the wrong type or hash, or would push the total decoded stream above 128 MiB. Each of the four seeds and linked checkouts matched all 6,001 files. Strict fsck and restored-mtime edit isolation passed. The work ran on a shared Linux host. [Patch](stream.patch)
+The two-second budget limits when a clone can start. The revised version saves eligible private clones first. It then compares each clone with Git's decoded bytes, checks line endings, and hashes the framed native object in the same pass. A mismatch returns the path to native Git checkout. It rejects the seed if any proposed donor's native object is missing, has the wrong type or hash, or would push the total decoded stream above 128 MiB. Each of the four seeds and linked checkouts matched all 6,001 files. Strict fsck and restored-mtime edit isolation passed. The native-required Rust suite also passed all 35 tests on the two-second candidate on Btrfs. The work ran on a shared Linux host. [Patch](stream.patch)
 
 ## Dirty files and damaged objects
 
