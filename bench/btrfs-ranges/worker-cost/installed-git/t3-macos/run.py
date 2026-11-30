@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run packaged T3 with three checkout routes in disposable APFS profiles."""
+"""Run packaged T3 with stock or cached checkout routes in disposable APFS profiles."""
 import argparse
 import hashlib
 import json
@@ -23,11 +23,24 @@ NODE = "/opt/homebrew/bin/node"
 PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
 ORDERS = (("builtin", "rc6", "rc7"), ("rc7", "rc6", "builtin"))
 HASHES = {
-    "t3": "7e5f388e297a4027cb5c14480216a38ee57b5008440fa0ac8dd043d436b9b42d",
     "fixture": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
     "rc6": "4f5c9e9b3db6989b51876364089aa2eade1ae00cbc077d85f79c645854027366",
     "rc7": "31dbeef801aa1f0a1a1b18d10987219854b671eb39f156a536daf79aca0726e1",
 }
+NIGHTLIES = {
+    "7e5f388e297a4027cb5c14480216a38ee57b5008440fa0ac8dd043d436b9b42d": "0.1.14-nightly.20261129.5452",
+    "75bb5a684f4b9c116100d1f71fb7f6eebe353262b1fbf2d92645fdd2c955bc4b": "0.1.14-nightly.20261130.5465",
+}
+
+
+def verify_inputs(args):
+    digests = {name: sha(getattr(args, name)) for name in HASHES}
+    assert digests == HASHES
+    digests["t3"] = sha(args.t3)
+    args.server_version = NIGHTLIES[digests["t3"]]
+    return digests
+
+
 LAUNCHCTL = """#!/bin/sh
 case "$1" in
   print) test -f "$HOME/loaded" && cat "$HOME/loaded" || { echo 'Could not find service' >&2; exit 113; } ;;
@@ -91,7 +104,7 @@ def fixture(args, root, env):
                             for size, name, oid in chosen]
 
 
-def trial(args, tmp, rpc_path, arm, block, position):
+def trial(args, tmp, rpc_path, arm, block, position, after_first_status=None):
     home, profile, state = (tmp / name for name in ("home", "profile", "anton"))
     home.mkdir()
     env = {
@@ -103,12 +116,18 @@ def trial(args, tmp, rpc_path, arm, block, position):
         **{key: str(tmp / key.lower()) for key in (
             "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME")},
     }
+    if after_first_status:
+        # Trace through disposable Git config so the Anton adapter remains eligible.
+        config = home / ".gitconfig"
+        env["GIT_CONFIG_GLOBAL"] = str(config)
+        run(GIT, "config", "--file", config, "trace2.eventTarget", str(tmp / "git-trace.jsonl"), env=env)
     repo, expected, chosen = fixture(args, tmp, env)
     head = native(env, repo, "rev-parse", "HEAD").decode().strip()
     index_bytes = native(env, repo, "ls-files", "--stage", "-z")
     builtin = arm == "builtin"
     launchctl_stub = False
-    if not builtin:
+    managed = arm in {"rc6", "rc7"}
+    if managed:
         standalone = getattr(args, arm)
         tools = tmp / "stubs"
         tools.mkdir()
@@ -149,7 +168,7 @@ def trial(args, tmp, rpc_path, arm, block, position):
     warm = None
     with service(command, tmp / "server.log", repo, env) as proc:
         descriptor = wait(url + "/.well-known/t3/environment", proc)
-        assert descriptor["serverVersion"] == "0.1.14-nightly.20261129.5452"
+        assert descriptor["serverVersion"] == args.server_version
         assert descriptor["capabilities"]["fastWorktreeCheckout"] is True
         token = run(args.t3, "auth", "session", "issue", "--base-dir", profile,
                     "--scope", "source-control:write", "--scope", "filesystem:read",
@@ -164,7 +183,7 @@ def trial(args, tmp, rpc_path, arm, block, position):
             for i in range(4):
                 branch = f"bench-{i}"
                 prior = published()
-                assert len(prior) == int(i > 0)
+                assert len(prior) == int(i > 0 and arm != "stock")
                 trace_before = hits()
                 args_rpc = dict(cwd=str(repo), refName="main", newRefName=branch, path=None)
                 start = stamp()
@@ -175,6 +194,8 @@ def trial(args, tmp, rpc_path, arm, block, position):
                 status = native(env, tree, "--no-optional-locks", "status", "--porcelain=v1", "-uall")
                 first_status_ms, total_ms = since(before_status), since(start)
                 assert not status and tree.resolve(strict=True).is_relative_to(profile) and tree not in trees
+                if after_first_status and i > 0:
+                    after_first_status(tmp, env, tree, arm, block, i, rpc_return_utc_ns)
                 trees.append(tree)
                 assert native(env, tree, "rev-parse", "HEAD").decode().strip() == head
                 assert native(env, tree, "branch", "--show-current").decode().strip() == branch
@@ -183,6 +204,8 @@ def trial(args, tmp, rpc_path, arm, block, position):
                 assert all((tree / name).stat().st_mode & 0o777 == 0o644 for name in expected)
                 copied = sum(any(apfs_stream(tree / name)[0] == apfs_stream(p / name)[0] for p in prior)
                              for name in expected)
+                assert copied == (len(expected) if i > 0 and (builtin or arm == "rc7") else 0)
+                assert hits() - trace_before == int(i > 0 and arm == "rc7")
                 rows.append(dict(branch=branch, rpc_ms=rpc_ms, outer_rpc_ms=outer_ms,
                                  first_status_ms=first_status_ms, create_and_status_ms=total_ms,
                                  rpc_return_utc_ns=rpc_return_utc_ns, prior_cache_roots=len(prior),
@@ -196,7 +219,7 @@ def trial(args, tmp, rpc_path, arm, block, position):
                         while not published() and time.monotonic() < deadline:
                             time.sleep(0.02)
                         warm = dict(kind="built-in post-cold cache readiness", wait_ms=since(started))
-                    else:
+                    elif managed:
                         run(standalone, "register", repo, env=env, cwd=repo)
                         registered = since(started)
                         warm_start = stamp()
@@ -205,7 +228,7 @@ def trial(args, tmp, rpc_path, arm, block, position):
                                     warm_ms=since(warm_start),
                                     output=[json.loads(line) for line in report.splitlines()])
                         assert warm["output"] == [{"warm": True}]
-                    assert len(published()) == 1
+                    assert len(published()) == int(arm != "stock")
         finally:
             rpc.close()
 
@@ -228,7 +251,7 @@ def trial(args, tmp, rpc_path, arm, block, position):
     assert all(sha(peer / name) == expected[name] for peer in peers)
     native(env, edited, "restore", "--", name)
     assert sha(target) == expected[name] and not native(env, edited, "status", "--porcelain=v1")
-    if not builtin:
+    if managed:
         run(installed_cli, "clear-seeds", env=env, cwd=repo)
     return dict(arm=arm, block=block, position=position, fast_worktree_checkout=builtin,
                 launchctl_stub_used=launchctl_stub, fixture_head=head, fixture=chosen, warm=warm,
@@ -242,6 +265,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("t3", "rc6", "rc7", "fixture", "scratch", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--include-stock", action="store_true")
     args = parser.parse_args()
     args.output = args.output.resolve()
     for name in ("t3", "rc6", "rc7", "fixture", "scratch"):
@@ -249,12 +273,14 @@ def main():
     assert platform.system() == "Darwin" and platform.machine() == "arm64"
     partition = run("/bin/df", "-P", args.scratch).decode().splitlines()[-1].split()[0]
     assert "APFS" in run("/usr/sbin/diskutil", "info", partition).decode()
-    assert {name: sha(getattr(args, name)) for name in HASHES} == HASHES
+    digests = verify_inputs(args)
+    arms = ("stock", *ORDERS[0]) if args.include_stock else ORDERS[0]
+    orders = (arms, tuple(reversed(arms)))
     versions = {name: run(getattr(args, name), "--version").decode().strip() for name in ("t3", "rc6", "rc7")}
     info = dict(status="RUNNING", filesystem="APFS", model=run("/usr/sbin/sysctl", "-n", "hw.model").decode().strip(),
                 platform=platform.machine(), macos=run("sw_vers").decode().splitlines(),
                 versions=versions, git=run(GIT, "--version").decode().strip(),
-                node=run(NODE, "--version").decode().strip(), sha256=HASHES, orders=ORDERS, profiles=[])
+                node=run(NODE, "--version").decode().strip(), sha256=digests, orders=orders, profiles=[])
 
     def save():
         out = args.output.with_suffix(".tmp")
@@ -267,7 +293,7 @@ def main():
     rpc_path = scratch / "rpc.mjs"
     rpc_path.write_text(NODE_RPC)
     save()
-    for block, order in enumerate(ORDERS, 1):
+    for block, order in enumerate(orders, 1):
         for position, arm in enumerate(order, 1):
             inner = Path(tempfile.mkdtemp(dir=scratch, prefix=f"block{block}-{arm}-"))
             info["profiles"].append(trial(args, inner, rpc_path, arm, block, position))

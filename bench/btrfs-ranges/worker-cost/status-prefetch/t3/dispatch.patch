@@ -1,0 +1,25 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,3 +1,4 @@
++mod first_refresh;
+ use anyhow::{bail, Context, Result};
+ use std::env;
+ use std::ffi::{OsStr, OsString};
+@@ -173,6 +174,7 @@
+         Some(&common),
+     )?;
+     if result.is_some() {
++        first_refresh::record_hit(&add.cwd.join(add.target));
+         if let Some(path) = env::var_os("STRATA_TRACE") {
+             if let Ok(mut file) = OpenOptions::new().create(true).append(true).open(path) {
+                 let _ = file.write_all(b"seed-hit\n");
+@@ -186,6 +188,9 @@
+
+ fn dispatch(git: &Path, args: &[OsString]) -> Result<i32> {
+     if env::var_os("STRATA_BYPASS").is_none() {
++        if let Some(code) = first_refresh::refresh(git, args)? {
++            return Ok(code);
++        }
+         if let Some(add) = parse_add(args) {
+             if let Some(code) = accelerated(git, add)? {
+                 return Ok(code);

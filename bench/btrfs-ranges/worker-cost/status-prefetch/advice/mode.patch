@@ -1,0 +1,46 @@
+--- a/prefetch.rs
++++ b/prefetch.rs
+@@ -9,6 +9,8 @@
+ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+ use std::thread;
+
++static ADVICE: AtomicBool = AtomicBool::new(false);
++
+ #[repr(C)]
+ struct OpenHow {
+     flags: u64,
+@@ -17,6 +19,7 @@
+ }
+
+ unsafe extern "C" {
++    fn posix_fadvise(fd: c_int, offset: i64, length: i64, advice: c_int) -> c_int;
+     fn syscall(
+         n: c_long,
+         dir: c_int,
+@@ -48,8 +51,17 @@
+         return Err(io::Error::last_os_error());
+     }
+     let mut file = unsafe { File::from_raw_fd(fd as i32) };
+-    if !file.metadata()?.is_file() {
++    let stat = file.metadata()?;
++    if !stat.is_file() {
+         return Ok(0);
++    }
++    if ADVICE.load(Ordering::Relaxed) {
++        if done.load(Ordering::Relaxed) {
++            return Ok(0);
++        }
++        // POSIX_FADV_WILLNEED. Success reports logical bytes advised, not bytes read.
++        let rc = unsafe { posix_fadvise(file.as_raw_fd(), 0, 0, 3) };
++        return if rc == 0 { Ok(stat.len()) } else { Err(io::Error::from_raw_os_error(rc)) };
+     }
+     let mut bytes = 0;
+     while !done.load(Ordering::Relaxed) {
+@@ -130,6 +142,7 @@
+ }
+
+ fn main() -> io::Result<ExitCode> {
++    ADVICE.store(std::env::args_os().nth(2).as_deref() == Some(OsStr::new("--advice")), Ordering::Relaxed);
+     let path = std::env::args_os()
+         .nth(1)
+         .ok_or_else(|| io::Error::other("expected worktree directory"))?;

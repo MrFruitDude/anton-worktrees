@@ -1,0 +1,1080 @@
+{
+  "status": "COMPLETE",
+  "filesystem": "APFS",
+  "model": "Macmini9,1",
+  "platform": "arm64",
+  "macos": [
+    "ProductName:\t\tmacOS",
+    "ProductVersion:\t\t27.0.1",
+    "BuildVersion:\t\t26A434"
+  ],
+  "versions": {
+    "t3": "t3 v0.1.14-nightly.20261130.5465",
+    "rc6": "strata-worktrees 0.2.0-rc.6",
+    "rc7": "strata-worktrees 0.2.0-rc.7"
+  },
+  "git": "git version 2.52.0",
+  "node": "v25.4.0",
+  "sha256": {
+    "fixture": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+    "rc6": "4f5c9e9b3db6989b51876364089aa2eade1ae00cbc077d85f79c645854027366",
+    "rc7": "31dbeef801aa1f0a1a1b18d10987219854b671eb39f156a536daf79aca0726e1",
+    "t3": "75bb5a684f4b9c116100d1f71fb7f6eebe353262b1fbf2d92645fdd2c955bc4b"
+  },
+  "orders": [
+    [
+      "stock",
+      "builtin",
+      "rc6",
+      "rc7"
+    ],
+    [
+      "rc7",
+      "rc6",
+      "builtin",
+      "stock"
+    ]
+  ],
+  "profiles": [
+    {
+      "arm": "stock",
+      "block": 1,
+      "position": 1,
+      "fast_worktree_checkout": false,
+      "launchctl_stub_used": false,
+      "fixture_head": "588fc3e43c55200200f79a87a6c23e05afb3365b",
+      "fixture": [
+        {
+          "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "bytes": 2338471,
+          "git_oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "bytes": 1051363,
+          "git_oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "bytes": 692581,
+          "git_oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "bytes": 691989,
+          "git_oid": "bfcfca13046c270509046f24141dd832672e50c2",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "bytes": 579102,
+          "git_oid": "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "bytes": 576443,
+          "git_oid": "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        {
+          "path": "packages/provider-acp/src/server/adapter.ts",
+          "bytes": 545450,
+          "git_oid": "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "bytes": 540766,
+          "git_oid": "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      ],
+      "warm": null,
+      "creates": [
+        {
+          "branch": "bench-0",
+          "rpc_ms": 149.048542,
+          "outer_rpc_ms": 149.184333,
+          "first_status_ms": 27.150959,
+          "create_and_status_ms": 176.378167,
+          "rpc_return_utc_ns": 1796002601265879000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-1",
+          "rpc_ms": 142.56849999999997,
+          "outer_rpc_ms": 142.833375,
+          "first_status_ms": 26.939375,
+          "create_and_status_ms": 169.828625,
+          "rpc_return_utc_ns": 1796002601467790000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-2",
+          "rpc_ms": 145.82354199999997,
+          "outer_rpc_ms": 146.058625,
+          "first_status_ms": 28.152166,
+          "create_and_status_ms": 174.263542,
+          "rpc_return_utc_ns": 1796002601672280000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-3",
+          "rpc_ms": 138.51570800000002,
+          "outer_rpc_ms": 138.727459,
+          "first_status_ms": 26.053667,
+          "create_and_status_ms": 164.838875,
+          "rpc_return_utc_ns": 1796002601869466000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        }
+      ],
+      "edit": {
+        "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "exact_mtime_restored": true,
+        "same_size": true,
+        "unstaged_status": " M packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "source_siblings_cache_unchanged": 4,
+        "age_at_edit_probe_ms": 506.208019
+      }
+    },
+    {
+      "arm": "builtin",
+      "block": 1,
+      "position": 2,
+      "fast_worktree_checkout": true,
+      "launchctl_stub_used": false,
+      "fixture_head": "588fc3e43c55200200f79a87a6c23e05afb3365b",
+      "fixture": [
+        {
+          "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "bytes": 2338471,
+          "git_oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "bytes": 1051363,
+          "git_oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "bytes": 692581,
+          "git_oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "bytes": 691989,
+          "git_oid": "bfcfca13046c270509046f24141dd832672e50c2",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "bytes": 579102,
+          "git_oid": "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "bytes": 576443,
+          "git_oid": "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        {
+          "path": "packages/provider-acp/src/server/adapter.ts",
+          "bytes": 545450,
+          "git_oid": "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "bytes": 540766,
+          "git_oid": "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      ],
+      "warm": {
+        "kind": "built-in post-cold cache readiness",
+        "wait_ms": 0.171125
+      },
+      "creates": [
+        {
+          "branch": "bench-0",
+          "rpc_ms": 184.886917,
+          "outer_rpc_ms": 185.08775,
+          "first_status_ms": 27.246042,
+          "create_and_status_ms": 212.403708,
+          "rpc_return_utc_ns": 1796002605316707000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-1",
+          "rpc_ms": 174.63104199999992,
+          "outer_rpc_ms": 174.964208,
+          "first_status_ms": 27.337791,
+          "create_and_status_ms": 202.397417,
+          "rpc_return_utc_ns": 1796002605552041000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-2",
+          "rpc_ms": 156.60675000000003,
+          "outer_rpc_ms": 156.828208,
+          "first_status_ms": 27.036375,
+          "create_and_status_ms": 183.928,
+          "rpc_return_utc_ns": 1796002605766473000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-3",
+          "rpc_ms": 172.05037500000014,
+          "outer_rpc_ms": 172.282958,
+          "first_status_ms": 28.605667,
+          "create_and_status_ms": 200.967708,
+          "rpc_return_utc_ns": 1796002605999149000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        }
+      ],
+      "edit": {
+        "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "exact_mtime_restored": true,
+        "same_size": true,
+        "unstaged_status": " M packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "source_siblings_cache_unchanged": 5,
+        "age_at_edit_probe_ms": 1020.239917
+      }
+    },
+    {
+      "arm": "rc6",
+      "block": 1,
+      "position": 3,
+      "fast_worktree_checkout": false,
+      "launchctl_stub_used": true,
+      "fixture_head": "588fc3e43c55200200f79a87a6c23e05afb3365b",
+      "fixture": [
+        {
+          "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "bytes": 2338471,
+          "git_oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "bytes": 1051363,
+          "git_oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "bytes": 692581,
+          "git_oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "bytes": 691989,
+          "git_oid": "bfcfca13046c270509046f24141dd832672e50c2",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "bytes": 579102,
+          "git_oid": "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "bytes": 576443,
+          "git_oid": "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        {
+          "path": "packages/provider-acp/src/server/adapter.ts",
+          "bytes": 545450,
+          "git_oid": "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "bytes": 540766,
+          "git_oid": "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      ],
+      "warm": {
+        "kind": "downloaded standalone",
+        "registration_ms": 44.184417,
+        "warm_ms": 76.397625,
+        "output": [
+          {
+            "warm": true
+          }
+        ]
+      },
+      "creates": [
+        {
+          "branch": "bench-0",
+          "rpc_ms": 188.69958300000002,
+          "outer_rpc_ms": 188.852916,
+          "first_status_ms": 26.926333,
+          "create_and_status_ms": 215.842625,
+          "rpc_return_utc_ns": 1796002609514607000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-1",
+          "rpc_ms": 188.81666700000005,
+          "outer_rpc_ms": 189.053875,
+          "first_status_ms": 26.357666,
+          "create_and_status_ms": 215.465916,
+          "rpc_return_utc_ns": 1796002609887215000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [
+            {
+              "ref": "bench-1",
+              "native_git_is_homebrew": true
+            }
+          ],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-2",
+          "rpc_ms": 216.58554200000003,
+          "outer_rpc_ms": 216.85375,
+          "first_status_ms": 28.556291,
+          "create_and_status_ms": 245.465959,
+          "rpc_return_utc_ns": 1796002610165589000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [
+            {
+              "ref": "bench-2",
+              "native_git_is_homebrew": true
+            }
+          ],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-3",
+          "rpc_ms": 220.51104199999997,
+          "outer_rpc_ms": 220.790333,
+          "first_status_ms": 27.906041,
+          "create_and_status_ms": 248.756041,
+          "rpc_return_utc_ns": 1796002610455220000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [
+            {
+              "ref": "bench-3",
+              "native_git_is_homebrew": true
+            }
+          ],
+          "index_manifest_and_clean_verified": true
+        }
+      ],
+      "edit": {
+        "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "exact_mtime_restored": true,
+        "same_size": true,
+        "unstaged_status": " M packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "source_siblings_cache_unchanged": 5,
+        "age_at_edit_probe_ms": 767.349084
+      }
+    },
+    {
+      "arm": "rc7",
+      "block": 1,
+      "position": 4,
+      "fast_worktree_checkout": false,
+      "launchctl_stub_used": true,
+      "fixture_head": "588fc3e43c55200200f79a87a6c23e05afb3365b",
+      "fixture": [
+        {
+          "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "bytes": 2338471,
+          "git_oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "bytes": 1051363,
+          "git_oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "bytes": 692581,
+          "git_oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "bytes": 691989,
+          "git_oid": "bfcfca13046c270509046f24141dd832672e50c2",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "bytes": 579102,
+          "git_oid": "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "bytes": 576443,
+          "git_oid": "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        {
+          "path": "packages/provider-acp/src/server/adapter.ts",
+          "bytes": 545450,
+          "git_oid": "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "bytes": 540766,
+          "git_oid": "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      ],
+      "warm": {
+        "kind": "downloaded standalone",
+        "registration_ms": 36.988542,
+        "warm_ms": 62.275208,
+        "output": [
+          {
+            "warm": true
+          }
+        ]
+      },
+      "creates": [
+        {
+          "branch": "bench-0",
+          "rpc_ms": 189.77474999999998,
+          "outer_rpc_ms": 189.898334,
+          "first_status_ms": 26.845333,
+          "create_and_status_ms": 216.785167,
+          "rpc_return_utc_ns": 1796002614219459000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-1",
+          "rpc_ms": 203.867208,
+          "outer_rpc_ms": 204.095041,
+          "first_status_ms": 26.537541,
+          "create_and_status_ms": 230.681375,
+          "rpc_return_utc_ns": 1796002614584571000,
+          "prior_cache_roots": 1,
+          "seed_hits": 1,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-2",
+          "rpc_ms": 228.63812499999995,
+          "outer_rpc_ms": 228.894458,
+          "first_status_ms": 28.408709,
+          "create_and_status_ms": 257.357666,
+          "rpc_return_utc_ns": 1796002614870524000,
+          "prior_cache_roots": 1,
+          "seed_hits": 1,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-3",
+          "rpc_ms": 220.50566700000002,
+          "outer_rpc_ms": 220.783,
+          "first_status_ms": 26.685959,
+          "create_and_status_ms": 247.527292,
+          "rpc_return_utc_ns": 1796002615153965000,
+          "prior_cache_roots": 1,
+          "seed_hits": 1,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        }
+      ],
+      "edit": {
+        "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "exact_mtime_restored": true,
+        "same_size": true,
+        "unstaged_status": " M packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "source_siblings_cache_unchanged": 5,
+        "age_at_edit_probe_ms": 1085.342
+      }
+    },
+    {
+      "arm": "rc7",
+      "block": 2,
+      "position": 1,
+      "fast_worktree_checkout": false,
+      "launchctl_stub_used": true,
+      "fixture_head": "588fc3e43c55200200f79a87a6c23e05afb3365b",
+      "fixture": [
+        {
+          "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "bytes": 2338471,
+          "git_oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "bytes": 1051363,
+          "git_oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "bytes": 692581,
+          "git_oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "bytes": 691989,
+          "git_oid": "bfcfca13046c270509046f24141dd832672e50c2",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "bytes": 579102,
+          "git_oid": "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "bytes": 576443,
+          "git_oid": "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        {
+          "path": "packages/provider-acp/src/server/adapter.ts",
+          "bytes": 545450,
+          "git_oid": "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "bytes": 540766,
+          "git_oid": "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      ],
+      "warm": {
+        "kind": "downloaded standalone",
+        "registration_ms": 39.174083,
+        "warm_ms": 67.090875,
+        "output": [
+          {
+            "warm": true
+          }
+        ]
+      },
+      "creates": [
+        {
+          "branch": "bench-0",
+          "rpc_ms": 186.354792,
+          "outer_rpc_ms": 186.480417,
+          "first_status_ms": 27.076917,
+          "create_and_status_ms": 213.597042,
+          "rpc_return_utc_ns": 1796002619206629000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-1",
+          "rpc_ms": 196.9255,
+          "outer_rpc_ms": 197.1435,
+          "first_status_ms": 25.959875,
+          "create_and_status_ms": 223.152041,
+          "rpc_return_utc_ns": 1796002619573881000,
+          "prior_cache_roots": 1,
+          "seed_hits": 1,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-2",
+          "rpc_ms": 205.57887500000004,
+          "outer_rpc_ms": 205.814125,
+          "first_status_ms": 27.568875,
+          "create_and_status_ms": 233.44775,
+          "rpc_return_utc_ns": 1796002619836330000,
+          "prior_cache_roots": 1,
+          "seed_hits": 1,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-3",
+          "rpc_ms": 269.1707500000001,
+          "outer_rpc_ms": 269.427625,
+          "first_status_ms": 10.074542,
+          "create_and_status_ms": 279.563917,
+          "rpc_return_utc_ns": 1796002620169502000,
+          "prior_cache_roots": 1,
+          "seed_hits": 1,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        }
+      ],
+      "edit": {
+        "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "exact_mtime_restored": true,
+        "same_size": true,
+        "unstaged_status": " M packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "source_siblings_cache_unchanged": 5,
+        "age_at_edit_probe_ms": 566.841
+      }
+    },
+    {
+      "arm": "rc6",
+      "block": 2,
+      "position": 2,
+      "fast_worktree_checkout": false,
+      "launchctl_stub_used": true,
+      "fixture_head": "588fc3e43c55200200f79a87a6c23e05afb3365b",
+      "fixture": [
+        {
+          "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "bytes": 2338471,
+          "git_oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "bytes": 1051363,
+          "git_oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "bytes": 692581,
+          "git_oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "bytes": 691989,
+          "git_oid": "bfcfca13046c270509046f24141dd832672e50c2",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "bytes": 579102,
+          "git_oid": "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "bytes": 576443,
+          "git_oid": "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        {
+          "path": "packages/provider-acp/src/server/adapter.ts",
+          "bytes": 545450,
+          "git_oid": "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "bytes": 540766,
+          "git_oid": "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      ],
+      "warm": {
+        "kind": "downloaded standalone",
+        "registration_ms": 47.102208,
+        "warm_ms": 82.040584,
+        "output": [
+          {
+            "warm": true
+          }
+        ]
+      },
+      "creates": [
+        {
+          "branch": "bench-0",
+          "rpc_ms": 189.519292,
+          "outer_rpc_ms": 189.646666,
+          "first_status_ms": 27.309208,
+          "create_and_status_ms": 216.993792,
+          "rpc_return_utc_ns": 1796002623648822000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-1",
+          "rpc_ms": 208.86762500000003,
+          "outer_rpc_ms": 209.092792,
+          "first_status_ms": 9.565875,
+          "create_and_status_ms": 218.712334,
+          "rpc_return_utc_ns": 1796002624050170000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [
+            {
+              "ref": "bench-1",
+              "native_git_is_homebrew": true
+            }
+          ],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-2",
+          "rpc_ms": 200.77154199999995,
+          "outer_rpc_ms": 200.998542,
+          "first_status_ms": 27.570042,
+          "create_and_status_ms": 228.620709,
+          "rpc_return_utc_ns": 1796002624292954000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [
+            {
+              "ref": "bench-2",
+              "native_git_is_homebrew": true
+            }
+          ],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-3",
+          "rpc_ms": 228.0095,
+          "outer_rpc_ms": 228.236958,
+          "first_status_ms": 27.79825,
+          "create_and_status_ms": 256.090125,
+          "rpc_return_utc_ns": 1796002624581651000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [
+            {
+              "ref": "bench-3",
+              "native_git_is_homebrew": true
+            }
+          ],
+          "index_manifest_and_clean_verified": true
+        }
+      ],
+      "edit": {
+        "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "exact_mtime_restored": true,
+        "same_size": true,
+        "unstaged_status": " M packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "source_siblings_cache_unchanged": 5,
+        "age_at_edit_probe_ms": 596.625097
+      }
+    },
+    {
+      "arm": "builtin",
+      "block": 2,
+      "position": 3,
+      "fast_worktree_checkout": true,
+      "launchctl_stub_used": false,
+      "fixture_head": "588fc3e43c55200200f79a87a6c23e05afb3365b",
+      "fixture": [
+        {
+          "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "bytes": 2338471,
+          "git_oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "bytes": 1051363,
+          "git_oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "bytes": 692581,
+          "git_oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "bytes": 691989,
+          "git_oid": "bfcfca13046c270509046f24141dd832672e50c2",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "bytes": 579102,
+          "git_oid": "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "bytes": 576443,
+          "git_oid": "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        {
+          "path": "packages/provider-acp/src/server/adapter.ts",
+          "bytes": 545450,
+          "git_oid": "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "bytes": 540766,
+          "git_oid": "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      ],
+      "warm": {
+        "kind": "built-in post-cold cache readiness",
+        "wait_ms": 0.14425
+      },
+      "creates": [
+        {
+          "branch": "bench-0",
+          "rpc_ms": 197.54845799999998,
+          "outer_rpc_ms": 197.762166,
+          "first_status_ms": 28.210125,
+          "create_and_status_ms": 226.0555,
+          "rpc_return_utc_ns": 1796002628155912000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-1",
+          "rpc_ms": 176.642041,
+          "outer_rpc_ms": 176.907,
+          "first_status_ms": 27.073708,
+          "create_and_status_ms": 204.036084,
+          "rpc_return_utc_ns": 1796002628399077000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-2",
+          "rpc_ms": 164.281792,
+          "outer_rpc_ms": 164.506083,
+          "first_status_ms": 26.424292,
+          "create_and_status_ms": 190.980042,
+          "rpc_return_utc_ns": 1796002628621389000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-3",
+          "rpc_ms": 183.83245799999997,
+          "outer_rpc_ms": 184.1005,
+          "first_status_ms": 28.082417,
+          "create_and_status_ms": 212.248209,
+          "rpc_return_utc_ns": 1796002628863489000,
+          "prior_cache_roots": 1,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 8,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        }
+      ],
+      "edit": {
+        "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "exact_mtime_restored": true,
+        "same_size": true,
+        "unstaged_status": " M packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "source_siblings_cache_unchanged": 5,
+        "age_at_edit_probe_ms": 1120.99506
+      }
+    },
+    {
+      "arm": "stock",
+      "block": 2,
+      "position": 4,
+      "fast_worktree_checkout": false,
+      "launchctl_stub_used": false,
+      "fixture_head": "588fc3e43c55200200f79a87a6c23e05afb3365b",
+      "fixture": [
+        {
+          "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+          "bytes": 2338471,
+          "git_oid": "1d42bdef01985d1c5e41a6b8aef948fbec124c41",
+          "sha256": "2e9ec3c2acb7eba8dbcf79494a81627deac4215d5f8d06375615312b2509db9a"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts",
+          "bytes": 1051363,
+          "git_oid": "90306d21fc0085ddab0aa44e6280e3b9cdb8589c",
+          "sha256": "560264ccc16a0a84915be18feca6728c63c5a6cfb40dfbcf87572aa2684c4ce7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Orchestrator.ts",
+          "bytes": 692581,
+          "git_oid": "fd70a904360df63dfbe11f505b679e4fa00c5d75",
+          "sha256": "fe2a49610975339c3e9a7407b52efbd1f22452f6cb4a4fe39afc78c5779a8b78"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+          "bytes": 691989,
+          "git_oid": "bfcfca13046c270509046f24141dd832672e50c2",
+          "sha256": "c09c2e450725675e9679f98bd52d751546f1b2fe11f8812c5b462553e44e805d"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts",
+          "bytes": 579102,
+          "git_oid": "16004ccf28e098a4e6d55d8b4ff7d5e4c388effc",
+          "sha256": "448c7892e640d9471a3d4387ef17a8b56a2512caec58b947f6501fa85a334227"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/runtimeLayer.test.ts",
+          "bytes": 576443,
+          "git_oid": "6fc88d11114dc106a9841e2c20e4fe0fd5b31e43",
+          "sha256": "85a0dfbc239bafea1aa48c229beeec554f834bff4f00c3e458a72529649f8d87"
+        },
+        {
+          "path": "packages/provider-acp/src/server/adapter.ts",
+          "bytes": 545450,
+          "git_oid": "eaa29c4b36a24ba0877c2ab1f1c83453ebf10834",
+          "sha256": "c4f7b681c463fdac8c67b4e4d51627166aed0e8fdf431fdbee193634568ff2f7"
+        },
+        {
+          "path": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts",
+          "bytes": 540766,
+          "git_oid": "4fb04c6234c4a1505fe8d027c427a4a7cf3e9a92",
+          "sha256": "24ec3fd4e152c8852092496f51a5b7fd1f1947cab58da185fad5c90339e2a2b7"
+        }
+      ],
+      "warm": null,
+      "creates": [
+        {
+          "branch": "bench-0",
+          "rpc_ms": 149.41083299999997,
+          "outer_rpc_ms": 149.53425,
+          "first_status_ms": 27.10825,
+          "create_and_status_ms": 176.684833,
+          "rpc_return_utc_ns": 1796002632168959000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-1",
+          "rpc_ms": 139.12762500000002,
+          "outer_rpc_ms": 139.34275,
+          "first_status_ms": 27.174,
+          "create_and_status_ms": 166.579209,
+          "rpc_return_utc_ns": 1796002632365992000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-2",
+          "rpc_ms": 151.55891700000006,
+          "outer_rpc_ms": 151.799958,
+          "first_status_ms": 26.503,
+          "create_and_status_ms": 178.356875,
+          "rpc_return_utc_ns": 1796002632577293000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        },
+        {
+          "branch": "bench-3",
+          "rpc_ms": 151.119916,
+          "outer_rpc_ms": 151.354166,
+          "first_status_ms": 28.084125,
+          "create_and_status_ms": 179.497208,
+          "rpc_return_utc_ns": 1796002632784532000,
+          "prior_cache_roots": 0,
+          "seed_hits": 0,
+          "files_shared_with_prior_cache": 0,
+          "queued_misses": [],
+          "index_manifest_and_clean_verified": true
+        }
+      ],
+      "edit": {
+        "path": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "exact_mtime_restored": true,
+        "same_size": true,
+        "unstaged_status": " M packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+        "source_siblings_cache_unchanged": 4,
+        "age_at_edit_probe_ms": 417.858112
+      }
+    }
+  ]
+}

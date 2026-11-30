@@ -122,7 +122,7 @@ def trial(args, root, rpc_path, arm, block, number):
     trees, verification = [], []
     with service(command, root / "checkout.log", repo, env) as process:
         descriptor = wait(url + "/.well-known/t3/environment", process)
-        assert descriptor["serverVersion"] == "0.1.14-nightly.20261129.5452"
+        assert descriptor["serverVersion"] == args.server_version
         assert descriptor["capabilities"]["fastWorktreeCheckout"] is True
         token = auth("session", "issue", "--scope", "source-control:write", "--scope", "filesystem:read",
                      "--scope", "orchestration:read", "--scope", "settings:write", "--ttl", "15m", "--token-only")
@@ -185,7 +185,7 @@ def main():
     for name in ("t3", "rc6", "rc7", "fixture", "scratch"):
         setattr(args, name, getattr(args, name).resolve(strict=True))
     assert CHROME.is_file()
-    assert {name: checkout.sha(getattr(args, name)) for name in checkout.HASHES} == checkout.HASHES
+    digests = checkout.verify_inputs(args)
     disk = checkout.run("/bin/df", "-P", args.scratch).decode().splitlines()[-1].split()[0]
     assert "APFS" in checkout.run("/usr/sbin/diskutil", "info", disk).decode()
     root = Path(tempfile.mkdtemp(dir=args.scratch, prefix="thread-ui-"))
@@ -196,7 +196,7 @@ def main():
                   macos=checkout.run("sw_vers").decode().splitlines(),
                   git=checkout.run(checkout.GIT,"--version").decode().strip(),
                   node=checkout.run(checkout.NODE,"--version").decode().strip(),
-                  artifact_sha256=checkout.HASHES, profiles=[])
+                  artifact_sha256=digests, profiles=[])
 
     def save():
         target = args.output.with_suffix(".tmp")

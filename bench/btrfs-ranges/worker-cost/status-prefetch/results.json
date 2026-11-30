@@ -1,0 +1,1707 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Full-source native first status on fresh worktrees, with demand-driven parallel reads.",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": "e877fecf3b3c2fcd3be30850bb71b467cc1fae6b2119723ed12cb026d7a67c65",
+  "source_sha256": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 6001,
+    "bytes": null,
+    "worktrees": 12,
+    "pairs": 2,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "arm": "stock",
+      "pair": 0,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 12,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": null,
+      "installed_identity": null,
+      "checkouts": [
+        {
+          "create_ns": 1656949423,
+          "through_status_ns": 1851402528,
+          "seed_hits": 0,
+          "root_inode": 6703
+        },
+        {
+          "create_ns": 1155229087,
+          "through_status_ns": 1596257656,
+          "seed_hits": 0,
+          "root_inode": 13120
+        },
+        {
+          "create_ns": 1138074619,
+          "through_status_ns": 1356547198,
+          "seed_hits": 0,
+          "root_inode": 19537
+        },
+        {
+          "create_ns": 1027557747,
+          "through_status_ns": 1465223523,
+          "seed_hits": 0,
+          "root_inode": 25954
+        },
+        {
+          "create_ns": 1314848864,
+          "through_status_ns": 1563621059,
+          "seed_hits": 0,
+          "root_inode": 32371
+        },
+        {
+          "create_ns": 1923807573,
+          "through_status_ns": 2174319897,
+          "seed_hits": 0,
+          "root_inode": 38788
+        },
+        {
+          "create_ns": 1142092943,
+          "through_status_ns": 1747793015,
+          "seed_hits": 0,
+          "root_inode": 45205
+        },
+        {
+          "create_ns": 1284617500,
+          "through_status_ns": 1641747165,
+          "seed_hits": 0,
+          "root_inode": 51622
+        },
+        {
+          "create_ns": 1623793808,
+          "through_status_ns": 2246025904,
+          "seed_hits": 0,
+          "root_inode": 58039
+        },
+        {
+          "create_ns": 940603986,
+          "through_status_ns": 1171493975,
+          "seed_hits": 0,
+          "root_inode": 64456
+        },
+        {
+          "create_ns": 1694613340,
+          "through_status_ns": 1872268351,
+          "seed_hits": 0,
+          "root_inode": 70873
+        },
+        {
+          "create_ns": 2300128826,
+          "through_status_ns": 2669395282,
+          "seed_hits": 0,
+          "root_inode": 77290
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74117120,
+            "metadata": 12713984,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 88932352,
+            "write_ops": 4543
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 589574144,
+            "metadata": 160235520,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 756965376,
+            "write_ops": 57264
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 1811247336,
+          "through_flush_ns": 1867407091
+        },
+        "linked_worktrees": {
+          "command_ns": 21356265037,
+          "through_flush_ns": 21427590825
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": null,
+      "first_status": [
+        {
+          "cpu_ns": 191652408,
+          "wall_ns": 194407686
+        },
+        {
+          "cpu_ns": 435472839,
+          "wall_ns": 440986343
+        },
+        {
+          "cpu_ns": 217366972,
+          "wall_ns": 218438327
+        },
+        {
+          "cpu_ns": 436966685,
+          "wall_ns": 437631453
+        },
+        {
+          "cpu_ns": 227575753,
+          "wall_ns": 248656624
+        },
+        {
+          "cpu_ns": 249794689,
+          "wall_ns": 250472662
+        },
+        {
+          "cpu_ns": 602531319,
+          "wall_ns": 605665219
+        },
+        {
+          "cpu_ns": 360030132,
+          "wall_ns": 357095596
+        },
+        {
+          "cpu_ns": 619349996,
+          "wall_ns": 622196545
+        },
+        {
+          "cpu_ns": 232785377,
+          "wall_ns": 230855019
+        },
+        {
+          "cpu_ns": 151954495,
+          "wall_ns": 177612053
+        },
+        {
+          "cpu_ns": 356100684,
+          "wall_ns": 369232419
+        }
+      ],
+      "create_cpu_ns": [
+        733280852,
+        854423409,
+        822732982,
+        777070151,
+        1058955131,
+        859439121,
+        738649656,
+        732071121,
+        663884423,
+        629251647,
+        804458704,
+        814797646
+      ]
+    },
+    {
+      "arm": "rc7",
+      "pair": 0,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 12,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": {
+        "reports": [
+          {
+            "warm": true
+          }
+        ],
+        "diagnostic": "",
+        "sealed_seed": true
+      },
+      "installed_identity": {
+        "cli": "home/.local/bin/anton-worktrees",
+        "shim": "case/state/bin/git",
+        "cli_and_shim_same_inode": true,
+        "downloaded_cli_separate_inode": true,
+        "installed_cli_sha256": "7f049ffd96d279f90ccb750d467e9d66d20f167b67bc6661befbf148a371af07",
+        "next_path_git": "/usr/bin/git"
+      },
+      "checkouts": [
+        {
+          "create_ns": 212904327,
+          "through_status_ns": 2577713431,
+          "seed_hits": 1,
+          "root_inode": 6735
+        },
+        {
+          "create_ns": 221402565,
+          "through_status_ns": 2276730181,
+          "seed_hits": 2,
+          "root_inode": 13154
+        },
+        {
+          "create_ns": 214296283,
+          "through_status_ns": 2372024089,
+          "seed_hits": 3,
+          "root_inode": 19571
+        },
+        {
+          "create_ns": 217534492,
+          "through_status_ns": 2317003068,
+          "seed_hits": 4,
+          "root_inode": 25988
+        },
+        {
+          "create_ns": 216851578,
+          "through_status_ns": 2259189290,
+          "seed_hits": 5,
+          "root_inode": 32405
+        },
+        {
+          "create_ns": 223037485,
+          "through_status_ns": 2309437549,
+          "seed_hits": 6,
+          "root_inode": 38822
+        },
+        {
+          "create_ns": 230672161,
+          "through_status_ns": 3337137579,
+          "seed_hits": 7,
+          "root_inode": 45239
+        },
+        {
+          "create_ns": 263137938,
+          "through_status_ns": 2361515908,
+          "seed_hits": 8,
+          "root_inode": 51656
+        },
+        {
+          "create_ns": 228996814,
+          "through_status_ns": 2529440985,
+          "seed_hits": 9,
+          "root_inode": 58073
+        },
+        {
+          "create_ns": 219403450,
+          "through_status_ns": 2327157282,
+          "seed_hits": 10,
+          "root_inode": 64490
+        },
+        {
+          "create_ns": 219487550,
+          "through_status_ns": 2288799217,
+          "seed_hits": 11,
+          "root_inode": 70907
+        },
+        {
+          "create_ns": 223224864,
+          "through_status_ns": 2295787648,
+          "seed_hits": 12,
+          "root_inode": 77324
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74117120,
+            "metadata": 12681216,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 88342528,
+            "write_ops": 3736
+          }
+        },
+        "install_and_register_rc6": {
+          "used": {
+            "data": 76640256,
+            "metadata": 12713984,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 91774976,
+            "write_ops": 3817
+          }
+        },
+        "warm_sealed_seed": {
+          "used": {
+            "data": 119386112,
+            "metadata": 25133056,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 148733952,
+            "write_ops": 7738
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 121991168,
+            "metadata": 169050112,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 512589824,
+            "read_ops": 40251,
+            "write_bytes": 305553408,
+            "write_ops": 17173
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 2091469040,
+          "through_flush_ns": 2860523689
+        },
+        "install_and_register_rc6": {
+          "command_ns": 204802993,
+          "through_flush_ns": 205272493
+        },
+        "warm_sealed_seed": {
+          "command_ns": 1341333799,
+          "through_flush_ns": 1369316756
+        },
+        "linked_worktrees": {
+          "command_ns": 29252034273,
+          "through_flush_ns": 29462353417
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": null,
+      "first_status": [
+        {
+          "cpu_ns": 1240553522,
+          "wall_ns": 2364703897
+        },
+        {
+          "cpu_ns": 1074676481,
+          "wall_ns": 2055247483
+        },
+        {
+          "cpu_ns": 1190803070,
+          "wall_ns": 2157657843
+        },
+        {
+          "cpu_ns": 1144186414,
+          "wall_ns": 2099397125
+        },
+        {
+          "cpu_ns": 1062437207,
+          "wall_ns": 2042241215
+        },
+        {
+          "cpu_ns": 1092354243,
+          "wall_ns": 2086328222
+        },
+        {
+          "cpu_ns": 1062315017,
+          "wall_ns": 3106368851
+        },
+        {
+          "cpu_ns": 1049546737,
+          "wall_ns": 2098306895
+        },
+        {
+          "cpu_ns": 1030184454,
+          "wall_ns": 2300372404
+        },
+        {
+          "cpu_ns": 1096079847,
+          "wall_ns": 2107683570
+        },
+        {
+          "cpu_ns": 1059055208,
+          "wall_ns": 2069240554
+        },
+        {
+          "cpu_ns": 1081043345,
+          "wall_ns": 2072493750
+        }
+      ],
+      "create_cpu_ns": [
+        212566831,
+        222745333,
+        216122322,
+        218591134,
+        217006743,
+        224790590,
+        231880790,
+        240317066,
+        224005609,
+        220100782,
+        219946316,
+        224520100
+      ]
+    },
+    {
+      "arm": "parallel",
+      "pair": 0,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 12,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": {
+        "reports": [
+          {
+            "warm": true
+          }
+        ],
+        "diagnostic": "",
+        "sealed_seed": true
+      },
+      "installed_identity": {
+        "cli": "home/.local/bin/anton-worktrees",
+        "shim": "case/state/bin/git",
+        "cli_and_shim_same_inode": true,
+        "downloaded_cli_separate_inode": true,
+        "installed_cli_sha256": "7f049ffd96d279f90ccb750d467e9d66d20f167b67bc6661befbf148a371af07",
+        "next_path_git": "/usr/bin/git"
+      },
+      "checkouts": [
+        {
+          "create_ns": 227559611,
+          "through_status_ns": 1364850867,
+          "seed_hits": 1,
+          "root_inode": 6735
+        },
+        {
+          "create_ns": 224077667,
+          "through_status_ns": 1283278188,
+          "seed_hits": 2,
+          "root_inode": 13154
+        },
+        {
+          "create_ns": 221765422,
+          "through_status_ns": 1209535264,
+          "seed_hits": 3,
+          "root_inode": 19571
+        },
+        {
+          "create_ns": 218071491,
+          "through_status_ns": 1176461279,
+          "seed_hits": 4,
+          "root_inode": 25988
+        },
+        {
+          "create_ns": 222691321,
+          "through_status_ns": 1196485985,
+          "seed_hits": 5,
+          "root_inode": 32405
+        },
+        {
+          "create_ns": 274723914,
+          "through_status_ns": 1205214292,
+          "seed_hits": 6,
+          "root_inode": 38822
+        },
+        {
+          "create_ns": 220274530,
+          "through_status_ns": 1258037117,
+          "seed_hits": 7,
+          "root_inode": 45239
+        },
+        {
+          "create_ns": 223887393,
+          "through_status_ns": 1147928216,
+          "seed_hits": 8,
+          "root_inode": 51656
+        },
+        {
+          "create_ns": 308018036,
+          "through_status_ns": 1508490310,
+          "seed_hits": 9,
+          "root_inode": 58073
+        },
+        {
+          "create_ns": 236566414,
+          "through_status_ns": 1254494956,
+          "seed_hits": 10,
+          "root_inode": 64490
+        },
+        {
+          "create_ns": 224961144,
+          "through_status_ns": 1240628481,
+          "seed_hits": 11,
+          "root_inode": 70907
+        },
+        {
+          "create_ns": 219288873,
+          "through_status_ns": 1193848713,
+          "seed_hits": 12,
+          "root_inode": 77324
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74117120,
+            "metadata": 13434880,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 89391104,
+            "write_ops": 2640
+          }
+        },
+        "install_and_register_rc6": {
+          "used": {
+            "data": 76640256,
+            "metadata": 13500416,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 92790784,
+            "write_ops": 2716
+          }
+        },
+        "warm_sealed_seed": {
+          "used": {
+            "data": 119390208,
+            "metadata": 25853952,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 149852160,
+            "write_ops": 6575
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 121995264,
+            "metadata": 170328064,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 512638976,
+            "read_ops": 41066,
+            "write_bytes": 303067136,
+            "write_ops": 15788
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 2546126261,
+          "through_flush_ns": 2862803759
+        },
+        "install_and_register_rc6": {
+          "command_ns": 193780352,
+          "through_flush_ns": 194240059
+        },
+        "warm_sealed_seed": {
+          "command_ns": 1830323633,
+          "through_flush_ns": 1858192642
+        },
+        "linked_worktrees": {
+          "command_ns": 15039387771,
+          "through_flush_ns": 15360731034
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": null,
+      "first_status": [
+        {
+          "cpu_ns": 1543682697,
+          "wall_ns": 1137129886,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1458042929,
+          "wall_ns": 1059113199,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1374031466,
+          "wall_ns": 987690926,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1338027379,
+          "wall_ns": 958312501,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1351005384,
+          "wall_ns": 973725875,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1270832346,
+          "wall_ns": 930418183,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1416127374,
+          "wall_ns": 1037692017,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1224107552,
+          "wall_ns": 923967199,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1298482497,
+          "wall_ns": 1200388556,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1311207139,
+          "wall_ns": 1017845804,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1336243380,
+          "wall_ns": 1015598895,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1260965964,
+          "wall_ns": 974475061,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        }
+      ],
+      "create_cpu_ns": [
+        223640935,
+        224706297,
+        222224215,
+        218889006,
+        222544696,
+        274349157,
+        221270328,
+        223751353,
+        306950821,
+        236218584,
+        226182948,
+        219204854
+      ]
+    },
+    {
+      "arm": "parallel",
+      "pair": 1,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 12,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": {
+        "reports": [
+          {
+            "warm": true
+          }
+        ],
+        "diagnostic": "",
+        "sealed_seed": true
+      },
+      "installed_identity": {
+        "cli": "home/.local/bin/anton-worktrees",
+        "shim": "case/state/bin/git",
+        "cli_and_shim_same_inode": true,
+        "downloaded_cli_separate_inode": true,
+        "installed_cli_sha256": "7f049ffd96d279f90ccb750d467e9d66d20f167b67bc6661befbf148a371af07",
+        "next_path_git": "/usr/bin/git"
+      },
+      "checkouts": [
+        {
+          "create_ns": 307678724,
+          "through_status_ns": 1450026405,
+          "seed_hits": 1,
+          "root_inode": 6735
+        },
+        {
+          "create_ns": 257408145,
+          "through_status_ns": 1424907615,
+          "seed_hits": 2,
+          "root_inode": 13154
+        },
+        {
+          "create_ns": 390376056,
+          "through_status_ns": 1662895898,
+          "seed_hits": 3,
+          "root_inode": 19571
+        },
+        {
+          "create_ns": 261554387,
+          "through_status_ns": 1413273252,
+          "seed_hits": 4,
+          "root_inode": 25988
+        },
+        {
+          "create_ns": 297544008,
+          "through_status_ns": 1501550958,
+          "seed_hits": 5,
+          "root_inode": 32405
+        },
+        {
+          "create_ns": 229446268,
+          "through_status_ns": 1188913207,
+          "seed_hits": 6,
+          "root_inode": 38822
+        },
+        {
+          "create_ns": 250488846,
+          "through_status_ns": 1282086581,
+          "seed_hits": 7,
+          "root_inode": 45239
+        },
+        {
+          "create_ns": 280858669,
+          "through_status_ns": 1369588619,
+          "seed_hits": 8,
+          "root_inode": 51656
+        },
+        {
+          "create_ns": 213141008,
+          "through_status_ns": 1261202232,
+          "seed_hits": 9,
+          "root_inode": 58073
+        },
+        {
+          "create_ns": 222808642,
+          "through_status_ns": 1312728113,
+          "seed_hits": 10,
+          "root_inode": 64490
+        },
+        {
+          "create_ns": 227597049,
+          "through_status_ns": 1179286512,
+          "seed_hits": 11,
+          "root_inode": 70907
+        },
+        {
+          "create_ns": 217413699,
+          "through_status_ns": 1272165330,
+          "seed_hits": 12,
+          "root_inode": 77324
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74125312,
+            "metadata": 12615680,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 88186880,
+            "write_ops": 3879
+          }
+        },
+        "install_and_register_rc6": {
+          "used": {
+            "data": 76648448,
+            "metadata": 12648448,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 91521024,
+            "write_ops": 3951
+          }
+        },
+        "warm_sealed_seed": {
+          "used": {
+            "data": 119402496,
+            "metadata": 24936448,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 148226048,
+            "write_ops": 7833
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 122007552,
+            "metadata": 169541632,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 512688128,
+            "read_ops": 41030,
+            "write_bytes": 302522368,
+            "write_ops": 17121
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 2386035951,
+          "through_flush_ns": 2457264951
+        },
+        "install_and_register_rc6": {
+          "command_ns": 206221352,
+          "through_flush_ns": 206686390
+        },
+        "warm_sealed_seed": {
+          "command_ns": 1274966767,
+          "through_flush_ns": 1288204233
+        },
+        "linked_worktrees": {
+          "command_ns": 16318755366,
+          "through_flush_ns": 16372220912
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": null,
+      "first_status": [
+        {
+          "cpu_ns": 1310635512,
+          "wall_ns": 1142103141,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1149917515,
+          "wall_ns": 1167408328,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1371533697,
+          "wall_ns": 1272426321,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1237234427,
+          "wall_ns": 1151628663,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1250569346,
+          "wall_ns": 1203907604,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1124101585,
+          "wall_ns": 959393371,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1127696166,
+          "wall_ns": 1031443091,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1121560843,
+          "wall_ns": 1088655386,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1379146816,
+          "wall_ns": 1047982857,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1338890356,
+          "wall_ns": 1089839968,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1130429201,
+          "wall_ns": 951619692,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        },
+        {
+          "cpu_ns": 1155102954,
+          "wall_ns": 1054664122,
+          "prefetch_opened": 6001,
+          "prefetch_bytes": 114354961
+        }
+      ],
+      "create_cpu_ns": [
+        248574506,
+        232659274,
+        259521379,
+        240621891,
+        249535890,
+        229844778,
+        235264230,
+        240235589,
+        211533656,
+        223006876,
+        228110531,
+        217896139
+      ]
+    },
+    {
+      "arm": "rc7",
+      "pair": 1,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 12,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": {
+        "reports": [
+          {
+            "warm": true
+          }
+        ],
+        "diagnostic": "",
+        "sealed_seed": true
+      },
+      "installed_identity": {
+        "cli": "home/.local/bin/anton-worktrees",
+        "shim": "case/state/bin/git",
+        "cli_and_shim_same_inode": true,
+        "downloaded_cli_separate_inode": true,
+        "installed_cli_sha256": "7f049ffd96d279f90ccb750d467e9d66d20f167b67bc6661befbf148a371af07",
+        "next_path_git": "/usr/bin/git"
+      },
+      "checkouts": [
+        {
+          "create_ns": 209852925,
+          "through_status_ns": 2563107473,
+          "seed_hits": 1,
+          "root_inode": 6735
+        },
+        {
+          "create_ns": 214284466,
+          "through_status_ns": 2243413043,
+          "seed_hits": 2,
+          "root_inode": 13154
+        },
+        {
+          "create_ns": 242585903,
+          "through_status_ns": 2345865278,
+          "seed_hits": 3,
+          "root_inode": 19571
+        },
+        {
+          "create_ns": 218790713,
+          "through_status_ns": 2140206753,
+          "seed_hits": 4,
+          "root_inode": 25988
+        },
+        {
+          "create_ns": 223824487,
+          "through_status_ns": 2557136271,
+          "seed_hits": 5,
+          "root_inode": 32405
+        },
+        {
+          "create_ns": 231326368,
+          "through_status_ns": 2279886422,
+          "seed_hits": 6,
+          "root_inode": 38822
+        },
+        {
+          "create_ns": 235448363,
+          "through_status_ns": 2451660714,
+          "seed_hits": 7,
+          "root_inode": 45239
+        },
+        {
+          "create_ns": 232519581,
+          "through_status_ns": 2658526341,
+          "seed_hits": 8,
+          "root_inode": 51656
+        },
+        {
+          "create_ns": 257894550,
+          "through_status_ns": 5052561737,
+          "seed_hits": 9,
+          "root_inode": 58073
+        },
+        {
+          "create_ns": 337182135,
+          "through_status_ns": 3094230090,
+          "seed_hits": 10,
+          "root_inode": 64490
+        },
+        {
+          "create_ns": 361288996,
+          "through_status_ns": 3060353441,
+          "seed_hits": 11,
+          "root_inode": 70907
+        },
+        {
+          "create_ns": 353950312,
+          "through_status_ns": 3367590779,
+          "seed_hits": 12,
+          "root_inode": 77324
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74117120,
+            "metadata": 12582912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 88604672,
+            "write_ops": 3930
+          }
+        },
+        "install_and_register_rc6": {
+          "used": {
+            "data": 76640256,
+            "metadata": 12615680,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 91938816,
+            "write_ops": 4001
+          }
+        },
+        "warm_sealed_seed": {
+          "used": {
+            "data": 119390208,
+            "metadata": 24739840,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 148410368,
+            "write_ops": 7904
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 121995264,
+            "metadata": 169279488,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 512638976,
+            "read_ops": 40310,
+            "write_bytes": 305303552,
+            "write_ops": 17348
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 1946864628,
+          "through_flush_ns": 2043145548
+        },
+        "install_and_register_rc6": {
+          "command_ns": 237634727,
+          "through_flush_ns": 238072736
+        },
+        "warm_sealed_seed": {
+          "command_ns": 1289272050,
+          "through_flush_ns": 1307937487
+        },
+        "linked_worktrees": {
+          "command_ns": 33814644937,
+          "through_flush_ns": 33925040643
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": null,
+      "first_status": [
+        {
+          "cpu_ns": 1241901841,
+          "wall_ns": 2353166647
+        },
+        {
+          "cpu_ns": 1073154131,
+          "wall_ns": 2029052130
+        },
+        {
+          "cpu_ns": 1167863658,
+          "wall_ns": 2103200926
+        },
+        {
+          "cpu_ns": 1107834389,
+          "wall_ns": 1921338737
+        },
+        {
+          "cpu_ns": 1193394144,
+          "wall_ns": 2333237702
+        },
+        {
+          "cpu_ns": 1215496434,
+          "wall_ns": 2048480259
+        },
+        {
+          "cpu_ns": 1098875226,
+          "wall_ns": 2216138044
+        },
+        {
+          "cpu_ns": 1083907837,
+          "wall_ns": 2425935850
+        },
+        {
+          "cpu_ns": 2034046742,
+          "wall_ns": 4794594940
+        },
+        {
+          "cpu_ns": 1622559618,
+          "wall_ns": 2756963390
+        },
+        {
+          "cpu_ns": 1519924907,
+          "wall_ns": 2698990367
+        },
+        {
+          "cpu_ns": 1779797593,
+          "wall_ns": 3013562207
+        }
+      ],
+      "create_cpu_ns": [
+        209308157,
+        215350486,
+        234993097,
+        221390703,
+        226533435,
+        230197364,
+        230686161,
+        231249323,
+        261457711,
+        338228163,
+        335974248,
+        354258392
+      ]
+    },
+    {
+      "arm": "stock",
+      "pair": 1,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 12,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": null,
+      "installed_identity": null,
+      "checkouts": [
+        {
+          "create_ns": 1072562445,
+          "through_status_ns": 1766660482,
+          "seed_hits": 0,
+          "root_inode": 6703
+        },
+        {
+          "create_ns": 1106332648,
+          "through_status_ns": 1630976367,
+          "seed_hits": 0,
+          "root_inode": 13120
+        },
+        {
+          "create_ns": 1089297793,
+          "through_status_ns": 1342353508,
+          "seed_hits": 0,
+          "root_inode": 19537
+        },
+        {
+          "create_ns": 1038713498,
+          "through_status_ns": 1500508887,
+          "seed_hits": 0,
+          "root_inode": 25954
+        },
+        {
+          "create_ns": 1074063245,
+          "through_status_ns": 1230903796,
+          "seed_hits": 0,
+          "root_inode": 32371
+        },
+        {
+          "create_ns": 989381860,
+          "through_status_ns": 1241144519,
+          "seed_hits": 0,
+          "root_inode": 38788
+        },
+        {
+          "create_ns": 1479063934,
+          "through_status_ns": 1540574538,
+          "seed_hits": 0,
+          "root_inode": 45205
+        },
+        {
+          "create_ns": 954189650,
+          "through_status_ns": 1024101785,
+          "seed_hits": 0,
+          "root_inode": 51622
+        },
+        {
+          "create_ns": 949630259,
+          "through_status_ns": 1031781925,
+          "seed_hits": 0,
+          "root_inode": 58039
+        },
+        {
+          "create_ns": 961294992,
+          "through_status_ns": 1093652185,
+          "seed_hits": 0,
+          "root_inode": 64456
+        },
+        {
+          "create_ns": 957906899,
+          "through_status_ns": 1148034901,
+          "seed_hits": 0,
+          "root_inode": 70873
+        },
+        {
+          "create_ns": 1359177001,
+          "through_status_ns": 1877005289,
+          "seed_hits": 0,
+          "root_inode": 77290
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74117120,
+            "metadata": 12648448,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 88571904,
+            "write_ops": 4521
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 589582336,
+            "metadata": 160727040,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 756973568,
+            "write_ops": 57264
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 2152586555,
+          "through_flush_ns": 2235179371
+        },
+        "linked_worktrees": {
+          "command_ns": 16427821900,
+          "through_flush_ns": 16483872644
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": null,
+      "first_status": [
+        {
+          "cpu_ns": 687837518,
+          "wall_ns": 694038437
+        },
+        {
+          "cpu_ns": 523518611,
+          "wall_ns": 524593417
+        },
+        {
+          "cpu_ns": 249063859,
+          "wall_ns": 253021548
+        },
+        {
+          "cpu_ns": 457968404,
+          "wall_ns": 461762835
+        },
+        {
+          "cpu_ns": 156439444,
+          "wall_ns": 156802715
+        },
+        {
+          "cpu_ns": 251309662,
+          "wall_ns": 251712652
+        },
+        {
+          "cpu_ns": 61737665,
+          "wall_ns": 61477266
+        },
+        {
+          "cpu_ns": 74019669,
+          "wall_ns": 69877426
+        },
+        {
+          "cpu_ns": 82535568,
+          "wall_ns": 82118061
+        },
+        {
+          "cpu_ns": 132621773,
+          "wall_ns": 132324208
+        },
+        {
+          "cpu_ns": 192696025,
+          "wall_ns": 190095945
+        },
+        {
+          "cpu_ns": 516736862,
+          "wall_ns": 517796102
+        }
+      ],
+      "create_cpu_ns": [
+        891474314,
+        933447126,
+        880034809,
+        824684977,
+        864226292,
+        799350932,
+        725917918,
+        752042441,
+        714245683,
+        717397643,
+        709577013,
+        709265734
+      ]
+    }
+  ],
+  "rc7_sha256": "7f049ffd96d279f90ccb750d467e9d66d20f167b67bc6661befbf148a371af07",
+  "status": "COMPLETE",
+  "orders": [
+    [
+      "stock",
+      "rc7",
+      "parallel"
+    ],
+    [
+      "parallel",
+      "rc7",
+      "stock"
+    ]
+  ],
+  "inventory_sha256": "f4425ca81d65f40d0b6d81729aebaae518b6f745bd882e1dcbdf730bda20b7cc",
+  "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0"
+}

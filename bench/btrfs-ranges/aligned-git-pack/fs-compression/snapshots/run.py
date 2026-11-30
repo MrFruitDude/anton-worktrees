@@ -324,17 +324,20 @@ def guest():
         libc.reboot(0x4321fedc)
 
 
-def host():
+def host(*, guest_driver=None, release_sha=RC6_SHA, default_orders=ORDERS,
+         method="Independent zstd Btrfs KVM devices with the shipping RC6 installer and shim",
+         release_name="rc6", check_runs=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    for opt in ("bundle", "inventory", "rc6", "binary", "qemu", "bios-dir", "kernel", "parent", "output"):
+    parser.add_argument("--release", "--rc6", dest="release", required=True, type=Path)
+    for opt in ("bundle", "inventory", "binary", "qemu", "bios-dir", "kernel", "parent", "output"):
         parser.add_argument("--" + opt, required=True, type=Path)
     parser.add_argument("--strace", type=Path, help="Run one separate RC6 diagnostic arm")
     args = parser.parse_args()
-    assert not args.output.exists() and cap.sha(args.bundle) == BUNDLE and cap.sha(args.rc6) == RC6_SHA
+    assert not args.output.exists() and cap.sha(args.bundle) == BUNDLE and cap.sha(args.release) == release_sha
     args.git = Path("/usr/bin/git")
     args.files, args.bytes, args.worktrees, args.pairs, args.seed, args.idle = 6001, None, LINKED, 2, None, None
     args.source_sha256 = BUNDLE
-    orders = (("rc6",),) if args.strace else ORDERS
+    orders = (("rc6",),) if args.strace else default_orders
     if args.strace:
         args.worktrees, args.pairs = 4, 1
     create_disk, metadata, run = device.create_disk, device.metadata, subprocess.run
@@ -349,13 +352,17 @@ def host():
             empty.unlink()
             (root / "etc/systemd/user/strata-worktrees.service").unlink()
             unit = root / "etc/systemd/system/bench.service"
-            unit.write_text(unit.read_text().replace("/bench/background_device_io.py", "/bench/snapshots.py"))
+            driver = "/bench/snapshots.py"
+            if guest_driver is not None:
+                driver = "/bench/experiment.py"
+                shutil.copy2(guest_driver, root / driver.lstrip("/"))
+            unit.write_text(unit.read_text().replace("/bench/background_device_io.py", driver))
             for file in (cap.__file__, HERE.parents[1] / "public-corpus/inventory.py"):
                 shutil.copy2(file, root / "bench")
             shutil.copy2(__file__, root / "bench/snapshots.py")
             shutil.copy2(args.bundle, root / "fixture.bundle")
             shutil.copy2(args.inventory, root / "inventory.json")
-            device.stage_binary(root, args.rc6, str(RC6))
+            device.stage_binary(root, args.release, str(RC6))
             if args.strace:
                 (root / "bench/audit").touch()
                 device.stage_binary(root, args.strace, "/usr/bin/strace")
@@ -374,13 +381,15 @@ def host():
         return run(command, *positional, **options)
 
     def describe(args, _):
-        return metadata(args, "Independent zstd Btrfs KVM devices with the shipping RC6 installer and shim") | dict(
-            status="RUNNING", orders=orders, rc6_sha256=RC6_SHA,
+        return metadata(args, method) | {f"{release_name}_sha256": release_sha} | dict(
+            status="RUNNING", orders=orders,
             inventory_sha256=cap.sha(args.inventory), git_tree=TREE)
 
     def verify(data):
         assert [row["arm"] for row in data["runs"]] == [arm for order in orders for arm in order]
         assert all(row["strict_fsck"] and row["edit_isolated"] for row in data["runs"])
+        if check_runs is not None:
+            check_runs(data["runs"])
         data["status"] = "COMPLETE"
         device.save(args.output, data)
 
