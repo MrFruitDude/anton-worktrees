@@ -1,0 +1,58 @@
+{
+  "tag": "v0.2.0-rc.7",
+  "linux_x86_64": [
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "image": "debian@sha256:e5b6442dd2e9684cf5e87d8338b5968f3b348636fc0be6d7850a381e3731a2bd",
+      "libc": "glibc 2.31",
+      "stdout": [],
+      "code": 1,
+      "stderr": "/anton: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.32' not found (required by /anton)\n/anton: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.33' not found (required by /anton)\n/anton: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.34' not found (required by /anton)\n/anton: /lib/x86_64-linux-gnu/libc.so.6: weak version `GLIBC_2.39' not found (required by /anton)"
+    },
+    {
+      "target": "x86_64-unknown-linux-musl",
+      "image": "debian@sha256:e5b6442dd2e9684cf5e87d8338b5968f3b348636fc0be6d7850a381e3731a2bd",
+      "libc": "glibc 2.31",
+      "stdout": [
+        "strata-worktrees 0.2.0-rc.7"
+      ],
+      "code": 0,
+      "stderr": ""
+    },
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "image": "debian@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+      "libc": "glibc 2.36",
+      "stdout": [
+        "strata-worktrees 0.2.0-rc.7"
+      ],
+      "code": 0,
+      "stderr": "/anton: /lib/x86_64-linux-gnu/libc.so.6: weak version `GLIBC_2.39' not found (required by /anton)"
+    },
+    {
+      "target": "x86_64-unknown-linux-musl",
+      "image": "debian@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+      "libc": "glibc 2.36",
+      "stdout": [
+        "strata-worktrees 0.2.0-rc.7"
+      ],
+      "code": 0,
+      "stderr": ""
+    }
+  ],
+  "elf_gnu_version_requirements": {
+    "x86_64-unknown-linux-gnu": {
+      "highest_required": "2.34",
+      "highest_weak": "2.39"
+    },
+    "aarch64-unknown-linux-gnu": {
+      "highest_required": "2.39",
+      "highest_weak": null
+    }
+  },
+  "emulated_arm64_musl": {
+    "command": "qemu-aarch64-static strata-worktrees --version",
+    "stdout": "strata-worktrees 0.2.0-rc.7",
+    "code": 0
+  }
+}

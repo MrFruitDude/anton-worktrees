@@ -51,7 +51,7 @@ Existing worktrees stay usable.
 
 ## Benchmarks
 
-[RC6 package measurements on Linux and macOS](bench/btrfs-ranges/worker-cost/packages.md)
+[RC7 storage and checkout benchmarks](bench/btrfs-ranges/worker-cost/installed-git/README.md) · [RC6 maintenance benchmarks](bench/btrfs-ranges/worker-cost/packages.md)
 
 On the released alpha.5 optional Linux Btrfs Cargo worker, replaying all 1,480 eligible Rust build outputs from 12 repository worktrees across two reversed pairs on fresh zstd-compressed Btrfs volumes used 353 MB with Anton versus 890 to 892 MB stock, 60% less. Cold maintenance read 649 MB and wrote 82 to 83 MB. A separate scaling fixture dominated by four copied Rust outputs per tree reached 11.02× less storage. See [Mixed worktrees](bench/cargo-outputs/mixed/README.md) and [Duplicate-heavy fixture](bench/cargo-outputs/large/README.md).
 

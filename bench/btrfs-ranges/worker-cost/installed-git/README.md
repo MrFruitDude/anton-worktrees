@@ -22,6 +22,10 @@ The installed RC7 shim used the seed for all 12 checkouts after the separate dow
 
 The test confirms dispatch and retention on this fixture. The successful RC7 path took more time through first status. The RC7 data comes from one fresh guest. RC6 also used about 290.6 MB when its installed command warmed the seed. The change in RC7 corrects the separately downloaded command. [RC6 installed command](../../aligned-git-pack/fs-compression/snapshots/README.md) · [Chart source](plot.py)
 
+### How much can worktree sharing save here?
+
+Stock Git used 86.50 MB before it created any linked worktrees. A tenfold reduction from the final 749.78 MB would allow just 74.98 MB for everything. If the original checkout and Git database keep their measured allocation, even twelve hypothetical zero-cost worktrees could reach only **8.67×**. Reaching 10× on this fixture requires saving space in the original repository too. RC7's actual 290.62 MB included 121.99 MB of file data and 168.62 MB of filesystem metadata above the empty baseline. [Source and twelve-worktree allocation samples](../../aligned-git-pack/fs-compression/snapshots/results.json) · [RC7 allocation breakdown](results.json)
+
 ```sh
 TMPDIR="$SCRATCH" python3 -B bench/btrfs-ranges/worker-cost/installed-git/run.py \
   --bundle "$T3_SOURCE_BUNDLE" --inventory "$INVENTORY" --rc6-control "$RC6_CONTROL" \
