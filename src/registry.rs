@@ -43,6 +43,17 @@ fn private_state(path: &Path) -> Result<()> {
 }
 
 pub fn git() -> Result<PathBuf> {
+    resolve_git(None)
+}
+
+pub fn management_git(state: &Path) -> Result<PathBuf> {
+    // A downloaded CLI can manage an active install from a different inode.
+    // The installed command and its Git alias belong to the same release.
+    let installed = fs::metadata(state.join("current/strata-worktrees")).ok();
+    resolve_git(installed.as_ref())
+}
+
+fn resolve_git(installed: Option<&fs::Metadata>) -> Result<PathBuf> {
     // This is on every ordinary Git invocation through the shim. Do not
     // initialize private state or require HOME on that hot path.
     let self_path = std::env::current_exe().ok();
@@ -66,8 +77,9 @@ pub fn git() -> Result<PathBuf> {
             continue;
         }
         if self_meta
-            .as_ref()
-            .is_some_and(|m| m.dev() == meta.dev() && m.ino() == meta.ino())
+            .iter()
+            .chain(installed)
+            .any(|m| m.dev() == meta.dev() && m.ino() == meta.ino())
         {
             found_self = true;
             continue;

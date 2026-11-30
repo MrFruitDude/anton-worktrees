@@ -31,7 +31,9 @@ fn success(output: Output) -> Output {
 
 impl Sandbox {
     fn new() -> Self {
-        let tmp = tempfile::tempdir().unwrap();
+        Self::with_temp(tempfile::tempdir().unwrap())
+    }
+    fn with_temp(tmp: tempfile::TempDir) -> Self {
         let home = tmp.path().join("test home");
         let state = home.join("state eq=%n &<'\" > \\ ${USER} $(touch PWNED) [x]*");
         let stubs = tmp.path().join("stubs");
@@ -511,6 +513,73 @@ fn migration_switches_complete_release_and_keeps_legacy_user_links() {
     s.run("uninstall");
     assert!(!cmd.is_symlink() && !adapter.is_symlink() && !anton.is_symlink());
     assert_eq!(fs::read(s.state.join("repositories.json")).unwrap(), b"{}");
+}
+
+#[test]
+fn standalone_warm_uses_the_same_git_as_the_installed_adapter() {
+    let tmp = std::env::var_os("READY_TEST_TMP")
+        .map_or_else(tempfile::tempdir, tempfile::tempdir_in)
+        .unwrap();
+    let s = Sandbox::with_temp(tmp);
+    s.run("install");
+    let shim = s.state.join("bin/git");
+    let search = std::env::join_paths([
+        shim.parent().unwrap(),
+        Path::new("/opt/homebrew/bin"),
+        Path::new("/usr/local/bin"),
+        Path::new("/usr/bin"),
+        Path::new("/bin"),
+    ])
+    .unwrap();
+    let trace = s.home.join("seed-hits");
+    let command = |program: &Path| {
+        let mut cmd = s.command(program);
+        cmd.env("PATH", &search)
+            .env("GIT_CONFIG_GLOBAL", "/dev/null")
+            .env("GIT_CONFIG_NOSYSTEM", "1")
+            .env("STRATA_TRACE", &trace);
+        cmd
+    };
+    let repo = s.home.join("project");
+    let checkout = s.home.join("linked");
+    let standalone = Path::new(CLI);
+    let run = |c: &mut Command| success(c.output().unwrap());
+    run(command(&shim).args(["init", "-q"]).arg(&repo));
+    write(&repo.join("file"), b"shared data");
+    let git = || {
+        let mut cmd = command(&shim);
+        cmd.arg("-C").arg(&repo);
+        cmd
+    };
+    run(git().args(["add", "file"]));
+    run(git().args([
+        "-c",
+        "user.name=Fixture",
+        "-c",
+        "user.email=test@example.invalid",
+        "commit",
+        "-qm",
+        "fixture",
+    ]));
+    run(command(standalone).arg("register").arg(&repo));
+    let warm = run(command(standalone).arg("warm"));
+    if !String::from_utf8_lossy(&warm.stdout)
+        .lines()
+        .any(|line| line == r#"{"warm":true}"#)
+    {
+        assert!(
+            std::env::var_os("STRATA_REQUIRE_NATIVE").is_none(),
+            "native seed unavailable"
+        );
+        return;
+    }
+    run(git()
+        .args(["worktree", "add", "--detach", "--"])
+        .arg(&checkout)
+        .arg("HEAD"));
+    run(command(&s.user_cmd()).arg("clear-seeds"));
+    assert_eq!(fs::read(checkout.join("file")).unwrap(), b"shared data");
+    assert_eq!(fs::read_to_string(trace).unwrap_or_default(), "seed-hit\n");
 }
 
 #[cfg(target_os = "macos")]

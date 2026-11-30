@@ -226,7 +226,13 @@ fn run() -> Result<i32> {
         }
         ("register" | "unregister" | "watch" | "unwatch", [_])
         | ("clear-seeds" | "warm" | "maintain" | "status", []) => {
-            registry::manage(command, &args[1..], &registry::git()?, &registry::state()?)?;
+            let state = registry::state()?;
+            registry::manage(
+                command,
+                &args[1..],
+                &registry::management_git(&state)?,
+                &state,
+            )?;
         }
         _ => bail!("invalid command or arguments\n{HELP}"),
     }
