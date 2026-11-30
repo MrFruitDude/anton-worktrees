@@ -1,0 +1,39 @@
+--- a/src/seed/native.rs
++++ b/src/seed/native.rs
+@@ -184,6 +184,7 @@
+     // A native worktree is an ordinary directory. A writable subvolume here
+     // would turn otherwise valid hard links and renames into EXDEV failures.
+     pub(super) fn clone_files(source: &Path, target: &Path) -> Result<()> {
++        use std::io::{Read, Write};
+         use std::os::unix::fs::{symlink, DirBuilderExt};
+         let metadata = fs::symlink_metadata(source)?;
+         let kind = metadata.file_type();
+@@ -196,16 +197,25 @@
+                 clone_files(&entry.path(), &target.join(entry.file_name()))?;
+             }
+         } else if kind.is_file() {
+-            let from = fs::OpenOptions::new()
++            let mut from = fs::OpenOptions::new()
+                 .read(true)
+                 .custom_flags(libc::O_NOFOLLOW)
+                 .open(source)?;
+-            let to = fs::OpenOptions::new()
++            let mut to = fs::OpenOptions::new()
+                 .write(true)
+                 .create_new(true)
+                 .mode(metadata.mode() & 0o777)
+                 .open(target)?;
+-            if metadata.len() > 0 {
++            const BUFFERED_LIMIT: usize = 2048;
++            let length = metadata.len();
++            if (1..=BUFFERED_LIMIT as u64).contains(&length) {
++                // Explicit userspace reads and writes keep the destination
++                // page cache available to the first native Git status.
++                let mut buffer = [0u8; BUFFERED_LIMIT];
++                let bytes = &mut buffer[..length as usize];
++                from.read_exact(bytes)?;
++                to.write_all(bytes)?;
++            } else if length > 0 {
+                 // FICLONE copies the complete file inside one filesystem.
+                 check(unsafe {
+                     libc::ioctl(to.as_raw_fd(), 0x40049409u64 as _, from.as_raw_fd())

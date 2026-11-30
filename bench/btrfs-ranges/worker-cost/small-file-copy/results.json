@@ -1,0 +1,975 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Fresh zstd Btrfs guests and matched source-built RC7 installers",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": {
+    "ordinary": "55c1d24330b68b77cf2425801da233f0b67c8efa89294f061cb696f0c1f93618",
+    "small-copy": "11725ac295956e8beab439f5eda0fdd1d6a9751f6aa7d67b9a7f8a1fdb653f2f"
+  },
+  "source_sha256": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 6001,
+    "bytes": null,
+    "worktrees": 12,
+    "pairs": 2,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "arm": "ordinary",
+      "pair": 0,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 12,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": {
+        "reports": [
+          {
+            "warm": true
+          }
+        ],
+        "diagnostic": "",
+        "sealed_seed": true
+      },
+      "installed_identity": {
+        "cli": "home/.local/bin/anton-worktrees",
+        "shim": "case/state/bin/git",
+        "cli_and_shim_same_inode": true,
+        "downloaded_cli_separate_inode": true,
+        "installed_cli_sha256": "55c1d24330b68b77cf2425801da233f0b67c8efa89294f061cb696f0c1f93618",
+        "next_path_git": "/usr/bin/git"
+      },
+      "checkouts": [
+        {
+          "create_ns": 229109697,
+          "through_status_ns": 2304551483,
+          "seed_hits": 1,
+          "root_inode": 6735
+        },
+        {
+          "create_ns": 226653267,
+          "through_status_ns": 2225764559,
+          "seed_hits": 2,
+          "root_inode": 13154
+        },
+        {
+          "create_ns": 221644746,
+          "through_status_ns": 2988965955,
+          "seed_hits": 3,
+          "root_inode": 19571
+        },
+        {
+          "create_ns": 239350396,
+          "through_status_ns": 2533135276,
+          "seed_hits": 4,
+          "root_inode": 25988
+        },
+        {
+          "create_ns": 283199882,
+          "through_status_ns": 2416875394,
+          "seed_hits": 5,
+          "root_inode": 32405
+        },
+        {
+          "create_ns": 348257334,
+          "through_status_ns": 3463318365,
+          "seed_hits": 6,
+          "root_inode": 38822
+        },
+        {
+          "create_ns": 232159006,
+          "through_status_ns": 2315819052,
+          "seed_hits": 7,
+          "root_inode": 45239
+        },
+        {
+          "create_ns": 225207398,
+          "through_status_ns": 5224503475,
+          "seed_hits": 8,
+          "root_inode": 51656
+        },
+        {
+          "create_ns": 279810462,
+          "through_status_ns": 3134927541,
+          "seed_hits": 9,
+          "root_inode": 58073
+        },
+        {
+          "create_ns": 312180081,
+          "through_status_ns": 2582591477,
+          "seed_hits": 10,
+          "root_inode": 64490
+        },
+        {
+          "create_ns": 231687302,
+          "through_status_ns": 3632647789,
+          "seed_hits": 11,
+          "root_inode": 70907
+        },
+        {
+          "create_ns": 238707348,
+          "through_status_ns": 3011301620,
+          "seed_hits": 12,
+          "root_inode": 77324
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74117120,
+            "metadata": 12615680,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 88375296,
+            "write_ops": 3872
+          }
+        },
+        "install_and_register_rc6": {
+          "used": {
+            "data": 76410880,
+            "metadata": 12648448,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 91480064,
+            "write_ops": 3945
+          }
+        },
+        "warm_sealed_seed": {
+          "used": {
+            "data": 119156736,
+            "metadata": 24903680,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 148766720,
+            "write_ops": 7928
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 121761792,
+            "metadata": 169213952,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 512589824,
+            "read_ops": 40310,
+            "write_bytes": 307101696,
+            "write_ops": 17462
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 1917712705,
+          "through_flush_ns": 1971594565
+        },
+        "install_and_register_rc6": {
+          "command_ns": 157652311,
+          "through_flush_ns": 158073120
+        },
+        "warm_sealed_seed": {
+          "command_ns": 1040661633,
+          "through_flush_ns": 1070876524
+        },
+        "linked_worktrees": {
+          "command_ns": 35834513664,
+          "through_flush_ns": 35936630663
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": null,
+      "eligible_per_checkout": {
+        "paths": 1585,
+        "content_bytes": 1671933,
+        "all_regular_paths": 6001,
+        "sample_path": ".gitattributes"
+      },
+      "inline_eligible_paths": {
+        "seed": 1585,
+        "first_checkout": 1585
+      },
+      "threshold_bytes": 2048
+    },
+    {
+      "arm": "small-copy",
+      "pair": 0,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 12,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": {
+        "reports": [
+          {
+            "warm": true
+          }
+        ],
+        "diagnostic": "",
+        "sealed_seed": true
+      },
+      "installed_identity": {
+        "cli": "home/.local/bin/anton-worktrees",
+        "shim": "case/state/bin/git",
+        "cli_and_shim_same_inode": true,
+        "downloaded_cli_separate_inode": true,
+        "installed_cli_sha256": "11725ac295956e8beab439f5eda0fdd1d6a9751f6aa7d67b9a7f8a1fdb653f2f",
+        "next_path_git": "/usr/bin/git"
+      },
+      "checkouts": [
+        {
+          "create_ns": 231095978,
+          "through_status_ns": 2380370755,
+          "seed_hits": 1,
+          "root_inode": 6735
+        },
+        {
+          "create_ns": 227892710,
+          "through_status_ns": 2373692282,
+          "seed_hits": 2,
+          "root_inode": 13154
+        },
+        {
+          "create_ns": 306502073,
+          "through_status_ns": 2654061838,
+          "seed_hits": 3,
+          "root_inode": 19571
+        },
+        {
+          "create_ns": 257539502,
+          "through_status_ns": 2783794432,
+          "seed_hits": 4,
+          "root_inode": 25988
+        },
+        {
+          "create_ns": 326493859,
+          "through_status_ns": 2711017772,
+          "seed_hits": 5,
+          "root_inode": 32405
+        },
+        {
+          "create_ns": 231748186,
+          "through_status_ns": 2883562573,
+          "seed_hits": 6,
+          "root_inode": 38822
+        },
+        {
+          "create_ns": 243010233,
+          "through_status_ns": 2648429753,
+          "seed_hits": 7,
+          "root_inode": 45239
+        },
+        {
+          "create_ns": 252060706,
+          "through_status_ns": 2646038893,
+          "seed_hits": 8,
+          "root_inode": 51656
+        },
+        {
+          "create_ns": 250321247,
+          "through_status_ns": 2304082540,
+          "seed_hits": 9,
+          "root_inode": 58073
+        },
+        {
+          "create_ns": 239204497,
+          "through_status_ns": 2278984359,
+          "seed_hits": 10,
+          "root_inode": 64490
+        },
+        {
+          "create_ns": 237861275,
+          "through_status_ns": 2278965293,
+          "seed_hits": 11,
+          "root_inode": 70907
+        },
+        {
+          "create_ns": 239668881,
+          "through_status_ns": 2243251271,
+          "seed_hits": 12,
+          "root_inode": 77324
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74117120,
+            "metadata": 12779520,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 88899584,
+            "write_ops": 3942
+          }
+        },
+        "install_and_register_rc6": {
+          "used": {
+            "data": 76402688,
+            "metadata": 12845056,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 92094464,
+            "write_ops": 4026
+          }
+        },
+        "warm_sealed_seed": {
+          "used": {
+            "data": 119148544,
+            "metadata": 25001984,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 148758528,
+            "write_ops": 7971
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 121753600,
+            "metadata": 176062464,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 512589824,
+            "read_ops": 40311,
+            "write_bytes": 312524800,
+            "write_ops": 17849
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 1919698088,
+          "through_flush_ns": 1997715630
+        },
+        "install_and_register_rc6": {
+          "command_ns": 194208767,
+          "through_flush_ns": 194649297
+        },
+        "warm_sealed_seed": {
+          "command_ns": 1151767932,
+          "through_flush_ns": 1190107052
+        },
+        "linked_worktrees": {
+          "command_ns": 30186365879,
+          "through_flush_ns": 30512318773
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": null,
+      "eligible_per_checkout": {
+        "paths": 1585,
+        "content_bytes": 1671933,
+        "all_regular_paths": 6001,
+        "sample_path": ".gitattributes"
+      },
+      "inline_eligible_paths": {
+        "seed": 1585,
+        "first_checkout": 1585
+      },
+      "threshold_bytes": 2048
+    },
+    {
+      "arm": "small-copy",
+      "pair": 1,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 12,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": {
+        "reports": [
+          {
+            "warm": true
+          }
+        ],
+        "diagnostic": "",
+        "sealed_seed": true
+      },
+      "installed_identity": {
+        "cli": "home/.local/bin/anton-worktrees",
+        "shim": "case/state/bin/git",
+        "cli_and_shim_same_inode": true,
+        "downloaded_cli_separate_inode": true,
+        "installed_cli_sha256": "11725ac295956e8beab439f5eda0fdd1d6a9751f6aa7d67b9a7f8a1fdb653f2f",
+        "next_path_git": "/usr/bin/git"
+      },
+      "checkouts": [
+        {
+          "create_ns": 278836953,
+          "through_status_ns": 2559829133,
+          "seed_hits": 1,
+          "root_inode": 6735
+        },
+        {
+          "create_ns": 320912501,
+          "through_status_ns": 2487391856,
+          "seed_hits": 2,
+          "root_inode": 13154
+        },
+        {
+          "create_ns": 338112070,
+          "through_status_ns": 2468093526,
+          "seed_hits": 3,
+          "root_inode": 19571
+        },
+        {
+          "create_ns": 250916427,
+          "through_status_ns": 3869011641,
+          "seed_hits": 4,
+          "root_inode": 25988
+        },
+        {
+          "create_ns": 256913614,
+          "through_status_ns": 2942986520,
+          "seed_hits": 5,
+          "root_inode": 32405
+        },
+        {
+          "create_ns": 265279208,
+          "through_status_ns": 3371424228,
+          "seed_hits": 6,
+          "root_inode": 38822
+        },
+        {
+          "create_ns": 260365839,
+          "through_status_ns": 3689438928,
+          "seed_hits": 7,
+          "root_inode": 45239
+        },
+        {
+          "create_ns": 300056923,
+          "through_status_ns": 2954951369,
+          "seed_hits": 8,
+          "root_inode": 51656
+        },
+        {
+          "create_ns": 411415122,
+          "through_status_ns": 3319610652,
+          "seed_hits": 9,
+          "root_inode": 58073
+        },
+        {
+          "create_ns": 294712774,
+          "through_status_ns": 2763728371,
+          "seed_hits": 10,
+          "root_inode": 64490
+        },
+        {
+          "create_ns": 364957487,
+          "through_status_ns": 2614382611,
+          "seed_hits": 11,
+          "root_inode": 70907
+        },
+        {
+          "create_ns": 246465791,
+          "through_status_ns": 2232765076,
+          "seed_hits": 12,
+          "root_inode": 77324
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74117120,
+            "metadata": 12812288,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 88834048,
+            "write_ops": 3923
+          }
+        },
+        "install_and_register_rc6": {
+          "used": {
+            "data": 76402688,
+            "metadata": 12845056,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 91897856,
+            "write_ops": 3985
+          }
+        },
+        "warm_sealed_seed": {
+          "used": {
+            "data": 119148544,
+            "metadata": 24936448,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 148955136,
+            "write_ops": 7840
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 121753600,
+            "metadata": 175636480,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 512589824,
+            "read_ops": 40315,
+            "write_bytes": 316923904,
+            "write_ops": 17975
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 1999050765,
+          "through_flush_ns": 2058399864
+        },
+        "install_and_register_rc6": {
+          "command_ns": 176689484,
+          "through_flush_ns": 177073727
+        },
+        "warm_sealed_seed": {
+          "command_ns": 1037157497,
+          "through_flush_ns": 1057513235
+        },
+        "linked_worktrees": {
+          "command_ns": 35273765813,
+          "through_flush_ns": 35367519791
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": null,
+      "eligible_per_checkout": {
+        "paths": 1585,
+        "content_bytes": 1671933,
+        "all_regular_paths": 6001,
+        "sample_path": ".gitattributes"
+      },
+      "inline_eligible_paths": {
+        "seed": 1585,
+        "first_checkout": 1585
+      },
+      "threshold_bytes": 2048
+    },
+    {
+      "arm": "ordinary",
+      "pair": 1,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 12,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": {
+        "reports": [
+          {
+            "warm": true
+          }
+        ],
+        "diagnostic": "",
+        "sealed_seed": true
+      },
+      "installed_identity": {
+        "cli": "home/.local/bin/anton-worktrees",
+        "shim": "case/state/bin/git",
+        "cli_and_shim_same_inode": true,
+        "downloaded_cli_separate_inode": true,
+        "installed_cli_sha256": "55c1d24330b68b77cf2425801da233f0b67c8efa89294f061cb696f0c1f93618",
+        "next_path_git": "/usr/bin/git"
+      },
+      "checkouts": [
+        {
+          "create_ns": 212461923,
+          "through_status_ns": 2298601022,
+          "seed_hits": 1,
+          "root_inode": 6735
+        },
+        {
+          "create_ns": 215443769,
+          "through_status_ns": 2388025225,
+          "seed_hits": 2,
+          "root_inode": 13154
+        },
+        {
+          "create_ns": 223358706,
+          "through_status_ns": 2359561829,
+          "seed_hits": 3,
+          "root_inode": 19571
+        },
+        {
+          "create_ns": 257920029,
+          "through_status_ns": 2370935315,
+          "seed_hits": 4,
+          "root_inode": 25988
+        },
+        {
+          "create_ns": 255596776,
+          "through_status_ns": 3818789802,
+          "seed_hits": 5,
+          "root_inode": 32405
+        },
+        {
+          "create_ns": 1020152001,
+          "through_status_ns": 7325966480,
+          "seed_hits": 6,
+          "root_inode": 38822
+        },
+        {
+          "create_ns": 244032807,
+          "through_status_ns": 2388612756,
+          "seed_hits": 7,
+          "root_inode": 45239
+        },
+        {
+          "create_ns": 241947359,
+          "through_status_ns": 2472918615,
+          "seed_hits": 8,
+          "root_inode": 51656
+        },
+        {
+          "create_ns": 222305656,
+          "through_status_ns": 2265829743,
+          "seed_hits": 9,
+          "root_inode": 58073
+        },
+        {
+          "create_ns": 221438732,
+          "through_status_ns": 2269929564,
+          "seed_hits": 10,
+          "root_inode": 64490
+        },
+        {
+          "create_ns": 233013360,
+          "through_status_ns": 2466325049,
+          "seed_hits": 11,
+          "root_inode": 70907
+        },
+        {
+          "create_ns": 236026421,
+          "through_status_ns": 2501306435,
+          "seed_hits": 12,
+          "root_inode": 77324
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74117120,
+            "metadata": 12746752,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 88702976,
+            "write_ops": 3902
+          }
+        },
+        "install_and_register_rc6": {
+          "used": {
+            "data": 76410880,
+            "metadata": 12779520,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 91873280,
+            "write_ops": 3975
+          }
+        },
+        "warm_sealed_seed": {
+          "used": {
+            "data": 119160832,
+            "metadata": 25100288,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 148770816,
+            "write_ops": 7834
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 121765888,
+            "metadata": 169279488,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 512638976,
+            "read_ops": 40250,
+            "write_bytes": 307302400,
+            "write_ops": 17382
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 2221743751,
+          "through_flush_ns": 2313507252
+        },
+        "install_and_register_rc6": {
+          "command_ns": 161873122,
+          "through_flush_ns": 162314767
+        },
+        "warm_sealed_seed": {
+          "command_ns": 1158253966,
+          "through_flush_ns": 1189821942
+        },
+        "linked_worktrees": {
+          "command_ns": 34926938994,
+          "through_flush_ns": 35041784444
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": null,
+      "eligible_per_checkout": {
+        "paths": 1585,
+        "content_bytes": 1671933,
+        "all_regular_paths": 6001,
+        "sample_path": ".gitattributes"
+      },
+      "inline_eligible_paths": {
+        "seed": 1585,
+        "first_checkout": 1585
+      },
+      "threshold_bytes": 2048
+    }
+  ],
+  "status": "COMPLETE",
+  "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "inventory_sha256": "f4425ca81d65f40d0b6d81729aebaae518b6f745bd882e1dcbdf730bda20b7cc",
+  "rc7_commit": "38746761fb885b465e1df94e111166f3e50d8563",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "orders": [
+    [
+      "ordinary",
+      "small-copy"
+    ],
+    [
+      "small-copy",
+      "ordinary"
+    ]
+  ],
+  "patch_sha256": "eeba014500923d7edff3fae05967a580b793004d2f14d0744344d01abb93e0d4",
+  "threshold_bytes": 2048,
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0"
+}
