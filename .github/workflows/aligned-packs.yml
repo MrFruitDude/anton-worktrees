@@ -1,0 +1,224 @@
+name: Aligned pack research tools
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bench/btrfs-ranges/aligned-git-pack/Cargo.toml'
+      - 'bench/btrfs-ranges/aligned-git-pack/Cargo.lock'
+      - 'bench/btrfs-ranges/aligned-git-pack/src/**'
+      - 'bench/btrfs-ranges/aligned-git-pack/capacity.py'
+      - 'bench/btrfs-ranges/aligned-git-pack/check*.py'
+      - 'bench/btrfs-ranges/aligned-git-pack/kit/**'
+      - 'bench/btrfs-ranges/aligned-git-pack/mac-writer/Cargo.toml'
+      - 'bench/btrfs-ranges/aligned-git-pack/mac-writer/Cargo.lock'
+      - 'bench/btrfs-ranges/aligned-git-pack/mac-writer/src/**'
+      - 'bench/btrfs-ranges/aligned-git-pack/mac-writer/qualify.py'
+      - 'bench/btrfs-ranges/aligned-git-pack/transform/Cargo.toml'
+      - 'bench/btrfs-ranges/aligned-git-pack/transform/Cargo.lock'
+      - 'bench/btrfs-ranges/aligned-git-pack/transform/src/**'
+      - 'bench/btrfs-ranges/aligned-git-pack/transform/qualify.py'
+      - '.github/workflows/aligned-packs.yml'
+      - 'LICENSE'
+    tags: ['aligned-pack-v*']
+  pull_request:
+    paths:
+      - 'bench/btrfs-ranges/aligned-git-pack/Cargo.toml'
+      - 'bench/btrfs-ranges/aligned-git-pack/Cargo.lock'
+      - 'bench/btrfs-ranges/aligned-git-pack/src/**'
+      - 'bench/btrfs-ranges/aligned-git-pack/capacity.py'
+      - 'bench/btrfs-ranges/aligned-git-pack/check*.py'
+      - 'bench/btrfs-ranges/aligned-git-pack/kit/**'
+      - 'bench/btrfs-ranges/aligned-git-pack/mac-writer/Cargo.toml'
+      - 'bench/btrfs-ranges/aligned-git-pack/mac-writer/Cargo.lock'
+      - 'bench/btrfs-ranges/aligned-git-pack/mac-writer/src/**'
+      - 'bench/btrfs-ranges/aligned-git-pack/mac-writer/qualify.py'
+      - 'bench/btrfs-ranges/aligned-git-pack/transform/Cargo.toml'
+      - 'bench/btrfs-ranges/aligned-git-pack/transform/Cargo.lock'
+      - 'bench/btrfs-ranges/aligned-git-pack/transform/src/**'
+      - 'bench/btrfs-ranges/aligned-git-pack/transform/qualify.py'
+      - '.github/workflows/aligned-packs.yml'
+      - 'LICENSE'
+  workflow_dispatch:
+    inputs:
+      publish_prerelease:
+        description: Publish research artifacts from the selected aligned-pack-v* tag
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, arch: x86-64 }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, arch: aarch64 }
+          - { os: macos-15, target: aarch64-apple-darwin, arch: arm64 }
+          - { os: macos-15-intel, target: x86_64-apple-darwin, arch: x86_64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      TARGET: ${{ matrix.target }}
+      BINARY_ARCH: ${{ matrix.arch }}
+      SOURCE: bench/btrfs-ranges/aligned-git-pack
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target/aligned-pack-kit
+      PYTHONDONTWRITEBYTECODE: '1'
+      GIT_CONFIG_GLOBAL: /dev/null
+      GIT_CONFIG_NOSYSTEM: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and exercise native Git binaries
+        run: |
+          test "$(rustc -vV | sed -n 's/^host: //p')" = "$TARGET"
+          writer=(--bin aligned-pack)
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            writer+=(--bin aligned-share)
+          fi
+          cargo build --release --locked --target "$TARGET" --manifest-path "$SOURCE/Cargo.toml" "${writer[@]}"
+          cargo build --release --locked --target "$TARGET" --manifest-path "$SOURCE/mac-writer/Cargo.toml"
+          cargo build --release --locked --target "$TARGET" --manifest-path "$SOURCE/transform/Cargo.toml"
+          binaries=(aligned-pack mac-aligned-pack aligned-pack-transform)
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            binaries+=(aligned-share)
+          fi
+          bin="$CARGO_TARGET_DIR/$TARGET/release"
+          for name in "${binaries[@]}"; do
+            test -x "$bin/$name"
+            format=$(file -b "$bin/$name")
+            printf '%s %s\n' "$name" "$format"
+            case "$RUNNER_OS:$format" in
+              Linux:ELF*"$BINARY_ARCH"*) ;;
+              macOS:Mach-O*"$BINARY_ARCH"*) ;;
+              *) exit 1 ;;
+            esac
+          done
+          python3 "$SOURCE/check.py" "$bin/aligned-pack"
+          python3 "$SOURCE/check_delta.py" "$bin/aligned-pack"
+          python3 "$SOURCE/kit/smoke.py" transform --bin-dir "$bin" --scratch "$RUNNER_TEMP"
+
+      - name: Verify physical sharing on disposable Btrfs
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends btrfs-progs
+          scratch=$(mktemp -d "$RUNNER_TEMP/aligned-btrfs.XXXXXX")
+          mounted="$scratch/volume"
+          attached=false
+          cleanup() {
+            if "$attached"; then
+              sudo umount "$mounted" || return 1
+            fi
+            rm -rf -- "$scratch"
+          }
+          trap cleanup EXIT
+          mkdir "$mounted"
+          truncate -s 512M "$scratch/btrfs.img"
+          mkfs.btrfs -q "$scratch/btrfs.img"
+          sudo mount -t btrfs -o loop "$scratch/btrfs.img" "$mounted"
+          attached=true
+          sudo chown "$(id -u):$(id -g)" "$mounted"
+          bin="$CARGO_TARGET_DIR/$TARGET/release"
+          python3 "$SOURCE/check-sharing.py" "$bin/aligned-pack" "$bin/aligned-share" "$mounted"
+          python3 "$SOURCE/kit/smoke.py" layouts --bin-dir "$bin" --scratch "$mounted"
+          python3 "$SOURCE/kit/smoke.py" singleton --bin-dir "$bin" --scratch "$mounted"
+
+      - name: Verify singleton pack on disposable APFS
+        if: runner.os == 'macOS'
+        run: |
+          scratch=$(mktemp -d "$RUNNER_TEMP/aligned-apfs.XXXXXX")
+          mounted="$scratch/volume"
+          attached=false
+          cleanup() {
+            if "$attached"; then
+              hdiutil detach -quiet "$mounted" || return 1
+            fi
+            rm -rf -- "$scratch"
+          }
+          trap cleanup EXIT
+          mkdir "$mounted"
+          hdiutil create -quiet -size 256m -fs APFS -type SPARSE "$scratch/apfs.sparseimage"
+          hdiutil attach -quiet -nobrowse -owners on -mountpoint "$mounted" "$scratch/apfs.sparseimage"
+          attached=true
+          sudo chown "$(id -u):$(id -g)" "$mounted"
+          python3 "$SOURCE/kit/smoke.py" singleton \
+            --bin-dir "$CARGO_TARGET_DIR/$TARGET/release" --scratch "$mounted"
+
+      - name: Package and checksum the research kit
+        run: |
+          bin="$CARGO_TARGET_DIR/$TARGET/release"
+          binaries=(aligned-pack mac-aligned-pack aligned-pack-transform)
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            binaries+=(aligned-share)
+          fi
+          name="anton-aligned-packs-$TARGET"
+          stage=$(mktemp -d "$RUNNER_TEMP/aligned-dist.XXXXXX")
+          trap 'rm -rf -- "$stage"' EXIT
+          mkdir -p "dist" "$stage/$name"
+          for binary in "${binaries[@]}"; do
+            cp "$bin/$binary" "$stage/$name/"
+          done
+          cp LICENSE "$SOURCE/kit/README.md" "$stage/$name/"
+          (
+            cd "$stage/$name"
+            printf 'source_commit=%s\ntarget=%s\n' "$GITHUB_SHA" "$TARGET" > BUILDINFO
+            rustc --version >> BUILDINFO
+            shasum -a 256 "${binaries[@]}" > SHA256SUMS
+          )
+          tar -czf "dist/$name.tar.gz" -C "$stage" "$name"
+          (
+            cd dist
+            shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256"
+            shasum -a 256 -c "$name.tar.gz.sha256"
+          )
+          mkdir "$stage/readback"
+          tar -xzf "dist/$name.tar.gz" -C "$stage/readback"
+          (cd "$stage/readback/$name" && shasum -a 256 -c SHA256SUMS)
+          for binary in "${binaries[@]}"; do
+            test -x "$stage/readback/$name/$binary"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aligned-packs-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_prerelease && startsWith(github.ref, 'refs/tags/aligned-pack-v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: aligned-packs-*
+          merge-multiple: true
+          path: dist
+      - name: Publish the dedicated research prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          cd dist
+          for target in x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu aarch64-apple-darwin x86_64-apple-darwin; do
+            name="anton-aligned-packs-$target.tar.gz"
+            test -s "$name"
+            shasum -a 256 -c "$name.sha256"
+          done
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false \
+            --title "Anton Aligned Pack Research ${TAG#aligned-pack-v}" \
+            --notes "Optional Git pack research tools. See the included README for use and limits." \
+            ./*.tar.gz ./*.tar.gz.sha256
