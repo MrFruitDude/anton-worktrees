@@ -18,6 +18,8 @@ The optional delta encoding puts those bytes in a separate base object. The trac
 
 ## Build and verify
 
+The first research release includes downloadable tools for Linux and macOS on Intel and ARM64. Using the released RC6 seed with the experimental pack on twelve complete T3 source worktrees reduced retained space another **5.1%**, from 290.6 MB to 275.8 MB, with more guest device I/O. On a single WebAssembly file, T3's native macOS cache worked in all twelve repeat checkouts. The private volumes saved 4 KiB and 64 KiB in two pairs. [Download and verification](kit/README.md) · [Installed Linux seed trials](fs-compression/snapshots/README.md) · [Packaged Mac T3 trials](mac-writer/t3/README.md)
+
 From this directory, build both tools and exercise Git's native readers.
 
 ```sh

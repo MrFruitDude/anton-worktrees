@@ -1,0 +1,117 @@
+Macmini9,1
+arm64
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+cargo 1.93.0 (083ac5135 2025-12-15)
+rustc 1.93.0 (254b59607 2026-01-19)
+git version 2.54.0 (Apple Git-157)
+git version 2.52.0
+   Type (Bundle):             apfs
+Available bytes (display): 59360288
+   Compiling libc v0.2.191
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling typenum v1.20.1
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling generic-array v0.14.7
+   Compiling zmij v1.0.23
+   Compiling anyhow v1.0.105
+   Compiling serde v1.0.229
+   Compiling bitflags v2.13.2
+   Compiling serde_json v1.0.154
+   Compiling memchr v2.8.3
+   Compiling fastrand v2.5.0
+   Compiling itoa v1.0.19
+   Compiling once_cell v1.21.4
+   Compiling errno v0.3.15
+   Compiling cpufeatures v0.2.17
+   Compiling syn v3.0.10
+   Compiling fs2 v0.4.3
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha1 v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling tempfile v3.27.0
+   Compiling serde_derive v1.0.229
+   Compiling anton-worktrees v0.2.0-rc.7 (<private-test-root>)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.33s
+     Running tests/install.rs (build/debug/deps/install-b36b0b52688aada3)
+
+running 1 test
+test standalone_warm_uses_the_same_git_as_the_installed_adapter ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.76s
+
+   Compiling anton-worktrees v0.2.0-rc.7 (<private-test-root>)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.64s
+     Running unittests src/lib.rs (build/debug/deps/strata_worktrees-4f4ffec868a0852f)
+
+running 5 tests
+test install::launch_agent::plist_preserves_literal_xml_text ... ok
+test file_lock::lock_tests::inherited_descriptor_does_not_extend_the_lock_lifetime ... ok
+test seed::native::stamping_a_dangling_symlink_preserves_its_missing_target ... ok
+test seed::publication_tests::a_concurrently_created_parent_keeps_its_contents ... ok
+test seed::publication_tests::packed_replacements_match_across_read_boundaries ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (build/debug/deps/strata_worktrees-b152dbef3761f664)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/install.rs (build/debug/deps/install-b36b0b52688aada3)
+
+running 7 tests
+test collisions_preserve_foreign_links_services_and_release ... ok
+test shell_roundtrip_preserves_dotfiles_and_precedence ... ok
+test malformed_or_unreadable_profile_never_truncates_or_partially_edits ... ok
+test service_uses_installed_binary_with_literal_paths_and_retryable_stop ... ok
+Installed <private-test-root>/tmp/.tmpUjhic3/test home/.local/bin/anton-worktrees. Run anton-worktrees enable-shell to configure PATH.
+test standalone_warm_uses_the_same_git_as_the_installed_adapter ... ok
+test installed_git_gives_all_checkout_entries_fresh_apfs_times ... ok
+test migration_switches_complete_release_and_keeps_legacy_user_links ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+     Running tests/linux_worker.rs (build/debug/deps/linux_worker-9f9456ffec99670f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/native_cli.rs (build/debug/deps/native_cli-a3f91efc466cbc92)
+
+running 5 tests
+test plain_git_forwards_bytes_status_and_environment_without_touching_home ... ok
+test native_publication_keeps_blank_stats_for_later_git_overrides ... ok
+test post_checkout_hooks_and_unsupported_options_run_once_in_native_git ... ok
+test registered_checkouts_work_with_native_git_and_keep_independent_bytes ... ok
+test failed_apfs_preparation_falls_back_once_without_leaking_a_registration ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+
+     Running tests/registry.rs (build/debug/deps/registry-5a6e2b709db29e83)
+
+running 4 tests
+test git_lookup_does_not_create_private_state ... ok
+git version 2.52.0
+test ordinary_git_dispatch_leaves_fresh_state_untouched ... ok
+test git_shim_selects_first_unique_executable_after_itself ... ok
+test registry_trust_tombstones_and_atomic_latest_request ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+   Doc-tests strata_worktrees
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,204 @@
+{
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "method": "Independent zstd Btrfs KVM devices with the shipping RC6 installer and shim",
+  "scope": "Virtual device block I/O including filesystem metadata. Excludes physical SSD I/O and wear. Natural filesystem cache state.",
+  "binary_sha256": "6cf86edee46490544a1a778b55e49e7536249e11690913852c0401951689c9de",
+  "source_sha256": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8",
+  "git_version": "git version 2.56.0",
+  "fixture": {
+    "files": 6001,
+    "bytes": null,
+    "worktrees": 4,
+    "pairs": 1,
+    "seed": null,
+    "idle": null
+  },
+  "runs": [
+    {
+      "arm": "rc6",
+      "pair": 0,
+      "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "verified_paths": 6001,
+      "linked_worktrees": 4,
+      "original_pack": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "final_packs": {
+        "pack-9a23c3ed71277fce2828eb3c44cad091bdd23713.pack": {
+          "pack_bytes": 30962178,
+          "index_bytes": 179544,
+          "pack_sha256": "b03d75716856c6441b9bb9263b8d9ddfdea64e62f1b348952445e021127aef01",
+          "index_sha256": "c7295e29d9e9ec4a543037c644c74c58d4bdd4e25039e2d59b97dacd51d764df"
+        }
+      },
+      "object_count": 6374,
+      "warm": {
+        "reports": [
+          {
+            "warm": true
+          }
+        ],
+        "diagnostic": "",
+        "sealed_seed": true
+      },
+      "checkouts": [
+        {
+          "create_ns": 1859930166,
+          "through_status_ns": 2213809388,
+          "seed_hits": 0,
+          "root_inode": 6739
+        },
+        {
+          "create_ns": 1521617992,
+          "through_status_ns": 1868222701,
+          "seed_hits": 0,
+          "root_inode": 13159
+        },
+        {
+          "create_ns": 1011349720,
+          "through_status_ns": 1049581609,
+          "seed_hits": 0,
+          "root_inode": 19579
+        },
+        {
+          "create_ns": 972395276,
+          "through_status_ns": 1017812037,
+          "seed_hits": 0,
+          "root_inode": 25999
+        }
+      ],
+      "volumes": {
+        "empty": {
+          "used": {
+            "data": 0,
+            "metadata": 294912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 172032,
+            "write_ops": 13
+          }
+        },
+        "clone_bundle": {
+          "used": {
+            "data": 74117120,
+            "metadata": 12582912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 88244224,
+            "write_ops": 3879
+          }
+        },
+        "install_and_register_rc6": {
+          "used": {
+            "data": 76382208,
+            "metadata": 12615680,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 91320320,
+            "write_ops": 3951
+          }
+        },
+        "warm_sealed_seed": {
+          "used": {
+            "data": 119128064,
+            "metadata": 24870912,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 147984384,
+            "write_ops": 7894
+          }
+        },
+        "linked_worktrees": {
+          "used": {
+            "data": 290988032,
+            "metadata": 73990144,
+            "system": 32768
+          },
+          "device": {
+            "read_bytes": 180224,
+            "read_ops": 14,
+            "write_bytes": 371068928,
+            "write_ops": 23382
+          }
+        }
+      },
+      "phases": {
+        "clone_bundle": {
+          "command_ns": 2170477080,
+          "through_flush_ns": 2250190429
+        },
+        "install_and_register_rc6": {
+          "command_ns": 160854656,
+          "through_flush_ns": 162072972
+        },
+        "warm_sealed_seed": {
+          "command_ns": 1335550861,
+          "through_flush_ns": 1357396735
+        },
+        "linked_worktrees": {
+          "command_ns": 6149477582,
+          "through_flush_ns": 6357976383
+        }
+      },
+      "pack_sharing": {
+        "cloned_bytes": 0,
+        "sample_oid": "0269a1dc40e0372bab37075937382bbc9e8c987f",
+        "seed_extent_hits": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "pack_seed_matching_physical_extents": 0
+      },
+      "strict_fsck": true,
+      "edit_isolated": true,
+      "cross_worktree_link_and_rename": true,
+      "syscall_audit": {
+        "native_adds": [
+          "execve(\"/usr/bin/git\", [\"/usr/bin/git\", \"-C\", \"<fixture>/case/repo\", \"worktree\", \"add\", \"--detach\", \"--\", \"<fixture>/case/worktree-00\", \"HEAD\"], 0x7ffd098a8f78 /* 9 vars */) = 0"
+        ],
+        "shim_control_queries": {
+          "rev-parse": 1,
+          "config": 1,
+          "var": 1
+        },
+        "reflinks": 0,
+        "relevant_rejections": [],
+        "staging_dirs": 2,
+        "seed_opens": [
+          "openat(AT_FDCWD</>, \"<fixture>/case/state/seeds/1fe43b2c4311a3c9e872104c53d783760f29d34f925a92690d1a52fd87769425/rust-v1/1fe43b2c4311a3c9e872104c53d783760f29d34f925a92690d1a52fd87769425/lock\", O_WRONLY|O_CREAT|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC, 0600) = 3<<fixture>/case/state/seeds/1fe43b2c4311a3c9e872104c53d783760f29d34f925a92690d1a52fd87769425/rust-v1/1fe43b2c4311a3c9e872104c53d783760f29d34f925a92690d1a52fd87769425/lock>",
+          "openat(AT_FDCWD</>, \"<fixture>/case/state/seeds/1fe43b2c4311a3c9e872104c53d783760f29d34f925a92690d1a52fd87769425/.tmpFX29kf\", O_RDWR|O_CREAT|O_EXCL|O_CLOEXEC, 0600) = 3<<fixture>/case/state/seeds/1fe43b2c4311a3c9e872104c53d783760f29d34f925a92690d1a52fd87769425/.tmpFX29kf>",
+          "openat(AT_FDCWD</>, \"<fixture>/case/state/seeds/1fe43b2c4311a3c9e872104c53d783760f29d34f925a92690d1a52fd87769425\", O_RDONLY|O_CLOEXEC) = 3<<fixture>/case/state/seeds/1fe43b2c4311a3c9e872104c53d783760f29d34f925a92690d1a52fd87769425>"
+        ]
+      }
+    }
+  ],
+  "status": "COMPLETE",
+  "orders": [
+    [
+      "rc6"
+    ]
+  ],
+  "rc6_sha256": "cd2c3ee219e62842382d08bf2a6a10b2267d7ae69ed32c8794a9e1e7dca09d07",
+  "inventory_sha256": "f4425ca81d65f40d0b6d81729aebaae518b6f745bd882e1dcbdf730bda20b7cc",
+  "git_tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+  "guest_kernel_sha256": "0dbd22808a9870df7ca5ccda3a8bb4aacc74cde247fa688d975a46c48b2d29c0"
+}

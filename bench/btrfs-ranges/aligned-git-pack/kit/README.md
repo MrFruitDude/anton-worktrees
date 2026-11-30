@@ -4,7 +4,9 @@ This standalone preview packages the experimental Git pack tools separately from
 
 ## Install
 
-Download the archive for your platform and its adjacent `.sha256` file from the workflow run or research prerelease. Run these commands in the download directory, replacing `$ARCHIVE` with the archive filename.
+Download the archive for your platform and its adjacent `.sha256` file. All four published archives passed checksum and architecture checks. The downloaded Linux x86-64 and Apple Silicon tools also ran on Btrfs and APFS. [Research prerelease](https://github.com/MrFruitDude/anton-worktrees/releases/tag/aligned-pack-v0.1.0-alpha.1) · [Package verification](released.json)
+
+Run these commands in the download directory, replacing `$ARCHIVE` with the archive filename.
 
 ```sh
 shasum -a 256 -c "$ARCHIVE.sha256"
