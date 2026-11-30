@@ -1,0 +1,630 @@
+{
+  "status": "FINISHED_WITH_FAILURES",
+  "t3": "t3 v0.1.14-nightly.20261130.5465",
+  "git": "git version 2.56.0",
+  "kernel": "7.2.15-1-omarchy",
+  "sha256": {
+    "t3": "548226aefd98858d5cac322dfbe24fdf799c5b2d3f60cf7f0c3a2fa8edf6ab51",
+    "rc7": "7f049ffd96d279f90ccb750d467e9d66d20f167b67bc6661befbf148a371af07",
+    "parallel": "c03a7750f80d6a0a309aaab11873a4ba4f2bb2ce41edf872ed993dd09dec8704",
+    "bundle": "a3bd98f78ded8f3c8ce1a648db5622ab48879732526ad165d715a3ba07323dc8"
+  },
+  "orders": [
+    [
+      "stock",
+      "rc7",
+      "parallel"
+    ],
+    [
+      "parallel",
+      "rc7",
+      "stock"
+    ]
+  ],
+  "profiles": [
+    {
+      "corpus": "source",
+      "arm": "stock",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "fixture_bytes": 114354961,
+      "installed_adapter": false,
+      "installation_ms": null,
+      "private_registration_ms": null,
+      "seed_preparation_ms": null,
+      "warm_receipt": null,
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 2369.794274,
+          "create_rpc_outer_ms": 2370.323734,
+          "first_status_ms": 23.809179,
+          "create_and_status_ms": 2393.6034529999997,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 1612.5946239999998,
+          "create_rpc_outer_ms": 1612.865051,
+          "first_status_ms": 20.625987,
+          "create_and_status_ms": 1633.2206109999997,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 3418.5593,
+          "create_rpc_outer_ms": 3419.29763,
+          "first_status_ms": 461.814065,
+          "create_and_status_ms": 3880.373365,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 3691.815638,
+          "create_rpc_outer_ms": 3692.655668,
+          "first_status_ms": 772.153,
+          "create_and_status_ms": 4463.968638,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "browser": {
+        "chromium": "Chrome/158.0.8127.88",
+        "destination_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "warmup": [
+          {
+            "cycle": 0,
+            "thread": 0,
+            "ms": 2199.4000000059605,
+            "start_epoch_ms": 1796054237685.0999,
+            "end_epoch_ms": 1796054239884.5,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-0",
+            "marker": "Fixture transcript 0 message 0079"
+          },
+          {
+            "cycle": 0,
+            "thread": 1,
+            "ms": 920.2000000178814,
+            "start_epoch_ms": 1796054240107.7,
+            "end_epoch_ms": 1796054241027.9,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-1",
+            "marker": "Fixture transcript 1 message 0079"
+          },
+          {
+            "cycle": 0,
+            "thread": 2,
+            "ms": 978.8000000119209,
+            "start_epoch_ms": 1796054241078.0999,
+            "end_epoch_ms": 1796054242056.9,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-2",
+            "marker": "Fixture transcript 2 message 0079"
+          },
+          {
+            "cycle": 0,
+            "thread": 3,
+            "ms": 1108.9000000059605,
+            "start_epoch_ms": 1796054242071.5999,
+            "end_epoch_ms": 1796054243180.5,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-3",
+            "marker": "Fixture transcript 3 message 0079"
+          }
+        ],
+        "warm": [
+          {
+            "cycle": 1,
+            "thread": 0,
+            "ms": 246.89999997615814,
+            "start_epoch_ms": 1796054243248.9,
+            "end_epoch_ms": 1796054243495.8,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-0",
+            "marker": "Fixture transcript 0 message 0079"
+          },
+          {
+            "cycle": 1,
+            "thread": 1,
+            "ms": 275,
+            "start_epoch_ms": 1796054243542.9,
+            "end_epoch_ms": 1796054243817.9,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-1",
+            "marker": "Fixture transcript 1 message 0079"
+          },
+          {
+            "cycle": 1,
+            "thread": 2,
+            "ms": 343.5,
+            "start_epoch_ms": 1796054243943.9,
+            "end_epoch_ms": 1796054244287.4,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-2",
+            "marker": "Fixture transcript 2 message 0079"
+          },
+          {
+            "cycle": 1,
+            "thread": 3,
+            "ms": 208.80000001192093,
+            "start_epoch_ms": 1796054244326.5999,
+            "end_epoch_ms": 1796054244535.4,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-3",
+            "marker": "Fixture transcript 3 message 0079"
+          },
+          {
+            "cycle": 2,
+            "thread": 0,
+            "ms": 384.40000000596046,
+            "start_epoch_ms": 1796054244618.7,
+            "end_epoch_ms": 1796054245003.0999,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-0",
+            "marker": "Fixture transcript 0 message 0079"
+          },
+          {
+            "cycle": 2,
+            "thread": 1,
+            "ms": 252.2999999821186,
+            "start_epoch_ms": 1796054245039.9,
+            "end_epoch_ms": 1796054245292.2,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-1",
+            "marker": "Fixture transcript 1 message 0079"
+          },
+          {
+            "cycle": 2,
+            "thread": 2,
+            "ms": 364.2000000178814,
+            "start_epoch_ms": 1796054245311.7,
+            "end_epoch_ms": 1796054245675.9,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-2",
+            "marker": "Fixture transcript 2 message 0079"
+          },
+          {
+            "cycle": 2,
+            "thread": 3,
+            "ms": 215.09999999403954,
+            "start_epoch_ms": 1796054245712.0999,
+            "end_epoch_ms": 1796054245927.2,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-3",
+            "marker": "Fixture transcript 3 message 0079"
+          },
+          {
+            "cycle": 3,
+            "thread": 0,
+            "ms": 93.5,
+            "start_epoch_ms": 1796054245966,
+            "end_epoch_ms": 1796054246059.5,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-0",
+            "marker": "Fixture transcript 0 message 0079"
+          },
+          {
+            "cycle": 3,
+            "thread": 1,
+            "ms": 92.80000001192093,
+            "start_epoch_ms": 1796054246073.5999,
+            "end_epoch_ms": 1796054246166.4,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-1",
+            "marker": "Fixture transcript 1 message 0079"
+          },
+          {
+            "cycle": 3,
+            "thread": 2,
+            "ms": 119.80000001192093,
+            "start_epoch_ms": 1796054246189.8,
+            "end_epoch_ms": 1796054246309.5999,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-2",
+            "marker": "Fixture transcript 2 message 0079"
+          },
+          {
+            "cycle": 3,
+            "thread": 3,
+            "ms": 93.80000001192093,
+            "start_epoch_ms": 1796054246327.2,
+            "end_epoch_ms": 1796054246421,
+            "path": "/e3e013a6-1a72-427e-8823-5db1aea79edb/fixture-3",
+            "marker": "Fixture transcript 3 message 0079"
+          }
+        ]
+      },
+      "block": 1,
+      "position": 1,
+      "load_before": [
+        34.08837890625,
+        30.1884765625,
+        26.16064453125
+      ],
+      "load_after": [
+        26.6943359375,
+        28.7509765625,
+        25.9150390625
+      ],
+      "refresh_helper_files_bytes": []
+    },
+    {
+      "corpus": "source",
+      "arm": "rc7",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "fixture_bytes": 114354961,
+      "installed_adapter": true,
+      "installation_ms": 587.429031,
+      "private_registration_ms": 126.500785,
+      "seed_preparation_ms": 8498.547075,
+      "warm_receipt": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 2727.6885519999996,
+          "create_rpc_outer_ms": 2728.327257,
+          "first_status_ms": 164.638093,
+          "create_and_status_ms": 2892.3266449999996,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 24585.214955999996,
+          "create_rpc_outer_ms": 24598.908491,
+          "first_status_ms": 53.76238,
+          "create_and_status_ms": 24638.977335999996,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 25793.529356999992,
+          "create_rpc_outer_ms": 25796.872441,
+          "first_status_ms": 42.377273,
+          "create_and_status_ms": 25835.90662999999,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 41328.365057999996,
+          "create_rpc_outer_ms": 41328.796488,
+          "first_status_ms": 111.722415,
+          "create_and_status_ms": 41440.08747299999,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "browser": {
+        "chromium": "Chrome/158.0.8127.88",
+        "destination_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "warmup": [
+          {
+            "cycle": 0,
+            "thread": 0,
+            "ms": 1701.5,
+            "start_epoch_ms": 1796054405922.5,
+            "end_epoch_ms": 1796054407624,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-0",
+            "marker": "Fixture transcript 0 message 0079"
+          },
+          {
+            "cycle": 0,
+            "thread": 1,
+            "ms": 505.2000000178814,
+            "start_epoch_ms": 1796054407644.7,
+            "end_epoch_ms": 1796054408149.9,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-1",
+            "marker": "Fixture transcript 1 message 0079"
+          },
+          {
+            "cycle": 0,
+            "thread": 2,
+            "ms": 1070.5,
+            "start_epoch_ms": 1796054408335.4,
+            "end_epoch_ms": 1796054409405.9,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-2",
+            "marker": "Fixture transcript 2 message 0079"
+          },
+          {
+            "cycle": 0,
+            "thread": 3,
+            "ms": 559.5999999940395,
+            "start_epoch_ms": 1796054409428.5,
+            "end_epoch_ms": 1796054409988.1,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-3",
+            "marker": "Fixture transcript 3 message 0079"
+          }
+        ],
+        "warm": [
+          {
+            "cycle": 1,
+            "thread": 0,
+            "ms": 230.60000002384186,
+            "start_epoch_ms": 1796054410023.3,
+            "end_epoch_ms": 1796054410253.9,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-0",
+            "marker": "Fixture transcript 0 message 0079"
+          },
+          {
+            "cycle": 1,
+            "thread": 1,
+            "ms": 169.09999999403954,
+            "start_epoch_ms": 1796054410287.4,
+            "end_epoch_ms": 1796054410456.5,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-1",
+            "marker": "Fixture transcript 1 message 0079"
+          },
+          {
+            "cycle": 1,
+            "thread": 2,
+            "ms": 171.89999997615814,
+            "start_epoch_ms": 1796054410492.4,
+            "end_epoch_ms": 1796054410664.3,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-2",
+            "marker": "Fixture transcript 2 message 0079"
+          },
+          {
+            "cycle": 1,
+            "thread": 3,
+            "ms": 281.5,
+            "start_epoch_ms": 1796054410692.7,
+            "end_epoch_ms": 1796054410974.2,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-3",
+            "marker": "Fixture transcript 3 message 0079"
+          },
+          {
+            "cycle": 2,
+            "thread": 0,
+            "ms": 180.7000000178814,
+            "start_epoch_ms": 1796054411001.3,
+            "end_epoch_ms": 1796054411182,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-0",
+            "marker": "Fixture transcript 0 message 0079"
+          },
+          {
+            "cycle": 2,
+            "thread": 1,
+            "ms": 155.59999999403954,
+            "start_epoch_ms": 1796054411201.5,
+            "end_epoch_ms": 1796054411357.1,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-1",
+            "marker": "Fixture transcript 1 message 0079"
+          },
+          {
+            "cycle": 2,
+            "thread": 2,
+            "ms": 156.40000000596046,
+            "start_epoch_ms": 1796054411396.3,
+            "end_epoch_ms": 1796054411552.7,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-2",
+            "marker": "Fixture transcript 2 message 0079"
+          },
+          {
+            "cycle": 2,
+            "thread": 3,
+            "ms": 111.2000000178814,
+            "start_epoch_ms": 1796054411589.3,
+            "end_epoch_ms": 1796054411700.5,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-3",
+            "marker": "Fixture transcript 3 message 0079"
+          },
+          {
+            "cycle": 3,
+            "thread": 0,
+            "ms": 177,
+            "start_epoch_ms": 1796054411722.6,
+            "end_epoch_ms": 1796054411899.6,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-0",
+            "marker": "Fixture transcript 0 message 0079"
+          },
+          {
+            "cycle": 3,
+            "thread": 1,
+            "ms": 107.80000001192093,
+            "start_epoch_ms": 1796054411959.6,
+            "end_epoch_ms": 1796054412067.4,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-1",
+            "marker": "Fixture transcript 1 message 0079"
+          },
+          {
+            "cycle": 3,
+            "thread": 2,
+            "ms": 100.09999999403954,
+            "start_epoch_ms": 1796054412079.2,
+            "end_epoch_ms": 1796054412179.3,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-2",
+            "marker": "Fixture transcript 2 message 0079"
+          },
+          {
+            "cycle": 3,
+            "thread": 3,
+            "ms": 152.19999998807907,
+            "start_epoch_ms": 1796054412193,
+            "end_epoch_ms": 1796054412345.2,
+            "path": "/ba784a93-262b-410c-bd5a-e73386328b1e/fixture-3",
+            "marker": "Fixture transcript 3 message 0079"
+          }
+        ]
+      },
+      "block": 1,
+      "position": 2,
+      "load_before": [
+        25.91796875,
+        28.5556640625,
+        25.86669921875
+      ],
+      "load_after": [
+        30.5732421875,
+        29.431640625,
+        26.59765625
+      ],
+      "refresh_helper_files_bytes": []
+    },
+    {
+      "arm": "parallel",
+      "block": 1,
+      "position": 3,
+      "checkout_failure": "Startup timeout on final attempt",
+      "attempt_failures": [
+        "Browser pairing navigation timed out before clicks",
+        "T3 restart timed out before browser startup",
+        "T3 checkout server startup timed out before worktree creation"
+      ]
+    },
+    {
+      "corpus": "source",
+      "arm": "parallel",
+      "head": "81adb3dd7b0da1d9ccdd0f2fadd6af308a50c974",
+      "tree": "b9fd7825cf27b09c946322d8f54d52884813154b",
+      "files": 6001,
+      "fixture_bytes": 114354961,
+      "installed_adapter": true,
+      "installation_ms": 3623.468401,
+      "private_registration_ms": 123.639016,
+      "seed_preparation_ms": 5489.974353,
+      "warm_receipt": [
+        {
+          "requested_warm": true
+        },
+        {
+          "warm": true
+        }
+      ],
+      "creates": [
+        {
+          "branch": "bench-0",
+          "cold": true,
+          "create_rpc_ms": 3958.4556970000003,
+          "create_rpc_outer_ms": 3959.232363,
+          "first_status_ms": 16.681619,
+          "create_and_status_ms": 3975.1373160000003,
+          "seed_hits": 0,
+          "sample_shared_extent": null,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-1",
+          "cold": false,
+          "create_rpc_ms": 9439.352720999996,
+          "create_rpc_outer_ms": 9439.680345,
+          "first_status_ms": 22.716808,
+          "create_and_status_ms": 9462.069528999995,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-2",
+          "cold": false,
+          "create_rpc_ms": 5897.884296000004,
+          "create_rpc_outer_ms": 5898.133896,
+          "first_status_ms": 12.464097,
+          "create_and_status_ms": 5910.348393000004,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        },
+        {
+          "branch": "bench-3",
+          "cold": false,
+          "create_rpc_ms": 16881.482677,
+          "create_rpc_outer_ms": 16881.773525,
+          "first_status_ms": 381.339986,
+          "create_and_status_ms": 17262.822663,
+          "seed_hits": 1,
+          "sample_shared_extent": true,
+          "clean_status": true,
+          "manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863"
+        }
+      ],
+      "restored_mtime_edit_detected": true,
+      "original_peers_integrity_verified": 4,
+      "restored_manifest": "07b61ab1e8d0661689052d75ece5f79373ac9f37f4990babbfe5f528b2499863",
+      "browser": {
+        "failure": "RuntimeError"
+      },
+      "block": 2,
+      "position": 1,
+      "load_before": [
+        40.53369140625,
+        37.693359375,
+        33.10498046875
+      ],
+      "load_after": [
+        49.3017578125,
+        38.962890625,
+        34.37060546875
+      ],
+      "refresh_helper_files_bytes": [
+        [
+          6001,
+          114354961
+        ],
+        [
+          6001,
+          114354961
+        ],
+        [
+          6001,
+          114354961
+        ]
+      ]
+    },
+    {
+      "arm": "rc7",
+      "block": 2,
+      "position": 2,
+      "checkout_failure": "RuntimeError"
+    },
+    {
+      "arm": "stock",
+      "block": 2,
+      "position": 3,
+      "checkout_failure": "RuntimeError"
+    }
+  ]
+}

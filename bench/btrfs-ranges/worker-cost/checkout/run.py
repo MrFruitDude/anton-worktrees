@@ -82,7 +82,7 @@ esac
     creates = []
     trees = []
     with service(argv, root / "server.log", repo, env) as proc:
-        descriptor = wait(url + "/.well-known/t3/environment", proc)
+        descriptor = wait(url + "/.well-known/t3/environment", proc, attempts=getattr(args, "startup_attempts", 200))
         assert descriptor["serverVersion"] == getattr(args, "server_version", "0.1.14-nightly.20261129.5452")
         assert descriptor["capabilities"].get("fastWorktreeCheckout") is not True
         token = output(args.t3, "auth", "session", "issue", "--base-dir", profile,

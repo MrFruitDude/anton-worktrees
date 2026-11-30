@@ -1,7 +1,7 @@
 import { createInterface } from "node:readline";
 
 const lines = createInterface({input: process.stdin})[Symbol.asyncIterator]();
-const {debugPort, pairing} = JSON.parse((await lines.next()).value);
+const {debugPort, pairing, startupTimeoutMs} = JSON.parse((await lines.next()).value);
 const tabs = await (await fetch(`http://127.0.0.1:${debugPort}/json/list`)).json();
 const page = tabs.find(tab => tab.type === "page");
 if (!page) throw Error("Chrome page unavailable");
@@ -17,10 +17,10 @@ ws.onmessage = event => {
     callback(data);
   }
 };
-function cdp(method, params) {
+function cdp(method, params, timeoutMs = 16000) {
   return new Promise((resolve, reject) => {
     const id = ++seq;
-    const timeout = setTimeout(() => reject(Error("CDP timeout: " + method)), 16000);
+    const timeout = setTimeout(() => reject(Error("CDP timeout: " + method)), timeoutMs);
     waiting.set(id, data => {
       clearTimeout(timeout);
       if (data.error) reject(Error(data.error.message));
@@ -29,8 +29,8 @@ function cdp(method, params) {
     ws.send(JSON.stringify({id, method, params}));
   });
 }
-await cdp("Page.navigate", {url: pairing});
-const deadline = Date.now() + 14000;
+await cdp("Page.navigate", {url: pairing}, startupTimeoutMs);
+const deadline = Date.now() + (startupTimeoutMs ?? 14000);
 let ready = false;
 while (Date.now() < deadline && !ready) {
   try {

@@ -25,10 +25,10 @@ MESSAGES = 80
 ROUNDS = 3
 
 
-def probe_browser(root, env, url, credential, destinations):
+def probe_browser(root, env, url, credential, destinations, chrome=CHROME, node=checkout.NODE, startup_timeout_ms=None):
     chrome_home = root / "chrome"
     flags = [
-        CHROME, "--headless", "--window-size=1440,1000", "--no-first-run",
+        chrome, "--headless", "--window-size=1440,1000", "--no-first-run",
         "--disable-background-networking", "--disable-sync", "--no-proxy-server",
         "--use-mock-keychain", "--disable-gpu", "--disable-renderer-backgrounding",
         "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows",
@@ -37,14 +37,14 @@ def probe_browser(root, env, url, credential, destinations):
         f"--user-data-dir={chrome_home}", "about:blank",
     ]
     with service(flags, root / "chrome.log", root, env) as browser:
-        deadline = time.monotonic() + 15
+        deadline = time.monotonic() + (startup_timeout_ms / 1000 if startup_timeout_ms else 15)
         active = chrome_home / "DevToolsActivePort"
         while not active.exists() and time.monotonic() < deadline and browser.poll() is None:
             time.sleep(.05)
         debug_port = int(active.read_text().splitlines()[0])
         devtools = f"http://127.0.0.1:{debug_port}"
         version = wait(devtools + "/json/version", browser)["Browser"]
-        with subprocess.Popen([checkout.NODE, BROWSER_SCRIPT], env=env, stdin=subprocess.PIPE,
+        with subprocess.Popen([node, BROWSER_SCRIPT], env=env, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, text=True) as client:
             def exchange(data):
                 client.stdin.write(json.dumps(data) + "\n")
@@ -56,7 +56,10 @@ def probe_browser(root, env, url, credential, destinations):
 
             rows = []
             try:
-                assert exchange(dict(debugPort=debug_port, pairing=url + "/pair#token=" + credential))["ready"]
+                boot = dict(debugPort=debug_port, pairing=url + "/pair#token=" + credential)
+                if startup_timeout_ms:
+                    boot["startupTimeoutMs"] = startup_timeout_ms
+                assert exchange(boot)["ready"]
                 for cycle in range(ROUNDS + 1):
                     for n in destinations:
                         row = exchange([n, MESSAGES - 1])

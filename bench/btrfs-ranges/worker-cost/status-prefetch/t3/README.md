@@ -19,3 +19,5 @@ T3 has no built-in fast checkout capability on this Linux host. Profiles used a 
 ## Reproduce
 
 In a clean RC7 source checkout, copy this directory's `first_refresh.rs` to `src` and copy the adjacent `prefetch.rs` to `bench/btrfs-ranges/worker-cost/status-prefetch/prefetch.rs`. Apply the dispatch patch and build with `cargo build --release --locked --bin strata-worktrees`. Run `python3 run.py --help` here for the pinned T3 executable, released RC7, candidate, bundle, private Btrfs scratch and output arguments. [Runner](run.py)
+
+A [full-source browser trial](ui/README.md) recorded 24 warm clicks. Startup failures prevented a candidate latency comparison.

@@ -36,8 +36,8 @@ def port():
         return sock.getsockname()[1]
 
 
-def wait(url, process):
-    for _ in range(200):
+def wait(url, process, attempts=200):
+    for _ in range(attempts):
         if process.poll() is not None:
             raise RuntimeError(f"Exited: {process.args[0]}")
         try:
